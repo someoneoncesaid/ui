@@ -1,0 +1,9 @@
+node_modules/
+dist/
+docs-dist/
+.dumi/tmp*/
+.dumi/umi*/
+.taste-skill/
+shots/
+.claude/worktrees/
+doc_build/

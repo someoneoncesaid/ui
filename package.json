@@ -1,0 +1,42 @@
+{
+  "name": "vercel-ui-theme",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./theme.css": "./dist/theme.css",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "dumi dev",
+    "test": "node --test tests/theme.test.mjs",
+    "test:browser": "node tests/browser-check.mjs",
+    "docs:build": "dumi build",
+    "build": "tsc -p tsconfig.build.json && node -e \"require('node:fs').copyFileSync('src/theme.css','dist/theme.css')\""
+  },
+  "dependencies": {
+    "@ui-sdk/react": "0.1.0-beta.24"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@ui-sdk/core": "0.1.0-beta.24",
+    "dumi": "2.4.17",
+    "lucide-react": "1.54.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "~5.9.3"
+  }
+}

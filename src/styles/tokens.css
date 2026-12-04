@@ -1,0 +1,127 @@
+@scope ([data-example]) {
+  :scope,
+  [data-color-scheme] {
+    --ink: var(--tile-ink);
+    --paper: var(--tile-bg);
+    --surface-1: var(--tile-surface);
+    --surface-2: var(--tile-surface);
+    --surface-3: var(--tile-surface-2);
+    --line: var(--tile-control-border);
+    --line-faint: var(--tile-rule);
+    --line-disabled: color-mix(in srgb, var(--tile-ink-2) 42%, var(--tile-surface-2));
+    --tint: var(--tile-surface-2);
+    --muted: var(--tile-ink-2);
+    --danger: var(--tile-danger);
+    --accent: var(--tile-accent);
+    --accent-hover: var(--tile-accent-hover);
+    --accent-tint: var(--tile-accent-tint);
+    --accent-ink: var(--tile-accent-ink);
+    --halo: var(--accent);
+    --danger-tint: var(--tile-danger-tint);
+    --backdrop: var(--tile-overlay);
+
+    --shadow-drop: 0 1px 2px rgb(15 23 42 / 6%);
+    --shadow-drop-pressed: 0 0 transparent;
+    --shadow-float:
+      0 0 0 1px var(--line-faint),
+      0 12px 32px -12px rgb(15 23 42 / 22%),
+      0 4px 12px -6px rgb(15 23 42 / 12%);
+    --shadow-1:
+      0 0 0 1px var(--line-faint),
+      0 1px 2px rgb(15 23 42 / 4%);
+    --shadow-2:
+      0 0 0 1px var(--line-faint),
+      0 8px 24px -12px rgb(15 23 42 / 20%);
+    --shadow-3:
+      0 0 0 1px var(--line-faint),
+      0 24px 56px -20px rgb(15 23 42 / 28%);
+
+    --radius-row: 6px;
+    --radius-control: 8px;
+    --radius-surface: 12px;
+    --radius-popup: 12px;
+
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-6: 24px;
+    --space-8: 32px;
+
+    --size-sm: var(--control-height-sm);
+    --size: var(--control-height);
+    --size-lg: var(--control-height-lg);
+    --size-item: 36px;
+    --size-icon: 16px;
+
+    --text-xs: 12px;
+    --text-sm: 13px;
+    --text-md: 14px;
+    --text-lg: 16px;
+    --mono: "SF Mono", "JetBrains Mono", "Roboto Mono", Menlo, monospace;
+    --leading: 22px;
+
+    /* Motion: short feedback with one standard curve. Presses, toggles and
+       indicators ride --ease-spring so they settle without overshooting;
+       popups and panels use the enter/exit curves. */
+    --duration-instant: 100ms;
+    --duration-fast: 120ms;
+    --duration: 160ms;
+    --duration-slow: 240ms;
+    --duration-spring: 320ms;
+    --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
+    /* Critically damped spring written as a linear() curve: quick start,
+       smooth settle, never overshoots. Pair with --duration-spring. */
+    --ease-spring: linear(
+      0,
+      0.0213,
+      0.0739,
+      0.1443,
+      0.2235,
+      0.305,
+      0.3849,
+      0.4606,
+      0.5305,
+      0.594,
+      0.6508,
+      0.7011,
+      0.7452,
+      0.7836,
+      0.8168,
+      0.8454,
+      0.8699,
+      0.8907,
+      0.9084,
+      0.9234,
+      0.9361,
+      0.9467,
+      0.9557,
+      0.9632,
+      0.9694,
+      0.9747,
+      0.979,
+      0.9826,
+      0.9857,
+      0.9882,
+      0.9902,
+      0.992,
+      0.9934,
+      0.9946,
+      0.9955,
+      0.9963,
+      1
+    );
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :scope {
+      --duration-instant: 0s;
+      --duration-fast: 0s;
+      --duration: 0s;
+      --duration-slow: 0s;
+      --duration-spring: 0s;
+    }
+  }
+}
