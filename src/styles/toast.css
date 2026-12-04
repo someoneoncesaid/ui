@@ -156,9 +156,11 @@
       box-shadow: none;
       color: var(--muted);
 
-      &:hover {
-        background: var(--tint);
-        color: var(--ink);
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          background: var(--tint);
+          color: var(--ink);
+        }
       }
     }
 

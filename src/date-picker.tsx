@@ -12,42 +12,48 @@ import {
   CalendarWeeks,
   DatePicker,
   DatePickerContent,
-  DatePickerHint,
   DatePickerInput,
   DatePickerTrigger,
 } from "@ui-sdk/react/date-picker"
+import { Field, FieldLabel } from "@ui-sdk/react/field"
 import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 
 function Example() {
   return (
-    <DatePicker defaultValue="2026-10-16">
-      <div data-slot="row">
-        <DatePickerInput aria-label="Due date" />
-        <DatePickerTrigger data-variant="ghost">
-          <CalendarIcon aria-hidden="true" />
-        </DatePickerTrigger>
-      </div>
-      <DatePickerHint />
-      <DatePickerContent>
+    <Field>
+      <FieldLabel>Start date</FieldLabel>
+      <DatePicker defaultValue="2026-12-04">
         <div data-slot="row">
-          <CalendarPrevious data-variant="ghost">
-            <ChevronLeftIcon aria-hidden="true" />
-          </CalendarPrevious>
-          <CalendarHeading />
-          <CalendarNext data-variant="ghost">
-            <ChevronRightIcon aria-hidden="true" />
-          </CalendarNext>
+          <DatePickerInput aria-label="Start date" />
+          <DatePickerTrigger data-variant="ghost" aria-label="Choose date">
+            <CalendarIcon aria-hidden="true" />
+          </DatePickerTrigger>
         </div>
-        <CalendarGrid>
-          <CalendarWeekdays>
-            {(index) => <CalendarWeekday index={index} />}
-          </CalendarWeekdays>
-          <CalendarWeeks>
-            {(cell) => <CalendarDay value={cell.date} />}
-          </CalendarWeeks>
-        </CalendarGrid>
-      </DatePickerContent>
-    </DatePicker>
+        <DatePickerContent>
+          <div data-slot="row">
+            <CalendarHeading />
+            <CalendarPrevious data-variant="ghost">
+              <ChevronLeftIcon aria-hidden="true" />
+            </CalendarPrevious>
+            <CalendarNext data-variant="ghost">
+              <ChevronRightIcon aria-hidden="true" />
+            </CalendarNext>
+          </div>
+          <CalendarGrid>
+            <CalendarWeekdays>
+              {(index) => <CalendarWeekday index={index} />}
+            </CalendarWeekdays>
+            <CalendarWeeks>
+              {(cell) => (
+                <CalendarDay value={cell.date}>
+                  {Number(cell.date.slice(-2))}
+                </CalendarDay>
+              )}
+            </CalendarWeeks>
+          </CalendarGrid>
+        </DatePickerContent>
+      </DatePicker>
+    </Field>
   )
 }
 

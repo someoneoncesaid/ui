@@ -2,6 +2,7 @@
   [data-slot="tabs"] {
     display: flex;
     flex-direction: column;
+    align-items: stretch;
     gap: var(--space-2);
     width: 24rem;
     max-width: 100%;
@@ -95,8 +96,8 @@
       }
 
       &[data-selected] {
-        background: var(--accent-tint);
-        box-shadow: inset 2px 0 0 var(--accent);
+        background: var(--surface-1);
+        box-shadow: var(--shadow-drop);
       }
     }
 
@@ -142,7 +143,7 @@
     min-width: 0;
     min-height: 6rem;
     padding: var(--space-4);
-    border: 1px solid var(--line);
+    border: 1px solid var(--line-faint);
     border-radius: var(--radius-surface);
     background: var(--surface-1);
     color: var(--ink);
@@ -170,7 +171,7 @@
     width: 100%;
     min-height: 6rem;
     overflow: hidden;
-    border: 1px solid var(--line);
+    border: 1px solid var(--line-faint);
     border-radius: var(--radius-surface);
     background: var(--surface-1);
 

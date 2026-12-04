@@ -16,12 +16,12 @@ import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 
 function Example() {
   return (
-    <Calendar defaultValue="2026-10-16">
+    <Calendar defaultValue="2026-12-07" fixedWeeks>
       <div data-slot="row">
+        <CalendarHeading />
         <CalendarPrevious data-variant="ghost">
           <ChevronLeftIcon aria-hidden="true" />
         </CalendarPrevious>
-        <CalendarHeading />
         <CalendarNext data-variant="ghost">
           <ChevronRightIcon aria-hidden="true" />
         </CalendarNext>
@@ -31,7 +31,11 @@ function Example() {
           {(index) => <CalendarWeekday index={index} />}
         </CalendarWeekdays>
         <CalendarWeeks>
-          {(cell) => <CalendarDay value={cell.date} />}
+          {(cell) => (
+            <CalendarDay value={cell.date}>
+              {Number(cell.date.slice(-2))}
+            </CalendarDay>
+          )}
         </CalendarWeeks>
       </CalendarGrid>
     </Calendar>

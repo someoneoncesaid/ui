@@ -1,3 +1,10 @@
+---
+group:
+  title: 数据展示
+  order: 7
+order: 5
+---
+
 # Waterfall
 
 <code src="../../src/waterfall.tsx"></code>

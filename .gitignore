@@ -7,3 +7,4 @@ docs-dist/
 shots/
 .claude/worktrees/
 doc_build/
+.pnpm-store

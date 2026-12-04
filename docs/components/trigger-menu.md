@@ -1,3 +1,10 @@
+---
+group:
+  title: 导航与菜单
+  order: 5
+order: 5
+---
+
 # Trigger Menu
 
 <code src="../../src/trigger-menu.tsx"></code>

@@ -198,12 +198,6 @@
 
   /* ─── Layout slots ─── */
 
-  /* Every demo sits centered in the preview; its own content stays start-aligned. A demo
-     wider than the preview starts at its edge and scrolls, instead of spilling past both. */
-  :scope > * {
-    align-items: safe center;
-  }
-
   [data-slot="stack"] {
     display: flex;
     flex-direction: column;
@@ -314,8 +308,10 @@
         margin-inline-start: -1px;
       }
 
-      &:hover:not(:has(:checked)) {
-        background: var(--tint);
+      @media (hover: hover) and (pointer: fine) {
+        &:hover:not(:has(:checked)) {
+          background: var(--tint);
+        }
       }
 
       &:has(:checked) {
@@ -428,7 +424,7 @@
     @media (hover: hover) and (pointer: fine) {
       &:is(label, a, button):hover:not(:has([data-checked])) {
         box-shadow: var(--shadow-2);
-        translate: 0 -1px;
+        translate: 0 0;
       }
     }
 
@@ -728,7 +724,7 @@
     border: 0;
     border-radius: var(--radius-control);
     background-color: var(--surface-1);
-    box-shadow: inset 0 0 0 1px var(--line);
+    box-shadow: inset 0 0 0 1px var(--line-button), var(--shadow-drop);
     color: var(--ink);
     font: inherit;
     font-weight: 400;
@@ -738,27 +734,12 @@
       background-color var(--duration-fast) var(--ease-standard),
       color var(--duration-fast) var(--ease-standard);
 
-    @media (hover: hover) and (pointer: fine) {
-      &:hover:not(
-          :focus-within,
-          :disabled,
-          [data-disabled],
-          [readonly],
-          [data-readonly],
-          [data-invalid],
-          [aria-invalid="true"]
-        ) {
-        box-shadow: inset 0 0 0 1px var(--tile-border-strong);
-      }
-    }
-
     &:is([readonly], [data-readonly]) {
       box-shadow: inset 0 0 0 1px var(--line-faint);
     }
 
     &:is(:focus-visible, :has(input:focus-visible)) {
-      outline: 1px solid transparent;
-      box-shadow: inset 0 0 0 1px var(--accent), var(--control-focus-ring);
+      outline: none;
     }
 
     &:is(
@@ -767,11 +748,6 @@
       :has(input[aria-invalid="true"])
     ) {
       box-shadow: inset 0 0 0 1px var(--danger);
-
-      &:is(:focus-visible, :has(input:focus-visible)) {
-        box-shadow: inset 0 0 0 1px var(--danger),
-          0 0 0 3px color-mix(in srgb, var(--danger) 15%, transparent);
-      }
     }
 
     &:is(:disabled, [data-disabled], :has(input:disabled)) {
@@ -1039,12 +1015,14 @@
     border-radius: var(--radius-control);
     background: var(--surface-1);
     box-shadow:
-      inset 0 0 0 1px var(--line),
+      inset 0 0 0 1px var(--line-button),
       var(--shadow-drop);
     color: var(--ink);
     font: inherit;
     font-size: var(--control-text-size);
-    font-weight: 550;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
     white-space: nowrap;
     text-decoration: none;
     user-select: none;
@@ -1066,7 +1044,6 @@
       height: var(--size-sm);
       padding-inline: 11px;
       border-radius: var(--radius-row);
-      font-size: var(--text-sm);
 
       &:is([aria-label], [aria-labelledby]):has(> svg:only-child) {
         width: var(--size-sm);
@@ -1088,6 +1065,7 @@
 
     &[data-variant="solid"] {
       background: var(--accent);
+      box-shadow: 0 1px 2px color-mix(in srgb, var(--accent) 24%, transparent);
       color: var(--accent-ink);
     }
 
@@ -1124,7 +1102,7 @@
           [data-armed]
         ) {
         background: var(--tint);
-        translate: 0 -1px;
+        translate: 0 0;
 
         &[data-variant="solid"] {
           background: var(--accent-hover);
@@ -1141,13 +1119,17 @@
         &[data-variant="link"] {
           background: none;
         }
+
+        @media (prefers-reduced-motion: reduce) {
+          translate: none;
+        }
       }
     }
 
     /* Press answers at once; the release rides the spring back to rest.
        --press-scale lets size and anchor rules retune the depth without
        fighting over the scale property. */
-    --press-scale: 0.97;
+    --press-scale: 0.98;
 
     &:active:not(:disabled, [data-disabled], [aria-disabled="true"]) {
       translate: 0 0;
@@ -1160,15 +1142,24 @@
         border-color var(--duration-fast) var(--ease-standard),
         color var(--duration-fast) var(--ease-standard);
 
-      &:not([data-variant="ghost"], [data-variant="link"]) {
+      &:not([data-variant="ghost"], [data-variant="link"], [data-variant="solid"]) {
         box-shadow:
-          inset 0 0 0 1px var(--ink),
+          inset 0 0 0 1px var(--line-button),
           var(--shadow-drop-pressed);
+      }
+
+      &[data-variant="solid"] {
+        box-shadow: var(--shadow-drop-pressed);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        scale: none;
+        translate: none;
       }
     }
 
     &[data-size="sm"] {
-      --press-scale: 0.96;
+      --press-scale: 0.98;
     }
 
     &[data-size="lg"] {
@@ -1206,6 +1197,10 @@
       box-shadow: inset 0 0 0 1px var(--line-faint);
       color: var(--line-disabled);
 
+      &[data-variant="solid"] {
+        box-shadow: none;
+      }
+
       &:is([data-variant="ghost"], [data-variant="link"]) {
         background: transparent;
         box-shadow: none;
@@ -1231,7 +1226,8 @@
     [data-slot="trigger-menu-content"],
     [data-slot="command"],
     [data-slot="popover-content"],
-    [data-slot="hover-card-content"]
+    [data-slot="hover-card-content"],
+    [data-slot="date-picker-content"]
   ) {
     box-sizing: border-box;
     min-width: 10rem;
@@ -1331,6 +1327,20 @@
     background: var(--backdrop);
   }
 
+  :is([data-slot="dialog-backdrop"], [data-slot="alert-dialog-backdrop"]) {
+    background: rgb(0 0 0 / 46%);
+    -webkit-backdrop-filter: blur(7px);
+    backdrop-filter: blur(7px);
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    :is([data-slot="dialog-backdrop"], [data-slot="alert-dialog-backdrop"]) {
+      background: rgb(0 0 0 / 64%);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+
   /* Popups grow from the trigger edge: a short fade with a 4px offset
      toward the trigger and a 3% scale. Transitions, not keyframes, so a
      close that interrupts an open reverses from where it is. */
@@ -1342,7 +1352,8 @@
     [data-slot="trigger-menu-content"],
     [data-slot="command"],
     [data-slot="popover-content"],
-    [data-slot="hover-card-content"]
+    [data-slot="hover-card-content"],
+    [data-slot="date-picker-content"]
   ) {
     --popup-enter-x: 0px;
     --popup-enter-y: -4px;
@@ -1384,10 +1395,15 @@
     [data-slot="dialog-backdrop"],
     [data-slot="drawer-backdrop"]
   ) {
-    transition: opacity var(--duration) var(--ease-exit);
+    transition: opacity var(--duration-fast) var(--ease-enter);
 
     &:is([data-starting-style], [data-ending-style]) {
       opacity: 0;
+    }
+
+    &[data-ending-style] {
+      transition-duration: var(--duration-instant);
+      transition-timing-function: var(--ease-exit);
     }
   }
 
@@ -1417,7 +1433,7 @@
     [data-slot="command-list"],
     [data-slot="trigger-menu-list"]
   ) {
-    transition: opacity var(--duration);
+    transition: opacity var(--duration-fast) var(--ease-standard);
 
     &[aria-busy="true"] {
       opacity: 0.6;
@@ -1479,8 +1495,7 @@
     }
 
     &[data-highlighted] {
-      background: var(--accent-tint);
-      box-shadow: inset 0 0 0 1px var(--accent);
+      background: var(--tint);
       color: var(--ink);
 
       & > svg:first-child {
@@ -1492,13 +1507,11 @@
       }
     }
 
-    /* A disabled item still takes focus, so it keeps a quiet outline but no fill. */
     &[data-disabled] {
       color: var(--line-disabled);
 
       &[data-highlighted] {
         background: transparent;
-        box-shadow: inset 0 0 0 1px var(--line);
         color: var(--line-disabled);
       }
     }
@@ -1512,7 +1525,6 @@
 
       &[data-highlighted] {
         background: var(--danger-tint);
-        box-shadow: inset 0 0 0 1px var(--danger);
       }
     }
 
@@ -1562,11 +1574,9 @@
   ) {
     padding: var(--space-2) 10px var(--space-1);
     color: var(--muted);
-    font-size: 11px;
-    font-weight: 600;
-    line-height: 1.4;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: var(--text-xs);
+    font-weight: 500;
+    line-height: 1.5;
   }
 
   :is([data-slot="combobox-status"], [data-slot="autocomplete-status"]) {
@@ -1598,7 +1608,7 @@
     [data-slot="dialog-shortcut"],
     [data-slot="drawer-shortcut"]
   ) {
-    color: var(--line);
+    color: var(--muted);
     font: inherit;
     font-size: var(--text-xs);
     letter-spacing: 0.04em;

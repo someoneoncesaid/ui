@@ -20,9 +20,10 @@
 - [Color Picker](/components/color-picker)
 - [Combobox](/components/combobox)
 - [Command](/components/command)
-- [Date Input](/components/date-input)
 - [Date Picker](/components/date-picker)
+- [Date Range Picker](/components/date-range-picker)
 - [Dialog](/components/dialog)
+- [Bottom Sheet](/components/bottom-sheet)
 - [Drawer](/components/drawer)
 - [Field](/components/field)
 - [File Input](/components/file-input)
@@ -53,7 +54,7 @@
 - [Switch](/components/switch)
 - [Tabs](/components/tabs)
 - [Textarea](/components/textarea)
-- [Time Input](/components/time-input)
+- [Time Picker](/components/time-picker)
 - [Timeline](/components/timeline)
 - [Toast](/components/toast)
 - [Toggle](/components/toggle)
@@ -71,12 +72,14 @@
 `ThemeButton` 默认使用 `variant="primary"` 与 `size="md"`，也支持 secondary、ghost、danger 和 sm、lg。其他属性透传给 ui-sdk 的 Button。
 
 ```tsx | pure
-import { ThemeCard, ThemeButton } from "vercel-ui-theme"
+import { ThemeCard, ThemeButton } from "vercel-ui-theme";
 
 <ThemeCard tone="white" appearance="dark">
-  <ThemeButton variant="primary" size="md">保存更改</ThemeButton>
+  <ThemeButton variant="primary" size="md">
+    保存更改
+  </ThemeButton>
   <ThemeButton variant="ghost">取消</ThemeButton>
-</ThemeCard>
+</ThemeCard>;
 ```
 
 完整设计规范见 [主题系统](/theme)。

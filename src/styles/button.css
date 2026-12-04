@@ -1,7 +1,56 @@
 @scope ([data-example]) {
-  /* Content marked with data-show="pending" or "idle" shows only in that state. */
+  [data-slot="button-examples"] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    width: 36rem;
+    max-width: 100%;
+
+    & > section {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-3);
+    }
+
+    & h3 {
+      margin: 0;
+      font-size: var(--text-md);
+      font-weight: 500;
+    }
+
+    & p {
+      margin: 0;
+      color: var(--muted);
+      font-size: var(--text-sm);
+    }
+  }
+
+  [data-sink-button][data-icon-only] {
+    width: var(--size);
+    padding-inline: 0;
+  }
+
+  [data-slot="button-spinner"] {
+    animation: button-spin 700ms linear infinite;
+  }
+
   [data-slot="button"]:not([data-pending]) [data-show="pending"],
-  [data-slot="button"][data-pending] [data-show="idle"] {
+  [data-slot="button"][data-pending] [data-show="idle"],
+  [data-sink-button]:not([data-pending]) [data-show="pending"],
+  [data-sink-button][data-pending] [data-show="idle"] {
     display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="button-spinner"] {
+      animation: none;
+    }
+  }
+}
+
+@keyframes button-spin {
+  to {
+    rotate: 360deg;
   }
 }

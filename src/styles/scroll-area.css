@@ -161,7 +161,7 @@
     box-sizing: border-box;
     padding: 2px;
     opacity: 0;
-    transition: opacity var(--duration);
+    transition: opacity var(--duration-fast) var(--ease-standard);
 
     &[data-orientation="vertical"] {
       flex-direction: column;

@@ -103,7 +103,7 @@
     border-radius: var(--radius-control);
     background: var(--surface-1);
     box-shadow:
-      inset 0 0 0 1px var(--ink),
+      inset 0 0 0 1px var(--line-button),
       var(--shadow-drop);
     color: var(--ink);
     font: inherit;
@@ -111,12 +111,14 @@
     user-select: none;
     cursor: default;
 
-    &:hover:not([data-disabled], :disabled) {
-      background: var(--tint);
+    @media (hover: hover) and (pointer: fine) {
+      &:hover:not([data-disabled], :disabled) {
+        background: var(--tint);
+      }
     }
 
     &:focus-visible {
-      outline-offset: 0;
+      outline: none;
     }
 
     &:is([data-disabled], :disabled) {
@@ -434,7 +436,7 @@
 
   :scope[data-example="combobox/animation"] {
     & [data-slot="combobox-item-indicator"] {
-      transition: opacity var(--duration);
+      transition: opacity var(--duration-fast) var(--ease-standard);
 
       &:is([data-starting-style], [data-ending-style]) {
         opacity: 0;

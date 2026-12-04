@@ -102,8 +102,10 @@
       font-weight: 400;
       text-align: start;
 
-      &:hover {
-        background: var(--tint);
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          background: var(--tint);
+        }
       }
 
       &:active {

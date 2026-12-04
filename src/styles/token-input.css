@@ -17,19 +17,12 @@
     padding: var(--space-2) 10px;
     border-radius: var(--radius-control);
     background: var(--surface-1);
-    box-shadow: inset 0 0 0 1px var(--line);
+    box-shadow: inset 0 0 0 1px var(--line-button), var(--shadow-drop);
     color: var(--ink);
     line-height: 24px;
 
-    &:hover:not(:focus-visible, [data-disabled], [data-readonly]) {
-      box-shadow: inset 0 0 0 1px
-        color-mix(in oklab, var(--ink) 45%, var(--surface-1));
-    }
-
     &:focus-visible {
-      outline: 3px solid var(--halo);
-      outline-offset: 0;
-      box-shadow: inset 0 0 0 1px var(--ink);
+      outline: none;
     }
 
     &[data-empty]::before {
@@ -66,7 +59,6 @@
     }
   }
 
-  /* The prompt card is the field: gray line at rest, ink and halo while typing. */
   [data-slot="card"]:has(> [data-slot="token-input-editor"]) {
     flex-direction: column;
     align-items: stretch;
@@ -74,17 +66,10 @@
     width: 20rem;
     max-width: 100%;
     padding: 0;
-    box-shadow: inset 0 0 0 1px var(--line);
-
-    &:hover {
-      box-shadow: inset 0 0 0 1px
-        color-mix(in oklab, var(--ink) 45%, var(--surface-1));
-    }
+    box-shadow: inset 0 0 0 1px var(--line-button), var(--shadow-drop);
 
     &:has(> [data-slot="token-input-editor"]:focus-visible) {
-      outline: 3px solid var(--halo);
-      outline-offset: 0;
-      box-shadow: inset 0 0 0 1px var(--ink);
+      outline: none;
     }
 
     & > [data-slot="row"] {
@@ -157,7 +142,6 @@
 
     &[data-selected] {
       background: var(--tint);
-      box-shadow: inset 0 0 0 1px var(--ink);
     }
 
     &[data-disabled],

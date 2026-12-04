@@ -2,6 +2,7 @@
   [data-slot="timeline"] {
     display: flex;
     flex-direction: column;
+    align-items: stretch;
     width: 22rem;
     max-width: 100%;
     margin: 0;
@@ -21,7 +22,7 @@
   [data-slot="timeline-item"] {
     position: relative;
     display: grid;
-    grid-template-columns: var(--size-icon) 1fr;
+    grid-template-columns: var(--size-icon) minmax(0, 1fr);
     align-content: start;
     column-gap: var(--space-3);
     padding-bottom: var(--space-6);

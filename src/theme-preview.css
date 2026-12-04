@@ -4,6 +4,46 @@
   --page-line: #e4e7ec;
   --page-surface: #ffffff;
   --page-canvas: #f8fafc;
+  --page-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --page-spring: linear(
+    0,
+    0.0213,
+    0.0739,
+    0.1443,
+    0.2235,
+    0.305,
+    0.3849,
+    0.4606,
+    0.5305,
+    0.594,
+    0.6508,
+    0.7011,
+    0.7452,
+    0.7836,
+    0.8168,
+    0.8454,
+    0.8699,
+    0.8907,
+    0.9084,
+    0.9234,
+    0.9361,
+    0.9467,
+    0.9557,
+    0.9632,
+    0.9694,
+    0.9747,
+    0.979,
+    0.9826,
+    0.9857,
+    0.9882,
+    0.9902,
+    0.992,
+    0.9934,
+    0.9946,
+    0.9955,
+    0.9963,
+    1
+  );
   box-sizing: border-box;
   max-width: 1220px;
   margin: 0 auto;
@@ -162,10 +202,11 @@
   font: inherit;
   cursor: pointer;
   transition:
-    background-color 140ms ease,
-    box-shadow 140ms ease,
-    color 140ms ease,
-    translate 140ms ease;
+    background-color 140ms var(--page-ease),
+    box-shadow 140ms var(--page-ease),
+    color 140ms var(--page-ease),
+    translate 160ms var(--page-ease),
+    scale 320ms var(--page-spring);
 }
 
 .tone-choice {
@@ -178,10 +219,24 @@
   gap: 7px;
 }
 
-.tone-choice:hover,
-.appearance-toggle:hover {
-  color: var(--page-ink);
-  translate: 0 -1px;
+.tone-choice:active,
+.appearance-toggle:active {
+  translate: 0 0;
+  scale: 0.96;
+  transition:
+    background-color 140ms var(--page-ease),
+    box-shadow 140ms var(--page-ease),
+    color 140ms var(--page-ease),
+    translate 160ms var(--page-ease),
+    scale 100ms var(--page-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tone-choice:hover,
+  .appearance-toggle:hover {
+    color: var(--page-ink);
+    translate: 0 -1px;
+  }
 }
 
 .tone-choice[aria-pressed="true"] {
@@ -253,7 +308,7 @@
   padding: 3px;
   border-radius: 999px;
   background: #d5dae3;
-  transition: background-color 160ms ease;
+  transition: background-color 160ms var(--page-ease);
 }
 
 .appearance-toggle__track > span {
@@ -262,7 +317,7 @@
   border-radius: 50%;
   background: #ffffff;
   box-shadow: 0 1px 2px rgb(15 23 42 / 18%);
-  transition: translate 160ms ease;
+  transition: translate 320ms var(--page-spring);
 }
 
 .appearance-toggle[aria-pressed="true"] .appearance-toggle__track {
@@ -902,7 +957,10 @@
   }
 
   .tone-choice:hover,
-  .appearance-toggle:hover {
+  .appearance-toggle:hover,
+  .tone-choice:active,
+  .appearance-toggle:active {
     translate: none;
+    scale: none;
   }
 }

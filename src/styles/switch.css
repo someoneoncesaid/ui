@@ -9,8 +9,8 @@
     padding: 3px;
     border: 0;
     border-radius: 999px;
-    background: var(--surface-1);
-    box-shadow: inset 0 0 0 1px var(--line);
+    background: var(--line-faint);
+    box-shadow: none;
     cursor: default;
     transition:
       background-color var(--duration-fast) var(--ease-standard),
@@ -18,7 +18,7 @@
 
     @media (hover: hover) and (pointer: fine) {
       &:hover:not([data-disabled], [data-readonly], [data-checked]) {
-        box-shadow: inset 0 0 0 1px var(--tile-border-strong);
+        background: color-mix(in srgb, var(--ink) 15%, var(--surface-1));
       }
     }
 
@@ -57,10 +57,11 @@
     width: var(--size-icon);
     height: var(--size-icon);
     border-radius: 50%;
-    background: var(--surface-1);
+    background: #fff;
     box-shadow:
-      inset 0 0 0 1px var(--line),
-      0 1px 2px color-mix(in oklab, var(--ink) 10%, transparent);
+      0 0 0 0.5px rgb(0 0 0 / 7%),
+      0 1px 2px rgb(0 0 0 / 14%),
+      0 2px 6px rgb(0 0 0 / 6%);
     color: var(--muted);
     transform-origin: left center;
     transition:
@@ -202,8 +203,10 @@
       position: relative;
     }
 
-    &:hover:not(:has([data-checked])) {
-      box-shadow: var(--shadow-2);
+    @media (hover: hover) and (pointer: fine) {
+      &:hover:not(:has([data-checked])) {
+        box-shadow: var(--shadow-2);
+      }
     }
   }
 }

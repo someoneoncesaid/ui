@@ -100,8 +100,10 @@
       );
     }
 
-    &:hover:not([data-disabled], [data-selected], [data-current]) {
-      background: color-mix(in oklab, var(--ink) 4%, transparent);
+    @media (hover: hover) and (pointer: fine) {
+      &:hover:not([data-disabled], [data-selected], [data-current]) {
+        background: color-mix(in oklab, var(--ink) 4%, transparent);
+      }
     }
 
     &:is([data-selected], [data-current]) {

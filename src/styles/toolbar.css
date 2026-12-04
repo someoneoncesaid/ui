@@ -67,8 +67,10 @@
         padding: 0;
       }
 
-      &:hover:not(:disabled, [data-disabled], [aria-disabled="true"]) {
-        background: var(--tint);
+      @media (hover: hover) and (pointer: fine) {
+        &:hover:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+          background: var(--tint);
+        }
       }
 
       &:active {
@@ -110,8 +112,10 @@
       ) {
       box-shadow: inset 0 0 0 1px var(--line-faint);
 
-      &:hover:not(:disabled, [data-disabled]) {
-        box-shadow: inset 0 0 0 1px var(--line);
+      @media (hover: hover) and (pointer: fine) {
+        &:hover:not(:disabled, [data-disabled]) {
+          box-shadow: inset 0 0 0 1px var(--line);
+        }
       }
     }
 

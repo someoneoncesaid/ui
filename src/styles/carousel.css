@@ -142,8 +142,10 @@
     box-shadow: inset 0 0 0 1px var(--line);
     cursor: default;
 
-    &:hover:not([data-selected]) {
-      box-shadow: inset 0 0 0 1px var(--ink);
+    @media (hover: hover) and (pointer: fine) {
+      &:hover:not([data-selected]) {
+        box-shadow: inset 0 0 0 1px var(--ink);
+      }
     }
 
     &[data-selected] {

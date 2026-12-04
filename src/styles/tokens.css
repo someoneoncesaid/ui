@@ -7,6 +7,7 @@
     --surface-2: var(--tile-surface);
     --surface-3: var(--tile-surface-2);
     --line: var(--tile-control-border);
+    --line-button: var(--tile-button-border);
     --line-faint: var(--tile-rule);
     --line-disabled: color-mix(in srgb, var(--tile-ink-2) 42%, var(--tile-surface-2));
     --tint: var(--tile-surface-2);
@@ -20,21 +21,20 @@
     --danger-tint: var(--tile-danger-tint);
     --backdrop: var(--tile-overlay);
 
-    --shadow-drop: 0 1px 2px rgb(15 23 42 / 6%);
+    --shadow-drop: 0 1px 2px rgb(0 0 0 / 3.5%);
     --shadow-drop-pressed: 0 0 transparent;
     --shadow-float:
       0 0 0 1px var(--line-faint),
-      0 12px 32px -12px rgb(15 23 42 / 22%),
-      0 4px 12px -6px rgb(15 23 42 / 12%);
+      0 20px 48px rgb(0 0 0 / 10.5%),
+      0 3px 10px rgb(0 0 0 / 4.5%);
     --shadow-1:
       0 0 0 1px var(--line-faint),
-      0 1px 2px rgb(15 23 42 / 4%);
+      0 1px 2px rgb(0 0 0 / 3.5%);
     --shadow-2:
       0 0 0 1px var(--line-faint),
-      0 8px 24px -12px rgb(15 23 42 / 20%);
-    --shadow-3:
-      0 0 0 1px var(--line-faint),
-      0 24px 56px -20px rgb(15 23 42 / 28%);
+      0 6px 18px rgb(0 0 0 / 6.5%),
+      0 1px 3px rgb(0 0 0 / 3.5%);
+    --shadow-3: var(--shadow-float);
 
     --radius-row: 6px;
     --radius-control: 8px;

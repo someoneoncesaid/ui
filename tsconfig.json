@@ -12,6 +12,9 @@
     "paths": {
       "vercel-ui-theme": [
         "./src/index.tsx"
+      ],
+      "@@/*": [
+        "./.dumi/tmp/*"
       ]
     }
   },

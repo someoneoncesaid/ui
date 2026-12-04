@@ -35,6 +35,10 @@
     &:active:not([data-disabled]) {
       scale: var(--press-scale);
       transition-duration: var(--duration-instant);
+
+      @media (prefers-reduced-motion: reduce) {
+        scale: none;
+      }
     }
 
     /* A toggle that anchors a layer answers in color only. */
@@ -74,7 +78,7 @@
     padding-inline: 14px;
     background: var(--surface-1);
     box-shadow:
-      inset 0 0 0 1px var(--ink),
+      inset 0 0 0 1px var(--line-button),
       var(--shadow-drop);
 
     @media (hover: hover) and (pointer: fine) {
@@ -91,6 +95,7 @@
 
     &[data-pressed] {
       background: var(--ink);
+      box-shadow: none;
     }
 
     &[data-disabled] {

@@ -83,7 +83,6 @@
     gap: var(--space-2);
   }
 
-  /* Field-shaped on top of the shared button look. */
   [data-slot="select-trigger"] {
     justify-content: space-between;
     min-width: 12rem;
@@ -91,6 +90,9 @@
     padding-inline: 10px 8px;
     font-weight: 400;
     text-align: start;
+    box-shadow:
+      inset 0 0 0 1px var(--line-button),
+      var(--shadow-drop);
 
     /* The trigger anchors the list, so press answers in color, not scale. */
     &:active:not([data-disabled], [data-readonly]) {
@@ -99,11 +101,7 @@
     }
 
     &:focus-visible {
-      outline-offset: 0;
-    }
-
-    &:is([data-open], [aria-expanded="true"]) {
-      box-shadow: inset 0 0 0 1px var(--accent), var(--control-focus-ring);
+      outline: none;
     }
 
     &:is([data-invalid], [aria-invalid="true"]),
@@ -240,8 +238,7 @@
   }
 
   [data-slot="select-item"]:is([data-selected], [aria-selected="true"]):not([data-disabled]) {
-    background: var(--accent-tint);
-    box-shadow: inset 0 0 0 1px var(--accent);
+    background: var(--tint);
     color: var(--ink);
     font-weight: 550;
   }
@@ -304,7 +301,7 @@
     border: 0;
     border-radius: var(--radius-control);
     background: var(--surface-1);
-    box-shadow: inset 0 0 0 1px var(--line);
+    box-shadow: inset 0 0 0 1px var(--line-button), var(--shadow-drop);
     color: var(--ink);
     font: inherit;
 
@@ -313,8 +310,7 @@
     }
 
     &:focus-visible {
-      outline-offset: 0;
-      box-shadow: inset 0 0 0 1px var(--ink);
+      outline: none;
     }
   }
 
@@ -327,13 +323,11 @@
     padding-inline: 10px;
     border-radius: var(--radius-control);
     background: var(--surface-1);
-    box-shadow: inset 0 0 0 1px var(--line);
+    box-shadow: inset 0 0 0 1px var(--line-button), var(--shadow-drop);
     color: var(--muted);
 
     &:has(:focus-visible) {
-      outline: 3px solid var(--halo);
-      outline-offset: 0;
-      box-shadow: inset 0 0 0 1px var(--ink);
+      outline: none;
     }
 
     & [data-slot="select-input"] {
@@ -391,9 +385,11 @@
     box-shadow: none;
     color: var(--muted);
 
-    &:hover:not([data-disabled], :disabled) {
-      background: var(--tint);
-      color: var(--ink);
+    @media (hover: hover) and (pointer: fine) {
+      &:hover:not([data-disabled], :disabled) {
+        background: var(--tint);
+        color: var(--ink);
+      }
     }
 
     &:active:not([data-disabled], :disabled) {

@@ -34,8 +34,10 @@
       box-shadow: none;
       font-weight: 500;
 
-      &:hover {
-        background: var(--tint);
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          background: var(--tint);
+        }
       }
 
       &[data-open] {

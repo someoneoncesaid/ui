@@ -1,7 +1,6 @@
 "use client"
 
 import { DemoFrame } from "./demo-frame"
-import * as React from "react"
 import {
   Drawer,
   DrawerBackdrop,
@@ -11,51 +10,42 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from "@ui-sdk/react/drawer"
-import { MinusIcon, PlusIcon } from "lucide-react"
-const goal = { initial: 350, min: 200, max: 400, step: 10 }
+import { Field, FieldLabel } from "@ui-sdk/react/field"
+import { Input } from "@ui-sdk/react/input"
+import { XIcon } from "lucide-react"
 
 function Example() {
-  const [calories, setCalories] = React.useState(goal.initial)
   return (
-    <Drawer>
+    <Drawer side="right">
       <DrawerTrigger>Open Drawer</DrawerTrigger>
       <DrawerBackdrop />
       <DrawerContent>
-        <div data-slot="grip" aria-hidden />
-
-        <div data-slot="stack">
-          <DrawerTitle>Move goal</DrawerTitle>
-          <DrawerDescription>Set your daily activity goal.</DrawerDescription>
-        </div>
-
-        <div data-slot="row">
-          <button
-            type="button"
-            aria-label="Decrease"
-            disabled={calories <= goal.min}
-            onClick={() => setCalories(calories - goal.step)}
-          >
-            <MinusIcon aria-hidden="true" />
-          </button>
+        <div data-slot="drawer-header">
           <div data-slot="stack">
-            <div aria-live="polite">{calories}</div>
-            <div data-slot="hint">Calories/day</div>
+            <DrawerTitle>Edit profile</DrawerTitle>
+            <DrawerDescription>
+              Update your profile details. Save your changes when you're done.
+            </DrawerDescription>
           </div>
-          <button
-            type="button"
-            aria-label="Increase"
-            disabled={calories >= goal.max}
-            onClick={() => setCalories(calories + goal.step)}
-          >
-            <PlusIcon aria-hidden="true" />
-          </button>
-        </div>
-
-        <div data-slot="stack">
-          <DrawerClose data-variant="solid" value="submit">
-            Submit
+          <DrawerClose aria-label="Close drawer">
+            <XIcon aria-hidden="true" />
           </DrawerClose>
+        </div>
+        <div data-slot="drawer-body">
+          <Field>
+            <FieldLabel>Name</FieldLabel>
+            <Input defaultValue="Alex Morgan" autoComplete="name" />
+          </Field>
+          <Field>
+            <FieldLabel>Username</FieldLabel>
+            <Input defaultValue="alexmorgan" autoComplete="username" />
+          </Field>
+        </div>
+        <div data-slot="drawer-footer">
           <DrawerClose>Cancel</DrawerClose>
+          <DrawerClose data-variant="solid" value="save">
+            Save changes
+          </DrawerClose>
         </div>
       </DrawerContent>
     </Drawer>

@@ -26,7 +26,7 @@ load(
   module.exports,
 )
 
-const { ThemeCard, ThemeButton } = module.exports
+const { ThemeCard, ThemeButton, ButtonGroup } = module.exports
 
 function readTokens(block) {
   return Object.fromEntries(
@@ -174,4 +174,30 @@ test("the theme exposes ui-sdk tokens and the Graphite shape scale", () => {
   assert.match(themeCss, /--radius-control: 8px;/)
   assert.match(themeCss, /--radius-surface: 12px;/)
   assert.match(themeCss, /prefers-reduced-motion: reduce/)
+})
+
+test("ButtonGroup keeps native group semantics and each button's state", () => {
+  const markup = renderToStaticMarkup(
+    React.createElement(
+      ButtonGroup,
+      { "aria-label": "History", orientation: "vertical", dir: "rtl" },
+      React.createElement(ThemeButton, { disabled: true }, "Undo"),
+      React.createElement(ThemeButton, { variant: "secondary" }, "Redo"),
+    ),
+  )
+
+  assert.match(markup, /role="group"/)
+  assert.match(markup, /aria-label="History"/)
+  assert.match(markup, /data-orientation="vertical"/)
+  assert.match(markup, /dir="rtl"/)
+  assert.match(markup, /disabled=""/)
+  assert.equal((markup.match(/data-sink-button=""/g) ?? []).length, 2)
+})
+
+test("ButtonGroup defaults to a horizontal group", () => {
+  const markup = renderToStaticMarkup(
+    React.createElement(ButtonGroup, { "aria-label": "Actions" }),
+  )
+
+  assert.match(markup, /data-orientation="horizontal"/)
 })

@@ -28,6 +28,10 @@ export type ThemeButtonProps = ComponentProps<typeof Button> & {
   size?: ThemeButtonSize
 }
 
+export type ButtonGroupProps = ComponentProps<"div"> & {
+  orientation?: "horizontal" | "vertical"
+}
+
 const buttonVariants = {
   primary: "solid",
   secondary: "secondary",
@@ -65,4 +69,15 @@ function ThemeButton({
   )
 }
 
-export { ThemeCard, ThemeButton }
+function ButtonGroup({ orientation = "horizontal", ...props }: ButtonGroupProps) {
+  return (
+    <div
+      role="group"
+      {...props}
+      data-sink-button-group=""
+      data-orientation={orientation}
+    />
+  )
+}
+
+export { ThemeCard, ThemeButton, ButtonGroup }
