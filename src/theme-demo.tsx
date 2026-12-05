@@ -501,7 +501,7 @@ export default function Demo() {
       </section>
 
       <footer className="showcase-footer">
-        <span>Graphite / Cobalt · Theme System 02</span>
+        <span>UI Theme · Arc Reference</span>
         <a href="/components/button">
           查看组件文档
           <ArrowUpRight size={14} aria-hidden="true" />

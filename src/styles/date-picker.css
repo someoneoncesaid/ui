@@ -212,7 +212,7 @@
     }
 
     @media (max-width: 40rem) {
-      & > [data-slot="row"]:has(> [data-slot="calendar-grid"]) {
+      & > [data-slot="row"]:has(> [data-slot="calendar-viewport"]) {
         flex-direction: column;
       }
     }

@@ -1,4 +1,4 @@
-@scope ([data-example]) {
+@scope ([data-example], [data-theme-components]) {
   /* The tooltip grows out of its trigger and fades in, and one that opens at once, in a group, doesn't animate. */
   [data-slot="tooltip-content"] {
     display: flex;
@@ -6,14 +6,16 @@
     gap: var(--space-2);
     box-sizing: border-box;
     width: max-content;
-    max-width: min(16rem, var(--available-width));
-    padding: 6px 10px;
+    max-width: min(15rem, var(--available-width));
+    padding: var(--space-3) var(--space-4);
     border-radius: var(--radius-control);
-    background: var(--surface-2);
-    box-shadow: var(--shadow-2);
-    color: var(--ink);
-    font-size: var(--text-xs);
-    line-height: 16px;
+    border: 1px solid color-mix(in oklab, var(--paper) 14%, var(--ink));
+    background: var(--ink);
+    box-shadow: var(--tile-shadow-raised, var(--shadow-2));
+    color: var(--paper);
+    font-size: var(--text-sm);
+    font-weight: 400;
+    line-height: 1.4;
     --tooltip-enter-x: 0px;
     --tooltip-enter-y: 3px;
     transform-origin: var(--transform-origin);
@@ -43,11 +45,18 @@
     }
 
     &[data-ending-style] {
+      scale: 0.98;
+      translate: none;
       transition-duration: var(--duration-instant);
+      transition-timing-function: var(--ease-standard);
     }
 
     &[data-instant] {
-      transition: none;
+      transition: opacity 120ms var(--ease-standard);
+    }
+    &[data-instant]:is([data-starting-style], [data-ending-style]) {
+      scale: none;
+      translate: none;
     }
 
     @media (prefers-reduced-motion: reduce) {

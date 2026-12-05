@@ -1,10 +1,12 @@
-# Graphite / Cobalt 主题组件
+# UI 主题组件
 
-基于 ui-sdk React 的完整视觉主题。冷灰中性色负责层级，钴蓝强调负责操作与状态；8px 控件圆角、12px 容器圆角、轻量阴影和清晰的焦点环贯穿所有组件。
+基于 ui-sdk React，逐项对齐 Arc Library 的组件细节、样式与动效。默认 white 主题使用中性灰阶和明暗角色色；控件、弹层和内容容器的基础圆角分别为 18px、26px 和 34px。
 
 `ThemeCard` 提供主题 token，支持 8 种 tone 与 `appearance="light" | "dark"`。`ThemeButton` 保留 ui-sdk 的键盘、pending 与禁用行为，并提供 primary、secondary、ghost、danger 四种变体和三档尺寸。
 
 <code src="../src/theme-demo.tsx"></code>
+
+[打开中后台项目 Demo](/admin)
 
 ## 全部组件
 
@@ -72,14 +74,14 @@
 `ThemeButton` 默认使用 `variant="primary"` 与 `size="md"`，也支持 secondary、ghost、danger 和 sm、lg。其他属性透传给 ui-sdk 的 Button。
 
 ```tsx | pure
-import { ThemeCard, ThemeButton } from "vercel-ui-theme";
+import { ThemeCard, ThemeButton } from "vercel-ui-theme"
 
-<ThemeCard tone="white" appearance="dark">
+;<ThemeCard tone="white" appearance="dark">
   <ThemeButton variant="primary" size="md">
     保存更改
   </ThemeButton>
   <ThemeButton variant="ghost">取消</ThemeButton>
-</ThemeCard>;
+</ThemeCard>
 ```
 
 完整设计规范见 [主题系统](/theme)。

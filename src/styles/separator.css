@@ -1,8 +1,8 @@
-@scope ([data-example]) {
+@scope ([data-example], [data-theme-components]) {
   [data-slot="separator"] {
     flex-shrink: 0;
     border: 0;
-    background: var(--line-faint);
+    background: var(--tile-border);
 
     &[data-orientation="horizontal"] {
       width: 100%;

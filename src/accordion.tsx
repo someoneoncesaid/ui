@@ -47,9 +47,11 @@ function Example() {
             </AccordionTrigger>
           </AccordionHeader>
           <AccordionPanel>
-            {item.content.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
+            <div data-slot="accordion-copy">
+              {item.content.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
           </AccordionPanel>
         </AccordionItem>
       ))}

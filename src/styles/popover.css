@@ -1,4 +1,4 @@
-@scope ([data-example]) {
+@scope ([data-example], [data-theme-components]) {
   /* The trigger sits near the top, centered, with room below for the open popover inside the preview. */
   :scope:is(
     [data-example="popover/basic"],
@@ -58,8 +58,12 @@
   [data-slot="popover-content"] {
     gap: var(--space-3);
     box-sizing: border-box;
-    width: 18rem;
-    max-width: calc(100vw - 2rem);
+    width: max-content;
+    max-width: min(22rem, calc(100vw - 20px));
+    min-width: 12rem;
+    border: 1px solid var(--tile-border);
+    box-shadow: var(--tile-shadow-floating, var(--shadow-float));
+    line-height: 1.4;
     padding: var(--space-4);
     font-size: var(--text-sm);
 
@@ -117,8 +121,8 @@
   [data-slot="popover-title"] {
     margin: 0;
     font-size: var(--text-md);
-    font-weight: 600;
-    line-height: 20px;
+    font-weight: 500;
+    line-height: 1.4;
   }
 
   [data-slot="popover-description"] {
@@ -232,6 +236,51 @@
       position: absolute;
       right: 0;
       bottom: calc(100% + var(--space-2));
+    }
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="popover-content"] {
+    --popup-enter-x: 0px;
+    --popup-enter-y: -5px;
+    transition:
+      opacity 160ms var(--ease-enter),
+      translate 580ms var(--ease-spring),
+      scale 580ms var(--ease-spring);
+    &[data-side="top"] {
+      --popup-enter-y: 5px;
+    }
+    &[data-side="left"] {
+      --popup-enter-x: 5px;
+      --popup-enter-y: 0px;
+    }
+    &[data-side="right"] {
+      --popup-enter-x: -5px;
+      --popup-enter-y: 0px;
+    }
+    &[data-ending-style] {
+      scale: 0.98;
+      translate: calc(var(--popup-enter-x) / 2) calc(var(--popup-enter-y) / 2);
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        opacity 160ms var(--ease-standard),
+        translate 160ms var(--ease-standard),
+        scale 160ms var(--ease-standard);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="popover-content"],
+    [data-slot="popover-content"][data-ending-style] {
+      transition: opacity 120ms var(--ease-standard);
+    }
+    [data-slot="popover-content"]:is(
+      [data-starting-style],
+      [data-ending-style]
+    ) {
+      scale: none;
+      translate: none;
     }
   }
 }

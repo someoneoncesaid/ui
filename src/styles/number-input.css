@@ -1,4 +1,4 @@
-@scope ([data-example]) {
+@scope ([data-example], [data-theme-components]) {
   [data-slot="number-input"] {
     display: flex;
     align-items: center;

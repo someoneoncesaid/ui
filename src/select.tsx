@@ -26,14 +26,14 @@ function Example() {
       <Select placeholder="Select a role">
         <SelectTrigger>
           <SelectValue />
-          <ChevronDownIcon />
+          <ChevronDownIcon aria-hidden="true" />
         </SelectTrigger>
         <SelectContent>
           {roles.map((role) => (
             <SelectItem key={role.value} value={role.value}>
               {role.label}
               <SelectItemIndicator>
-                <CheckIcon />
+                <CheckIcon aria-hidden="true" />
               </SelectItemIndicator>
             </SelectItem>
           ))}

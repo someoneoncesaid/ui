@@ -6,7 +6,7 @@ import { BookmarkIcon } from "lucide-react"
 
 function Example() {
   return (
-    <Tooltip defaultOpen>
+    <Tooltip delay={250}>
       <TooltipTrigger aria-label="Add to library">
         <BookmarkIcon aria-hidden="true" />
       </TooltipTrigger>

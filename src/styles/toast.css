@@ -1,4 +1,4 @@
-@scope ([data-example]) {
+@scope ([data-example], [data-theme-components]) {
   [data-slot="toast-region"] {
     --dir: -1;
     box-sizing: border-box;

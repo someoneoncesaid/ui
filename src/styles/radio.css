@@ -1,4 +1,4 @@
-@scope ([data-example]) {
+@scope ([data-example], [data-theme-components]) {
   /* Each demo sits centered; a group of plain radios shrinks to its options, while cards keep their width. */
   :scope[data-example^="radio/"] > * > * {
     align-self: center;
@@ -85,15 +85,15 @@
     flex-shrink: 0;
     place-items: center;
     box-sizing: border-box;
-    width: var(--size-icon);
-    height: var(--size-icon);
+    width: 17px;
+    height: 17px;
     padding: 0;
     border: 0;
     border-radius: 50%;
     background: var(--surface-1);
     box-shadow: inset 0 0 0 1px var(--line);
     color: var(--ink);
-    cursor: default;
+    cursor: pointer;
     transition:
       background-color var(--duration-fast) var(--ease-standard),
       box-shadow var(--duration-fast) var(--ease-standard),
@@ -103,7 +103,7 @@
         [data-disabled],
         [data-readonly]
       ) {
-      scale: 0.92;
+      scale: 0.88;
       transition:
         background-color var(--duration-fast) var(--ease-standard),
         box-shadow var(--duration-fast) var(--ease-standard),
@@ -121,8 +121,8 @@
     }
 
     &[data-checked] {
-      background: var(--surface-1);
-      box-shadow: inset 0 0 0 1px var(--accent);
+      background: var(--selection-fill);
+      box-shadow: inset 0 0 0 1px var(--selection-fill);
     }
 
     &:is([data-invalid], [aria-invalid="true"]) {
@@ -143,16 +143,16 @@
   }
 
   [data-slot="radio-indicator"] {
-    width: 6px;
-    height: 6px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
-    background: var(--accent);
+    background: var(--selection-glyph);
     transition:
       opacity var(--duration-instant) var(--ease-standard),
       scale var(--duration-fast) var(--ease-spring);
 
     &[data-unchecked] {
-      visibility: hidden;
+      visibility: visible;
       opacity: 0;
       scale: 0.4;
     }
@@ -207,7 +207,9 @@
     padding: var(--space-3);
     border-radius: var(--radius-surface);
     background: var(--surface-1);
-    box-shadow: inset 0 0 0 1px var(--line-button), var(--shadow-drop);
+    box-shadow:
+      inset 0 0 0 1px var(--line-button),
+      var(--shadow-drop);
     font: inherit;
     text-align: start;
     transition:
@@ -247,6 +249,57 @@
 
     [data-slot="radio-group"]:not([data-variant]) > & {
       width: 100%;
+    }
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="radio-group"] > [data-slot="label"]:has(> [data-slot="radio"]) {
+    box-sizing: border-box;
+    width: 100%;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    border: 1px solid var(--tile-border);
+    border-radius: var(--radius-control);
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast) var(--ease-standard),
+      border-color var(--duration-fast) var(--ease-standard);
+    &:has([data-checked]) {
+      border-color: var(--selection-fill);
+      background: color-mix(in oklab, var(--selection-fill) 5%, transparent);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      &:hover:not(:has([data-disabled])) {
+        background: var(--tint);
+      }
+    }
+  }
+  [data-slot="radio-copy"] {
+    min-width: 0;
+    & strong {
+      display: block;
+      color: var(--muted);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      line-height: 1.4;
+    }
+    & small {
+      display: block;
+      margin-top: 2px;
+      color: var(--quiet);
+      font-size: var(--text-xs);
+      line-height: 1.4;
+    }
+    [data-slot="label"]:has([data-checked]) & strong {
+      color: var(--ink);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="radio"],
+    [data-slot="radio-indicator"],
+    [data-slot="radio-group"] > [data-slot="label"] {
+      transition: none;
     }
   }
 }

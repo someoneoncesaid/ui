@@ -1,13 +1,8 @@
-@scope ([data-example]) {
+@scope ([data-example], [data-theme-components]) {
   /* The field sits near the top and centered, with room below for the open list inside the preview. */
   :scope[data-example^="select/"] {
     justify-content: flex-start;
     min-height: 20rem;
-
-    & > * > * {
-      align-self: center;
-      max-width: 100%;
-    }
   }
 
   :scope:is(
@@ -87,12 +82,16 @@
     justify-content: space-between;
     min-width: 12rem;
     max-width: 100%;
-    padding-inline: 10px 8px;
+    width: 100%;
+    gap: var(--space-3);
+    padding-inline: var(--space-3);
     font-weight: 400;
     text-align: start;
-    box-shadow:
-      inset 0 0 0 1px var(--line-button),
-      var(--shadow-drop);
+    border: 1px solid var(--tile-border);
+    box-shadow: none;
+    font-size: var(--text-sm);
+    line-height: 1.4;
+    cursor: pointer;
 
     /* The trigger anchors the list, so press answers in color, not scale. */
     &:active:not([data-disabled], [data-readonly]) {
@@ -102,6 +101,22 @@
 
     &:focus-visible {
       outline: none;
+      border-color: var(--tile-border-strong);
+    }
+    &[data-open] {
+      border-color: var(--tile-border-strong);
+      background: var(--tint);
+    }
+    &[data-disabled] {
+      opacity: 0.5;
+      color: var(--ink);
+      cursor: not-allowed;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      &:hover:not([data-disabled], [data-readonly]) {
+        border-color: var(--tile-border-strong);
+        background: var(--tint);
+      }
     }
 
     &:is([data-invalid], [aria-invalid="true"]),
@@ -117,7 +132,16 @@
     }
 
     & > svg:last-child {
-      color: var(--muted);
+      width: 16px;
+      height: 16px;
+      stroke-width: 1.75;
+      color: var(--quiet);
+      transition:
+        rotate var(--duration-spring) var(--ease-spring),
+        color var(--duration-fast) var(--ease-standard);
+    }
+    &[data-open] > svg:last-child {
+      rotate: 180deg;
     }
 
     &[data-disabled] > svg:last-child {
@@ -156,8 +180,14 @@
   }
 
   [data-slot="select-content"] {
+    width: var(--anchor-width);
     min-width: max(10rem, var(--anchor-width));
-    max-height: min(20rem, var(--available-height));
+    max-height: min(320px, var(--available-height));
+    max-width: min(24rem, calc(100vw - 20px));
+    border: 1px solid var(--tile-border);
+    border-radius: calc(var(--radius-control) + 2px);
+    box-shadow: var(--tile-shadow-floating, var(--shadow-float));
+    padding: 6px;
 
     &:has(> [data-slot="select-list"]) {
       display: flex;
@@ -216,7 +246,13 @@
   /* The check sits in its own column at the end of each row. */
   :is([data-slot="select-item"], [data-slot="select-select-all"]) {
     position: relative;
-    padding-inline-end: 30px;
+    min-height: 36px;
+    padding-block: 0;
+    padding-inline: 11px 34px;
+    border-radius: calc(var(--radius-control) - 4px);
+    font-size: var(--text-sm);
+    font-weight: 400;
+    line-height: 1.4;
 
     &:is([data-selected], [aria-selected="true"]) {
       font-weight: 400;
@@ -237,10 +273,13 @@
     }
   }
 
-  [data-slot="select-item"]:is([data-selected], [aria-selected="true"]):not([data-disabled]) {
-    background: var(--tint);
+  [data-slot="select-item"]:is([data-selected], [aria-selected="true"]):not(
+      [data-disabled],
+      [data-highlighted]
+    ) {
+    background: transparent;
     color: var(--ink);
-    font-weight: 550;
+    font-weight: 400;
   }
 
   [data-slot="select-item-indicator"] {
@@ -301,7 +340,9 @@
     border: 0;
     border-radius: var(--radius-control);
     background: var(--surface-1);
-    box-shadow: inset 0 0 0 1px var(--line-button), var(--shadow-drop);
+    box-shadow:
+      inset 0 0 0 1px var(--line-button),
+      var(--shadow-drop);
     color: var(--ink);
     font: inherit;
 
@@ -323,7 +364,9 @@
     padding-inline: 10px;
     border-radius: var(--radius-control);
     background: var(--surface-1);
-    box-shadow: inset 0 0 0 1px var(--line-button), var(--shadow-drop);
+    box-shadow:
+      inset 0 0 0 1px var(--line-button),
+      var(--shadow-drop);
     color: var(--muted);
 
     &:has(:focus-visible) {
@@ -417,5 +460,80 @@
     padding: 0;
     background: var(--ink);
     color: var(--paper);
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="select-item"][data-disabled] {
+    opacity: 0.45;
+    color: var(--ink);
+  }
+  [data-slot="select-item-indicator"][data-selected] {
+    animation: arc-select-indicator 240ms var(--ease-enter) 40ms both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="select-trigger"] > svg,
+    [data-slot="select-item-indicator"][data-selected] {
+      transition: none;
+      animation: none;
+    }
+  }
+}
+@keyframes arc-select-indicator {
+  from {
+    opacity: 0;
+    scale: 0.6;
+    filter: blur(2px);
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="select-content"] {
+    --popup-enter-x: 0px;
+    --popup-enter-y: -6px;
+    transition:
+      opacity 160ms var(--ease-enter),
+      translate 240ms var(--ease-enter),
+      scale 240ms var(--ease-enter);
+    &[data-side="top"] {
+      --popup-enter-y: 6px;
+    }
+    &[data-side="left"] {
+      --popup-enter-x: 6px;
+      --popup-enter-y: 0px;
+    }
+    &[data-side="right"] {
+      --popup-enter-x: -6px;
+      --popup-enter-y: 0px;
+    }
+    &[data-ending-style] {
+      scale: 0.98;
+      translate: calc(var(--popup-enter-x) / 2) calc(var(--popup-enter-y) / 2);
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        opacity 120ms var(--ease-standard),
+        translate 120ms var(--ease-standard),
+        scale 120ms var(--ease-standard);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="select-content"],
+    [data-slot="select-content"][data-ending-style] {
+      transition: opacity 120ms var(--ease-standard);
+    }
+    [data-slot="select-content"]:is(
+      [data-starting-style],
+      [data-ending-style]
+    ) {
+      scale: none;
+      translate: none;
+    }
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="select-item"] + [data-slot="select-item"] {
+    margin-block-start: 0;
   }
 }

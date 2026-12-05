@@ -1,0 +1,84 @@
+{
+  "source": "arc-library/registry/components/{select,combobox,dropdown-menu,popover,tooltip}/*.module.css with registry/foundation.css",
+  "selectTrigger": {
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "lineHeight": "19.6px",
+    "paddingLeft": "12px",
+    "paddingRight": "12px",
+    "columnGap": "12px",
+    "borderRadius": "18px",
+    "height": "44px"
+  },
+  "selectItem": {
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "lineHeight": "19.6px",
+    "paddingTop": "0px",
+    "paddingLeft": "11px",
+    "paddingRight": "34px",
+    "borderRadius": "14px",
+    "minHeight": "36px",
+    "marginTop": "0px"
+  },
+  "menuTrigger": {
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "lineHeight": "19.6px",
+    "paddingLeft": "12px",
+    "paddingRight": "12px",
+    "height": "36px"
+  },
+  "menuItem": {
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "lineHeight": "19.6px",
+    "paddingTop": "0px",
+    "paddingLeft": "11px",
+    "paddingRight": "11px",
+    "columnGap": "10px",
+    "borderRadius": "20px",
+    "minHeight": "36px",
+    "marginTop": "0px"
+  },
+  "menuContent": {
+    "paddingTop": "5px",
+    "paddingRight": "5px",
+    "borderTopWidth": "1px",
+    "borderRadius": "26px"
+  },
+  "comboboxInput": {
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "lineHeight": "19.6px",
+    "paddingLeft": "12px"
+  },
+  "comboboxItem": {
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "lineHeight": "19.6px",
+    "paddingTop": "0px",
+    "paddingLeft": "12px",
+    "columnGap": "12px",
+    "borderRadius": "21px",
+    "minHeight": "36px",
+    "marginTop": "0px"
+  },
+  "popover": {
+    "fontSize": "14px",
+    "lineHeight": "19.6px",
+    "paddingTop": "16px",
+    "paddingRight": "16px",
+    "borderTopWidth": "1px",
+    "borderRadius": "26px"
+  },
+  "tooltip": {
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "lineHeight": "19.6px",
+    "paddingTop": "12px",
+    "paddingRight": "16px",
+    "borderTopWidth": "1px",
+    "borderRadius": "18px"
+  }
+}

@@ -1,4 +1,4 @@
-@scope ([data-example]) {
+@scope ([data-example], [data-theme-components]) {
   /* ─── Elements ─── */
 
   :scope {
@@ -6,7 +6,7 @@
     font-family: inherit;
     font-size: var(--text-md);
     font-weight: 400;
-    line-height: var(--leading);
+    line-height: 1.4;
   }
 
   :focus-visible {
@@ -124,7 +124,7 @@
 
   ::placeholder,
   [data-slot="select-value"][data-placeholder] {
-    color: var(--muted);
+    color: var(--quiet);
   }
 
   input[type="range"],
@@ -430,7 +430,9 @@
 
     &:has([data-checked]) {
       background: var(--accent-tint);
-      box-shadow: 0 0 0 1px var(--accent), var(--shadow-drop);
+      box-shadow:
+        0 0 0 1px var(--accent),
+        var(--shadow-drop);
     }
 
     & [data-slot="stack"] {
@@ -608,7 +610,7 @@
     gap: var(--space-2);
     padding: 0;
     color: var(--ink);
-    font-size: var(--text-md);
+    font-size: var(--text-sm);
     font-weight: 500;
 
     &[data-disabled] {
@@ -724,7 +726,9 @@
     border: 0;
     border-radius: var(--radius-control);
     background-color: var(--surface-1);
-    box-shadow: inset 0 0 0 1px var(--line-button), var(--shadow-drop);
+    box-shadow:
+      inset 0 0 0 1px var(--line-button),
+      var(--shadow-drop);
     color: var(--ink);
     font: inherit;
     font-weight: 400;
@@ -1064,9 +1068,9 @@
     }
 
     &[data-variant="solid"] {
-      background: var(--accent);
-      box-shadow: 0 1px 2px color-mix(in srgb, var(--accent) 24%, transparent);
-      color: var(--accent-ink);
+      background: var(--ink);
+      box-shadow: none;
+      color: var(--paper);
     }
 
     &[data-variant="secondary"] {
@@ -1105,7 +1109,8 @@
         translate: 0 0;
 
         &[data-variant="solid"] {
-          background: var(--accent-hover);
+          background: var(--ink);
+          opacity: 0.91;
         }
 
         &[data-variant="secondary"] {
@@ -1142,7 +1147,11 @@
         border-color var(--duration-fast) var(--ease-standard),
         color var(--duration-fast) var(--ease-standard);
 
-      &:not([data-variant="ghost"], [data-variant="link"], [data-variant="solid"]) {
+      &:not(
+        [data-variant="ghost"],
+        [data-variant="link"],
+        [data-variant="solid"]
+      ) {
         box-shadow:
           inset 0 0 0 1px var(--line-button),
           var(--shadow-drop-pressed);
@@ -1328,7 +1337,7 @@
   }
 
   :is([data-slot="dialog-backdrop"], [data-slot="alert-dialog-backdrop"]) {
-    background: rgb(0 0 0 / 46%);
+    background: oklch(10% 0 0 / 0.46);
     -webkit-backdrop-filter: blur(7px);
     backdrop-filter: blur(7px);
   }
@@ -1407,22 +1416,53 @@
     }
   }
 
-  /* Dialogs rise 8px and settle on the same spring as the popups. */
   :is([data-slot="dialog-content"], [data-slot="alert-dialog-content"]) {
     transition:
-      opacity var(--duration-fast) var(--ease-enter),
-      translate var(--duration) var(--ease-spring),
-      scale var(--duration) var(--ease-spring);
-
-    &:is([data-starting-style], [data-ending-style]) {
+      opacity 160ms var(--ease-enter),
+      translate 400ms var(--ease-spring),
+      scale 400ms var(--ease-spring);
+    &[data-starting-style] {
       opacity: 0;
       translate: 0 8px;
-      scale: 0.97;
+      scale: 0.96;
     }
-
     &[data-ending-style] {
-      transition-duration: var(--duration-instant);
-      transition-timing-function: var(--ease-exit);
+      opacity: 0;
+      translate: 0 4px;
+      scale: 0.98;
+      pointer-events: none;
+      transition-duration: 160ms;
+      transition-timing-function: var(--ease-standard);
+    }
+  }
+
+  [data-slot="dialog-backdrop"] {
+    transition: opacity 240ms var(--ease-enter);
+    &[data-ending-style] {
+      transition: opacity 160ms var(--ease-standard);
+      pointer-events: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :is([data-slot="dialog-content"], [data-slot="alert-dialog-content"]):is(
+      [data-starting-style],
+      [data-ending-style]
+    ) {
+      translate: none;
+      scale: none;
+    }
+    :is(
+      [data-slot="dialog-content"],
+      [data-slot="alert-dialog-content"],
+      [data-slot="dialog-backdrop"]
+    ),
+    :is(
+      [data-slot="dialog-content"],
+      [data-slot="alert-dialog-content"],
+      [data-slot="dialog-backdrop"]
+    )[data-ending-style] {
+      transition: opacity 120ms linear;
     }
   }
 

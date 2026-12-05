@@ -1,5 +1,6 @@
 "use client"
 
+import { CalendarViewport, CalendarTitle } from "./calendar-viewport"
 import { DemoFrame } from "./demo-frame"
 import {
   CalendarDay,
@@ -22,7 +23,7 @@ function Example() {
   return (
     <Field>
       <FieldLabel>Start date</FieldLabel>
-      <DatePicker defaultValue="2026-12-04">
+      <DatePicker defaultValue="2026-12-04" fixedWeeks>
         <div data-slot="row">
           <DatePickerInput aria-label="Start date" />
           <DatePickerTrigger data-variant="ghost" aria-label="Choose date">
@@ -31,7 +32,11 @@ function Example() {
         </div>
         <DatePickerContent>
           <div data-slot="row">
-            <CalendarHeading />
+            <CalendarHeading>
+              {({ month, label }) => (
+                <CalendarTitle month={month} label={label} />
+              )}
+            </CalendarHeading>
             <CalendarPrevious data-variant="ghost">
               <ChevronLeftIcon aria-hidden="true" />
             </CalendarPrevious>
@@ -39,18 +44,22 @@ function Example() {
               <ChevronRightIcon aria-hidden="true" />
             </CalendarNext>
           </div>
-          <CalendarGrid>
-            <CalendarWeekdays>
-              {(index) => <CalendarWeekday index={index} />}
-            </CalendarWeekdays>
-            <CalendarWeeks>
-              {(cell) => (
-                <CalendarDay value={cell.date}>
-                  {Number(cell.date.slice(-2))}
-                </CalendarDay>
-              )}
-            </CalendarWeeks>
-          </CalendarGrid>
+          <CalendarViewport>
+            <CalendarGrid>
+              <CalendarWeekdays>
+                {(index) => <CalendarWeekday index={index} />}
+              </CalendarWeekdays>
+              <CalendarWeeks>
+                {(cell) => (
+                  <CalendarDay value={cell.date}>
+                    <span data-slot="calendar-number">
+                      {Number(cell.date.slice(-2))}
+                    </span>
+                  </CalendarDay>
+                )}
+              </CalendarWeeks>
+            </CalendarGrid>
+          </CalendarViewport>
         </DatePickerContent>
       </DatePicker>
     </Field>

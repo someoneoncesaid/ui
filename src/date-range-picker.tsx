@@ -17,6 +17,7 @@ import {
 import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 import { useState } from "react"
 import { Field, FieldLabel } from "@ui-sdk/react/field"
+import { CalendarViewport, CalendarTitle } from "./calendar-viewport"
 import { DemoFrame } from "./demo-frame"
 
 function Example() {
@@ -43,7 +44,11 @@ function Example() {
         </div>
         <DatePickerContent anchor={field} align="start" data-date-range="">
           <div data-slot="row">
-            <CalendarHeading />
+            <CalendarHeading>
+              {({ month, label }) => (
+                <CalendarTitle month={month} label={label} />
+              )}
+            </CalendarHeading>
             <CalendarPrevious data-variant="ghost">
               <ChevronLeftIcon aria-hidden="true" />
             </CalendarPrevious>
@@ -52,30 +57,38 @@ function Example() {
             </CalendarNext>
           </div>
           <div data-slot="row">
-            <CalendarGrid>
-              <CalendarWeekdays>
-                {(index) => <CalendarWeekday index={index} />}
-              </CalendarWeekdays>
-              <CalendarWeeks>
-                {(cell) => (
-                  <CalendarDay value={cell.date}>
-                    {Number(cell.date.slice(-2))}
-                  </CalendarDay>
-                )}
-              </CalendarWeeks>
-            </CalendarGrid>
-            <CalendarGrid offset={1}>
-              <CalendarWeekdays>
-                {(index) => <CalendarWeekday index={index} />}
-              </CalendarWeekdays>
-              <CalendarWeeks>
-                {(cell) => (
-                  <CalendarDay value={cell.date}>
-                    {Number(cell.date.slice(-2))}
-                  </CalendarDay>
-                )}
-              </CalendarWeeks>
-            </CalendarGrid>
+            <CalendarViewport>
+              <CalendarGrid>
+                <CalendarWeekdays>
+                  {(index) => <CalendarWeekday index={index} />}
+                </CalendarWeekdays>
+                <CalendarWeeks>
+                  {(cell) => (
+                    <CalendarDay value={cell.date}>
+                      <span data-slot="calendar-number">
+                        {Number(cell.date.slice(-2))}
+                      </span>
+                    </CalendarDay>
+                  )}
+                </CalendarWeeks>
+              </CalendarGrid>
+            </CalendarViewport>
+            <CalendarViewport>
+              <CalendarGrid offset={1}>
+                <CalendarWeekdays>
+                  {(index) => <CalendarWeekday index={index} />}
+                </CalendarWeekdays>
+                <CalendarWeeks>
+                  {(cell) => (
+                    <CalendarDay value={cell.date}>
+                      <span data-slot="calendar-number">
+                        {Number(cell.date.slice(-2))}
+                      </span>
+                    </CalendarDay>
+                  )}
+                </CalendarWeeks>
+              </CalendarGrid>
+            </CalendarViewport>
           </div>
         </DatePickerContent>
       </DatePicker>

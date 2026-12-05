@@ -10,7 +10,8 @@
       "import": "./dist/index.js"
     },
     "./theme.css": "./dist/theme.css",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./components.css": "./dist/components.css"
   },
   "sideEffects": [
     "**/*.css"
@@ -21,7 +22,17 @@
     "test": "node --test tests/theme.test.mjs",
     "test:browser": "node tests/browser-check.mjs",
     "docs:build": "dumi build",
-    "build": "tsc -p tsconfig.build.json && node -e \"require('node:fs').copyFileSync('src/theme.css','dist/theme.css')\""
+    "build": "tsc -p tsconfig.build.json && node scripts/build-styles.mjs",
+    "test:admin": "node tests/admin-browser-check.mjs",
+    "test:calendar": "node tests/calendar-browser-check.mjs",
+    "test:controls": "node tests/controls-browser-check.mjs",
+    "test:palette": "node tests/palette-browser-check.mjs",
+    "test:dialog": "node tests/dialog-browser-check.mjs",
+    "test:popups": "node tests/popups-browser-check.mjs",
+    "test:inputs": "node tests/inputs-browser-check.mjs",
+    "test:text-fields": "node tests/text-fields-browser-check.mjs",
+    "test:display": "node tests/display-browser-check.mjs",
+    "test:selection": "node tests/selection-browser-check.mjs"
   },
   "dependencies": {
     "@ui-sdk/react": "0.1.0-beta.24"

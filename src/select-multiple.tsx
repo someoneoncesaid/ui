@@ -25,7 +25,11 @@ function Example() {
   return (
     <Field>
       <FieldLabel>Languages</FieldLabel>
-      <Select multiple defaultValue={["en", "ja"]} placeholder="Select languages">
+      <Select
+        multiple
+        defaultValue={["en", "ja"]}
+        placeholder="Select languages"
+      >
         <SelectTrigger>
           <SelectValue>
             {(state) =>
@@ -36,14 +40,14 @@ function Example() {
                   : state.label
             }
           </SelectValue>
-          <ChevronDownIcon />
+          <ChevronDownIcon aria-hidden="true" />
         </SelectTrigger>
         <SelectContent>
           {languages.map((language) => (
             <SelectItem key={language.value} value={language.value}>
               {language.label}
               <SelectItemIndicator>
-                <CheckIcon />
+                <CheckIcon aria-hidden="true" />
               </SelectItemIndicator>
             </SelectItem>
           ))}

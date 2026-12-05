@@ -1,137 +1,80 @@
-# Graphite / Cobalt 主题系统
+# 主题系统
 
-Graphite / Cobalt 是一套为专业产品界面设计的 ui-sdk 主题。石墨灰建立信息层级，钴蓝标识操作与状态；形状、间距、焦点和动效使用同一套规则。
+默认 `white` 主题按 Arc Library 的 `registry/foundation.css` 映射角色色，`ThemeCard` 与 `ThemeRoot` 限定主题作用域。组件细节与动效仍在逐项对齐；共享 token 相同不代表每个组件都已完成验收。
 
-## 设计原则
+## 默认角色色
 
-1. **层级先于装饰**：背景、surface、文字和边框各自承担明确职责。
-2. **操作色保持克制**：钴蓝用于主要操作和开关等状态控件。
-3. **状态必须可辨认**：列表选中与高亮使用背景、文字和勾选标记，不改变边框颜色。
-4. **动效短而轻**：只反馈 hover、press、focus 与显式状态切换。
-5. **明暗主题同构**：两种外观使用相同的语义 token 和组件结构。
+| Token                     | 用途         | 亮色               | 暗色               |
+| ------------------------- | ------------ | ------------------ | ------------------ |
+| `--tile-bg`               | 画布         | `oklch(100% 0 0)`  | `oklch(19% 0 0)`   |
+| `--tile-surface`          | 基础表面     | `oklch(100% 0 0)`  | `oklch(21.5% 0 0)` |
+| `--tile-surface-raised`   | 抬升表面     | `oklch(100% 0 0)`  | `oklch(24% 0 0)`   |
+| `--tile-surface-2`        | 次级填充     | `oklch(97.8% 0 0)` | `oklch(26% 0 0)`   |
+| `--tile-ink`              | 主要文字     | `oklch(15% 0 0)`   | `oklch(96% 0 0)`   |
+| `--tile-ink-2`            | 次要文字     | `oklch(46% 0 0)`   | `oklch(77% 0 0)`   |
+| `--tile-ink-3`            | 辅助文字     | `oklch(59% 0 0)`   | `oklch(64% 0 0)`   |
+| `--tile-border`           | 容器边框     | `oklch(93.5% 0 0)` | `oklch(29% 0 0)`   |
+| `--tile-control-border`   | 输入描边     | `oklch(82% 0 0)`   | `oklch(40% 0 0)`   |
+| `--tile-rule`             | 分隔线       | `oklch(96.5% 0 0)` | `oklch(25% 0 0)`   |
+| `--tile-accent`           | 强调色       | `oklch(33% 0 0)`   | `oklch(80% 0 0)`   |
+| `--tile-accent-hover`     | 强调色加深   | `oklch(24% 0 0)`   | `oklch(91% 0 0)`   |
+| `--tile-selection-fill`   | 选择控件填充 | `oklch(23% 0 0)`   | `oklch(93% 0 0)`   |
+| `--tile-selection-glyph`  | 勾选符号     | 白色               | `oklch(19% 0 0)`   |
+| `--tile-control-track`    | 开关轨道     | `oklch(89.5% 0 0)` | `oklch(33% 0 0)`   |
+| `--tile-control-thumb-on` | 选中滑块     | 白色               | `oklch(19% 0 0)`   |
 
-## 颜色 token
+主要按钮以前景色填充。危险、成功和警告分别映射 Arc 的 rose、green 和 amber 角色。相关 token 同时映射到 ui-sdk 的 `--ui-*`。
 
-| Token | 用途 | 默认值 |
-| --- | --- | --- |
-| `--tile-bg` | 主题画布 | `#f5f7fa` |
-| `--tile-surface` | 卡片、输入框、弹层 | `#ffffff` |
-| `--tile-surface-2` | hover、禁用与次级填充 | `#eef2f7` |
-| `--tile-ink` | 主要文字 | `#111827` |
-| `--tile-ink-2` | 次要文字 | `#4b5563` |
-| `--tile-ink-3` | 辅助文字 | `#6b7280` |
-| `--tile-border` | 卡片与容器边框 | `#d5dae3` |
-| `--tile-control-border` | 输入类控件边框（3:1） | `#7f8a9c` |
-| `--tile-button-border` | 按钮描边（1px 轻边） | `control-border` 55% + `surface` |
-| `--tile-border-strong` | hover 边框 | `#667085` |
-| `--tile-rule` | 分隔线与轻边框 | `#e5e9ef` |
-| `--tile-accent` | 主操作与状态 | `#2563eb` |
-| `--tile-accent-hover` | 主操作 hover | `#1d4ed8` |
-| `--tile-accent-tint` | 选中与焦点填充 | `#e8effd` |
-| `--tile-accent-ink` | 强调色上的文字 | `#ffffff` |
-| `--tile-danger` | 错误与危险操作 | `#b42318` |
-| `--tile-overlay` | 模态遮罩 | `rgb(15 23 42 / 32%)` |
+## 色调与外观
 
-这些 token 同时映射到 ui-sdk 的 `--ui-*` token。引入 `@ui-sdk/core/web.css` 后，放在 `ThemeCard` 内的 ui-sdk 组件可以直接使用主题配色。
+`white` 默认跟随系统明暗偏好，`appearance="light"` 或 `appearance="dark"` 可以固定外观。`paper`、`ink`、`blueprint`、`signal`、`sage`、`sky`、`butter` 保留原有配色，不能将这些色调视为 Arc 中性默认主题。
 
-## 色调
+## 尺寸
 
-| Tone | 背景 | 强调色 | 明暗 | 适用场景 |
-| --- | --- | --- | --- | --- |
-| `white` | `#f5f7fa` | `#2563eb` | 浅色 | 默认产品界面 |
-| `paper` | `#f4f1eb` | `#1d4ed8` | 浅色 | 文档、内容与工作台 |
-| `ink` | `#0b1120` | `#60a5fa` | 深色 | 暗色工作台与开发者工具 |
-| `blueprint` | `#0a254f` | `#7dd3fc` | 深色 | 技术系统与工程界面 |
-| `signal` | `#fff1eb` | `#c2410c` | 浅色 | 提醒、强调与关键转化 |
-| `sage` | `#eef4ef` | `#256d4b` | 浅色 | 完成、稳健与积极状态 |
-| `sky` | `#eef6ff` | `#0369a1` | 浅色 | 信息、协作与轻量场景 |
-| `butter` | `#fffbeb` | `#92400e` | 浅色 | 温暖内容与重点提示 |
+| Token                 | 值     |
+| --------------------- | ------ |
+| `--control-height-sm` | `36px` |
+| `--control-height`    | `44px` |
+| `--control-height-lg` | `50px` |
+| `--control-text-size` | `14px` |
+| `--radius-control`    | `18px` |
+| `--radius-popup`      | `26px` |
+| `--radius-surface`    | `34px` |
+| `--radius-row`        | `15px` |
 
-`white` 默认跟随系统的浅色/深色偏好。传入 `appearance="light"` 或 `appearance="dark"` 可以固定外观；其他色调默认使用自身定义的明暗方案。
+复选框点击区域为 44×44px，内部方框为 18×18px。开关轨道为 42×24px，滑块为 18px。Dialog 关闭按钮为 32px；Drawer 桌面侧边圆角为 22px，窄屏为 18px。
 
-## 尺寸与形状
+按当前约定保留现有字体，不引入字体文件。基础字号使用 0.75/0.875/1/1.125rem，在 16px 根字号下为 12/14/16/18px；字号、字重、行高和间距按组件核对。
 
-| Token | 值 | 用途 |
-| --- | --- | --- |
-| `--control-height-sm` | `32px` | 紧凑按钮与工具条 |
-| `--control-height` | `40px` | 默认控件 |
-| `--control-height-lg` | `48px` | 页面主操作 |
-| `--control-text-size` | `14px` | 控件文字 |
-| `--radius-row` | `6px` | 菜单行与紧凑选项 |
-| `--radius-control` | `8px` | 按钮、输入框与选择器 |
-| `--radius-surface` | `12px` | 卡片与内容容器 |
-| `--radius-popup` | `12px` | 弹层、对话框与抽屉 |
-| `--size-item` | `36px` | 列表与菜单项 |
-| `--size-icon` | `16px` | 默认图标 |
+## 状态与边框
 
-间距基于 4px：`4 / 8 / 12 / 16 / 24 / 32`。控件高度、图标尺寸和列表行高都落在这一网格上。
-
-## 边框规范
-
-所有控件描边固定为 1px；输入与选择类控件点击时保持边框颜色、粗细不变。
-
-- 按钮与切换类：使用 `--tile-button-border`，靠填充与阴影建立边界，保持轻描边。
-- 输入框、选择器与字段触发器：与按钮共用轻描边，点击和输入不改变边框颜色或粗细。
-- 列表选中与打开：以浅色背景和勾选标记反馈，不增加彩色描边。
-- 焦点：输入类控件不叠加光环；按钮及其他键盘可操作部件保留独立焦点提示。
-- 拖拽目标等大面积状态：1px 描边配合底色变化，不使用 2px 以上描边。
-
-## 排版
-
-- 界面字体：Inter、SF Pro Text、系统中文字体。
-- 等宽字体：SF Mono、JetBrains Mono、Menlo。
-- 字号：`12 / 13 / 14 / 16px`。
-- 默认行高：`22px`。
-- 主要操作和菜单分组使用 `500` 字重，字段标签保持清晰的层级。
-
-## 状态规则
-
-| 状态 | 规则 |
-| --- | --- |
-| Hover | 仅在精确指针设备生效：surface-2 填充；按钮与弹层触发器不位移，输入边框保持稳定 |
-| Active | 按下 100ms 内回应，松开由弹簧回位；按钮按尺寸缩放到 98% / 98% / 98.5%，锚定弹层的触发器只改变颜色 |
-| Focus visible | 按钮等可操作部件保留键盘焦点提示；输入类控件点击和输入时不加光环、不改变边框 |
-| Selected | 列表使用中性浅色填充与勾选标记；Tabs 和分段选择器使用浅色浮动选块，无彩色描边 |
-| Invalid | danger 边框与 danger-tint 错误区域 |
-| Disabled | 低对比填充、无阴影、不可点击 |
-| Pending | 保留焦点，显示 progress cursor |
+- 输入框以 1px 描边和边框颜色变化反馈悬停、焦点及错误。
+- 按钮按实际宽度缩放：图标等窄按钮为 96%，普通按钮为 97%，超过 220px 的按钮为 98.5%。浮层锚点保持位置稳定。
+- Checkbox 保留混合、只读和禁用状态；日期不可选时置灰显示。
+- Switch 的暗色选中轨道配深色滑块，支持 RTL。
+- 键盘可操作部件保留焦点提示。输入框通过边框反馈焦点。
 
 ## 动效
 
-| Token | 值 | 用途 |
-| --- | --- | --- |
-| `--duration-instant` | `100ms` | 按下、图标悬停反馈 |
-| `--duration-fast` | `120ms` | 颜色、边框与轻量状态切换 |
-| `--duration` | `160ms` | 默认过渡与位移 |
-| `--duration-slow` | `240ms` | 标签页与分段控件指示器 |
-| `--duration-spring` | `320ms` | 按压回弹、弹层、开关滑块 |
-| `--ease-standard` | `cubic-bezier(0.22, 1, 0.36, 1)` | 默认曲线 |
-| `--ease-enter` | `cubic-bezier(0.16, 1, 0.3, 1)` | 进入 |
-| `--ease-exit` | `cubic-bezier(0.7, 0, 0.84, 0)` | 离开，比进入更快 |
-| `--ease-spring` | `linear(…)` | 临界阻尼弹簧，快速起步、平滑收敛、不回弹 |
+| Token                | 值      |
+| -------------------- | ------- |
+| `--duration-instant` | `120ms` |
+| `--duration-fast`    | `160ms` |
+| `--duration`         | `240ms` |
+| `--duration-slow`    | `480ms` |
+| `--duration-spring`  | `580ms` |
 
-弹层从触发器边缘生长：进入时向触发器方向偏移 4px 并缩放到 97%，离开时用更短的时长收回。开关滑块沿轨道滑行并带有按压拉伸，勾选与单选标记以弹簧缩放出现。`prefers-reduced-motion: reduce` 会把所有时长归零并关闭位移与缩放。
+组件可有独立时序。Dialog 从向下 8px、96% 大小进入，退出到向下 4px、98% 大小，退出时停止拦截指针。减少动态效果时取消位移和缩放，并保留短淡入淡出。
 
-## 组件 API
+当前 CSS 与 Web Animations 的缓动实现还需与 Arc 的 Motion 弹簧逐项核对精确轨迹、速度连续性和中途转向。按钮标签变形、Tabs 高度形变等行为也仍在对齐。
 
-```tsx | pure
-<ThemeCard tone="white" appearance="dark">
-  <ThemeButton variant="primary" size="md">保存更改</ThemeButton>
-  <ThemeButton variant="secondary">预览</ThemeButton>
-  <ThemeButton variant="ghost">取消</ThemeButton>
-  <ThemeButton variant="danger">删除项目</ThemeButton>
-</ThemeCard>
-```
+## 验证
 
-- `ThemeCard` 支持所有原生 `article` 属性。
-- `ThemeButton` 支持所有 ui-sdk Button 属性，包括 pending、disabled、render 与事件回调。
-- `variant` 默认 `primary`，`size` 默认 `md`。
+- `npm test` 检查主题 API、尺寸 token 与保留色调的对比度。
+- `npm run test:palette` 在浏览器中对照 Arc 源码快照验证默认明暗主题角色色。
+- `npm run test:popups` 对照参考测量字号、字重、行高、内边距和间距，并检查根字号缩放。
+- `npm run test:controls` 检查基础控件尺寸、按压、键盘、RTL、暗色与减少动态效果。
+- `npm run test:dialog` 检查 Dialog/Drawer 尺寸、焦点、关闭、重开与窄屏。
+- `npm run test:calendar` 检查 Calendar 圆盘、翻月、Today 与减少动态效果。
 
-## 可访问性
-
-- 正文与主要控件文字以 4.5:1 对比度为基线。
-- 控件以轻描边、填充和阴影建立边界；仅靠边框识别的控件仍需逐项核验对比度。
-- 键盘焦点与鼠标点击分开处理；列表选中不依赖描边。
-- 选中状态不能只依赖浅色 tint。
-- 所有图标按钮保留可访问名称。
-- 弹层与对话框继续使用 ui-sdk 的焦点管理、Escape 关闭与焦点返回行为。
+浏览器检查连接已运行的文档站，地址可通过 `THEME_TEST_URL` 指定。测试通过只能证明各脚本覆盖的范围，完整对齐进度见仓库中的 `arc-alignment.md`。

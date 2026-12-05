@@ -1,0 +1,92 @@
+{
+  "source": "arc-library/registry/components/{accordion,radio-group,slider,progress,rating}/*.module.css",
+  "accordionTrigger": {
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "lineHeight": "19.6px",
+    "columnGap": "20px",
+    "paddingTop": "8px",
+    "paddingLeft": "0px",
+    "minHeight": "50px"
+  },
+  "accordionPanel": {
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "lineHeight": "19.6px"
+  },
+  "accordionCopy": {
+    "paddingRight": "32px",
+    "paddingBottom": "20px"
+  },
+  "radioLabel": {
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "lineHeight": "19.6px"
+  },
+  "radioDescription": {
+    "fontSize": "12px",
+    "lineHeight": "16.8px",
+    "marginTop": "2px"
+  },
+  "radioOption": {
+    "paddingTop": "12px",
+    "paddingLeft": "12px",
+    "columnGap": "12px",
+    "borderRadius": "18px",
+    "borderTopWidth": "1px"
+  },
+  "radioMark": {
+    "width": "17px",
+    "height": "17px"
+  },
+  "radioDot": {
+    "width": "7px",
+    "height": "7px"
+  },
+  "sliderLabel": {
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "lineHeight": "19.6px"
+  },
+  "sliderControl": {
+    "height": "44px",
+    "paddingLeft": "11px",
+    "paddingRight": "11px"
+  },
+  "sliderTrack": {
+    "height": "6px"
+  },
+  "sliderThumb": {
+    "width": "22px",
+    "height": "22px",
+    "borderTopWidth": "0px"
+  },
+  "progressLabel": {
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "lineHeight": "19.6px"
+  },
+  "progressTrack": {
+    "height": "7px",
+    "paddingTop": "0px",
+    "borderTopWidth": "1px"
+  },
+  "ratingLabel": {
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "lineHeight": "19.6px"
+  },
+  "ratingCell": {
+    "width": "36px",
+    "height": "36px"
+  },
+  "ratingGlyph": {
+    "width": "24px",
+    "height": "24px"
+  },
+  "ratingValue": {
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "lineHeight": "19.6px"
+  }
+}

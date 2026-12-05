@@ -1,7 +1,13 @@
 "use client"
 
 import { DemoFrame } from "./demo-frame"
-import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs"
+import {
+  Tabs,
+  TabsList,
+  TabsIndicator,
+  TabsPanel,
+  TabsTab,
+} from "@ui-sdk/react/tabs"
 
 function Example() {
   return (
@@ -9,15 +15,18 @@ function Example() {
       <TabsList aria-label="Settings">
         <TabsTab value="account">Account</TabsTab>
         <TabsTab value="password">Password</TabsTab>
+        <TabsIndicator />
       </TabsList>
-      <TabsPanel value="account">
-        Update your name, email address and profile photo. Your team sees
-        changes right away.
-      </TabsPanel>
-      <TabsPanel value="password">
-        Choose a new password for hollis@example.com. You stay signed in on this
-        device.
-      </TabsPanel>
+      <div data-slot="tabs-panels">
+        <TabsPanel value="account">
+          Update your name, email address and profile photo. Your team sees
+          changes right away.
+        </TabsPanel>
+        <TabsPanel value="password">
+          Choose a new password for hollis@example.com. You stay signed in on
+          this device.
+        </TabsPanel>
+      </div>
     </Tabs>
   )
 }

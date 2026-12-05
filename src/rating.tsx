@@ -6,20 +6,36 @@ import { StarIcon } from "lucide-react"
 
 function Example() {
   return (
-    <Rating aria-label="Rating" defaultValue={3}>
-      <RatingItem>
-        <StarIcon aria-hidden="true" />
-      </RatingItem>
-    </Rating>
+    <div data-slot="rating-field">
+      <span data-slot="rating-label">Rate your experience</span>
+      <Rating
+        aria-label="Rate your experience"
+        defaultValue={3}
+        render={(props, state) => (
+          <div data-slot="rating-row">
+            <div {...props} />
+            <span data-slot="rating-value" aria-hidden="true">
+              {(state.highlighted ?? state.value)
+                ? `${state.highlighted ?? state.value} out of 5`
+                : "Not rated"}
+            </span>
+          </div>
+        )}
+      >
+        <RatingItem>
+          <StarIcon aria-hidden="true" strokeWidth={1.75} />
+        </RatingItem>
+      </Rating>
+    </div>
   )
 }
 
-export { Example }
-
-export default function Demo() {
+function Demo() {
   return (
     <DemoFrame name="rating">
       <Example />
     </DemoFrame>
   )
 }
+
+export { Example, Demo as default }

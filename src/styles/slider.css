@@ -1,4 +1,4 @@
-@scope ([data-example]) {
+@scope ([data-example], [data-theme-components]) {
   [data-slot="slider"] {
     display: flex;
     flex-direction: column;
@@ -192,6 +192,91 @@
 
     [data-slot="slider-thumb"]:is([data-dragging], :has(:focus-visible)) > & {
       opacity: 1;
+    }
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="slider"] {
+    gap: 0;
+    color: var(--ink);
+    font-size: var(--text-sm);
+    line-height: 1.4;
+  }
+  [data-slot="slider"] > [data-slot="row"] > [data-slot="field-label"] {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  [data-slot="slider-value"] {
+    font-size: var(--text-sm);
+    line-height: 1.4;
+  }
+  [data-slot="slider-control"] {
+    height: var(--size);
+    box-sizing: border-box;
+    padding-inline: 11px;
+    cursor: pointer;
+    &[data-orientation="vertical"] {
+      width: var(--size);
+      padding: 11px 0;
+      height: 100%;
+    }
+  }
+  [data-slot="slider-track"] {
+    height: 6px;
+    background: var(--switch-track);
+    border-radius: 999px;
+    &[data-orientation="vertical"] {
+      width: 6px;
+      height: 100%;
+    }
+  }
+  [data-slot="slider-indicator"] {
+    background: var(--tile-control-fill, var(--selection-fill));
+  }
+  [data-slot="slider-thumb"] {
+    width: 22px;
+    height: 22px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--switch-thumb);
+    box-shadow: var(--tile-control-thumb-shadow, var(--shadow-drop));
+    cursor: grab;
+    transition:
+      scale 260ms var(--ease-spring),
+      box-shadow var(--duration-fast) var(--ease-standard);
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -11px;
+      border-radius: inherit;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      &:hover:not([data-disabled]) {
+        scale: 1;
+        background: var(--switch-thumb);
+      }
+    }
+    &[data-dragging],
+    &:focus-visible {
+      scale: 1.16;
+      background: var(--switch-thumb);
+      box-shadow: var(--tile-control-thumb-shadow, var(--shadow-drop));
+    }
+    &[data-disabled] {
+      cursor: not-allowed;
+    }
+  }
+  [data-slot="slider"][data-disabled] {
+    opacity: 0.5;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="slider-thumb"],
+    [data-slot="slider-thumb"][data-dragging],
+    [data-slot="slider-thumb"]:focus-visible {
+      transition: none;
+      scale: none;
     }
   }
 }

@@ -1,92 +1,128 @@
-@scope ([data-example]) {
+@scope ([data-example], [data-theme-components]) {
   [data-slot="switch"] {
+    position: relative;
+    isolation: isolate;
     display: inline-flex;
-    flex-shrink: 0;
+    flex: 0 0 auto;
     align-items: center;
     box-sizing: border-box;
-    width: 38px;
-    height: 22px;
+    width: 42px;
+    height: var(--size);
     padding: 3px;
     border: 0;
     border-radius: 999px;
-    background: var(--line-faint);
+    background: transparent;
     box-shadow: none;
-    cursor: default;
-    transition:
-      background-color var(--duration-fast) var(--ease-standard),
-      box-shadow var(--duration-fast) var(--ease-standard);
+    cursor: pointer;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 50% 0 auto;
+      height: 24px;
+      translate: 0 -50%;
+      border-radius: inherit;
+    }
+
+    &::before {
+      background: var(--switch-track);
+      transition: background-color var(--duration-fast) var(--ease-standard);
+    }
+
+    &::after {
+      background: var(--selection-fill);
+      opacity: 0;
+      transition: opacity var(--duration) var(--ease-standard);
+    }
+
+    &[data-checked]::after {
+      opacity: 1;
+    }
 
     @media (hover: hover) and (pointer: fine) {
-      &:hover:not([data-disabled], [data-readonly], [data-checked]) {
-        background: color-mix(in srgb, var(--ink) 15%, var(--surface-1));
+      &:hover:not([data-disabled], [data-readonly], [data-checked])::before {
+        background: var(--switch-track-hover);
       }
     }
 
-    &[data-checked] {
-      background: var(--accent);
-      box-shadow: inset 0 0 0 1px var(--accent);
-    }
-
-    &:is([data-invalid], [aria-invalid="true"]) {
-      box-shadow: inset 0 0 0 1px var(--danger);
-    }
-
-    &[data-readonly]:not([data-checked]) {
-      background: var(--tint);
-    }
-
     &[data-disabled] {
-      box-shadow: inset 0 0 0 1px var(--line-faint);
+      opacity: 0.5;
+      cursor: not-allowed;
     }
-
-    &[data-disabled][data-checked] {
-      background: var(--line-disabled);
-      box-shadow: inset 0 0 0 1px var(--line-disabled);
+    &[data-readonly] {
+      cursor: default;
     }
-
     &[data-size="sm"] {
       width: 30px;
+    }
+    &[data-size="sm"]::before,
+    &[data-size="sm"]::after {
       height: 18px;
     }
   }
 
   [data-slot="switch-thumb"] {
     display: grid;
+    flex: 0 0 auto;
     place-items: center;
     box-sizing: border-box;
-    width: var(--size-icon);
-    height: var(--size-icon);
-    border-radius: 50%;
-    background: #fff;
-    box-shadow:
+    width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    background: var(--switch-thumb);
+    box-shadow: var(
+      --tile-control-thumb-shadow,
       0 0 0 0.5px rgb(0 0 0 / 7%),
       0 1px 2px rgb(0 0 0 / 14%),
-      0 2px 6px rgb(0 0 0 / 6%);
+      0 2px 6px rgb(0 0 0 / 6%)
+    );
     color: var(--muted);
-    transform-origin: left center;
     transition:
-      translate var(--duration-spring) var(--ease-spring),
-      scale var(--duration-spring) var(--ease-spring),
-      background-color var(--duration-fast) var(--ease-standard),
-      box-shadow var(--duration-fast) var(--ease-standard);
+      translate 300ms var(--ease-spring),
+      width 260ms var(--ease-spring),
+      background-color var(--duration) var(--ease-standard);
 
-    &:is([dir="rtl"], [dir="rtl"] *) {
-      transform-origin: right center;
+    &[data-checked] {
+      background: var(--switch-thumb-on);
+      translate: 18px 0;
+    }
+    &[data-checked]:is([dir="rtl"], [dir="rtl"] *) {
+      translate: -18px 0;
     }
 
-    /* The thumb leans into the direction it is about to travel, so a press
-       reads as moving mass. The far edge stays anchored. */
     [data-slot="switch"]:active:not([data-disabled], [data-readonly]) > & {
-      scale: 1.2 1;
-      transition:
-        translate var(--duration-spring) var(--ease-spring),
-        scale var(--duration-instant) var(--ease-standard),
-        background-color var(--duration-fast) var(--ease-standard),
-        box-shadow var(--duration-fast) var(--ease-standard);
+      width: 23px;
+    }
+    [data-slot="switch"]:active:not([data-disabled], [data-readonly])
+      > &[data-checked] {
+      translate: 13px 0;
+    }
+    [data-slot="switch"]:active:not([data-disabled], [data-readonly])
+      > &[data-checked]:is([dir="rtl"], [dir="rtl"] *) {
+      translate: -13px 0;
+    }
 
-      @media (prefers-reduced-motion: reduce) {
-        scale: none;
-      }
+    [data-size="sm"] > & {
+      width: 12px;
+      height: 12px;
+    }
+    [data-size="sm"] > &[data-checked] {
+      translate: 12px 0;
+    }
+    [data-size="sm"] > &[data-checked]:is([dir="rtl"], [dir="rtl"] *) {
+      translate: -12px 0;
+    }
+    [data-slot="switch"][data-size="sm"]:active > & {
+      width: 15px;
+    }
+    [data-slot="switch"][data-size="sm"]:active > &[data-checked] {
+      translate: 9px 0;
+    }
+    [data-slot="switch"][data-size="sm"]:active
+      > &[data-checked]:is([dir="rtl"], [dir="rtl"] *) {
+      translate: -9px 0;
     }
 
     & > svg {
@@ -94,34 +130,43 @@
       height: 10px;
       stroke-width: 2.5;
     }
+  }
 
-    &[data-checked] {
-      translate: 16px 0;
-      background: var(--paper);
-      box-shadow: var(--shadow-drop);
-      transform-origin: right center;
-
-      &:is([dir="rtl"], [dir="rtl"] *) {
-        translate: -16px 0;
-        transform-origin: left center;
-      }
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="switch"]::before,
+    [data-slot="switch"]::after,
+    [data-slot="switch-thumb"] {
+      transition: none;
     }
-
-    [data-disabled] > & {
-      box-shadow: inset 0 0 0 1px var(--line-faint);
+    [data-slot="switch"]:active > [data-slot="switch-thumb"] {
+      width: 18px;
     }
+    [data-slot="switch"]:active > [data-slot="switch-thumb"][data-checked] {
+      translate: 18px 0;
+    }
+    [data-slot="switch"]:active
+      > [data-slot="switch-thumb"][data-checked]:is(
+        [dir="rtl"],
+        [dir="rtl"] *
+      ) {
+      translate: -18px 0;
+    }
+  }
 
-    [data-size="sm"] > & {
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="switch"][data-size="sm"]:active > [data-slot="switch-thumb"] {
       width: 12px;
-      height: 12px;
-
-      &[data-checked] {
-        translate: 12px 0;
-
-        &:is([dir="rtl"], [dir="rtl"] *) {
-          translate: -12px 0;
-        }
-      }
+    }
+    [data-slot="switch"][data-size="sm"]:active
+      > [data-slot="switch-thumb"][data-checked] {
+      translate: 12px 0;
+    }
+    [data-slot="switch"][data-size="sm"]:active
+      > [data-slot="switch-thumb"][data-checked]:is(
+        [dir="rtl"],
+        [dir="rtl"] *
+      ) {
+      translate: -12px 0;
     }
   }
 
@@ -208,5 +253,17 @@
         box-shadow: var(--shadow-2);
       }
     }
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  :scope[data-example="switch/basic"]
+    [data-slot="label"]:has(> [data-slot="switch"]) {
+    justify-content: flex-start;
+    width: auto;
+    gap: var(--space-3);
+    font-size: var(--text-sm);
+    font-weight: 400;
+    line-height: 1.4;
   }
 }

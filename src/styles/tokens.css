@@ -1,19 +1,33 @@
-@scope ([data-example]) {
+@scope ([data-example], [data-theme-components]) {
   :scope,
   [data-color-scheme] {
     --ink: var(--tile-ink);
     --paper: var(--tile-bg);
     --surface-1: var(--tile-surface);
-    --surface-2: var(--tile-surface);
+    --surface-2: var(--tile-surface-raised, var(--tile-surface));
     --surface-3: var(--tile-surface-2);
     --line: var(--tile-control-border);
     --line-button: var(--tile-button-border);
     --line-faint: var(--tile-rule);
-    --line-disabled: color-mix(in srgb, var(--tile-ink-2) 42%, var(--tile-surface-2));
+    --line-disabled: color-mix(
+      in srgb,
+      var(--tile-ink-2) 42%,
+      var(--tile-surface-2)
+    );
     --tint: var(--tile-surface-2);
     --muted: var(--tile-ink-2);
+    --quiet: var(--tile-ink-3);
     --danger: var(--tile-danger);
     --accent: var(--tile-accent);
+    --selection-fill: var(--tile-selection-fill, var(--tile-accent));
+    --selection-glyph: var(--tile-selection-glyph, var(--tile-accent-ink));
+    --switch-track: var(--tile-control-track, var(--tile-rule));
+    --switch-track-hover: var(
+      --tile-control-track-hover,
+      color-mix(in srgb, var(--tile-ink) 14%, var(--tile-surface))
+    );
+    --switch-thumb: var(--tile-control-thumb, white);
+    --switch-thumb-on: var(--tile-control-thumb-on, white);
     --accent-hover: var(--tile-accent-hover);
     --accent-tint: var(--tile-accent-tint);
     --accent-ink: var(--tile-accent-ink);
@@ -24,29 +38,27 @@
     --shadow-drop: 0 1px 2px rgb(0 0 0 / 3.5%);
     --shadow-drop-pressed: 0 0 transparent;
     --shadow-float:
-      0 0 0 1px var(--line-faint),
-      0 20px 48px rgb(0 0 0 / 10.5%),
+      0 0 0 1px var(--line-faint), 0 20px 48px rgb(0 0 0 / 10.5%),
       0 3px 10px rgb(0 0 0 / 4.5%);
-    --shadow-1:
-      0 0 0 1px var(--line-faint),
-      0 1px 2px rgb(0 0 0 / 3.5%);
+    --shadow-1: 0 0 0 1px var(--line-faint), 0 1px 2px rgb(0 0 0 / 3.5%);
     --shadow-2:
-      0 0 0 1px var(--line-faint),
-      0 6px 18px rgb(0 0 0 / 6.5%),
+      0 0 0 1px var(--line-faint), 0 6px 18px rgb(0 0 0 / 6.5%),
       0 1px 3px rgb(0 0 0 / 3.5%);
     --shadow-3: var(--shadow-float);
 
-    --radius-row: 6px;
-    --radius-control: 8px;
-    --radius-surface: 12px;
-    --radius-popup: 12px;
+    --radius-row: 0.9375rem;
+    --radius-control: 1.125rem;
+    --radius-surface: 2.125rem;
+    --radius-popup: 1.625rem;
 
-    --space-1: 4px;
-    --space-2: 8px;
-    --space-3: 12px;
-    --space-4: 16px;
-    --space-6: 24px;
-    --space-8: 32px;
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-12: 3rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
 
     --size-sm: var(--control-height-sm);
     --size: var(--control-height);
@@ -54,21 +66,22 @@
     --size-item: 36px;
     --size-icon: 16px;
 
-    --text-xs: 12px;
-    --text-sm: 13px;
-    --text-md: 14px;
-    --text-lg: 16px;
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-md: 1rem;
+    --text-lg: 1.125rem;
     --mono: "SF Mono", "JetBrains Mono", "Roboto Mono", Menlo, monospace;
-    --leading: 22px;
+    --leading: 1.4em;
 
     /* Motion: short feedback with one standard curve. Presses, toggles and
        indicators ride --ease-spring so they settle without overshooting;
        popups and panels use the enter/exit curves. */
-    --duration-instant: 100ms;
-    --duration-fast: 120ms;
-    --duration: 160ms;
-    --duration-slow: 240ms;
-    --duration-spring: 320ms;
+    --duration-instant: 120ms;
+    --duration-fast: 160ms;
+    --duration: 240ms;
+    --duration-standard: 240ms;
+    --duration-slow: 480ms;
+    --duration-spring: 580ms;
     --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
     --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
     --ease-exit: cubic-bezier(0.7, 0, 0.84, 0);

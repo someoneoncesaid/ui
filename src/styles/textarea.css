@@ -1,4 +1,4 @@
-@scope ([data-example]) {
+@scope ([data-example], [data-theme-components]) {
   [data-slot="textarea"] + [data-slot="field-description"] {
     font-variant-numeric: tabular-nums;
   }
@@ -6,5 +6,40 @@
   /* A field that holds the growing textarea's maximum height, so its label stays put as it grows. */
   :scope[data-example="textarea/auto-resize"] [data-slot="field"] {
     min-height: calc(12rem + 2.5rem + 2 * var(--space-2));
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="textarea"] {
+    min-height: 110px;
+    max-height: none;
+    padding: var(--space-3);
+    font-size: var(--text-sm);
+    line-height: 1.4;
+    box-shadow: 0 0 0 6px transparent;
+    transition:
+      border-color var(--duration-fast) var(--ease-standard),
+      box-shadow var(--duration-standard) var(--ease-standard),
+      background-color var(--duration-fast) var(--ease-standard);
+
+    &::placeholder {
+      color: var(--tile-ink-3);
+    }
+
+    &:focus-visible {
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px var(--arc-focus-ring, transparent);
+      outline: 2px solid transparent;
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      background: var(--tile-surface-2);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
   }
 }

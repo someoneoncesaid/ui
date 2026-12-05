@@ -1,9 +1,9 @@
-@scope ([data-example]) {
+@scope ([data-example], [data-theme-components]) {
   [data-slot="accordion"] {
     width: 100%;
-    max-width: 28rem;
+    max-width: 100%;
     margin-inline: auto;
-    border-top: 1px solid var(--line-faint);
+    border-top: 1px solid var(--tile-border);
   }
 
   /* Opening and closing only grows the demo downward. */
@@ -19,7 +19,7 @@
   }
 
   [data-slot="accordion-item"] {
-    border-bottom: 1px solid var(--line-faint);
+    border-bottom: 1px solid var(--tile-border);
   }
 
   [data-slot="accordion-header"] {
@@ -32,19 +32,22 @@
     display: flex;
     flex: 1;
     align-items: center;
-    justify-content: flex-start;
-    gap: var(--space-2);
-    padding: 11px 2px;
+    justify-content: space-between;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: var(--size-lg);
+    gap: var(--space-5);
+    padding: var(--space-2) 0;
     border: 0;
     border-radius: var(--radius-control);
     background: none;
     color: var(--ink);
     font: inherit;
-    font-size: var(--text-md);
-    font-weight: 600;
+    font-size: var(--text-sm);
+    font-weight: 500;
     line-height: 1.4;
     text-align: start;
-    cursor: default;
+    cursor: pointer;
 
     &:focus-visible {
       outline-offset: 0;
@@ -52,18 +55,23 @@
 
     & > svg {
       flex: none;
-      order: -1;
-      color: color-mix(in oklab, var(--ink) 55%, var(--paper));
-      rotate: -90deg;
-      transition: rotate var(--duration) var(--ease-spring);
+      order: 0;
+      width: 17px;
+      height: 17px;
+      color: var(--quiet);
+      rotate: 0deg;
+      transition:
+        rotate 260ms var(--ease-spring),
+        color var(--duration-fast) var(--ease-standard);
 
       &:is([dir="rtl"], [dir="rtl"] *) {
-        rotate: 90deg;
+        rotate: 0deg;
       }
     }
 
     &[data-open] > svg {
-      rotate: 0deg;
+      color: var(--ink);
+      rotate: 180deg;
     }
 
     & > [data-slot="hint"]:last-child {
@@ -85,24 +93,64 @@
   }
 
   [data-slot="accordion-panel"] {
-    padding-inline: 26px 2px;
-    color: var(--ink);
-    font-size: var(--text-md);
+    box-sizing: border-box;
+    height: var(--accordion-panel-height);
+    overflow: hidden;
+    padding: 0;
+    color: var(--muted);
+    font-size: var(--text-sm);
     font-weight: 400;
-
-    &::after {
-      display: block;
-      height: 11px;
-      content: "";
+    line-height: 1.4;
+    opacity: 1;
+    transition:
+      height 400ms var(--ease-spring),
+      opacity 240ms var(--ease-enter);
+    &:is([data-starting-style], [data-ending-style]) {
+      height: 0;
+      opacity: 0;
     }
-
-    & [data-slot="accordion"] {
-      max-width: none;
-      border-top: 0;
+    &[data-ending-style] {
+      transition:
+        height 400ms var(--ease-spring),
+        opacity 160ms var(--ease-standard);
     }
-
-    & [data-slot="accordion-item"]:last-child {
-      border-bottom: 0;
+  }
+  [data-slot="accordion-copy"] {
+    overflow-wrap: anywhere;
+    padding: 0 var(--space-8) var(--space-5) 0;
+    translate: 0 0;
+    filter: none;
+    transition:
+      translate 400ms var(--ease-spring),
+      filter 240ms var(--ease-enter);
+    [data-slot="accordion-panel"]:is([data-starting-style], [data-ending-style])
+      > & {
+      translate: 0 -6px;
+      filter: blur(2px);
+    }
+    [data-slot="accordion-panel"][data-ending-style] > & {
+      transition-duration: 160ms;
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    [data-slot="accordion-trigger"]:hover:not([data-disabled]) {
+      color: var(--muted);
+    }
+    [data-slot="accordion-trigger"]:hover:not([data-disabled]) > svg {
+      color: var(--ink);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="accordion-panel"],
+    [data-slot="accordion-panel"][data-ending-style],
+    [data-slot="accordion-copy"],
+    [data-slot="accordion-trigger"] > svg {
+      transition: none;
+    }
+    [data-slot="accordion-panel"]:is([data-starting-style], [data-ending-style])
+      > [data-slot="accordion-copy"] {
+      translate: none;
+      filter: none;
     }
   }
 

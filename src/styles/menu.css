@@ -1,4 +1,4 @@
-@scope ([data-example]) {
+@scope ([data-example], [data-theme-components]) {
   /* The trigger sits near the top, centered, with room below for the open menu inside the preview. */
   :scope:is(
     [data-example="menu/basic"],
@@ -295,5 +295,97 @@
       > svg:last-child {
       transition: rotate var(--duration) var(--ease-spring);
     }
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="menu-trigger"]:not([role="menuitem"]) {
+    height: var(--size-sm);
+    padding-inline: var(--space-3);
+    border: 1px solid var(--tile-border);
+    box-shadow: none;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    line-height: 1.4;
+    &[data-open] {
+      border-color: var(--tile-border-strong);
+      background: var(--tint);
+    }
+  }
+  [data-slot="menu-content"] {
+    min-width: min(12rem, var(--available-width));
+    padding: 5px;
+    border: 1px solid var(--tile-border);
+    border-radius: var(--radius-popup);
+    box-shadow: var(--tile-shadow-floating, var(--shadow-float));
+    font-size: var(--text-sm);
+    line-height: 1.4;
+  }
+  :is(
+    [data-slot="menu-item"],
+    [data-slot="menu-checkbox-item"],
+    [data-slot="menu-radio-item"]
+  ) {
+    min-height: 36px;
+    padding: 0 11px;
+    gap: 10px;
+    border-radius: calc(var(--radius-popup) - 6px);
+    font-size: var(--text-sm);
+    font-weight: 400;
+    line-height: 1.4;
+    cursor: pointer;
+    &[data-disabled] {
+      opacity: 0.45;
+      color: var(--ink);
+      cursor: default;
+    }
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="menu-content"] {
+    --popup-enter-x: 0px;
+    --popup-enter-y: -5px;
+    transition:
+      opacity 160ms var(--ease-enter),
+      translate 580ms var(--ease-spring),
+      scale 580ms var(--ease-spring);
+    &[data-side="top"] {
+      --popup-enter-y: 5px;
+    }
+    &[data-side="left"] {
+      --popup-enter-x: 5px;
+      --popup-enter-y: 0px;
+    }
+    &[data-side="right"] {
+      --popup-enter-x: -5px;
+      --popup-enter-y: 0px;
+    }
+    &[data-ending-style] {
+      scale: 0.985;
+      translate: calc(var(--popup-enter-x) / 2) calc(var(--popup-enter-y) / 2);
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        opacity 130ms var(--ease-standard),
+        translate 130ms var(--ease-standard),
+        scale 130ms var(--ease-standard);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="menu-content"],
+    [data-slot="menu-content"][data-ending-style] {
+      transition: opacity 120ms var(--ease-standard);
+    }
+    [data-slot="menu-content"]:is([data-starting-style], [data-ending-style]) {
+      scale: none;
+      translate: none;
+    }
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="menu-item"] + [data-slot="menu-item"] {
+    margin-block-start: 0;
   }
 }

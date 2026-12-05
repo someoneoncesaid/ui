@@ -1,4 +1,4 @@
-@scope ([data-example]) {
+@scope ([data-example], [data-theme-components]) {
   [data-slot="button-examples"] {
     display: flex;
     flex-direction: column;
