@@ -20,7 +20,7 @@
 
   [data-slot="hover-card-content"] {
     gap: var(--space-1);
-    width: 18rem;
+    width: 288px;
     font-size: var(--text-sm);
 
     & > p:first-of-type,
@@ -49,15 +49,15 @@
     }
 
     & [data-slot="hover-card-trigger"] {
-      margin-block: 6.5rem;
+      margin-block: 104px;
     }
 
     & [data-slot="select-trigger"] {
-      min-width: 8rem;
+      min-width: 128px;
     }
 
     & [data-slot="hover-card-content"] {
-      width: 15rem;
+      width: 240px;
     }
   }
 }

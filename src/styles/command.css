@@ -4,9 +4,9 @@
     flex-direction: column;
     align-items: stretch;
     box-sizing: border-box;
-    width: 24rem;
+    width: 384px;
     max-width: 100%;
-    max-height: 20rem;
+    max-height: 320px;
     overflow: hidden;
     border-radius: var(--radius-popup);
     background: var(--surface-1);
@@ -19,7 +19,7 @@
   }
 
   [data-slot="stack"]:has(> [data-slot="command"] [data-slot="command-input"]) {
-    max-width: 24rem;
+    max-width: 384px;
   }
 
   [data-slot="command-input"] {
@@ -104,7 +104,7 @@
   [data-slot="command"] > :has(> [data-slot="command-list"]) {
     position: relative;
     flex: none;
-    height: 16rem;
+    height: 256px;
     min-height: 0;
     overflow-x: hidden;
     overflow-y: auto;
@@ -175,8 +175,8 @@
   }
 
   [data-slot="dialog-content"]:has(> [data-slot="command"]) {
-    inset: min(6rem, 10dvh) 0 auto;
-    width: min(28rem, 100% - 2rem);
+    inset: min(96px, 10dvh) 0 auto;
+    width: min(448px, 100% - 32px);
     max-height: 80dvh;
     margin: 0 auto;
     padding: 0;

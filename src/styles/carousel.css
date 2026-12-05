@@ -3,7 +3,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-3);
-    width: 24rem;
+    width: 384px;
     max-width: 100%;
     margin-inline: auto;
 
@@ -22,7 +22,7 @@
   [data-slot="carousel"]:not(
     :has(> [data-slot="row"] > [data-slot="carousel-viewport"])
   ) {
-    width: calc(24rem - 2 * (var(--size) + var(--space-2)));
+    width: calc(384px - 2 * (var(--size) + var(--space-2)));
   }
 
   /* Rows under side buttons line up with the slides. */
@@ -34,7 +34,7 @@
   }
 
   :scope [data-slot="stack"]:has(> [data-slot="carousel"]) {
-    width: calc(24rem - 2 * (var(--size) + var(--space-2)));
+    width: calc(384px - 2 * (var(--size) + var(--space-2)));
     max-width: 100%;
     margin-inline: auto;
 
@@ -51,7 +51,7 @@
         > [data-slot="row"]
         > [data-slot="carousel-viewport"]
     ) {
-    width: 24rem;
+    width: 384px;
   }
 
   [data-slot="carousel-viewport"] {
@@ -59,7 +59,7 @@
     scrollbar-width: none;
 
     &[data-orientation="vertical"] {
-      height: 12rem;
+      height: 192px;
 
       & [data-slot="carousel-content"] {
         height: 100%;
@@ -104,7 +104,7 @@
 
     & > button {
       width: 100%;
-      height: 3rem;
+      height: 48px;
       padding: 0;
       font-size: var(--text-xs);
       font-variant-numeric: tabular-nums;
@@ -182,7 +182,7 @@
 
   /* Pages: three slides to a page, with the content's gaps taken out of each basis. */
   :scope[data-example="carousel/pages"] [data-slot="carousel"] {
-    width: 32rem;
+    width: 512px;
   }
 
   :scope[data-example="carousel/pages"] [data-slot="carousel-item"] {

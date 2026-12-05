@@ -4,6 +4,7 @@ import type { ComponentProps, ReactNode } from "react"
 import {
   Menu as MenuPrimitive,
   MenuContent,
+  MenuItems,
   MenuTrigger,
   type MenuData,
 } from "@ui-sdk/react/menu"
@@ -22,9 +23,11 @@ export function Menu({ trigger, children, ...props }: MenuProps) {
   return (
     <MenuPrimitive {...props}>
       {trigger !== undefined ? <MenuTrigger>{trigger}</MenuTrigger> : null}
-      <MenuContent />
+      <MenuContent>
+        {props.items ? <MenuItems items={props.items} /> : null}
+      </MenuContent>
     </MenuPrimitive>
   )
 }
 
-export { MenuContent, MenuTrigger }
+export { MenuContent, MenuItems, MenuTrigger }

@@ -101,7 +101,7 @@
     gap: var(--space-6);
 
     /* On a phone the months stack, one above the other. */
-    @media (max-width: 40rem) {
+    @media (max-width: 640px) {
       flex-direction: column;
       align-items: center;
       gap: var(--space-4);

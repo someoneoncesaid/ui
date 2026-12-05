@@ -11,11 +11,11 @@
     [data-example="menu/animation"]
   ) {
     justify-content: flex-start;
-    min-height: 20rem;
+    min-height: 320px;
   }
 
   :scope[data-example="menu/disabled"] {
-    min-height: 24rem;
+    min-height: 384px;
   }
 
   [data-slot="menu-content"] [data-slot="menu-trigger"] {
@@ -243,9 +243,9 @@
     display: grid;
     box-sizing: border-box;
     place-items: center;
-    width: 24rem;
+    width: 384px;
     max-width: 100%;
-    height: 9rem;
+    height: 144px;
     border: 1px dashed var(--line);
     border-radius: var(--radius-surface);
     background: var(--surface-1);
@@ -264,7 +264,7 @@
   ul:has([data-slot="menu-trigger"]) {
     gap: 0;
     box-sizing: border-box;
-    width: 20rem;
+    width: 320px;
     max-width: 100%;
     margin: 0;
     padding: 0;
@@ -313,7 +313,7 @@
     }
   }
   [data-slot="menu-content"] {
-    min-width: min(12rem, var(--available-width));
+    min-width: min(192px, var(--available-width));
     padding: 5px;
     border: 1px solid var(--tile-border);
     border-radius: var(--radius-popup);
@@ -324,7 +324,8 @@
   :is(
     [data-slot="menu-item"],
     [data-slot="menu-checkbox-item"],
-    [data-slot="menu-radio-item"]
+    [data-slot="menu-radio-item"],
+    :where([data-slot="menu-content"]) [data-slot="menu-trigger"]
   ) {
     min-height: 36px;
     padding: 0 11px;

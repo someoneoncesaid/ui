@@ -176,7 +176,7 @@
     color: var(--line-disabled);
   }
 
-  /* A switch row: its label at the start and the switch at the end, in a 20rem column. */
+  /* A switch row: its label at the start and the switch at the end, in a 320px column. */
   :scope[data-example^="switch/"]
     :is([data-slot="label"], [data-slot="field"], [data-slot="row"]):has(
       > [data-slot="switch"]
@@ -185,7 +185,7 @@
     justify-content: space-between;
     gap: var(--space-4);
     box-sizing: border-box;
-    width: 20rem;
+    width: 320px;
     max-width: 100%;
   }
 
@@ -194,7 +194,7 @@
     :is([data-slot="label"], [data-slot="field"], [data-slot="row"]):has(
       > [data-slot="switch"]
     ):not(:has(> [data-slot="stack"], > [data-slot="field-description"])) {
-    width: 14rem;
+    width: 224px;
   }
 
   :scope[data-example^="switch/"]

@@ -5,7 +5,7 @@
     [data-example^="date-range-picker/"]
   ) {
     justify-content: flex-start;
-    min-height: 26rem;
+    min-height: 416px;
   }
 
   :scope:is(
@@ -13,7 +13,7 @@
     [data-example="date-picker/dismissible"],
     [data-example="date-picker/controller"]
   ) {
-    min-height: 29rem;
+    min-height: 464px;
   }
 
   /* In a field, the picker takes the field's width. */
@@ -42,7 +42,7 @@
       flex-wrap: nowrap;
       gap: var(--space-1);
       box-sizing: border-box;
-      width: 12rem;
+      width: 192px;
       max-width: 100%;
       height: var(--size);
       padding-inline: 0 3px;
@@ -63,7 +63,7 @@
       > [data-slot="row"]:has(
         > [data-slot="date-picker-input"] ~ [data-slot="date-picker-input"]
       ) {
-      width: 16rem;
+      width: 256px;
     }
 
     &:has([aria-invalid="true"]) > [data-slot="row"] {
@@ -193,7 +193,7 @@
 
 @scope ([data-example]) {
   :scope[data-example^="date-range-picker/"] [data-slot="field"] {
-    width: min(22rem, 100%);
+    width: min(352px, 100%);
   }
 
   /* Two dates share one field: let each input use its share and keep the text from clipping. */
@@ -229,7 +229,7 @@
       flex: none;
     }
 
-    @media (max-width: 40rem) {
+    @media (max-width: 640px) {
       & > [data-slot="row"]:has(> [data-slot="calendar-viewport"]) {
         flex-direction: column;
       }
@@ -253,7 +253,7 @@
     }
   }
 
-  @media (max-width: 40rem) {
+  @media (max-width: 640px) {
     :scope[data-example^="date-range-picker/"]
       [data-slot="date-picker"]
       > [data-slot="row"]:has(

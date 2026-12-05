@@ -4,12 +4,12 @@
     [data-example="trigger-menu/controlled"],
     [data-example="trigger-menu/controller"]
   ) {
-    min-height: 24rem;
+    min-height: 384px;
   }
 
   /* Room below the field for the grouped list. */
   :scope[data-example="trigger-menu/custom-items"] {
-    min-height: 32rem;
+    min-height: 512px;
   }
 
   /* A comment box at the bottom, like a chat composer, with room above it for the list. */
@@ -19,10 +19,10 @@
 
   [data-slot="trigger-menu-input"] {
     box-sizing: border-box;
-    width: 20rem;
+    width: 320px;
     max-width: 100%;
     min-height: 80px;
-    max-height: 12rem;
+    max-height: 192px;
     padding: var(--space-2) 10px;
     border: 0;
     border-radius: var(--radius-control);
@@ -49,15 +49,15 @@
 
   [data-slot="stack"]:has(> [data-slot="trigger-menu-input"]) {
     align-items: stretch;
-    width: 20rem;
+    width: 320px;
     max-width: 100%;
   }
 
   [data-slot="trigger-menu-content"] {
     align-items: stretch;
-    width: 14rem;
-    max-width: calc(100vw - 2rem);
-    max-height: min(16rem, var(--available-height));
+    width: 224px;
+    max-width: calc(100vw - 32px);
+    max-height: min(256px, var(--available-height));
     scroll-padding-block: 5px;
 
     &[data-trigger="/"] [data-slot="trigger-menu-item"] {

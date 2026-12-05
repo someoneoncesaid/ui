@@ -12,7 +12,7 @@
     > :is([data-slot="date-input"], [data-slot="time-input"])
   ) {
     width: max-content;
-    max-width: 20rem;
+    max-width: 320px;
 
     & > [data-slot="field-description"] {
       contain: inline-size;

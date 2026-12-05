@@ -3,11 +3,11 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-3);
-    width: 24rem;
+    width: 384px;
     max-width: 100%;
 
     &[data-mode="frame"] {
-      width: 18rem;
+      width: 288px;
     }
 
     & > [data-slot="row"] {
@@ -18,7 +18,7 @@
 
   [data-slot="image-cropper-viewport"] {
     aspect-ratio: var(--image-cropper-aspect-ratio, 32 / 21);
-    max-height: 24rem;
+    max-height: 384px;
     border-radius: var(--radius-surface);
     background: var(--tint);
     box-shadow: inset 0 0 0 1px var(--line-faint);
@@ -111,9 +111,9 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 24rem;
+    width: 384px;
     max-width: 100%;
-    height: 7rem;
+    height: 112px;
     padding: var(--space-2);
     border-radius: var(--radius-surface);
     background: var(--tint);

@@ -23,7 +23,7 @@
     & [data-slot="combobox-input"] {
       flex: 1;
       width: auto;
-      min-width: 4rem;
+      min-width: 64px;
       max-width: none;
       height: 24px;
       padding-inline: var(--space-1);
@@ -41,7 +41,7 @@
     position: relative;
     flex-wrap: nowrap;
     gap: 0;
-    width: 20rem;
+    width: 320px;
     max-width: 100%;
     color: var(--muted);
 
@@ -96,7 +96,7 @@
     justify-content: space-between;
     gap: var(--space-2);
     box-sizing: border-box;
-    min-width: 12rem;
+    min-width: 192px;
     height: var(--size);
     padding-inline: 10px 8px;
     border: 0;
@@ -241,7 +241,7 @@
 
   [data-slot="combobox-content"] {
     width: var(--anchor-width);
-    max-height: min(18rem, var(--available-height));
+    max-height: min(288px, var(--available-height));
 
     &[data-presentation="sheet"] {
       width: auto;
@@ -271,7 +271,7 @@
   }
 
   [data-slot="combobox-content"] > div:not([data-slot]) {
-    max-height: min(18rem, calc(var(--available-height) - var(--space-2)));
+    max-height: min(288px, calc(var(--available-height) - var(--space-2)));
     overflow-y: auto;
     overscroll-behavior: contain;
 

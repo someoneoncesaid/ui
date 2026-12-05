@@ -1,7 +1,7 @@
 @scope ([data-example]) {
   :scope[data-example^="time-picker/"] {
     justify-content: flex-start;
-    min-height: 26rem;
+    min-height: 416px;
   }
 
   [data-slot="time-picker"] {
@@ -14,7 +14,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    width: 12rem;
+    width: 192px;
     height: var(--size);
     padding-inline: 4px;
     border-radius: var(--radius-control);
@@ -44,7 +44,7 @@
   }
 
   [data-slot="popover-content"][data-time-picker] {
-    width: 15rem;
+    width: 240px;
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -87,9 +87,9 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-template-rows: minmax(0, 1fr);
-    height: 14rem;
+    height: 224px;
     min-height: 0;
-    flex: 1 1 14rem;
+    flex: 1 1 224px;
     gap: var(--space-2);
   }
 

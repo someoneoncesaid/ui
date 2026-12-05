@@ -1,9 +1,9 @@
 @scope ([data-example]) {
   [data-slot="resizable"] {
     box-sizing: border-box;
-    width: 28rem;
+    width: 448px;
     max-width: 100%;
-    height: 13rem;
+    height: 208px;
     overflow: hidden;
     border-radius: var(--radius-surface);
     background: var(--surface-1);
@@ -20,7 +20,7 @@
   }
 
   [data-slot="stack"]:has(> [data-slot="resizable"]) {
-    width: 28rem;
+    width: 448px;
     max-width: 100%;
   }
 
@@ -130,7 +130,7 @@
     }
 
     /* A finger needs a wider target than a pointer. */
-    @media (pointer: coarse), (max-width: 40rem) {
+    @media (pointer: coarse), (max-width: 640px) {
       &::before {
         inset: 0 -12px;
       }

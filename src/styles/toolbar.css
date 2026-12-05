@@ -9,7 +9,7 @@
   /* The zoom toolbar sits near the top, with room below for its open list. */
   :scope[data-example="toolbar/select"] {
     justify-content: flex-start;
-    min-height: 16rem;
+    min-height: 256px;
   }
 
   [data-slot="toolbar"] {
@@ -100,7 +100,7 @@
 
     & [data-slot="select-trigger"] {
       justify-content: space-between;
-      width: 5.5rem;
+      width: 88px;
       padding-inline: 10px 6px;
       font-variant-numeric: tabular-nums;
     }
@@ -120,7 +120,7 @@
     }
 
     & [data-slot="toolbar-input"] {
-      width: 9rem;
+      width: 144px;
       height: var(--size-sm);
       border-radius: var(--radius-row);
     }
@@ -132,7 +132,7 @@
       border-radius: var(--radius-row);
 
       & [data-slot="number-input-control"] {
-        width: 2.5rem;
+        width: 40px;
         flex: none;
       }
 

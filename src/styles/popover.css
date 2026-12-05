@@ -17,7 +17,7 @@
     [data-example="popover/anchor"]
   ) {
     justify-content: flex-start;
-    min-height: 16rem;
+    min-height: 256px;
   }
 
   :scope:is(
@@ -28,14 +28,14 @@
     [data-example="popover/shortcut"],
     [data-example="popover/anchor"]
   ) {
-    min-height: 20rem;
+    min-height: 320px;
   }
 
   :scope:is([data-example="popover/draft"], [data-example="popover/modal"]) {
-    min-height: 23rem;
+    min-height: 368px;
   }
 
-  /* Stacks, forms and fields take the popover's width, not the 20rem a stack with a field gets elsewhere. */
+  /* Stacks, forms and fields take the popover's width, not the 320px a stack with a field gets elsewhere. */
   :scope [data-slot="popover-content"] > :is([data-slot="stack"], form) {
     width: auto;
     max-width: none;
@@ -59,8 +59,8 @@
     gap: var(--space-3);
     box-sizing: border-box;
     width: max-content;
-    max-width: min(22rem, calc(100vw - 20px));
-    min-width: 12rem;
+    max-width: min(352px, calc(100vw - 20px));
+    min-width: 192px;
     border: 1px solid var(--tile-border);
     box-shadow: var(--tile-shadow-floating, var(--shadow-float));
     line-height: 1.4;
@@ -90,7 +90,7 @@
     }
 
     & textarea {
-      min-height: 5rem;
+      min-height: 80px;
     }
 
     /* Actions sit at the bottom, aligned to the end, with the primary last. */
@@ -109,7 +109,7 @@
     }
 
     &[data-presentation="sheet"] {
-      width: min(36rem, 100%);
+      width: min(576px, 100%);
       max-width: none;
       margin: 0 auto;
       border-radius: var(--radius-popup) var(--radius-popup) 0 0;
@@ -155,11 +155,11 @@
 
   /* Room around the trigger for the popover on any side. */
   :scope[data-example="popover/arrow"] [data-slot="popover-trigger"] {
-    margin-block: 6rem;
+    margin-block: 96px;
   }
 
   :scope[data-example="popover/placement"] [data-slot="popover-trigger"] {
-    margin-block: 6rem;
+    margin-block: 96px;
   }
 
   /* Each select beside its label, one per line, so the controls fit a phone. */
@@ -178,7 +178,7 @@
     }
 
     & [data-slot="select-trigger"] {
-      min-width: 8rem;
+      min-width: 128px;
     }
   }
 
@@ -192,10 +192,10 @@
 
   /* The list, with room below its last row for the editor. */
   :scope[data-example="popover/payload"] {
-    min-height: 27rem;
+    min-height: 432px;
 
     & [data-slot="stack"]:has(> [data-slot="list"]) {
-      width: 24rem;
+      width: 384px;
       max-width: 100%;
     }
 
@@ -208,7 +208,7 @@
   :scope[data-example="popover/anchor"]
     [data-slot="row"]:has(> input[type="search"]) {
     flex-wrap: nowrap;
-    width: 20rem;
+    width: 320px;
     max-width: 100%;
 
     & > input {
@@ -220,8 +220,8 @@
   [data-slot="popover-frame"] {
     position: relative;
     box-sizing: border-box;
-    width: min(28rem, 100%);
-    height: 16rem;
+    width: min(448px, 100%);
+    height: 256px;
     overflow: hidden;
     border-radius: var(--radius-surface);
     box-shadow: inset 0 0 0 1px var(--line);

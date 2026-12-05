@@ -152,7 +152,7 @@
   /* Basic: a document's title and details, with its star toggle at the end. */
   :scope[data-example="toggle/basic"] [data-slot="card"] {
     align-items: center;
-    width: 20rem;
+    width: 320px;
     max-width: 100%;
 
     & [data-slot="stack"] {

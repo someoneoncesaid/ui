@@ -3,12 +3,12 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
-    width: 20rem;
+    width: 320px;
     max-width: 100%;
 
     &[data-orientation="vertical"] {
       width: auto;
-      height: 10rem;
+      height: 160px;
     }
 
     & > [data-slot="row"] > [data-slot="label"] {
@@ -24,7 +24,7 @@
 
   [data-slot="stack"]:has(> [data-slot="slider"]) {
     align-items: stretch;
-    width: 20rem;
+    width: 320px;
     max-width: 100%;
   }
 

@@ -1,9 +1,9 @@
 @scope ([data-example]) {
-  /* The view switch above a file list, one 20rem column; Preferences itself renders as display: contents. */
+  /* The view switch above a file list, one 320px column; Preferences itself renders as display: contents. */
   :scope[data-example="preferences/basic"] [data-slot="stack"] {
     align-self: center;
     align-items: stretch;
-    width: 20rem;
+    width: 320px;
     max-width: 100%;
   }
 
@@ -46,7 +46,7 @@
 
       &::before {
         content: "";
-        height: 3.5rem;
+        height: 56px;
         margin-bottom: var(--space-1);
         border-radius: calc(var(--radius-control) - 2px);
         background: var(--tint);

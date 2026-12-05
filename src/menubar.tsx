@@ -5,6 +5,7 @@ import { Menubar as MenubarPrimitive } from "@ui-sdk/react/menubar"
 import {
   Menu,
   MenuContent,
+  MenuItems,
   MenuTrigger,
   type MenuData,
 } from "@ui-sdk/react/menu"
@@ -29,7 +30,9 @@ export function Menubar({ menus, children, ...props }: MenubarProps) {
       {menus.map((menu) => (
         <Menu key={menu.label} items={menu.items} onAction={menu.onAction}>
           <MenuTrigger>{menu.label}</MenuTrigger>
-          <MenuContent />
+          <MenuContent>
+            <MenuItems items={menu.items} />
+          </MenuContent>
         </Menu>
       ))}
     </MenubarPrimitive>

@@ -5,7 +5,7 @@
 
   /* A field that holds the growing textarea's maximum height, so its label stays put as it grows. */
   :scope[data-example="textarea/auto-resize"] [data-slot="field"] {
-    min-height: calc(12rem + 2.5rem + 2 * var(--space-2));
+    min-height: calc(192px + 40px + 2 * var(--space-2));
   }
 }
 

@@ -2,7 +2,7 @@
   /* The field sits near the top and centered, with room below for the open list inside the preview. */
   :scope[data-example^="select/"] {
     justify-content: flex-start;
-    min-height: 20rem;
+    min-height: 320px;
   }
 
   :scope:is(
@@ -10,7 +10,7 @@
     [data-example="select/modal"],
     [data-example="select/align-item"]
   ) {
-    min-height: 24rem;
+    min-height: 384px;
   }
 
   :scope:is(
@@ -25,7 +25,7 @@
     [data-example="select/disabled"],
     [data-example="select/form"]
   ) {
-    min-height: 31rem;
+    min-height: 496px;
   }
 
   /* The selected item's text lands on the trigger's: the popup's padding plus the item's. */
@@ -41,7 +41,7 @@
 
   /* Each select beside its label, one per line, so the controls fit a phone. */
   :scope[data-example="select/positioning"] {
-    min-height: 30rem;
+    min-height: 480px;
 
     & [data-slot="controls"] {
       display: grid;
@@ -53,7 +53,7 @@
       }
 
       & [data-slot="select-trigger"] {
-        min-width: 8rem;
+        min-width: 128px;
       }
 
       & > [data-slot="label"] {
@@ -80,7 +80,7 @@
 
   [data-slot="select-trigger"] {
     justify-content: space-between;
-    min-width: 12rem;
+    min-width: 192px;
     max-width: 100%;
     width: 100%;
     gap: var(--space-3);
@@ -181,9 +181,9 @@
 
   [data-slot="select-content"] {
     width: var(--anchor-width);
-    min-width: max(10rem, var(--anchor-width));
+    min-width: max(160px, var(--anchor-width));
     max-height: min(320px, var(--available-height));
-    max-width: min(24rem, calc(100vw - 20px));
+    max-width: min(384px, calc(100vw - 20px));
     border: 1px solid var(--tile-border);
     border-radius: calc(var(--radius-control) + 2px);
     box-shadow: var(--tile-shadow-floating, var(--shadow-float));
@@ -198,7 +198,7 @@
 
     &[data-presentation="sheet"] {
       --sheet-backdrop: var(--backdrop);
-      width: min(36rem, 100%);
+      width: min(576px, 100%);
       min-width: 0;
       max-width: none;
       max-height: 70dvh;

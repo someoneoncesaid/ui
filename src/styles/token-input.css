@@ -1,6 +1,6 @@
 @scope ([data-example]) {
   [data-slot="token-input"] {
-    width: 20rem;
+    width: 320px;
     max-width: 100%;
 
     [data-slot="field"] > & {
@@ -11,7 +11,7 @@
   [data-slot="token-input-editor"] {
     position: relative;
     box-sizing: border-box;
-    width: 20rem;
+    width: 320px;
     max-width: 100%;
     min-height: 80px;
     padding: var(--space-2) 10px;
@@ -63,7 +63,7 @@
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    width: 20rem;
+    width: 320px;
     max-width: 100%;
     padding: 0;
     box-shadow: inset 0 0 0 1px var(--line-button), var(--shadow-drop);

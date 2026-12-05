@@ -6,7 +6,7 @@
     gap: var(--space-2);
     box-sizing: border-box;
     width: max-content;
-    max-width: min(15rem, var(--available-width));
+    max-width: min(240px, var(--available-width));
     padding: var(--space-3) var(--space-4);
     border-radius: var(--radius-control);
     border: 1px solid color-mix(in oklab, var(--paper) 14%, var(--ink));
@@ -129,7 +129,7 @@
   ul:has(> li [data-slot="tooltip-trigger"]) {
     gap: 0;
     box-sizing: border-box;
-    width: 16rem;
+    width: 256px;
     max-width: 100%;
     padding: var(--space-1);
     border-radius: var(--radius-surface);
@@ -179,7 +179,7 @@
 
   [data-slot="row"]:has(> input):has([data-slot="tooltip-trigger"]) {
     flex-wrap: nowrap;
-    width: 20rem;
+    width: 320px;
     max-width: 100%;
 
     & > input {
@@ -202,7 +202,7 @@
 
   /* The side buttons sit around an empty middle, wide enough for a tooltip that flips into it on a phone. */
   :scope[data-example="tooltip/side"] [data-slot="grid"] {
-    grid-template-columns: auto 7rem auto;
+    grid-template-columns: auto 112px auto;
     justify-items: center;
     gap: var(--space-2);
 

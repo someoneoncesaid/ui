@@ -2,16 +2,16 @@
   [data-slot="scroll-area"] {
     position: relative;
     box-sizing: border-box;
-    width: 20rem;
+    width: 320px;
     max-width: 100%;
-    height: 16rem;
+    height: 256px;
     overflow: hidden;
     border-radius: var(--radius-surface);
     background: var(--surface-1);
     box-shadow: var(--shadow-1);
 
     [data-slot="row"] > [data-slot="stack"] > & {
-      width: 12rem;
+      width: 192px;
     }
 
     /* Edge fades read the overflow variables, which only the root holds. */
@@ -26,7 +26,7 @@
       position: absolute;
       inset-inline: 0;
       top: 0;
-      height: min(2rem, var(--scroll-area-overflow-y-start));
+      height: min(32px, var(--scroll-area-overflow-y-start));
       background: linear-gradient(var(--surface-1), transparent);
       pointer-events: none;
     }
@@ -38,7 +38,7 @@
       ) {
       top: auto;
       bottom: 0;
-      height: min(2rem, var(--scroll-area-overflow-y-end));
+      height: min(32px, var(--scroll-area-overflow-y-end));
       background: linear-gradient(transparent, var(--surface-1));
     }
   }
@@ -116,8 +116,8 @@
 
       & > div {
         box-sizing: border-box;
-        width: 8rem;
-        height: 10rem;
+        width: 128px;
+        height: 160px;
         border-radius: var(--radius-control);
         background: var(--tint);
         box-shadow: inset 0 0 0 1px var(--line-faint);
@@ -263,7 +263,7 @@
     & [data-slot="grid"] {
       align-items: end;
       gap: var(--space-3);
-      width: 26rem;
+      width: 416px;
       max-width: 100%;
     }
 
@@ -275,7 +275,7 @@
 
     & [data-slot="scroll-area"] {
       width: 100%;
-      height: 10rem;
+      height: 160px;
     }
 
     & code {

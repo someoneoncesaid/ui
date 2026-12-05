@@ -5,7 +5,7 @@
       align-self: center;
       align-items: stretch;
       gap: var(--space-4);
-      width: 28rem;
+      width: 448px;
       max-width: 100%;
     }
 
@@ -26,7 +26,7 @@
     }
 
     & select {
-      width: 4.5rem;
+      width: 72px;
       color: var(--ink);
     }
   }
@@ -143,7 +143,7 @@
   }
 
   /* On a phone, a full range fits one line: tighter steps and links, and the custom track drops its step numbers. */
-  @media (width < 40rem) {
+  @media (width < 640px) {
     [data-slot="pagination-list"] {
       flex-wrap: nowrap;
       gap: 0;

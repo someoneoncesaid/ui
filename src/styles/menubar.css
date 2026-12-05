@@ -2,7 +2,7 @@
   /* The bar sits near the top, centered, with room below for its open menus inside the preview. */
   :scope[data-example="menubar/demo"] {
     justify-content: flex-start;
-    min-height: 22rem;
+    min-height: 352px;
   }
 
   [data-slot="menubar"] {
@@ -18,7 +18,7 @@
     &[data-orientation="vertical"] {
       flex-direction: column;
       align-items: stretch;
-      min-width: 8rem;
+      min-width: 128px;
     }
 
     &[data-disabled] {

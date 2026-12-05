@@ -20,7 +20,7 @@
   ) {
     flex-wrap: nowrap;
     gap: var(--space-3);
-    width: 20rem;
+    width: 320px;
     max-width: 100%;
     color: var(--muted);
     font-size: var(--text-sm);
@@ -43,7 +43,7 @@
     > [data-slot="row"] > [data-slot="separator"][data-orientation="horizontal"]
   ) {
     align-items: stretch;
-    width: 20rem;
+    width: 320px;
     max-width: 100%;
 
     & > [data-slot="stack"] {
@@ -58,7 +58,7 @@
 
   /* Profile stats: equal columns, each number over its label. */
   :scope[data-example="separator/menu"] [data-slot="row"] {
-    width: 20rem;
+    width: 320px;
     max-width: 100%;
 
     & > [data-slot="stack"] > :first-child {

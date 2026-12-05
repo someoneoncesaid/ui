@@ -10,7 +10,7 @@
     flex-direction: column;
     align-items: stretch;
     box-sizing: border-box;
-    width: 36rem;
+    width: 576px;
     max-width: 100%;
     padding: 5px;
     overflow: hidden;
@@ -22,7 +22,7 @@
   }
 
   [data-slot="stack"]:has(> [data-slot="waterfall"]) {
-    width: 36rem;
+    width: 576px;
     max-width: 100%;
   }
 
@@ -71,7 +71,7 @@
 
   :is([data-slot="waterfall-column-header"], [data-slot="waterfall-cell"]) {
     flex: none;
-    width: 4rem;
+    width: 64px;
   }
 
   :is(
@@ -79,10 +79,10 @@
     [data-slot="waterfall-row-header"]
   ) {
     display: flex;
-    flex: 0 1 11rem;
+    flex: 0 1 176px;
     align-items: center;
     gap: var(--space-1);
-    min-width: 6rem;
+    min-width: 96px;
     overflow: hidden;
     white-space: nowrap;
   }
@@ -144,7 +144,7 @@
     [data-slot="waterfall-bar"]
   ) {
     position: relative;
-    flex: 1 1 10rem;
+    flex: 1 1 160px;
     align-self: stretch;
     min-width: 0;
   }
@@ -171,13 +171,13 @@
   }
 
   /* A narrow axis labels every other tick, or only the first, so labels never meet. */
-  @container (width < 16rem) {
+  @container (width < 256px) {
     [data-slot="waterfall-tick"]:nth-child(even) {
       color: transparent;
     }
   }
 
-  @container (width < 8rem) {
+  @container (width < 128px) {
     [data-slot="waterfall-tick"]:not(:first-child) {
       color: transparent;
     }
@@ -219,7 +219,7 @@
   [data-slot="scroll"]:has(> [data-slot="waterfall"]) {
     flex: none;
     box-sizing: border-box;
-    width: 36rem;
+    width: 576px;
     max-width: 100%;
     height: 288px;
     padding: 5px;

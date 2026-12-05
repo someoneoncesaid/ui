@@ -15,7 +15,7 @@
   :scope > * > :has([data-slot="accordion"]) {
     align-self: center;
     width: 100%;
-    max-width: 28rem;
+    max-width: 448px;
   }
 
   [data-slot="accordion-item"] {

@@ -275,13 +275,13 @@
   }
   [data-theme-part="table"] td [data-theme-part="text"][title] {
     display: block;
-    max-width: clamp(11rem, 20vw, 22rem);
+    max-width: clamp(176px, 20vw, 352px);
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
   }
   [data-theme-part="table"] [data-slot="progress"] {
-    width: clamp(6rem, 10vw, 10rem);
+    width: clamp(96px, 10vw, 160px);
     flex-wrap: nowrap;
     font-variant-numeric: tabular-nums;
   }
