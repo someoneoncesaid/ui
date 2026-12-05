@@ -7,4 +7,4 @@ order: 3
 
 # Menubar
 
-<code src="../../src/menubar.tsx"></code>
+<code src="../../demos/menubar.tsx"></code>

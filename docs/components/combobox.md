@@ -7,4 +7,4 @@ order: 8
 
 # Combobox
 
-<code src="../../src/combobox.tsx"></code>
+<code src="../../demos/combobox.tsx"></code>

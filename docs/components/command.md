@@ -7,4 +7,4 @@ order: 4
 
 # Command
 
-<code src="../../src/command.tsx"></code>
+<code src="../../demos/command.tsx"></code>

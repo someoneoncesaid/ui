@@ -7,4 +7,4 @@ order: 1
 
 # Navigation Menu
 
-<code src="../../src/navigation-menu.tsx"></code>
+<code src="../../demos/navigation-menu.tsx"></code>

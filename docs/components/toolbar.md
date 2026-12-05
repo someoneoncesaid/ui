@@ -7,4 +7,4 @@ order: 6
 
 # Toolbar
 
-<code src="../../src/toolbar.tsx"></code>
+<code src="../../demos/toolbar.tsx"></code>

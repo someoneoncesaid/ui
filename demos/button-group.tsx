@@ -1,6 +1,9 @@
 "use client"
 
-import { ButtonGroup, ThemeButton } from "vercel-ui-theme"
+import {
+  ButtonGroup,
+  ThemeButton,
+} from "oncesaid-ui"
 import { Copy, Download, Share2 } from "lucide-react"
 import { DemoFrame } from "./demo-frame"
 

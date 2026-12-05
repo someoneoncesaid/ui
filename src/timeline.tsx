@@ -1,8 +1,8 @@
 "use client"
 
-import { DemoFrame } from "./demo-frame"
+import type { ComponentProps, ReactNode } from "react"
 import {
-  Timeline,
+  Timeline as TimelinePrimitive,
   TimelineConnector,
   TimelineDescription,
   TimelineItem,
@@ -11,55 +11,43 @@ import {
   TimelineTitle,
 } from "@ui-sdk/react/timeline"
 
-const events = [
-  {
-    title: "Deployed to production",
-    dateTime: "2026-11-10T14:32",
-    time: "Today, 2:32 PM",
-    description: "Version 2.4.1 is live in every region.",
-  },
-  {
-    title: "Checks passed",
-    dateTime: "2026-11-10T14:20",
-    time: "Today, 2:20 PM",
-    description: "312 tests and the bundle size budget.",
-  },
-  {
-    title: "Pull request merged",
-    dateTime: "2026-11-10T13:58",
-    time: "Today, 1:58 PM",
-    description: "Ada merged Cache search results into main.",
-  },
-  {
-    title: "Review requested",
-    dateTime: "2026-11-09T17:05",
-    time: "Yesterday, 5:05 PM",
-    description: "Grace and Linus were asked to review.",
-  },
-]
+export type TimelineEntry = {
+  title: ReactNode
+  time: ReactNode
+  dateTime?: string
+  description?: ReactNode
+}
 
-function Example() {
+export type TimelineProps = ComponentProps<typeof TimelinePrimitive> & {
+  children?: ReactNode
+  items?: TimelineEntry[]
+}
+
+export function Timeline({ items, children, ...props }: TimelineProps) {
+  if (children || !items) {
+    return <TimelinePrimitive {...props}>{children}</TimelinePrimitive>
+  }
+
   return (
-    <Timeline aria-label="Activity">
-      {events.map((event) => (
-        <TimelineItem key={event.title}>
+    <TimelinePrimitive {...props}>
+      {items.map((item, index) => (
+        <TimelineItem key={`${index}-${String(item.title)}`}>
           <TimelineMarker />
           <TimelineConnector />
-          <TimelineTitle>{event.title}</TimelineTitle>
-          <TimelineTime dateTime={event.dateTime}>{event.time}</TimelineTime>
-          <TimelineDescription>{event.description}</TimelineDescription>
+          <TimelineTitle>{item.title}</TimelineTitle>
+          <TimelineTime dateTime={item.dateTime}>{item.time}</TimelineTime>
+          <TimelineDescription>{item.description}</TimelineDescription>
         </TimelineItem>
       ))}
-    </Timeline>
+    </TimelinePrimitive>
   )
 }
 
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="timeline">
-      <Example />
-    </DemoFrame>
-  )
+export {
+  TimelineConnector,
+  TimelineDescription,
+  TimelineItem,
+  TimelineMarker,
+  TimelineTime,
+  TimelineTitle,
 }

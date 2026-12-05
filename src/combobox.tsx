@@ -1,68 +1,61 @@
 "use client"
 
-import { DemoFrame } from "./demo-frame"
+import type { ComponentProps, ReactNode } from "react"
 import {
-  Combobox,
+  Combobox as ComboboxPrimitive,
   ComboboxContent,
   ComboboxEmpty,
   ComboboxInput,
-  ComboboxItem,
-  ComboboxItemIndicator,
   ComboboxLabel,
   ComboboxList,
   ComboboxTrigger,
 } from "@ui-sdk/react/combobox"
-import { CheckIcon, ChevronDownIcon } from "lucide-react"
+import { ChevronDownIcon } from "./icons"
 
-const frameworks = [
-  { value: "next", label: "Next.js" },
-  { value: "sveltekit", label: "SvelteKit" },
-  { value: "nuxt", label: "Nuxt" },
-  { value: "remix", label: "Remix" },
-  { value: "astro", label: "Astro" },
-  { value: "solidstart", label: "SolidStart" },
-  { value: "qwik", label: "Qwik City" },
-]
+export type ComboboxProps = ComponentProps<typeof ComboboxPrimitive> & {
+  children?: ReactNode
+  label?: ReactNode
+  placeholder?: string
+  emptyMessage?: ReactNode
+  triggerLabel?: string
+}
 
-function Example() {
+export function Combobox({
+  label,
+  placeholder,
+  emptyMessage = "No results found.",
+  triggerLabel = "Show options",
+  children,
+  ...props
+}: ComboboxProps) {
+  if (children) {
+    return <ComboboxPrimitive {...props}>{children}</ComboboxPrimitive>
+  }
+
   return (
-    <Combobox>
+    <ComboboxPrimitive {...props}>
       <div data-slot="stack">
-        <ComboboxLabel>Framework</ComboboxLabel>
+        {label ? <ComboboxLabel>{label}</ComboboxLabel> : null}
         <div data-slot="row">
-          <ComboboxInput placeholder="Select a framework" />
-          <ComboboxTrigger aria-label="Show frameworks">
-            <ChevronDownIcon aria-hidden="true" />
+          <ComboboxInput placeholder={placeholder} />
+          <ComboboxTrigger aria-label={triggerLabel}>
+            <ChevronDownIcon />
           </ComboboxTrigger>
         </div>
       </div>
       <ComboboxContent>
-        <ComboboxEmpty>No frameworks found.</ComboboxEmpty>
-        <ComboboxList>
-          {frameworks.map((framework) => (
-            <ComboboxItem
-              key={framework.value}
-              value={framework.value}
-              label={framework.label}
-            >
-              {framework.label}
-              <ComboboxItemIndicator>
-                <CheckIcon aria-hidden="true" />
-              </ComboboxItemIndicator>
-            </ComboboxItem>
-          ))}
-        </ComboboxList>
+        <ComboboxEmpty>{emptyMessage}</ComboboxEmpty>
+        <ComboboxList />
       </ComboboxContent>
-    </Combobox>
+    </ComboboxPrimitive>
   )
 }
 
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="combobox">
-      <Example />
-    </DemoFrame>
-  )
+export {
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxLabel,
+  ComboboxList,
+  ComboboxTrigger,
 }

@@ -1,8 +1,8 @@
 "use client"
 
-import { DemoFrame } from "./demo-frame"
+import type { ComponentProps, ReactNode } from "react"
 import {
-  Waterfall,
+  Waterfall as WaterfallPrimitive,
   WaterfallAxis,
   WaterfallBar,
   WaterfallCell,
@@ -14,58 +14,55 @@ import {
   type WaterfallData,
 } from "@ui-sdk/react/waterfall"
 
-const requests: WaterfallData = [
-  { value: "document", label: "/", start: 0, duration: 182 },
-  { value: "styles", label: "app.css", start: 190, duration: 96 },
-  { value: "script", label: "app.js", start: 192, duration: 410 },
-  { value: "font", label: "inter.woff2", start: 300, duration: 220 },
-  { value: "user", label: "api/user", start: 610, duration: 240 },
-  { value: "avatar", label: "avatar.png", start: 860, duration: 150 },
-]
+export type { WaterfallData }
 
-const sizes: Record<string, string> = {
-  document: "14 kB",
-  styles: "8 kB",
-  script: "212 kB",
-  font: "48 kB",
-  user: "1 kB",
-  avatar: "36 kB",
+export type WaterfallProps = ComponentProps<typeof WaterfallPrimitive> & {
+  children?: ReactNode
+  items: WaterfallData
+  sizes?: Record<string, ReactNode>
 }
 
-function Example() {
+export function Waterfall({
+  items,
+  sizes,
+  children,
+  ...props
+}: WaterfallProps) {
+  if (children) {
+    return (
+      <WaterfallPrimitive {...props} items={items}>
+        {children}
+      </WaterfallPrimitive>
+    )
+  }
+
   return (
-    <Waterfall
-      aria-label="Network requests"
-      items={requests}
-      getBarLabel={(request, { start, duration }) =>
-        `${sizes[request.value]}, starts at ${start}, takes ${duration}`
-      }
-    >
+    <WaterfallPrimitive {...props} items={items}>
       <WaterfallHeaderRow>
         <WaterfallColumnHeader>Name</WaterfallColumnHeader>
         <WaterfallColumnHeader>Size</WaterfallColumnHeader>
         <WaterfallColumnHeader aria-label="Timeline">
           <WaterfallAxis maxTicks={5} />
-          <WaterfallMark time={620}>DOMContentLoaded</WaterfallMark>
         </WaterfallColumnHeader>
       </WaterfallHeaderRow>
-      {requests.map((request) => (
-        <WaterfallRow key={request.value} value={request.value}>
-          <WaterfallRowHeader>{request.label}</WaterfallRowHeader>
-          <WaterfallCell>{sizes[request.value]}</WaterfallCell>
+      {items.map((item) => (
+        <WaterfallRow key={item.value} value={item.value}>
+          <WaterfallRowHeader>{item.label}</WaterfallRowHeader>
+          <WaterfallCell>{sizes?.[item.value]}</WaterfallCell>
           <WaterfallBar />
         </WaterfallRow>
       ))}
-    </Waterfall>
+    </WaterfallPrimitive>
   )
 }
 
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="waterfall">
-      <Example />
-    </DemoFrame>
-  )
+export {
+  WaterfallAxis,
+  WaterfallBar,
+  WaterfallCell,
+  WaterfallColumnHeader,
+  WaterfallHeaderRow,
+  WaterfallMark,
+  WaterfallRow,
+  WaterfallRowHeader,
 }

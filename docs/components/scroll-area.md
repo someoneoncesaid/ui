@@ -7,4 +7,4 @@ order: 4
 
 # Scroll Area
 
-<code src="../../src/scroll-area.tsx"></code>
+<code src="../../demos/scroll-area.tsx"></code>

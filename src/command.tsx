@@ -1,110 +1,45 @@
 "use client"
 
-import { DemoFrame } from "./demo-frame"
+import type { ComponentProps, ReactNode } from "react"
 import {
-  Command,
+  Command as CommandPrimitive,
   CommandEmpty,
-  CommandGroup,
-  CommandGroupLabel,
   CommandInput,
-  CommandItem,
-  CommandItemIcon,
   CommandList,
-  CommandSeparator,
-  CommandShortcut,
+  type CommandData,
 } from "@ui-sdk/react/command"
-import {
-  CalculatorIcon,
-  CalendarIcon,
-  CreditCardIcon,
-  SearchIcon,
-  SettingsIcon,
-  SmileIcon,
-  UserIcon,
-} from "lucide-react"
+import { SearchIcon } from "./icons"
 
-const suggestions = [
-  { value: "calendar", label: "Calendar", icon: CalendarIcon },
-  { value: "emoji", label: "Search Emoji", icon: SmileIcon },
-  {
-    value: "calculator",
-    label: "Calculator",
-    icon: CalculatorIcon,
-    disabled: true,
-  },
-]
+export type { CommandData }
 
-const settings = [
-  { value: "profile", label: "Profile", icon: UserIcon, shortcut: "mod+p" },
-  {
-    value: "billing",
-    label: "Billing",
-    icon: CreditCardIcon,
-    shortcut: "mod+b",
-  },
-  {
-    value: "settings",
-    label: "Settings",
-    icon: SettingsIcon,
-    shortcut: "mod+s",
-  },
-]
+export type CommandProps = ComponentProps<typeof CommandPrimitive> & {
+  children?: ReactNode
+  label?: string
+  placeholder?: string
+  emptyMessage?: ReactNode
+}
 
-function Example() {
+export function Command({
+  label = "Search commands",
+  placeholder = "Type a command or search…",
+  emptyMessage = "No results found.",
+  children,
+  ...props
+}: CommandProps) {
+  if (children) {
+    return <CommandPrimitive {...props}>{children}</CommandPrimitive>
+  }
+
   return (
-    <Command>
+    <CommandPrimitive {...props}>
       <div data-slot="row">
-        <SearchIcon aria-hidden="true" />
-        <CommandInput
-          aria-label="Search commands"
-          placeholder="Type a command or search…"
-        />
+        <SearchIcon />
+        <CommandInput aria-label={label} placeholder={placeholder} />
       </div>
-      <CommandEmpty>No results found.</CommandEmpty>
-      <CommandList>
-        <CommandGroup>
-          <CommandGroupLabel>Suggestions</CommandGroupLabel>
-          {suggestions.map((item) => (
-            <CommandItem
-              key={item.value}
-              value={item.value}
-              disabled={item.disabled}
-            >
-              <CommandItemIcon>
-                <item.icon />
-              </CommandItemIcon>
-              <span>{item.label}</span>
-            </CommandItem>
-          ))}
-        </CommandGroup>
-        <CommandSeparator />
-        <CommandGroup>
-          <CommandGroupLabel>Settings</CommandGroupLabel>
-          {settings.map((item) => (
-            <CommandItem
-              key={item.value}
-              value={item.value}
-              shortcut={item.shortcut}
-            >
-              <CommandItemIcon>
-                <item.icon />
-              </CommandItemIcon>
-              <span>{item.label}</span>
-              <CommandShortcut />
-            </CommandItem>
-          ))}
-        </CommandGroup>
-      </CommandList>
-    </Command>
+      <CommandEmpty>{emptyMessage}</CommandEmpty>
+      <CommandList />
+    </CommandPrimitive>
   )
 }
 
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="command">
-      <Example />
-    </DemoFrame>
-  )
-}
+export { CommandEmpty, CommandInput, CommandList }

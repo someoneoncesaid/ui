@@ -7,4 +7,4 @@ order: 2
 
 # Menu
 
-<code src="../../src/menu.tsx"></code>
+<code src="../../demos/menu.tsx"></code>

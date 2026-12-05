@@ -1,8 +1,8 @@
-import { DemoFrame } from "./demo-frame"
-import { Field, FieldLabel } from "@ui-sdk/react/field"
-import { Input } from "@ui-sdk/react/input"
+"use client"
+
+import type { ComponentProps, ReactNode } from "react"
 import {
-  Popover,
+  Popover as PopoverPrimitive,
   PopoverClose,
   PopoverContent,
   PopoverDescription,
@@ -10,34 +10,55 @@ import {
   PopoverTrigger,
 } from "@ui-sdk/react/popover"
 
-function Example() {
+export type PopoverProps = ComponentProps<typeof PopoverPrimitive> & {
+  trigger?: ReactNode
+  title?: ReactNode
+  description?: ReactNode
+  footer?: ReactNode
+}
+
+export function Popover({
+  trigger,
+  title,
+  description,
+  footer,
+  children,
+  ...props
+}: PopoverProps) {
+  if (
+    trigger === undefined &&
+    title === undefined &&
+    description === undefined &&
+    footer === undefined
+  ) {
+    return <PopoverPrimitive {...props}>{children}</PopoverPrimitive>
+  }
+
   return (
-    <Popover>
-      <PopoverTrigger>Share</PopoverTrigger>
+    <PopoverPrimitive {...props}>
+      {trigger !== undefined ? (
+        <PopoverTrigger>{trigger}</PopoverTrigger>
+      ) : null}
       <PopoverContent>
-        <PopoverTitle>Share this document</PopoverTitle>
-        <PopoverDescription>
-          Anyone with the link can view it.
-        </PopoverDescription>
-        <Field>
-          <FieldLabel>Link</FieldLabel>
-          <Input readOnly defaultValue="acme.app/d/q3-roadmap" />
-        </Field>
-        <div data-slot="row">
-          <PopoverClose>Cancel</PopoverClose>
-          <PopoverClose data-variant="solid">Copy Link</PopoverClose>
-        </div>
+        {title || description ? (
+          <div data-slot="stack">
+            {title ? <PopoverTitle>{title}</PopoverTitle> : null}
+            {description ? (
+              <PopoverDescription>{description}</PopoverDescription>
+            ) : null}
+          </div>
+        ) : null}
+        {children}
+        {footer ? <div data-slot="row">{footer}</div> : null}
       </PopoverContent>
-    </Popover>
+    </PopoverPrimitive>
   )
 }
 
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="popover">
-      <Example />
-    </DemoFrame>
-  )
+export {
+  PopoverClose,
+  PopoverContent,
+  PopoverDescription,
+  PopoverTitle,
+  PopoverTrigger,
 }

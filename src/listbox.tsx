@@ -1,49 +1,65 @@
 "use client"
 
-import { DemoFrame } from "./demo-frame"
-import { Field, FieldDescription, FieldLabel } from "@ui-sdk/react/field"
+import type { ComponentProps, ReactNode } from "react"
 import {
-  Listbox,
+  Listbox as ListboxPrimitive,
   ListboxItem,
   ListboxItemIndicator,
 } from "@ui-sdk/react/listbox"
-import { CheckIcon } from "lucide-react"
+import {
+  Field,
+  FieldDescription,
+  FieldLabel,
+} from "@ui-sdk/react/field"
+import { CheckIcon } from "./icons"
 
-const topics = [
-  { value: "comments", label: "Comments" },
-  { value: "mentions", label: "Mentions" },
-  { value: "reactions", label: "Reactions" },
-  { value: "sign-ins", label: "New sign-ins" },
-  { value: "billing", label: "Billing" },
-]
+export type ListboxOption = {
+  value: string
+  label: ReactNode
+  disabled?: boolean
+}
 
-function Example() {
-  return (
-    <Field>
-      <FieldLabel>Email me about</FieldLabel>
-      <Listbox multiple activation="automatic" defaultValue={["mentions"]}>
-        {topics.map((topic) => (
-          <ListboxItem key={topic.value} value={topic.value}>
-            {topic.label}
+export type ListboxProps = ComponentProps<typeof ListboxPrimitive> & {
+  children?: ReactNode
+  options?: ListboxOption[]
+  label?: ReactNode
+  description?: ReactNode
+}
+
+export function Listbox({
+  options,
+  label,
+  description,
+  children,
+  ...props
+}: ListboxProps) {
+  const control = (
+    <ListboxPrimitive {...props}>
+      {children ??
+        options?.map((option) => (
+          <ListboxItem
+            key={option.value}
+            value={option.value}
+            disabled={option.disabled}
+          >
+            {option.label}
             <ListboxItemIndicator>
-              <CheckIcon aria-hidden="true" />
+              <CheckIcon />
             </ListboxItemIndicator>
           </ListboxItem>
         ))}
-      </Listbox>
-      <FieldDescription>
-        Hold Shift to select a range, or Ctrl or ⌘ to add one.
-      </FieldDescription>
+    </ListboxPrimitive>
+  )
+
+  if (!label && !description) return control
+
+  return (
+    <Field>
+      {label ? <FieldLabel>{label}</FieldLabel> : null}
+      {control}
+      {description ? <FieldDescription>{description}</FieldDescription> : null}
     </Field>
   )
 }
 
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="listbox">
-      <Example />
-    </DemoFrame>
-  )
-}
+export { ListboxItem, ListboxItemIndicator }

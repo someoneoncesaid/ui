@@ -7,4 +7,4 @@ order: 12
 
 # Color Picker
 
-<code src="../../src/color-picker.tsx"></code>
+<code src="../../demos/color-picker.tsx"></code>

@@ -7,4 +7,4 @@ order: 4
 
 # Popover
 
-<code src="../../src/popover.tsx"></code>
+<code src="../../demos/popover.tsx"></code>

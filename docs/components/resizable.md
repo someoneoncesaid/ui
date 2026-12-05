@@ -7,4 +7,4 @@ order: 3
 
 # Resizable
 
-<code src="../../src/resizable.tsx"></code>
+<code src="../../demos/resizable.tsx"></code>

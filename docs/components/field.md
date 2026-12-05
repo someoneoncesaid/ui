@@ -7,4 +7,4 @@ order: 1
 
 # Field
 
-<code src="../../src/field.tsx"></code>
+<code src="../../demos/field.tsx"></code>

@@ -7,4 +7,4 @@ order: 3
 
 # Switch
 
-<code src="../../src/switch.tsx"></code>
+<code src="../../demos/switch.tsx"></code>

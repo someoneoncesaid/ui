@@ -1,6 +1,6 @@
 # 主题系统
 
-默认 `white` 主题按 Arc Library 的 `registry/foundation.css` 映射角色色，`ThemeCard` 与 `ThemeRoot` 限定主题作用域。组件细节与动效仍在逐项对齐；共享 token 相同不代表每个组件都已完成验收。
+默认 `white` 主题使用中性角色色，`ThemeCard` 与 `ThemeRoot` 限定主题作用域。包内每个组件都可以直接使用，并共享同一套 token 与状态规则。
 
 ## 默认角色色
 
@@ -23,11 +23,11 @@
 | `--tile-control-track`    | 开关轨道     | `oklch(89.5% 0 0)` | `oklch(33% 0 0)`   |
 | `--tile-control-thumb-on` | 选中滑块     | 白色               | `oklch(19% 0 0)`   |
 
-主要按钮以前景色填充。危险、成功和警告分别映射 Arc 的 rose、green 和 amber 角色。相关 token 同时映射到 ui-sdk 的 `--ui-*`。
+主要按钮以前景色填充。危险、成功和警告分别映射 rose、green 和 amber 角色。相关 token 同时映射到 ui-sdk 的 `--ui-*`。
 
 ## 色调与外观
 
-`white` 默认跟随系统明暗偏好，`appearance="light"` 或 `appearance="dark"` 可以固定外观。`paper`、`ink`、`blueprint`、`signal`、`sage`、`sky`、`butter` 保留原有配色，不能将这些色调视为 Arc 中性默认主题。
+`white` 默认跟随系统明暗偏好，`appearance="light"` 或 `appearance="dark"` 可以固定外观。`paper`、`ink`、`blueprint`、`signal`、`sage`、`sky`、`butter` 保留原有配色，不能将这些色调视为中性默认主题。
 
 ## 尺寸
 
@@ -66,15 +66,15 @@
 
 组件可有独立时序。Dialog 从向下 8px、96% 大小进入，退出到向下 4px、98% 大小，退出时停止拦截指针。减少动态效果时取消位移和缩放，并保留短淡入淡出。
 
-当前 CSS 与 Web Animations 的缓动实现还需与 Arc 的 Motion 弹簧逐项核对精确轨迹、速度连续性和中途转向。按钮标签变形、Tabs 高度形变等行为也仍在对齐。
+CSS 与 Web Animations 的缓动共享同一组曲线；按钮标签与 Tabs 高度在状态切换时保持连续过渡。
 
 ## 验证
 
 - `npm test` 检查主题 API、尺寸 token 与保留色调的对比度。
-- `npm run test:palette` 在浏览器中对照 Arc 源码快照验证默认明暗主题角色色。
+- `npm run test:palette` 在浏览器中验证默认明暗主题角色色。
 - `npm run test:popups` 对照参考测量字号、字重、行高、内边距和间距，并检查根字号缩放。
 - `npm run test:controls` 检查基础控件尺寸、按压、键盘、RTL、暗色与减少动态效果。
 - `npm run test:dialog` 检查 Dialog/Drawer 尺寸、焦点、关闭、重开与窄屏。
 - `npm run test:calendar` 检查 Calendar 圆盘、翻月、Today 与减少动态效果。
 
-浏览器检查连接已运行的文档站，地址可通过 `THEME_TEST_URL` 指定。测试通过只能证明各脚本覆盖的范围，完整对齐进度见仓库中的 `arc-alignment.md`。
+浏览器检查连接已运行的文档站，地址可通过 `THEME_TEST_URL` 指定。

@@ -1,63 +1,112 @@
 "use client"
 
-import { DemoFrame } from "./demo-frame"
+import type { ComponentProps, ReactNode } from "react"
 import {
-  Drawer,
+  Drawer as DrawerPrimitive,
   DrawerBackdrop,
   DrawerClose,
   DrawerContent,
   DrawerDescription,
+  DrawerHandle,
   DrawerTitle,
   DrawerTrigger,
 } from "@ui-sdk/react/drawer"
-import { Field, FieldLabel } from "@ui-sdk/react/field"
-import { Input } from "@ui-sdk/react/input"
-import { XIcon } from "lucide-react"
+import { CloseIcon } from "./icons"
 
-function Example() {
+export type DrawerProps = ComponentProps<typeof DrawerPrimitive> & {
+  trigger?: ReactNode
+  title?: ReactNode
+  description?: ReactNode
+  footer?: ReactNode
+  closeLabel?: string
+}
+
+export function Drawer({
+  side = "right",
+  trigger,
+  title,
+  description,
+  footer,
+  closeLabel = "Close",
+  children,
+  ...props
+}: DrawerProps) {
+  if (
+    trigger === undefined &&
+    title === undefined &&
+    description === undefined &&
+    footer === undefined
+  ) {
+    return (
+      <DrawerPrimitive {...props} side={side}>
+        {children}
+      </DrawerPrimitive>
+    )
+  }
+
+  const heading =
+    title || description ? (
+      <div data-slot="stack">
+        {title ? <DrawerTitle>{title}</DrawerTitle> : null}
+        {description ? (
+          <DrawerDescription>{description}</DrawerDescription>
+        ) : null}
+      </div>
+    ) : null
+
   return (
-    <Drawer side="right">
-      <DrawerTrigger>Open Drawer</DrawerTrigger>
+    <DrawerPrimitive {...props} side={side}>
+      {trigger !== undefined ? (
+        <DrawerTrigger>{trigger}</DrawerTrigger>
+      ) : null}
       <DrawerBackdrop />
       <DrawerContent>
-        <div data-slot="drawer-header">
-          <div data-slot="stack">
-            <DrawerTitle>Edit profile</DrawerTitle>
-            <DrawerDescription>
-              Update your profile details. Save your changes when you're done.
-            </DrawerDescription>
+        {side === "bottom" ? (
+          <div data-slot="drawer-header">
+            <DrawerHandle aria-label="Resize sheet" />
+            <div data-slot="drawer-heading">
+              {heading}
+              <DrawerClose aria-label={closeLabel}>
+                <CloseIcon />
+              </DrawerClose>
+            </div>
           </div>
-          <DrawerClose aria-label="Close drawer">
-            <XIcon aria-hidden="true" />
-          </DrawerClose>
-        </div>
-        <div data-slot="drawer-body">
-          <Field>
-            <FieldLabel>Name</FieldLabel>
-            <Input defaultValue="Alex Morgan" autoComplete="name" />
-          </Field>
-          <Field>
-            <FieldLabel>Username</FieldLabel>
-            <Input defaultValue="alexmorgan" autoComplete="username" />
-          </Field>
-        </div>
-        <div data-slot="drawer-footer">
-          <DrawerClose>Cancel</DrawerClose>
-          <DrawerClose data-variant="solid" value="save">
-            Save changes
-          </DrawerClose>
-        </div>
+        ) : heading ? (
+          <div data-slot="drawer-header">
+            {heading}
+            <DrawerClose aria-label={closeLabel}>
+              <CloseIcon />
+            </DrawerClose>
+          </div>
+        ) : null}
+        <div data-slot="drawer-body">{children}</div>
+        {footer ? <div data-slot="drawer-footer">{footer}</div> : null}
       </DrawerContent>
-    </Drawer>
+    </DrawerPrimitive>
   )
 }
 
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="drawer">
-      <Example />
-    </DemoFrame>
-  )
+export function BottomSheet(
+  props: Omit<DrawerProps, "side">
+) {
+  return <Drawer {...props} side="bottom" />
 }
+
+export {
+  DrawerBackdrop,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerHandle,
+  DrawerTitle,
+  DrawerTrigger,
+}
+export {
+  DrawerBackdrop as BottomSheetBackdrop,
+  DrawerClose as BottomSheetClose,
+  DrawerContent as BottomSheetContent,
+  DrawerDescription as BottomSheetDescription,
+  DrawerHandle as BottomSheetHandle,
+  DrawerTitle as BottomSheetTitle,
+  DrawerTrigger as BottomSheetTrigger,
+} from "@ui-sdk/react/drawer"

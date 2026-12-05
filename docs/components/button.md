@@ -7,4 +7,4 @@ order: 1
 
 # Button
 
-<code src="../../src/button.tsx"></code>
+<code src="../../demos/button.tsx"></code>

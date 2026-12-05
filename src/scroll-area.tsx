@@ -1,45 +1,39 @@
 "use client"
 
-import { DemoFrame } from "./demo-frame"
+import type { ComponentProps, ReactNode } from "react"
 import {
-  ScrollArea,
+  ScrollArea as ScrollAreaPrimitive,
   ScrollAreaContent,
   ScrollAreaScrollbar,
   ScrollAreaThumb,
   ScrollAreaViewport,
 } from "@ui-sdk/react/scroll-area"
 
-const tags = Array.from(
-  { length: 50 },
-  (_, index) => `v1.2.0-beta.${50 - index}`
-)
+export type ScrollAreaProps = ComponentProps<typeof ScrollAreaPrimitive> & {
+  children?: ReactNode
+  viewportLabel?: string
+}
 
-function Example() {
+export function ScrollArea({
+  children,
+  viewportLabel,
+  ...props
+}: ScrollAreaProps) {
   return (
-    <ScrollArea>
-      <ScrollAreaViewport role="region" aria-label="Tags">
-        <ScrollAreaContent>
-          <h3>Tags</h3>
-          <ul>
-            {tags.map((tag) => (
-              <li key={tag}>{tag}</li>
-            ))}
-          </ul>
-        </ScrollAreaContent>
+    <ScrollAreaPrimitive {...props}>
+      <ScrollAreaViewport role="region" aria-label={viewportLabel}>
+        <ScrollAreaContent>{children}</ScrollAreaContent>
       </ScrollAreaViewport>
       <ScrollAreaScrollbar>
         <ScrollAreaThumb />
       </ScrollAreaScrollbar>
-    </ScrollArea>
+    </ScrollAreaPrimitive>
   )
 }
 
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="scroll-area">
-      <Example />
-    </DemoFrame>
-  )
+export {
+  ScrollAreaContent,
+  ScrollAreaScrollbar,
+  ScrollAreaThumb,
+  ScrollAreaViewport,
 }

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict"
-import { readFileSync } from "node:fs"
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs"
 import { createRequire } from "node:module"
+import path from "node:path"
 import test from "node:test"
 import React from "react"
 import { renderToStaticMarkup } from "react-dom/server"
@@ -11,25 +12,49 @@ const themeCss = readFileSync(
   "utf8"
 )
 const sourcePath = new URL("../src/index.tsx", import.meta.url).pathname
-const source = readFileSync(sourcePath, "utf8")
-const compiled = ts.transpileModule(source, {
-  compilerOptions: {
-    target: ts.ScriptTarget.ES2022,
-    module: ts.ModuleKind.CommonJS,
-    jsx: ts.JsxEmit.ReactJSX,
-  },
-}).outputText
-
 const sourceRequire = createRequire(sourcePath)
-const module = { exports: {} }
-const load = new Function("require", "module", "exports", compiled)
-load(
-  (id) => (id === "./theme.css" ? {} : sourceRequire(id)),
-  module,
-  module.exports
-)
 
-const { ThemeCard, ThemeButton, ButtonGroup } = module.exports
+function transpile(filePath) {
+  return ts.transpileModule(readFileSync(filePath, "utf8"), {
+    compilerOptions: {
+      target: ts.ScriptTarget.ES2022,
+      module: ts.ModuleKind.CommonJS,
+      jsx: ts.JsxEmit.ReactJSX,
+    },
+  }).outputText
+}
+
+function resolveLocal(fromFile, specifier) {
+  const base = path.resolve(path.dirname(fromFile), specifier)
+  for (const candidate of [base, `${base}.tsx`, `${base}.ts`]) {
+    if (existsSync(candidate) && !statSync(candidate).isDirectory())
+      return candidate
+  }
+  throw new Error(`Cannot resolve ${specifier} from ${fromFile}`)
+}
+
+function loadModule(filePath) {
+  const module = { exports: {} }
+  const load = (specifier) => {
+    if (specifier.endsWith(".css")) return {}
+    const target = specifier.startsWith(".")
+      ? resolveLocal(filePath, specifier)
+      : specifier
+    return specifier.startsWith(".")
+      ? loadModule(target)
+      : sourceRequire(target)
+  }
+  new Function("require", "module", "exports", transpile(filePath))(
+    load,
+    module,
+    module.exports
+  )
+  return module.exports
+}
+
+const moduleExports = loadModule(sourcePath)
+
+const { ThemeCard, ThemeButton, ButtonGroup } = moduleExports
 
 function readTokens(block) {
   return Object.fromEntries(
@@ -234,7 +259,7 @@ test("the package exposes reusable application components", () => {
     "Toast",
     "createToaster",
   ]) {
-    assert.ok(module.exports[name], `${name} is missing from the package entry`)
+    assert.ok(moduleExports[name], `${name} is missing from the package entry`)
   }
   const markup = renderToStaticMarkup(
     React.createElement(ThemeCard, null, "Workspace")
@@ -243,7 +268,7 @@ test("the package exposes reusable application components", () => {
 })
 
 test("the theme drawer and bottom sheet keep their default directions", () => {
-  const { Drawer, BottomSheet, DrawerContent, DrawerTitle } = module.exports
+  const { Drawer, BottomSheet, DrawerContent, DrawerTitle } = moduleExports
   for (const [Root, side] of [
     [Drawer, "right"],
     [BottomSheet, "bottom"],
@@ -266,7 +291,7 @@ test("the theme drawer and bottom sheet keep their default directions", () => {
 
 test("the admin demo only composes the public theme components and stylesheet", () => {
   const source = readFileSync(
-    new URL("../src/admin-demo.tsx", import.meta.url),
+    new URL("../demos/admin-demo.tsx", import.meta.url),
     "utf8"
   )
   const ast = ts.createSourceFile(
@@ -279,15 +304,15 @@ test("the admin demo only composes the public theme components and stylesheet", 
   const imports = ast.statements
     .filter(ts.isImportDeclaration)
     .map((statement) => statement.moduleSpecifier.text)
-  assert.ok(imports.includes("vercel-ui-theme"))
-  assert.ok(imports.includes("vercel-ui-theme/components.css"))
+  assert.ok(imports.includes("oncesaid-ui"))
+  assert.ok(imports.includes("oncesaid-ui/components.css"))
   assert.equal(
     imports.some((name) => name.startsWith("@ui-sdk/")),
     false
   )
   assert.deepEqual(
     imports.filter((name) => name.endsWith(".css")),
-    ["vercel-ui-theme/components.css"]
+    ["oncesaid-ui/components.css"]
   )
   function visit(node) {
     if (ts.isJsxAttribute(node))
@@ -298,4 +323,29 @@ test("the admin demo only composes the public theme components and stylesheet", 
     ts.forEachChild(node, visit)
   }
   visit(ast)
+})
+
+test("the demos import their components from the package entry", () => {
+  const demoDir = new URL("../demos/", import.meta.url)
+  const files = readdirSync(demoDir).filter(
+    (name) => name.endsWith(".tsx") || name.endsWith(".ts")
+  )
+  for (const name of files) {
+    const source = readFileSync(new URL(name, demoDir), "utf8")
+    const ast = ts.createSourceFile(
+      name,
+      source,
+      ts.ScriptTarget.Latest,
+      true,
+      name.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS
+    )
+    const imports = ast.statements
+      .filter(ts.isImportDeclaration)
+      .map((statement) => statement.moduleSpecifier.text)
+    assert.equal(
+      imports.some((specifier) => specifier.startsWith("@ui-sdk/")),
+      false,
+      `${name} must import from oncesaid-ui instead of ui-sdk`
+    )
+  }
 })

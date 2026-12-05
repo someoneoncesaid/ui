@@ -7,4 +7,4 @@ order: 8
 
 # Progress
 
-<code src="../../src/progress.tsx"></code>
+<code src="../../demos/progress.tsx"></code>

@@ -1,8 +1,8 @@
 "use client"
 
-import { DemoFrame } from "./demo-frame"
+import type { ComponentProps } from "react"
 import {
-  Pagination,
+  Pagination as PaginationPrimitive,
   PaginationEllipsis,
   PaginationItem,
   PaginationLink,
@@ -10,18 +10,23 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@ui-sdk/react/pagination"
-import { ChevronLeftIcon, ChevronRightIcon, EllipsisIcon } from "lucide-react"
-import { useLog } from "./log"
+import { ChevronLeftIcon, ChevronRightIcon, EllipsisIcon } from "./icons"
 
-function Example() {
-  const log = useLog()
+export type PaginationProps = ComponentProps<typeof PaginationPrimitive> & {
+  label?: string
+}
+
+export function Pagination({
+  label = "Pagination",
+  children,
+  ...props
+}: PaginationProps) {
+  if (children) {
+    return <PaginationPrimitive {...props}>{children}</PaginationPrimitive>
+  }
 
   return (
-    <Pagination
-      aria-label="Pagination"
-      pageCount={10}
-      onPageChange={(page, details) => log(`Page ${page} (${details.reason})`)}
-    >
+    <PaginationPrimitive {...props} aria-label={label}>
       <PaginationList>
         {({ items }) => (
           <>
@@ -51,16 +56,15 @@ function Example() {
           </>
         )}
       </PaginationList>
-    </Pagination>
+    </PaginationPrimitive>
   )
 }
 
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="pagination">
-      <Example />
-    </DemoFrame>
-  )
+export {
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationList,
+  PaginationNext,
+  PaginationPrevious,
 }

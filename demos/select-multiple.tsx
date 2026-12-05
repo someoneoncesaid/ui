@@ -1,15 +1,17 @@
 "use client"
 
 import { DemoFrame } from "./demo-frame"
-import { Field, FieldLabel } from "@ui-sdk/react/field"
 import {
+  Field,
+  FieldLabel,
   Select,
   SelectContent,
   SelectItem,
   SelectItemIndicator,
   SelectTrigger,
   SelectValue,
-} from "@ui-sdk/react/select"
+} from "oncesaid-ui"
+
 import { CheckIcon, ChevronDownIcon } from "lucide-react"
 
 const languages = [

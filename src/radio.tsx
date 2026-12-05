@@ -1,40 +1,67 @@
-import { DemoFrame } from "./demo-frame"
-import { Field, FieldLabel } from "@ui-sdk/react/field"
-import { Radio, RadioGroup, RadioIndicator } from "@ui-sdk/react/radio"
+"use client"
 
-const speeds = [
-  { value: "standard", label: "Standard", description: "5–7 business days" },
-  { value: "express", label: "Express", description: "2–3 business days" },
-  { value: "overnight", label: "Overnight", description: "Next business day" },
-]
+import type { ComponentProps, ReactNode } from "react"
+import {
+  Radio,
+  RadioGroup as RadioGroupPrimitive,
+  RadioIndicator,
+} from "@ui-sdk/react/radio"
+import {
+  Field,
+  FieldDescription,
+  FieldLabel,
+} from "@ui-sdk/react/field"
 
-function Example() {
-  return (
-    <Field>
-      <FieldLabel>Shipping speed</FieldLabel>
-      <RadioGroup defaultValue="standard">
-        {speeds.map((speed) => (
-          <label data-slot="label" key={speed.value}>
-            <Radio value={speed.value}>
+export type RadioOption = {
+  value: string
+  label: ReactNode
+  description?: ReactNode
+  disabled?: boolean
+}
+
+export type RadioGroupProps = ComponentProps<typeof RadioGroupPrimitive> & {
+  options?: RadioOption[]
+  label?: ReactNode
+  description?: ReactNode
+}
+
+export function RadioGroup({
+  options,
+  label,
+  description,
+  children,
+  ...props
+}: RadioGroupProps) {
+  const control = (
+    <RadioGroupPrimitive {...props}>
+      {children ??
+        options?.map((option) => (
+          <label data-slot="label" key={option.value}>
+            <Radio value={option.value} disabled={option.disabled}>
               <RadioIndicator keepMounted />
             </Radio>
-            <span data-slot="radio-copy">
-              <strong>{speed.label}</strong>
-              <small>{speed.description}</small>
-            </span>
+            {option.description ? (
+              <span data-slot="radio-copy">
+                <strong>{option.label}</strong>
+                <small>{option.description}</small>
+              </span>
+            ) : (
+              option.label
+            )}
           </label>
         ))}
-      </RadioGroup>
+    </RadioGroupPrimitive>
+  )
+
+  if (!label && !description) return control
+
+  return (
+    <Field>
+      {label ? <FieldLabel>{label}</FieldLabel> : null}
+      {control}
+      {description ? <FieldDescription>{description}</FieldDescription> : null}
     </Field>
   )
 }
 
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="radio">
-      <Example />
-    </DemoFrame>
-  )
-}
+export { Radio, RadioIndicator }

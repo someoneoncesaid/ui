@@ -1,37 +1,12 @@
-import { DemoFrame } from "./demo-frame"
-import { Label } from "@ui-sdk/react/label"
-import { Radio, RadioGroup, RadioIndicator } from "@ui-sdk/react/radio"
+"use client"
 
-const speeds = [
-  { value: "standard", label: "Standard" },
-  { value: "express", label: "Express" },
-  { value: "overnight", label: "Overnight" },
-]
+import type { ComponentProps, ReactNode } from "react"
+import { Label as LabelPrimitive } from "@ui-sdk/react/label"
 
-function Example() {
-  return (
-    <div data-slot="stack">
-      <Label htmlFor="shipping-speed">Shipping speed</Label>
-      <RadioGroup id="shipping-speed" defaultValue="standard">
-        {speeds.map((speed) => (
-          <Label key={speed.value}>
-            <Radio value={speed.value}>
-              <RadioIndicator />
-            </Radio>
-            {speed.label}
-          </Label>
-        ))}
-      </RadioGroup>
-    </div>
-  )
+export type LabelProps = ComponentProps<typeof LabelPrimitive>
+
+export function Label(props: LabelProps) {
+  return <LabelPrimitive {...props} />
 }
 
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="label">
-      <Example />
-    </DemoFrame>
-  )
-}
+export { LabelPrimitive as LabelPart }

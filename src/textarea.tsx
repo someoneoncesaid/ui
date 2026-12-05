@@ -1,22 +1,36 @@
-import { DemoFrame } from "./demo-frame"
-import { Field, FieldLabel } from "@ui-sdk/react/field"
-import { Textarea } from "@ui-sdk/react/textarea"
+"use client"
 
-function Example() {
-  return (
-    <Field name="message">
-      <FieldLabel>Message</FieldLabel>
-      <Textarea placeholder="Type your message here…" />
-    </Field>
-  )
+import type { ComponentProps, ReactNode } from "react"
+import { Textarea as TextareaPrimitive } from "@ui-sdk/react/textarea"
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from "@ui-sdk/react/field"
+
+export type TextareaProps = ComponentProps<typeof TextareaPrimitive> & {
+  label?: ReactNode
+  description?: ReactNode
+  error?: ReactNode
 }
 
-export { Example }
+export function Textarea({
+  label,
+  description,
+  error,
+  ...props
+}: TextareaProps) {
+  const control = <TextareaPrimitive {...props} />
 
-export default function Demo() {
+  if (!label && !description && !error) return control
+
   return (
-    <DemoFrame name="textarea">
-      <Example />
-    </DemoFrame>
+    <Field>
+      {label ? <FieldLabel>{label}</FieldLabel> : null}
+      {control}
+      {description ? <FieldDescription>{description}</FieldDescription> : null}
+      {error ? <FieldError>{error}</FieldError> : null}
+    </Field>
   )
 }

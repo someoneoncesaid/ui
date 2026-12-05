@@ -1,23 +1,38 @@
-import { DemoFrame } from "./demo-frame"
-import { Switch, SwitchThumb } from "@ui-sdk/react/switch"
+"use client"
 
-function Example() {
+import type { ComponentProps, ReactNode } from "react"
+import {
+  Switch as SwitchPrimitive,
+  SwitchThumb,
+} from "@ui-sdk/react/switch"
+import { Field, FieldDescription, FieldLabel } from "@ui-sdk/react/field"
+
+export type SwitchProps = ComponentProps<typeof SwitchPrimitive> & {
+  label?: ReactNode
+  description?: ReactNode
+}
+
+export function Switch({
+  label,
+  description,
+  children,
+  ...props
+}: SwitchProps) {
+  const control = (
+    <SwitchPrimitive {...props}>{children ?? <SwitchThumb />}</SwitchPrimitive>
+  )
+
+  if (!label && !description) return control
+
   return (
-    <label data-slot="label">
-      <Switch>
-        <SwitchThumb />
-      </Switch>
-      Airplane mode
-    </label>
+    <Field>
+      <div data-slot="stack">
+        {label ? <FieldLabel>{label}</FieldLabel> : null}
+        {description ? <FieldDescription>{description}</FieldDescription> : null}
+      </div>
+      {control}
+    </Field>
   )
 }
 
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="switch">
-      <Example />
-    </DemoFrame>
-  )
-}
+export { SwitchThumb }

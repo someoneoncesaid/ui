@@ -7,4 +7,4 @@ order: 6
 
 # OTP Input
 
-<code src="../../src/otp-input.tsx"></code>
+<code src="../../demos/otp-input.tsx"></code>

@@ -1,9 +1,8 @@
 "use client"
 
-import { DemoFrame } from "./demo-frame"
-import { Field, FieldLabel } from "@ui-sdk/react/field"
+import type { ComponentProps, ReactNode } from "react"
 import {
-  NumberInput,
+  NumberInput as NumberInputPrimitive,
   NumberInputControl,
   NumberInputDecrement,
   NumberInputGroup,
@@ -11,45 +10,52 @@ import {
   NumberInputScrubArea,
   NumberInputScrubAreaCursor,
 } from "@ui-sdk/react/number-input"
-import { MinusIcon, MoveHorizontalIcon, PlusIcon } from "lucide-react"
-import { useLog } from "./log"
+import { Field, FieldLabel } from "@ui-sdk/react/field"
+import { MinusIcon, PlusIcon } from "./icons"
 
-function Example() {
-  const log = useLog()
-
-  return (
-    <Field>
-      <NumberInput
-        defaultValue={1}
-        min={1}
-        onValueCommit={(value) => log(`Quantity ${value ?? "empty"}`)}
-      >
-        <NumberInputScrubArea pixelsPerStep={4}>
-          <FieldLabel>Quantity</FieldLabel>
-          <NumberInputScrubAreaCursor>
-            <MoveHorizontalIcon aria-hidden="true" />
-          </NumberInputScrubAreaCursor>
-        </NumberInputScrubArea>
-        <NumberInputGroup>
-          <NumberInputDecrement aria-label="Decrease">
-            <MinusIcon aria-hidden="true" />
-          </NumberInputDecrement>
-          <NumberInputControl />
-          <NumberInputIncrement aria-label="Increase">
-            <PlusIcon aria-hidden="true" />
-          </NumberInputIncrement>
-        </NumberInputGroup>
-      </NumberInput>
-    </Field>
-  )
+export type NumberInputProps = ComponentProps<typeof NumberInputPrimitive> & {
+  label?: ReactNode
 }
 
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="number-input">
-      <Example />
-    </DemoFrame>
+export function NumberInput({
+  label,
+  children,
+  ...props
+}: NumberInputProps) {
+  const control = (
+    <NumberInputPrimitive {...props}>
+      {children ?? (
+        <>
+          {label ? (
+            <NumberInputScrubArea pixelsPerStep={4}>
+              <FieldLabel>{label}</FieldLabel>
+              <NumberInputScrubAreaCursor />
+            </NumberInputScrubArea>
+          ) : null}
+          <NumberInputGroup>
+            <NumberInputDecrement aria-label="Decrease">
+              <MinusIcon />
+            </NumberInputDecrement>
+            <NumberInputControl />
+            <NumberInputIncrement aria-label="Increase">
+              <PlusIcon />
+            </NumberInputIncrement>
+          </NumberInputGroup>
+        </>
+      )}
+    </NumberInputPrimitive>
   )
+
+  if (!label) return control
+
+  return <Field>{control}</Field>
+}
+
+export {
+  NumberInputControl,
+  NumberInputDecrement,
+  NumberInputGroup,
+  NumberInputIncrement,
+  NumberInputScrubArea,
+  NumberInputScrubAreaCursor,
 }

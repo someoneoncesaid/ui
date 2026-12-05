@@ -1,0 +1,32 @@
+import { DemoFrame } from "./demo-frame"
+import {
+  Field,
+  FieldDescription,
+  FieldLabel,
+  Input,
+} from "oncesaid-ui"
+
+
+function Example() {
+  return (
+    <div data-slot="stack">
+      <Field>
+        <FieldLabel>Username</FieldLabel>
+        <Input name="username" placeholder="hollis" autoComplete="username" />
+        <FieldDescription>
+          Choose a unique username for your account.
+        </FieldDescription>
+      </Field>
+    </div>
+  )
+}
+
+export { Example }
+
+export default function Demo() {
+  return (
+    <DemoFrame name="field">
+      <Example />
+    </DemoFrame>
+  )
+}

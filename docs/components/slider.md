@@ -7,4 +7,4 @@ order: 13
 
 # Slider
 
-<code src="../../src/slider.tsx"></code>
+<code src="../../demos/slider.tsx"></code>

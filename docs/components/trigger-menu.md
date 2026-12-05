@@ -7,4 +7,4 @@ order: 5
 
 # Trigger Menu
 
-<code src="../../src/trigger-menu.tsx"></code>
+<code src="../../demos/trigger-menu.tsx"></code>

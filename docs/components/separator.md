@@ -7,4 +7,4 @@ order: 4
 
 # Separator
 
-<code src="../../src/separator.tsx"></code>
+<code src="../../demos/separator.tsx"></code>

@@ -1,7 +1,6 @@
 "use client"
 
-import { CalendarViewport, CalendarTitle } from "./calendar-viewport"
-import { DemoFrame } from "./demo-frame"
+import type { ComponentProps, ReactNode } from "react"
 import {
   CalendarDay,
   CalendarGrid,
@@ -11,40 +10,60 @@ import {
   CalendarWeekday,
   CalendarWeekdays,
   CalendarWeeks,
-  DatePicker,
+  DatePicker as DatePickerPrimitive,
+  DatePickerClear,
   DatePickerContent,
+  DatePickerHint,
   DatePickerInput,
+  DatePickerPreset,
   DatePickerTrigger,
 } from "@ui-sdk/react/date-picker"
-import { Field, FieldLabel } from "@ui-sdk/react/field"
-import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from "@ui-sdk/react/field"
+import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from "./icons"
 
-function Example() {
-  return (
-    <Field>
-      <FieldLabel>Start date</FieldLabel>
-      <DatePicker defaultValue="2026-12-04" fixedWeeks>
-        <div data-slot="row">
-          <DatePickerInput aria-label="Start date" />
-          <DatePickerTrigger data-variant="ghost" aria-label="Choose date">
-            <CalendarIcon aria-hidden="true" />
-          </DatePickerTrigger>
-        </div>
-        <DatePickerContent>
+export type DatePickerProps = ComponentProps<typeof DatePickerPrimitive> & {
+  children?: ReactNode
+  label?: ReactNode
+  description?: ReactNode
+  error?: ReactNode
+  placeholder?: string
+}
+
+export function DatePicker({
+  label,
+  description,
+  error,
+  placeholder,
+  weekdayFormat = "narrow",
+  children,
+  ...props
+}: DatePickerProps) {
+  const control = (
+    <DatePickerPrimitive {...props} weekdayFormat={weekdayFormat}>
+      {children ?? (
+        <>
           <div data-slot="row">
-            <CalendarHeading>
-              {({ month, label }) => (
-                <CalendarTitle month={month} label={label} />
-              )}
-            </CalendarHeading>
-            <CalendarPrevious data-variant="ghost">
-              <ChevronLeftIcon aria-hidden="true" />
-            </CalendarPrevious>
-            <CalendarNext data-variant="ghost">
-              <ChevronRightIcon aria-hidden="true" />
-            </CalendarNext>
+            <DatePickerInput aria-label={String(label ?? "Date")} placeholder={placeholder} />
+            <DatePickerTrigger data-variant="ghost" aria-label="Choose date">
+              <CalendarIcon />
+            </DatePickerTrigger>
           </div>
-          <CalendarViewport>
+          <DatePickerHint />
+          <DatePickerContent>
+            <div data-slot="row">
+              <CalendarPrevious data-variant="ghost">
+                <ChevronLeftIcon />
+              </CalendarPrevious>
+              <CalendarHeading />
+              <CalendarNext data-variant="ghost">
+                <ChevronRightIcon />
+              </CalendarNext>
+            </div>
             <CalendarGrid>
               <CalendarWeekdays>
                 {(index) => <CalendarWeekday index={index} />}
@@ -59,19 +78,37 @@ function Example() {
                 )}
               </CalendarWeeks>
             </CalendarGrid>
-          </CalendarViewport>
-        </DatePickerContent>
-      </DatePicker>
+          </DatePickerContent>
+        </>
+      )}
+    </DatePickerPrimitive>
+  )
+
+  if (!label && !description && !error) return control
+
+  return (
+    <Field>
+      {label ? <FieldLabel>{label}</FieldLabel> : null}
+      {control}
+      {description ? <FieldDescription>{description}</FieldDescription> : null}
+      {error ? <FieldError>{error}</FieldError> : null}
     </Field>
   )
 }
 
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="date-picker">
-      <Example />
-    </DemoFrame>
-  )
+export {
+  CalendarDay,
+  CalendarGrid,
+  CalendarHeading,
+  CalendarNext,
+  CalendarPrevious,
+  CalendarWeekday,
+  CalendarWeekdays,
+  CalendarWeeks,
+  DatePickerClear,
+  DatePickerContent,
+  DatePickerHint,
+  DatePickerInput,
+  DatePickerPreset,
+  DatePickerTrigger,
 }

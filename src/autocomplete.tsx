@@ -1,61 +1,57 @@
 "use client"
 
-import { DemoFrame } from "./demo-frame"
+import type { ComponentProps, ReactNode } from "react"
 import {
-  Autocomplete,
+  Autocomplete as AutocompletePrimitive,
   AutocompleteContent,
   AutocompleteEmpty,
   AutocompleteInput,
-  AutocompleteItem,
   AutocompleteLabel,
   AutocompleteList,
 } from "@ui-sdk/react/autocomplete"
 
-const fruits = [
-  "Apple",
-  "Apricot",
-  "Avocado",
-  "Banana",
-  "Blackberry",
-  "Blueberry",
-  "Cherry",
-  "Grape",
-  "Lemon",
-  "Mango",
-  "Orange",
-  "Peach",
-  "Pear",
-  "Pineapple",
-  "Strawberry",
-]
+export type AutocompleteProps = ComponentProps<
+  typeof AutocompletePrimitive
+> & {
+  children?: ReactNode
+  label?: ReactNode
+  placeholder?: string
+  emptyMessage?: ReactNode
+}
 
-function Example() {
+export function Autocomplete({
+  label,
+  placeholder,
+  emptyMessage = "No results found.",
+  children,
+  ...props
+}: AutocompleteProps) {
+  if (children) {
+    return (
+      <AutocompletePrimitive {...props}>
+        {children}
+      </AutocompletePrimitive>
+    )
+  }
+
   return (
-    <Autocomplete>
+    <AutocompletePrimitive {...props}>
       <div data-slot="stack">
-        <AutocompleteLabel>Favorite fruit</AutocompleteLabel>
-        <AutocompleteInput placeholder="e.g. Mango" />
+        {label ? <AutocompleteLabel>{label}</AutocompleteLabel> : null}
+        <AutocompleteInput placeholder={placeholder} />
       </div>
       <AutocompleteContent>
-        <AutocompleteEmpty>No fruits found.</AutocompleteEmpty>
-        <AutocompleteList>
-          {fruits.map((fruit) => (
-            <AutocompleteItem key={fruit} value={fruit}>
-              {fruit}
-            </AutocompleteItem>
-          ))}
-        </AutocompleteList>
+        <AutocompleteEmpty>{emptyMessage}</AutocompleteEmpty>
+        <AutocompleteList />
       </AutocompleteContent>
-    </Autocomplete>
+    </AutocompletePrimitive>
   )
 }
 
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="autocomplete">
-      <Example />
-    </DemoFrame>
-  )
+export {
+  AutocompleteContent,
+  AutocompleteEmpty,
+  AutocompleteInput,
+  AutocompleteLabel,
+  AutocompleteList,
 }

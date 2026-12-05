@@ -1,6 +1,8 @@
-import { DemoFrame } from "./demo-frame"
+"use client"
+
+import type { ComponentProps, ReactNode } from "react"
 import {
-  Dialog,
+  Dialog as DialogPrimitive,
   DialogBackdrop,
   DialogClose,
   DialogContent,
@@ -8,43 +10,64 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@ui-sdk/react/dialog"
-import { Field, FieldLabel } from "@ui-sdk/react/field"
-import { Input } from "@ui-sdk/react/input"
-import { XIcon } from "lucide-react"
+import { CloseIcon } from "./icons"
 
-function Example() {
+export type DialogProps = ComponentProps<typeof DialogPrimitive> & {
+  trigger?: ReactNode
+  title?: ReactNode
+  description?: ReactNode
+  footer?: ReactNode
+  closeLabel?: string
+}
+
+export function Dialog({
+  trigger,
+  title,
+  description,
+  footer,
+  closeLabel = "Close",
+  children,
+  ...props
+}: DialogProps) {
+  if (
+    trigger === undefined &&
+    title === undefined &&
+    description === undefined &&
+    footer === undefined
+  ) {
+    return <DialogPrimitive {...props}>{children}</DialogPrimitive>
+  }
+
   return (
-    <Dialog>
-      <DialogTrigger>Share</DialogTrigger>
+    <DialogPrimitive {...props}>
+      {trigger !== undefined ? (
+        <DialogTrigger>{trigger}</DialogTrigger>
+      ) : null}
       <DialogBackdrop />
       <DialogContent>
-        <div data-slot="stack">
-          <DialogTitle>Share link</DialogTitle>
-          <DialogDescription>
-            Anyone who has this link will be able to view this.
-          </DialogDescription>
-        </div>
-        <Field>
-          <FieldLabel>Link</FieldLabel>
-          <Input defaultValue="https://example.com/project" readOnly />
-        </Field>
-        <div data-slot="row">
-          <DialogClose data-variant="solid">Done</DialogClose>
-        </div>
-        <DialogClose aria-label="Close">
-          <XIcon aria-hidden="true" />
+        {title || description ? (
+          <div data-slot="stack">
+            {title ? <DialogTitle>{title}</DialogTitle> : null}
+            {description ? (
+              <DialogDescription>{description}</DialogDescription>
+            ) : null}
+          </div>
+        ) : null}
+        {children}
+        {footer ? <div data-slot="row">{footer}</div> : null}
+        <DialogClose aria-label={closeLabel}>
+          <CloseIcon />
         </DialogClose>
       </DialogContent>
-    </Dialog>
+    </DialogPrimitive>
   )
 }
 
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="dialog">
-      <Example />
-    </DemoFrame>
-  )
+export {
+  DialogBackdrop,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  DialogTrigger,
 }

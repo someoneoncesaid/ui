@@ -1,59 +1,35 @@
-import { DemoFrame } from "./demo-frame"
-import { Checkbox, CheckboxIndicator } from "@ui-sdk/react/checkbox"
+"use client"
 
-const options = [
-  { label: "Accept terms and conditions", checked: false, disabled: false },
-  {
-    label: "Partial selection",
-    checked: "indeterminate" as const,
-    disabled: false,
-  },
-  { label: "Unavailable option", checked: false, disabled: true },
-]
+import type { ComponentProps, ReactNode } from "react"
+import {
+  Checkbox as CheckboxPrimitive,
+  CheckboxIndicator,
+} from "@ui-sdk/react/checkbox"
+import { CheckIcon } from "./icons"
 
-function Example() {
+export type CheckboxProps = ComponentProps<typeof CheckboxPrimitive> & {
+  label?: ReactNode
+}
+
+export function Checkbox({ label, children, ...props }: CheckboxProps) {
+  const control = (
+    <CheckboxPrimitive {...props}>
+      {children ?? (
+        <CheckboxIndicator keepMounted>
+          <CheckIcon />
+        </CheckboxIndicator>
+      )}
+    </CheckboxPrimitive>
+  )
+
+  if (!label) return control
+
   return (
-    <div data-slot="stack">
-      {options.map((option) => (
-        <label data-slot="label" key={option.label}>
-          <Checkbox defaultChecked={option.checked} disabled={option.disabled}>
-            <CheckboxIndicator keepMounted>
-              {(state) => (
-                <svg
-                  viewBox="0 0 18 18"
-                  fill="none"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path
-                    d={
-                      state.indeterminate
-                        ? "M4.75 9 L9 9 L13.25 9"
-                        : "M4.25 9.25 L7.25 12.25 L13.75 5.75"
-                    }
-                    pathLength={1}
-                    stroke="currentColor"
-                    strokeWidth={1.75}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              )}
-            </CheckboxIndicator>
-          </Checkbox>
-          {option.label}
-        </label>
-      ))}
-    </div>
+    <label data-slot="label">
+      {control}
+      {label}
+    </label>
   )
 }
 
-function Demo() {
-  return (
-    <DemoFrame name="checkbox">
-      <Example />
-    </DemoFrame>
-  )
-}
-
-export { Example, Demo as default }
+export { CheckboxIndicator }

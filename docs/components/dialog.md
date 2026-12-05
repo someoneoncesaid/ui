@@ -7,4 +7,4 @@ order: 1
 
 # Dialog
 
-<code src="../../src/dialog.tsx"></code>
+<code src="../../demos/dialog.tsx"></code>

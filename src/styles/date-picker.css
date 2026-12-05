@@ -196,6 +196,20 @@
     width: min(22rem, 100%);
   }
 
+  /* Two dates share one field: let each input use its share and keep the text from clipping. */
+  :scope[data-example^="date-range-picker/"]
+    [data-slot="date-picker"]
+    > [data-slot="row"]:has(
+      > [data-slot="date-picker-input"] ~ [data-slot="date-picker-input"]
+    ) {
+    gap: 0;
+    padding-inline-end: 2px;
+  }
+
+  :scope[data-example^="date-range-picker/"] [data-slot="date-picker-input"] {
+    padding-inline-start: 8px;
+  }
+
   [data-slot="date-picker-content"][data-date-range] {
     & [data-slot="calendar-day"][data-range-middle] {
       background: var(--accent-tint);
@@ -211,10 +225,41 @@
       border-spacing: 0 6px;
     }
 
+    & > [data-slot="row"] > [data-slot="calendar-grid"] {
+      flex: none;
+    }
+
     @media (max-width: 40rem) {
       & > [data-slot="row"]:has(> [data-slot="calendar-viewport"]) {
         flex-direction: column;
       }
+
+      /* Like arc on a phone: one month, navigated from the heading. */
+      &
+        > [data-slot="row"]:has(
+          > [data-slot="calendar-grid"] + [data-slot="calendar-grid"]
+        )
+        > [data-slot="calendar-grid"]:nth-child(2) {
+        display: none;
+      }
+
+      &
+        > [data-slot="row"]:has(
+          > [data-slot="calendar-viewport"] + [data-slot="calendar-viewport"]
+        )
+        > [data-slot="calendar-viewport"]:nth-child(2) {
+        display: none;
+      }
+    }
+  }
+
+  @media (max-width: 40rem) {
+    :scope[data-example^="date-range-picker/"]
+      [data-slot="date-picker"]
+      > [data-slot="row"]:has(
+        > [data-slot="date-picker-input"] ~ [data-slot="date-picker-input"]
+      ) {
+      font-size: var(--text-sm);
     }
   }
 }

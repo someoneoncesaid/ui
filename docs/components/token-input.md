@@ -7,4 +7,4 @@ order: 10
 
 # Token Input
 
-<code src="../../src/token-input.tsx"></code>
+<code src="../../demos/token-input.tsx"></code>

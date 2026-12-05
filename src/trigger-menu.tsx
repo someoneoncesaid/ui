@@ -1,10 +1,8 @@
 "use client"
 
-import { DemoFrame } from "./demo-frame"
-import { Field, FieldControl, FieldLabel } from "@ui-sdk/react/field"
+import type { ComponentProps, ReactNode } from "react"
 import {
-  type TriggerMenuDataItem,
-  TriggerMenu,
+  TriggerMenu as TriggerMenuPrimitive,
   TriggerMenuContent,
   TriggerMenuEmpty,
   TriggerMenuInput,
@@ -12,53 +10,44 @@ import {
   TriggerMenuList,
   TriggerMenuStatus,
 } from "@ui-sdk/react/trigger-menu"
+import { Field, FieldControl, FieldLabel } from "@ui-sdk/react/field"
 
-const people = [
-  { value: "hollis", label: "Hollis Grant" },
-  { value: "ines", label: "Inès Moreau" },
-  { value: "kofi", label: "Kofi Mensah" },
-  { value: "wren", label: "Wren Takahashi" },
-  { value: "tomasz", label: "Tomasz Wójcik" },
-]
+export type TriggerMenuProps = ComponentProps<typeof TriggerMenuPrimitive> & {
+  children?: ReactNode
+  label?: ReactNode
+  placeholder?: string
+}
 
-function Example() {
+export function TriggerMenu({
+  label,
+  placeholder,
+  children,
+  ...props
+}: TriggerMenuProps) {
+  if (children) {
+    return (
+      <TriggerMenuPrimitive {...props}>{children}</TriggerMenuPrimitive>
+    )
+  }
+
   return (
-    <TriggerMenu triggers={[{ char: "@", type: "mention", items: people }]}>
+    <TriggerMenuPrimitive {...props}>
       <Field>
-        <FieldLabel>Message</FieldLabel>
+        {label ? <FieldLabel>{label}</FieldLabel> : null}
         <FieldControl
-          render={<TriggerMenuInput placeholder="Type @ to mention someone…" />}
+          render={<TriggerMenuInput placeholder={placeholder} />}
         />
       </Field>
-      <div data-slot="visually-hidden">
-        <TriggerMenuStatus />
-      </div>
-      <TriggerMenuContent>
-        <TriggerMenuEmpty>No one found</TriggerMenuEmpty>
-        <TriggerMenuList>
-          {(state) =>
-            (state.items as TriggerMenuDataItem[]).map((item) => (
-              <TriggerMenuItem
-                key={item.value}
-                value={item.value}
-                label={item.label}
-              >
-                {item.label}
-              </TriggerMenuItem>
-            ))
-          }
-        </TriggerMenuList>
-      </TriggerMenuContent>
-    </TriggerMenu>
+    </TriggerMenuPrimitive>
   )
 }
 
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="trigger-menu">
-      <Example />
-    </DemoFrame>
-  )
+export {
+  TriggerMenuContent,
+  TriggerMenuEmpty,
+  TriggerMenuInput,
+  TriggerMenuItem,
+  TriggerMenuList,
+  TriggerMenuStatus,
 }
+export type { TriggerMenuDataItem } from "@ui-sdk/react/trigger-menu"

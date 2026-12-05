@@ -1,6 +1,8 @@
-import { DemoFrame } from "./demo-frame"
+"use client"
+
+import type { ComponentProps, ReactNode } from "react"
 import {
-  AlertDialog,
+  AlertDialog as AlertDialogPrimitive,
   AlertDialogBackdrop,
   AlertDialogClose,
   AlertDialogContent,
@@ -9,36 +11,61 @@ import {
   AlertDialogTrigger,
 } from "@ui-sdk/react/alert-dialog"
 
-function Example() {
+export type AlertDialogProps = ComponentProps<
+  typeof AlertDialogPrimitive
+> & {
+  trigger?: ReactNode
+  title?: ReactNode
+  description?: ReactNode
+  footer?: ReactNode
+}
+
+export function AlertDialog({
+  trigger,
+  title,
+  description,
+  footer,
+  children,
+  ...props
+}: AlertDialogProps) {
+  if (
+    trigger === undefined &&
+    title === undefined &&
+    description === undefined &&
+    footer === undefined
+  ) {
+    return (
+      <AlertDialogPrimitive {...props}>{children}</AlertDialogPrimitive>
+    )
+  }
+
   return (
-    <AlertDialog>
-      <AlertDialogTrigger>Delete Project</AlertDialogTrigger>
+    <AlertDialogPrimitive {...props}>
+      {trigger !== undefined ? (
+        <AlertDialogTrigger>{trigger}</AlertDialogTrigger>
+      ) : null}
       <AlertDialogBackdrop />
       <AlertDialogContent>
-        <div data-slot="stack">
-          <AlertDialogTitle>Delete this project?</AlertDialogTitle>
-          <AlertDialogDescription>
-            This permanently deletes the project, its files and its deployment
-            history for everyone on your team.
-          </AlertDialogDescription>
-        </div>
-        <div data-slot="row">
-          <AlertDialogClose>Cancel</AlertDialogClose>
-          <AlertDialogClose data-variant="solid" value="confirm">
-            Delete
-          </AlertDialogClose>
-        </div>
+        {title || description ? (
+          <div data-slot="stack">
+            {title ? <AlertDialogTitle>{title}</AlertDialogTitle> : null}
+            {description ? (
+              <AlertDialogDescription>{description}</AlertDialogDescription>
+            ) : null}
+          </div>
+        ) : null}
+        {children}
+        {footer ? <div data-slot="row">{footer}</div> : null}
       </AlertDialogContent>
-    </AlertDialog>
+    </AlertDialogPrimitive>
   )
 }
 
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="alert-dialog">
-      <Example />
-    </DemoFrame>
-  )
+export {
+  AlertDialogBackdrop,
+  AlertDialogClose,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogTitle,
+  AlertDialogTrigger,
 }

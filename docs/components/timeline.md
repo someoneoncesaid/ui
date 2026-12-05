@@ -7,4 +7,4 @@ order: 3
 
 # Timeline
 
-<code src="../../src/timeline.tsx"></code>
+<code src="../../demos/timeline.tsx"></code>

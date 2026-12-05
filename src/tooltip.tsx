@@ -1,26 +1,37 @@
 "use client"
 
-import { DemoFrame } from "./demo-frame"
-import { Tooltip, TooltipContent, TooltipTrigger } from "@ui-sdk/react/tooltip"
-import { BookmarkIcon } from "lucide-react"
+import type { ComponentProps, ReactNode } from "react"
+import {
+  Tooltip as TooltipPrimitive,
+  TooltipContent,
+  TooltipTrigger,
+} from "@ui-sdk/react/tooltip"
 
-function Example() {
+export type TooltipProps = ComponentProps<typeof TooltipPrimitive> & {
+  trigger?: ReactNode
+  content?: ReactNode
+  label?: string
+}
+
+export function Tooltip({
+  trigger,
+  content,
+  label,
+  children,
+  ...props
+}: TooltipProps) {
+  if (trigger === undefined) {
+    return <TooltipPrimitive {...props}>{children}</TooltipPrimitive>
+  }
+
   return (
-    <Tooltip delay={250}>
-      <TooltipTrigger aria-label="Add to library">
-        <BookmarkIcon aria-hidden="true" />
-      </TooltipTrigger>
-      <TooltipContent>Add to library</TooltipContent>
-    </Tooltip>
+    <TooltipPrimitive {...props}>
+      <TooltipTrigger aria-label={label}>{trigger}</TooltipTrigger>
+      {content !== undefined ? (
+        <TooltipContent>{content}</TooltipContent>
+      ) : null}
+    </TooltipPrimitive>
   )
 }
 
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="tooltip">
-      <Example />
-    </DemoFrame>
-  )
-}
+export { TooltipContent, TooltipTrigger }

@@ -7,4 +7,4 @@ order: 6
 
 # Preferences
 
-<code src="../../src/preferences.tsx"></code>
+<code src="../../demos/preferences.tsx"></code>

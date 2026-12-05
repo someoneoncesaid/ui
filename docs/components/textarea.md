@@ -7,4 +7,4 @@ order: 3
 
 # Textarea
 
-<code src="../../src/textarea.tsx"></code>
+<code src="../../demos/textarea.tsx"></code>

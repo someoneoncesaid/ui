@@ -7,4 +7,4 @@ order: 4
 
 # Number Input
 
-<code src="../../src/number-input.tsx"></code>
+<code src="../../demos/number-input.tsx"></code>

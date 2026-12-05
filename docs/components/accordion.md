@@ -7,4 +7,4 @@ order: 1
 
 # Accordion
 
-<code src="../../src/accordion.tsx"></code>
+<code src="../../demos/accordion.tsx"></code>

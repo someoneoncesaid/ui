@@ -7,4 +7,4 @@ order: 2
 
 # Alert Dialog
 
-<code src="../../src/alert-dialog.tsx"></code>
+<code src="../../demos/alert-dialog.tsx"></code>

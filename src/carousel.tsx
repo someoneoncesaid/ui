@@ -1,30 +1,37 @@
 "use client"
 
-import { DemoFrame } from "./demo-frame"
+import type { ComponentProps, ReactNode } from "react"
 import {
-  Carousel,
+  Carousel as CarouselPrimitive,
   CarouselContent,
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
   CarouselViewport,
 } from "@ui-sdk/react/carousel"
-import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
+import { ChevronLeftIcon, ChevronRightIcon } from "./icons"
 
-const slides = [1, 2, 3, 4, 5]
+export type CarouselProps = ComponentProps<typeof CarouselPrimitive> & {
+  items?: ReactNode[]
+  label?: string
+}
 
-function Example() {
+export function Carousel({ items, label, children, ...props }: CarouselProps) {
+  if (children || !items) {
+    return <CarouselPrimitive {...props}>{children}</CarouselPrimitive>
+  }
+
   return (
-    <Carousel aria-label="Featured">
+    <CarouselPrimitive {...props} aria-label={label}>
       <div data-slot="row">
         <CarouselPrevious aria-label="Previous slide">
           <ChevronLeftIcon />
         </CarouselPrevious>
         <CarouselViewport>
           <CarouselContent>
-            {slides.map((slide) => (
-              <CarouselItem key={slide}>
-                <div data-slot="tile">{slide}</div>
+            {items.map((item, index) => (
+              <CarouselItem key={index}>
+                <div data-slot="tile">{item}</div>
               </CarouselItem>
             ))}
           </CarouselContent>
@@ -33,16 +40,14 @@ function Example() {
           <ChevronRightIcon />
         </CarouselNext>
       </div>
-    </Carousel>
+    </CarouselPrimitive>
   )
 }
 
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="carousel">
-      <Example />
-    </DemoFrame>
-  )
+export {
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+  CarouselViewport,
 }

@@ -1,6 +1,8 @@
 import type { ReactNode } from "react"
 import { usePrefersColor } from "dumi"
-import { ThemeCard } from "vercel-ui-theme"
+import {
+  ThemeCard,
+} from "oncesaid-ui"
 import "./styles"
 
 export function DemoFrame({ name, children }: { name: string; children: ReactNode }) {

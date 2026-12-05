@@ -7,4 +7,4 @@ order: 2
 
 # Radio
 
-<code src="../../src/radio.tsx"></code>
+<code src="../../demos/radio.tsx"></code>

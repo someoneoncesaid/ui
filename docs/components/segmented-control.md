@@ -7,4 +7,4 @@ order: 5
 
 # Segmented Control
 
-<code src="../../src/segmented-control.tsx"></code>
+<code src="../../demos/segmented-control.tsx"></code>

@@ -1,50 +1,57 @@
-import { DemoFrame } from "./demo-frame";
-import { Toggle, ToggleGroup, ToggleIcon } from "@ui-sdk/react/toggle";
-import { BoldIcon, ItalicIcon, StarIcon, UnderlineIcon } from "lucide-react";
+"use client"
 
-function Example() {
+import type { ComponentProps, ReactNode } from "react"
+import {
+  Toggle as TogglePrimitive,
+  ToggleGroup as ToggleGroupPrimitive,
+  ToggleIcon,
+} from "@ui-sdk/react/toggle"
+
+export type ToggleProps = ComponentProps<typeof TogglePrimitive>
+
+export function Toggle(props: ToggleProps) {
+  return <TogglePrimitive {...props} />
+}
+
+export type ToggleGroupItem = {
+  value: string
+  label?: ReactNode
+  icon?: ReactNode
+  ariaLabel?: string
+  disabled?: boolean
+}
+
+export type ToggleGroupProps = ComponentProps<typeof ToggleGroupPrimitive> & {
+  children?: ReactNode
+  items?: ToggleGroupItem[]
+}
+
+export function ToggleGroup({
+  items,
+  children,
+  ...props
+}: ToggleGroupProps) {
+  if (children || !items) {
+    return <ToggleGroupPrimitive {...props}>{children}</ToggleGroupPrimitive>
+  }
+
   return (
-    <div data-slot="stack">
-      <div data-slot="card">
-        <div data-slot="stack">
-          <h3>Q3 Roadmap</h3>
-          <p data-slot="hint">Edited by Hollis Grant</p>
-        </div>
-        <Toggle aria-label="Star">
-          <ToggleIcon data-variant="fill">
-            <StarIcon />
-          </ToggleIcon>
+    <ToggleGroupPrimitive {...props}>
+      {items.map((item) => (
+        <Toggle
+          key={item.value}
+          value={item.value}
+          disabled={item.disabled}
+          aria-label={
+            item.ariaLabel ??
+            (typeof item.label === "string" ? item.label : undefined)
+          }
+        >
+          {item.icon ? <ToggleIcon>{item.icon}</ToggleIcon> : item.label}
         </Toggle>
-      </div>
-      <ToggleGroup
-        multiple
-        defaultValue={["bold"]}
-        aria-label="Text formatting"
-      >
-        {(
-          [
-            ["bold", BoldIcon],
-            ["italic", ItalicIcon],
-            ["underline", UnderlineIcon],
-          ] as const
-        ).map(([value, Icon]) => (
-          <Toggle key={value} value={value} aria-label={value}>
-            <span data-slot="toggle-content">
-              <Icon aria-hidden="true" />
-            </span>
-          </Toggle>
-        ))}
-      </ToggleGroup>
-    </div>
-  );
+      ))}
+    </ToggleGroupPrimitive>
+  )
 }
 
-export { Example };
-
-export default function Demo() {
-  return (
-    <DemoFrame name="toggle">
-      <Example />
-    </DemoFrame>
-  );
-}
+export { ToggleIcon }

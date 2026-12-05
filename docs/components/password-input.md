@@ -7,4 +7,4 @@ order: 5
 
 # Password Input
 
-<code src="../../src/password-input.tsx"></code>
+<code src="../../demos/password-input.tsx"></code>

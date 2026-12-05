@@ -7,4 +7,4 @@ order: 2
 
 # Time Picker
 
-<code src="../../src/time-picker.tsx"></code>
+<code src="../../demos/time-picker.tsx"></code>

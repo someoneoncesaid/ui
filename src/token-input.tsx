@@ -1,71 +1,76 @@
-import { DemoFrame } from "./demo-frame"
-import { Field, FieldLabel } from "@ui-sdk/react/field"
+"use client"
+
+import type { ComponentProps, ReactNode } from "react"
 import {
-  TokenInput,
+  TokenInput as TokenInputPrimitive,
   TokenInputEditor,
   TokenInputToken,
   TokenInputTokenRemove,
 } from "@ui-sdk/react/token-input"
 import {
-  type TriggerMenuDataItem,
-  TriggerMenu,
-  TriggerMenuContent,
-  TriggerMenuItem,
-  TriggerMenuList,
+  TriggerMenu as TriggerMenuPrimitive,
+  type TriggerDefinition,
 } from "@ui-sdk/react/trigger-menu"
-import { XIcon } from "lucide-react"
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from "@ui-sdk/react/field"
+import { CloseIcon } from "./icons"
 
-const people = [
-  { value: "hollis", label: "Hollis Grant" },
-  { value: "ines", label: "Inès Moreau" },
-  { value: "kofi", label: "Kofi Mensah" },
-  { value: "wren", label: "Wren Takahashi" },
-  { value: "tomasz", label: "Tomasz Wójcik" },
-]
+export type TokenInputProps = ComponentProps<typeof TokenInputPrimitive> & {
+  label?: ReactNode
+  description?: ReactNode
+  error?: ReactNode
+  placeholder?: string
+  triggers?: TriggerDefinition[]
+}
 
-function Example() {
-  return (
-    <Field>
-      <FieldLabel>Message</FieldLabel>
-      <TokenInput
-        renderToken={(token) => (
+export function TokenInput({
+  label,
+  description,
+  error,
+  placeholder,
+  triggers,
+  renderToken,
+  children,
+  ...props
+}: TokenInputProps) {
+  const control = (
+    <TokenInputPrimitive
+      {...props}
+      renderToken={
+        renderToken ??
+        ((token) => (
           <TokenInputToken>
             {token.label}
             <TokenInputTokenRemove>
-              <XIcon aria-hidden="true" />
+              <CloseIcon />
             </TokenInputTokenRemove>
           </TokenInputToken>
-        )}
-      >
-        <TokenInputEditor placeholder="Type @ to mention someone…" />
-        <TriggerMenu triggers={[{ char: "@", type: "mention", items: people }]}>
-          <TriggerMenuContent>
-            <TriggerMenuList>
-              {(state) =>
-                (state.items as TriggerMenuDataItem[]).map((item) => (
-                  <TriggerMenuItem
-                    key={item.value}
-                    value={item.value}
-                    label={item.label}
-                  >
-                    {item.label}
-                  </TriggerMenuItem>
-                ))
-              }
-            </TriggerMenuList>
-          </TriggerMenuContent>
-        </TriggerMenu>
-      </TokenInput>
+        ))
+      }
+    >
+      {children ?? (
+        <>
+          <TokenInputEditor placeholder={placeholder} />
+          {triggers ? <TriggerMenuPrimitive triggers={triggers} /> : null}
+        </>
+      )}
+    </TokenInputPrimitive>
+  )
+
+  if (!label && !description && !error) return control
+
+  return (
+    <Field>
+      {label ? <FieldLabel>{label}</FieldLabel> : null}
+      {control}
+      {description ? <FieldDescription>{description}</FieldDescription> : null}
+      {error ? <FieldError>{error}</FieldError> : null}
     </Field>
   )
 }
 
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="token-input">
-      <Example />
-    </DemoFrame>
-  )
-}
+export { TokenInputEditor, TokenInputToken, TokenInputTokenRemove }

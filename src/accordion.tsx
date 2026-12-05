@@ -1,70 +1,55 @@
 "use client"
 
-import { DemoFrame } from "./demo-frame"
+import type { ComponentProps, ReactNode } from "react"
 import {
-  Accordion,
+  Accordion as AccordionPrimitive,
   AccordionHeader,
   AccordionItem,
   AccordionPanel,
   AccordionTrigger,
 } from "@ui-sdk/react/accordion"
-import { ChevronDownIcon } from "lucide-react"
+import { ChevronDownIcon } from "./icons"
 
-const items = [
-  {
-    value: "shipping",
-    label: "What are your shipping options?",
-    content: [
-      "We offer standard (5 to 7 days), express (2 to 3 days) and overnight shipping.",
-      "Every order ships with tracking, and orders over $50 ship free.",
-    ],
-  },
-  {
-    value: "returns",
-    label: "What is your return policy?",
-    content: [
-      "Return any unused item in its original packaging within 30 days. Refunds arrive within 5 to 7 business days.",
-    ],
-  },
-  {
-    value: "support",
-    label: "How can I reach support?",
-    content: [
-      "Write to us by email or chat, or call us. We answer within 24 hours on business days.",
-    ],
-  },
-]
+export type AccordionItemData = {
+  value: string
+  title: ReactNode
+  content?: ReactNode
+  disabled?: boolean
+}
 
-function Example() {
+export type AccordionProps = ComponentProps<typeof AccordionPrimitive> & {
+  items?: AccordionItemData[]
+}
+
+export function Accordion({ items, children, ...props }: AccordionProps) {
+  if (children || !items) {
+    return <AccordionPrimitive {...props}>{children}</AccordionPrimitive>
+  }
+
   return (
-    <Accordion defaultValue={["shipping"]}>
+    <AccordionPrimitive {...props}>
       {items.map((item) => (
-        <AccordionItem key={item.value} value={item.value}>
+        <AccordionItem
+          key={item.value}
+          value={item.value}
+          disabled={item.disabled}
+        >
           <AccordionHeader>
             <AccordionTrigger>
-              {item.label}
-              <ChevronDownIcon aria-hidden="true" />
+              {item.title}
+              <ChevronDownIcon />
             </AccordionTrigger>
           </AccordionHeader>
-          <AccordionPanel>
-            <div data-slot="accordion-copy">
-              {item.content.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
-          </AccordionPanel>
+          <AccordionPanel>{item.content}</AccordionPanel>
         </AccordionItem>
       ))}
-    </Accordion>
+    </AccordionPrimitive>
   )
 }
 
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="accordion">
-      <Example />
-    </DemoFrame>
-  )
+export {
+  AccordionHeader,
+  AccordionItem,
+  AccordionPanel,
+  AccordionTrigger,
 }

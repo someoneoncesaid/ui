@@ -1,43 +1,37 @@
 "use client"
 
-import { DemoFrame } from "./demo-frame"
+import type { ComponentProps, ReactNode } from "react"
 import {
-  HoverCard,
+  HoverCard as HoverCardPrimitive,
   HoverCardContent,
   HoverCardTrigger,
 } from "@ui-sdk/react/hover-card"
 
-function Example() {
+export type HoverCardProps = ComponentProps<typeof HoverCardPrimitive> & {
+  trigger?: ReactNode
+  href?: string
+  content?: ReactNode
+}
+
+export function HoverCard({
+  trigger,
+  href,
+  content,
+  children,
+  ...props
+}: HoverCardProps) {
+  if (trigger === undefined) {
+    return <HoverCardPrimitive {...props}>{children}</HoverCardPrimitive>
+  }
+
   return (
-    <HoverCard>
-      <HoverCardTrigger href="https://example.com/people/hollis">
-        @hollis
-      </HoverCardTrigger>
-      <HoverCardContent>
-        <div data-slot="row">
-          <span data-slot="initials" aria-hidden="true">
-            HG
-          </span>
-          <div data-slot="stack">
-            <p>Hollis Grant</p>
-            <p>
-              Design engineer on the payments team. Writes about forms and
-              motion.
-            </p>
-            <p data-slot="hint">Joined March 2021</p>
-          </div>
-        </div>
-      </HoverCardContent>
-    </HoverCard>
+    <HoverCardPrimitive {...props}>
+      <HoverCardTrigger href={href}>{trigger}</HoverCardTrigger>
+      {content !== undefined ? (
+        <HoverCardContent>{content}</HoverCardContent>
+      ) : null}
+    </HoverCardPrimitive>
   )
 }
 
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="hover-card">
-      <Example />
-    </DemoFrame>
-  )
-}
+export { HoverCardContent, HoverCardTrigger }

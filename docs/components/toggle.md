@@ -7,4 +7,4 @@ order: 4
 
 # Toggle
 
-<code src="../../src/toggle.tsx"></code>
+<code src="../../demos/toggle.tsx"></code>

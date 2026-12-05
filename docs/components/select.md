@@ -7,10 +7,10 @@ order: 9
 
 # Select
 
-<code src="../../src/select.tsx"></code>
+<code src="../../demos/select.tsx"></code>
 
 ## 多选
 
 设置 `multiple` 后，选中值为数组。点击选项可切换选中状态，列表保持打开；超过两项时，触发器显示首项和其余选中项的数量。
 
-<code src="../../src/select-multiple.tsx"></code>
+<code src="../../demos/select-multiple.tsx"></code>

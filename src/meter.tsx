@@ -1,28 +1,38 @@
-import { DemoFrame } from "./demo-frame"
+"use client"
+
+import type { ComponentProps, ReactNode } from "react"
 import {
-  Meter,
+  Meter as MeterPrimitive,
   MeterIndicator,
   MeterLabel,
   MeterTrack,
   MeterValue,
 } from "@ui-sdk/react/meter"
 
-export function Example() {
+export type MeterProps = ComponentProps<typeof MeterPrimitive> & {
+  label?: ReactNode
+  showValue?: boolean
+}
+
+export function Meter({
+  label,
+  showValue = true,
+  children,
+  ...props
+}: MeterProps) {
+  if (children) {
+    return <MeterPrimitive {...props}>{children}</MeterPrimitive>
+  }
+
   return (
-    <Meter value={68}>
-      <MeterLabel>Storage used</MeterLabel>
-      <MeterValue />
+    <MeterPrimitive {...props}>
+      {label ? <MeterLabel>{label}</MeterLabel> : null}
+      {showValue ? <MeterValue /> : null}
       <MeterTrack>
         <MeterIndicator />
       </MeterTrack>
-    </Meter>
+    </MeterPrimitive>
   )
 }
 
-export default function Demo() {
-  return (
-    <DemoFrame name="meter">
-      <Example />
-    </DemoFrame>
-  )
-}
+export { MeterIndicator, MeterLabel, MeterTrack, MeterValue }

@@ -1,42 +1,52 @@
 "use client"
 
-import { DemoFrame } from "./demo-frame"
+import type { ComponentProps, ReactNode } from "react"
 import {
-  Tabs,
-  TabsList,
+  Tabs as TabsPrimitive,
   TabsIndicator,
+  TabsList,
   TabsPanel,
   TabsTab,
 } from "@ui-sdk/react/tabs"
 
-function Example() {
+export type TabItem = {
+  value: string
+  label: ReactNode
+  content?: ReactNode
+  icon?: ReactNode
+  disabled?: boolean
+}
+
+export type TabsProps = ComponentProps<typeof TabsPrimitive> & {
+  items?: TabItem[]
+  label?: string
+}
+
+export function Tabs({ items, label, children, ...props }: TabsProps) {
+  if (children || !items) {
+    return <TabsPrimitive {...props}>{children}</TabsPrimitive>
+  }
+
   return (
-    <Tabs defaultValue="account">
-      <TabsList aria-label="Settings">
-        <TabsTab value="account">Account</TabsTab>
-        <TabsTab value="password">Password</TabsTab>
+    <TabsPrimitive {...props}>
+      <TabsList aria-label={label}>
+        {items.map((item) => (
+          <TabsTab key={item.value} value={item.value} disabled={item.disabled}>
+            {item.icon}
+            {item.label}
+          </TabsTab>
+        ))}
         <TabsIndicator />
       </TabsList>
       <div data-slot="tabs-panels">
-        <TabsPanel value="account">
-          Update your name, email address and profile photo. Your team sees
-          changes right away.
-        </TabsPanel>
-        <TabsPanel value="password">
-          Choose a new password for hollis@example.com. You stay signed in on
-          this device.
-        </TabsPanel>
+        {items.map((item) => (
+          <TabsPanel key={item.value} value={item.value}>
+            {item.content}
+          </TabsPanel>
+        ))}
       </div>
-    </Tabs>
+    </TabsPrimitive>
   )
 }
 
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="tabs">
-      <Example />
-    </DemoFrame>
-  )
-}
+export { TabsIndicator, TabsList, TabsPanel, TabsTab }

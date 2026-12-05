@@ -1,6 +1,8 @@
-import { DemoFrame } from "./demo-frame"
+"use client"
+
+import type { ComponentProps, ReactNode } from "react"
 import {
-  FileInput,
+  FileInput as FileInputPrimitive,
   FileInputDropzone,
   FileInputItem,
   FileInputItemRemove,
@@ -8,41 +10,75 @@ import {
   FileInputTrigger,
   formatFileSize,
 } from "@ui-sdk/react/file-input"
-import { FileIcon, UploadIcon, XIcon } from "lucide-react"
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from "@ui-sdk/react/field"
+import { CloseIcon, UploadIcon } from "./icons"
 
-function Example() {
+export type FileInputProps = ComponentProps<typeof FileInputPrimitive> & {
+  label?: ReactNode
+  description?: ReactNode
+  error?: ReactNode
+  dropLabel?: ReactNode
+  triggerLabel?: ReactNode
+}
+
+export function FileInput({
+  label,
+  description,
+  error,
+  dropLabel = "Drag and drop files here",
+  triggerLabel = "Browse Files",
+  children,
+  ...props
+}: FileInputProps) {
+  const control = (
+    <FileInputPrimitive {...props}>
+      {children ?? (
+        <>
+          <FileInputDropzone>
+            <UploadIcon />
+            <p>{dropLabel}</p>
+            <FileInputTrigger>{triggerLabel}</FileInputTrigger>
+          </FileInputDropzone>
+          <FileInputList aria-label="Files">
+            <FileInputItem>
+              {({ file }) => (
+                <>
+                  <span>{file.name}</span>
+                  <span data-slot="hint">{formatFileSize(file.size)}</span>
+                  <FileInputItemRemove>
+                    <CloseIcon />
+                  </FileInputItemRemove>
+                </>
+              )}
+            </FileInputItem>
+          </FileInputList>
+        </>
+      )}
+    </FileInputPrimitive>
+  )
+
+  if (!label && !description && !error) return control
+
   return (
-    <FileInput multiple>
-      <FileInputDropzone>
-        <UploadIcon aria-hidden="true" />
-        <p>Drag and drop files here</p>
-        <p data-slot="hint">Or paste them from your clipboard.</p>
-        <FileInputTrigger>Browse Files</FileInputTrigger>
-      </FileInputDropzone>
-      <FileInputList aria-label="Files">
-        <FileInputItem>
-          {({ file }) => (
-            <>
-              <FileIcon aria-hidden="true" />
-              <span>{file.name}</span>
-              <span data-slot="hint">{formatFileSize(file.size)}</span>
-              <FileInputItemRemove>
-                <XIcon aria-hidden="true" />
-              </FileInputItemRemove>
-            </>
-          )}
-        </FileInputItem>
-      </FileInputList>
-    </FileInput>
+    <Field>
+      {label ? <FieldLabel>{label}</FieldLabel> : null}
+      {control}
+      {description ? <FieldDescription>{description}</FieldDescription> : null}
+      {error ? <FieldError>{error}</FieldError> : null}
+    </Field>
   )
 }
 
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="file-input">
-      <Example />
-    </DemoFrame>
-  )
+export {
+  FileInputDropzone,
+  FileInputItem,
+  FileInputItemRemove,
+  FileInputList,
+  FileInputTrigger,
+  formatFileSize,
 }

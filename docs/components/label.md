@@ -7,4 +7,4 @@ order: 2
 
 # Label
 
-<code src="../../src/label.tsx"></code>
+<code src="../../demos/label.tsx"></code>

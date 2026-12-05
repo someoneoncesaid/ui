@@ -7,4 +7,4 @@ order: 14
 
 # Rating
 
-<code src="../../src/rating.tsx"></code>
+<code src="../../demos/rating.tsx"></code>

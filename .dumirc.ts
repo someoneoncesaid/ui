@@ -1,10 +1,10 @@
 import { defineConfig } from "dumi"
 
 export default defineConfig({
-  themeConfig: { name: "Vercel UI Theme" },
+  themeConfig: { name: "Oncesaid UI" },
   alias: {
-    "vercel-ui-theme/components.css": require.resolve("./src/components.css"),
-    "vercel-ui-theme": require.resolve("./src/index.tsx"),
+    "oncesaid-ui/components.css": require.resolve("./src/components.css"),
+    "oncesaid-ui": require.resolve("./src/index.tsx"),
   },
   outputPath: "docs-dist",
 })

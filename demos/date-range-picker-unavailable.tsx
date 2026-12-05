@@ -13,10 +13,13 @@ import {
   DatePickerContent,
   DatePickerInput,
   DatePickerTrigger,
-} from "@ui-sdk/react/date-picker"
+  Field,
+  FieldDescription,
+  FieldLabel,
+} from "oncesaid-ui"
 import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 import { useState } from "react"
-import { Field, FieldDescription, FieldLabel } from "@ui-sdk/react/field"
+
 import { CalendarViewport, CalendarTitle } from "./calendar-viewport"
 import { DemoFrame } from "./demo-frame"
 
@@ -29,6 +32,7 @@ function Example() {
         mode="range"
         months={2}
         fixedWeeks
+        weekdayFormat="narrow"
         defaultValue={["2026-12-07", "2026-12-09"]}
         min="2026-12-04"
         unavailable={[

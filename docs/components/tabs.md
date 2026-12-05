@@ -7,4 +7,4 @@ order: 7
 
 # Tabs
 
-<code src="../../src/tabs.tsx"></code>
+<code src="../../demos/tabs.tsx"></code>

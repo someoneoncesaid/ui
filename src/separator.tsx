@@ -1,28 +1,10 @@
-import { DemoFrame } from "./demo-frame"
-import { Separator } from "@ui-sdk/react/separator"
+"use client"
 
-function Example() {
-  return (
-    <div data-slot="stack">
-      <div data-slot="stack">
-        <h3>Hollis Grant</h3>
-        <p data-slot="hint">hollis@example.com</p>
-      </div>
-      <Separator />
-      <p>
-        Designs the billing and onboarding flows, and reviews every new pricing
-        page.
-      </p>
-    </div>
-  )
-}
+import type { ComponentProps } from "react"
+import { Separator as SeparatorPrimitive } from "@ui-sdk/react/separator"
 
-export { Example }
+export type SeparatorProps = ComponentProps<typeof SeparatorPrimitive>
 
-export default function Demo() {
-  return (
-    <DemoFrame name="separator">
-      <Example />
-    </DemoFrame>
-  )
+export function Separator(props: SeparatorProps) {
+  return <SeparatorPrimitive {...props} />
 }

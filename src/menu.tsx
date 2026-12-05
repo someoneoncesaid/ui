@@ -1,47 +1,30 @@
 "use client"
 
-import { DemoFrame } from "./demo-frame"
+import type { ComponentProps, ReactNode } from "react"
 import {
-  Menu,
+  Menu as MenuPrimitive,
   MenuContent,
-  MenuGroup,
-  MenuGroupLabel,
-  MenuItem,
-  MenuSeparator,
   MenuTrigger,
+  type MenuData,
 } from "@ui-sdk/react/menu"
-import { useLog } from "./log"
 
-function Example() {
-  const log = useLog()
+export type { MenuData }
+
+export type MenuProps = ComponentProps<typeof MenuPrimitive> & {
+  trigger?: ReactNode
+}
+
+export function Menu({ trigger, children, ...props }: MenuProps) {
+  if (children) {
+    return <MenuPrimitive {...props}>{children}</MenuPrimitive>
+  }
 
   return (
-    <Menu onAction={(value) => log(`Chose ${value}`)}>
-      <MenuTrigger>Open Menu</MenuTrigger>
-      <MenuContent>
-        <MenuGroup>
-          <MenuGroupLabel>Project</MenuGroupLabel>
-          <MenuItem value="overview">Overview</MenuItem>
-          <MenuItem value="members">Members</MenuItem>
-          <MenuItem value="settings">Settings</MenuItem>
-        </MenuGroup>
-        <MenuSeparator />
-        <MenuGroup>
-          <MenuGroupLabel>Help</MenuGroupLabel>
-          <MenuItem value="docs">Documentation</MenuItem>
-          <MenuItem value="feedback">Send feedback</MenuItem>
-        </MenuGroup>
-      </MenuContent>
-    </Menu>
+    <MenuPrimitive {...props}>
+      {trigger !== undefined ? <MenuTrigger>{trigger}</MenuTrigger> : null}
+      <MenuContent />
+    </MenuPrimitive>
   )
 }
 
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="menu">
-      <Example />
-    </DemoFrame>
-  )
-}
+export { MenuContent, MenuTrigger }

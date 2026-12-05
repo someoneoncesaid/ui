@@ -7,4 +7,4 @@ order: 8
 
 # Pagination
 
-<code src="../../src/pagination.tsx"></code>
+<code src="../../demos/pagination.tsx"></code>

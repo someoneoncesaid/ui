@@ -7,4 +7,4 @@ order: 11
 
 # File Input
 
-<code src="../../src/file-input.tsx"></code>
+<code src="../../demos/file-input.tsx"></code>

@@ -7,4 +7,4 @@ order: 5
 
 # Image Cropper
 
-<code src="../../src/image-cropper.tsx"></code>
+<code src="../../demos/image-cropper.tsx"></code>

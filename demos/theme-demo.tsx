@@ -5,9 +5,8 @@ import {
   type ThemeAppearance,
   type ThemeButtonVariant,
   type ThemeTone,
-} from "vercel-ui-theme"
-import { Checkbox, CheckboxIndicator } from "@ui-sdk/react/checkbox"
-import {
+  Checkbox,
+  CheckboxIndicator,
   Dialog,
   DialogBackdrop,
   DialogClose,
@@ -15,19 +14,30 @@ import {
   DialogDescription,
   DialogTitle,
   DialogTrigger,
-} from "@ui-sdk/react/dialog"
-import { Field, FieldDescription, FieldLabel } from "@ui-sdk/react/field"
-import { Input } from "@ui-sdk/react/input"
-import {
+  Field,
+  FieldDescription,
+  FieldLabel,
+  Input,
   Select,
   SelectContent,
   SelectItem,
   SelectItemIndicator,
   SelectTrigger,
   SelectValue,
-} from "@ui-sdk/react/select"
-import { Switch, SwitchThumb } from "@ui-sdk/react/switch"
-import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs"
+  Switch,
+  SwitchThumb,
+  Tabs,
+  TabsList,
+  TabsPanel,
+  TabsTab,
+} from "oncesaid-ui"
+
+
+
+
+
+
+
 import {
   ArrowUpRight,
   Bell,
@@ -160,15 +170,15 @@ export default function Demo() {
     <main className="theme-showcase">
       <header className="showcase-header">
         <div className="brand-mark" aria-hidden="true">
-          G
+          O
         </div>
         <div className="showcase-title">
-          <p className="showcase-eyebrow">VERCEL UI THEME / SYSTEM 02</p>
+          <p className="showcase-eyebrow">ONCESAID UI / COMPONENT SYSTEM</p>
           <h1>
-            Graphite <span>/</span> Cobalt
+            Oncesaid <span>/</span> UI
           </h1>
           <p className="showcase-intro">
-            为专业产品界面重做的组件主题：冷灰中性色、钴蓝强调、清晰状态与统一动效。
+            为专业产品界面准备的组件包：中性灰阶、清晰状态与统一动效。
           </p>
         </div>
         <div className="header-fact">
@@ -501,7 +511,7 @@ export default function Demo() {
       </section>
 
       <footer className="showcase-footer">
-        <span>UI Theme · Arc Reference</span>
+        <span>Oncesaid UI · Component System</span>
         <a href="/components/button">
           查看组件文档
           <ArrowUpRight size={14} aria-hidden="true" />

@@ -1,56 +1,43 @@
 "use client"
 
-import { useState } from "react"
-import { CheckIcon } from "lucide-react"
-import { Button } from "@ui-sdk/react/button"
-import { DemoFrame } from "./demo-frame"
+import type { ComponentProps, ReactNode } from "react"
 import {
-  Progress,
+  Progress as ProgressPrimitive,
   ProgressIndicator,
   ProgressLabel,
   ProgressTrack,
   ProgressValue,
 } from "@ui-sdk/react/progress"
 
-function Example() {
-  const [value, setValue] = useState<number | null>(60)
+export type ProgressProps = ComponentProps<typeof ProgressPrimitive> & {
+  label?: ReactNode
+  showValue?: boolean
+}
+
+export function Progress({
+  label,
+  showValue = true,
+  children,
+  ...props
+}: ProgressProps) {
+  if (children) {
+    return <ProgressPrimitive {...props}>{children}</ProgressPrimitive>
+  }
+
   return (
-    <div data-slot="stack">
-      <div data-slot="controls">
-        <Button onClick={() => setValue(Math.max(0, (value ?? 0) - 20))}>
-          Decrease
-        </Button>
-        <Button onClick={() => setValue(Math.min(100, (value ?? 0) + 20))}>
-          Increase
-        </Button>
-        <Button onClick={() => setValue(null)}>Indeterminate</Button>
-      </div>
-      <Progress value={value}>
-        <ProgressLabel>Exporting video</ProgressLabel>
-        <ProgressValue>
-          {(state) => (
-            <>
-              {state.status === "complete" && (
-                <CheckIcon data-slot="progress-done" aria-hidden="true" />
-              )}
-              <span data-slot="progress-count">{state.text}</span>
-            </>
-          )}
-        </ProgressValue>
-        <ProgressTrack>
-          <ProgressIndicator />
-        </ProgressTrack>
-      </Progress>
-    </div>
+    <ProgressPrimitive {...props}>
+      {label ? <ProgressLabel>{label}</ProgressLabel> : null}
+      {showValue ? <ProgressValue /> : null}
+      <ProgressTrack>
+        <ProgressIndicator />
+      </ProgressTrack>
+    </ProgressPrimitive>
   )
 }
 
-function Demo() {
-  return (
-    <DemoFrame name="progress">
-      <Example />
-    </DemoFrame>
-  )
+export {
+  ProgressIndicator,
+  ProgressLabel,
+  ProgressTrack,
+  ProgressValue,
 }
-
-export { Example, Demo as default }

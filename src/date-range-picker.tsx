@@ -1,5 +1,6 @@
 "use client"
 
+import { useState, type ComponentProps, type ReactNode } from "react"
 import {
   CalendarDay,
   CalendarGrid,
@@ -9,99 +10,129 @@ import {
   CalendarWeekday,
   CalendarWeekdays,
   CalendarWeeks,
-  DatePicker,
+  DatePicker as DatePickerPrimitive,
   DatePickerContent,
+  DatePickerHint,
   DatePickerInput,
   DatePickerTrigger,
 } from "@ui-sdk/react/date-picker"
-import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
-import { useState } from "react"
-import { Field, FieldLabel } from "@ui-sdk/react/field"
-import { CalendarViewport, CalendarTitle } from "./calendar-viewport"
-import { DemoFrame } from "./demo-frame"
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from "@ui-sdk/react/field"
+import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from "./icons"
 
-function Example() {
+export type DateRangePickerProps = ComponentProps<
+  typeof DatePickerPrimitive
+> & {
+  children?: ReactNode
+  label?: ReactNode
+  description?: ReactNode
+  error?: ReactNode
+  startPlaceholder?: string
+  endPlaceholder?: string
+}
+
+export function DateRangePicker({
+  label,
+  description,
+  error,
+  startPlaceholder = "Start date",
+  endPlaceholder = "End date",
+  weekdayFormat = "narrow",
+  children,
+  ...props
+}: DateRangePickerProps) {
   const [field, setField] = useState<HTMLElement | null>(null)
+
+  const control = (
+    <DatePickerPrimitive
+      mode="range"
+      months={2}
+      fixedWeeks
+      {...props}
+      weekdayFormat={weekdayFormat}
+    >
+      {children ?? (
+        <>
+          <div data-slot="row" ref={setField}>
+            <DatePickerInput
+              aria-label="Start date"
+              placeholder={startPlaceholder}
+            />
+            <span data-slot="hint">–</span>
+            <DatePickerInput
+              end
+              aria-label="End date"
+              placeholder={endPlaceholder}
+            />
+            <DatePickerTrigger
+              data-variant="ghost"
+              aria-label="Choose date range"
+            >
+              <CalendarIcon />
+            </DatePickerTrigger>
+          </div>
+          <DatePickerHint />
+          <DatePickerContent anchor={field} align="start" data-date-range="">
+            <div data-slot="row">
+              <CalendarHeading />
+              <CalendarPrevious data-variant="ghost">
+                <ChevronLeftIcon />
+              </CalendarPrevious>
+              <CalendarNext data-variant="ghost">
+                <ChevronRightIcon />
+              </CalendarNext>
+            </div>
+            <div data-slot="row">
+              {[0, 1].map((offset) => (
+                <CalendarGrid key={offset} offset={offset}>
+                  <CalendarWeekdays>
+                    {(index) => <CalendarWeekday index={index} />}
+                  </CalendarWeekdays>
+                  <CalendarWeeks>
+                    {(cell) => (
+                      <CalendarDay value={cell.date}>
+                        <span data-slot="calendar-number">
+                          {Number(cell.date.slice(-2))}
+                        </span>
+                      </CalendarDay>
+                    )}
+                  </CalendarWeeks>
+                </CalendarGrid>
+              ))}
+            </div>
+          </DatePickerContent>
+        </>
+      )}
+    </DatePickerPrimitive>
+  )
+
+  if (!label && !description && !error) return control
+
   return (
     <Field>
-      <FieldLabel>Travel dates</FieldLabel>
-      <DatePicker
-        mode="range"
-        months={2}
-        fixedWeeks
-        defaultValue={["2026-12-12", "2026-12-18"]}
-      >
-        <div data-slot="row" ref={setField}>
-          <DatePickerInput aria-label="Check in" placeholder="Check in" />
-          <span data-slot="hint">–</span>
-          <DatePickerInput end aria-label="Check out" placeholder="Check out" />
-          <DatePickerTrigger
-            data-variant="ghost"
-            aria-label="Choose date range"
-          >
-            <CalendarIcon aria-hidden="true" />
-          </DatePickerTrigger>
-        </div>
-        <DatePickerContent anchor={field} align="start" data-date-range="">
-          <div data-slot="row">
-            <CalendarHeading>
-              {({ month, label }) => (
-                <CalendarTitle month={month} label={label} />
-              )}
-            </CalendarHeading>
-            <CalendarPrevious data-variant="ghost">
-              <ChevronLeftIcon aria-hidden="true" />
-            </CalendarPrevious>
-            <CalendarNext data-variant="ghost">
-              <ChevronRightIcon aria-hidden="true" />
-            </CalendarNext>
-          </div>
-          <div data-slot="row">
-            <CalendarViewport>
-              <CalendarGrid>
-                <CalendarWeekdays>
-                  {(index) => <CalendarWeekday index={index} />}
-                </CalendarWeekdays>
-                <CalendarWeeks>
-                  {(cell) => (
-                    <CalendarDay value={cell.date}>
-                      <span data-slot="calendar-number">
-                        {Number(cell.date.slice(-2))}
-                      </span>
-                    </CalendarDay>
-                  )}
-                </CalendarWeeks>
-              </CalendarGrid>
-            </CalendarViewport>
-            <CalendarViewport>
-              <CalendarGrid offset={1}>
-                <CalendarWeekdays>
-                  {(index) => <CalendarWeekday index={index} />}
-                </CalendarWeekdays>
-                <CalendarWeeks>
-                  {(cell) => (
-                    <CalendarDay value={cell.date}>
-                      <span data-slot="calendar-number">
-                        {Number(cell.date.slice(-2))}
-                      </span>
-                    </CalendarDay>
-                  )}
-                </CalendarWeeks>
-              </CalendarGrid>
-            </CalendarViewport>
-          </div>
-        </DatePickerContent>
-      </DatePicker>
+      {label ? <FieldLabel>{label}</FieldLabel> : null}
+      {control}
+      {description ? <FieldDescription>{description}</FieldDescription> : null}
+      {error ? <FieldError>{error}</FieldError> : null}
     </Field>
   )
 }
 
-function Demo() {
-  return (
-    <DemoFrame name="date-range-picker">
-      <Example />
-    </DemoFrame>
-  )
+export {
+  CalendarDay,
+  CalendarGrid,
+  CalendarHeading,
+  CalendarNext,
+  CalendarPrevious,
+  CalendarWeekday,
+  CalendarWeekdays,
+  CalendarWeeks,
+  DatePickerContent,
+  DatePickerHint,
+  DatePickerInput,
+  DatePickerTrigger,
 }
-
-export { Example, Demo as default }

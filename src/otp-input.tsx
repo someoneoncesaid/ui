@@ -1,44 +1,62 @@
 "use client"
 
-import { DemoFrame } from "./demo-frame"
-import { Field, FieldLabel } from "@ui-sdk/react/field"
+import type { ComponentProps, ReactNode } from "react"
 import {
-  OTPInput,
+  OTPInput as OTPInputPrimitive,
   OTPInputGroup,
   OTPInputSeparator,
   OTPInputSlot,
 } from "@ui-sdk/react/otp-input"
-import { MinusIcon } from "lucide-react"
+import { Field, FieldDescription, FieldLabel } from "@ui-sdk/react/field"
+import { MinusIcon } from "./icons"
 
-function Example() {
+export type OTPInputProps = ComponentProps<typeof OTPInputPrimitive> & {
+  label?: ReactNode
+  description?: ReactNode
+  length?: number
+}
+
+export function OTPInput({
+  label,
+  description,
+  length = 6,
+  children,
+  ...props
+}: OTPInputProps) {
+  const indexes = Array.from({ length }, (_, index) => index)
+  const half = Math.ceil(length / 2)
+
+  const control = (
+    <OTPInputPrimitive {...props} maxLength={props.maxLength ?? length}>
+      {children ?? (
+        <>
+          <OTPInputGroup>
+            {indexes.slice(0, half).map((index) => (
+              <OTPInputSlot key={index} index={index} />
+            ))}
+          </OTPInputGroup>
+          <OTPInputSeparator>
+            <MinusIcon />
+          </OTPInputSeparator>
+          <OTPInputGroup>
+            {indexes.slice(half).map((index) => (
+              <OTPInputSlot key={index} index={index} />
+            ))}
+          </OTPInputGroup>
+        </>
+      )}
+    </OTPInputPrimitive>
+  )
+
+  if (!label && !description) return control
+
   return (
     <Field>
-      <FieldLabel>Verification code</FieldLabel>
-      <OTPInput maxLength={6}>
-        <OTPInputGroup>
-          <OTPInputSlot index={0} />
-          <OTPInputSlot index={1} />
-          <OTPInputSlot index={2} />
-        </OTPInputGroup>
-        <OTPInputSeparator>
-          <MinusIcon aria-hidden="true" />
-        </OTPInputSeparator>
-        <OTPInputGroup>
-          <OTPInputSlot index={3} />
-          <OTPInputSlot index={4} />
-          <OTPInputSlot index={5} />
-        </OTPInputGroup>
-      </OTPInput>
+      {label ? <FieldLabel>{label}</FieldLabel> : null}
+      {control}
+      {description ? <FieldDescription>{description}</FieldDescription> : null}
     </Field>
   )
 }
 
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="otp-input">
-      <Example />
-    </DemoFrame>
-  )
-}
+export { OTPInputGroup, OTPInputSeparator, OTPInputSlot }

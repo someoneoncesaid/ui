@@ -7,4 +7,4 @@ order: 7
 
 # Autocomplete
 
-<code src="../../src/autocomplete.tsx"></code>
+<code src="../../demos/autocomplete.tsx"></code>
