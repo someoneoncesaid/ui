@@ -8,7 +8,9 @@ import {
 import { Field, FieldDescription, FieldLabel } from "@ui-sdk/react/field"
 
 export type SwitchProps = ComponentProps<typeof SwitchPrimitive> & {
+  /** 标签 */
   label?: ReactNode
+  /** 辅助说明 */
   description?: ReactNode
 }
 

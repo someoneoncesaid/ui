@@ -4,21 +4,20 @@ import type { ComponentProps, ReactNode } from "react"
 import {
   PasswordInput as PasswordInputPrimitive,
   PasswordInputControl,
-  PasswordInputToggle,
+  PasswordInputToggle
 } from "@ui-sdk/react/password-input"
-import {
-  Field,
-  FieldDescription,
-  FieldError,
-  FieldLabel,
-} from "@ui-sdk/react/field"
+import { Field, FieldLabel } from "@ui-sdk/react/field"
+import { TextControlMessages } from "./text-control-messages"
 import { EyeIcon, EyeOffIcon } from "./icons"
 
 export type PasswordInputProps = ComponentProps<
   typeof PasswordInputPrimitive
 > & {
+  /** 标签 */
   label?: ReactNode
+  /** 辅助说明 */
   description?: ReactNode
+  /** 错误提示 */
   error?: ReactNode
 }
 
@@ -35,7 +34,10 @@ export function PasswordInput({
         <>
           <PasswordInputControl />
           <PasswordInputToggle aria-label="Show password">
-            {(state) => (state.visible ? <EyeOffIcon /> : <EyeIcon />)}
+            <span data-slot="password-toggle-glyph">
+              <EyeIcon />
+              <EyeOffIcon />
+            </span>
           </PasswordInputToggle>
         </>
       )}
@@ -48,8 +50,7 @@ export function PasswordInput({
     <Field>
       {label ? <FieldLabel>{label}</FieldLabel> : null}
       {control}
-      {description ? <FieldDescription>{description}</FieldDescription> : null}
-      {error ? <FieldError>{error}</FieldError> : null}
+      <TextControlMessages description={description} error={error} />
     </Field>
   )
 }

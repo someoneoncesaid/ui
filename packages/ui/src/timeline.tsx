@@ -19,7 +19,9 @@ export type TimelineEntry = {
 }
 
 export type TimelineProps = ComponentProps<typeof TimelinePrimitive> & {
+  /** 子节点 */
   children?: ReactNode
+  /** 项目列表 */
   items?: TimelineEntry[]
 }
 

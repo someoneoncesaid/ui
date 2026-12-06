@@ -11,9 +11,13 @@ import {
 } from "@ui-sdk/react/popover"
 
 export type PopoverProps = ComponentProps<typeof PopoverPrimitive> & {
+  /** 触发元素 */
   trigger?: ReactNode
+  /** 标题 */
   title?: ReactNode
+  /** 辅助说明 */
   description?: ReactNode
+  /** 底部操作区 */
   footer?: ReactNode
 }
 

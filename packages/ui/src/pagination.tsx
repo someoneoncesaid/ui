@@ -13,6 +13,7 @@ import {
 import { ChevronLeftIcon, ChevronRightIcon, EllipsisIcon } from "./icons"
 
 export type PaginationProps = ComponentProps<typeof PaginationPrimitive> & {
+  /** 标签 */
   label?: string
 }
 

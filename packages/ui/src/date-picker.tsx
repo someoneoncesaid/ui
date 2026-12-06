@@ -27,10 +27,15 @@ import {
 import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from "./icons"
 
 export type DatePickerProps = ComponentProps<typeof DatePickerPrimitive> & {
+  /** 子节点 */
   children?: ReactNode
+  /** 标签 */
   label?: ReactNode
+  /** 辅助说明 */
   description?: ReactNode
+  /** 错误提示 */
   error?: ReactNode
+  /** 占位文案 */
   placeholder?: string
 }
 

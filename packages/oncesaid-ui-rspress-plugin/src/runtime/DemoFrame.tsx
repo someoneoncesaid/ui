@@ -17,11 +17,19 @@ import {
 } from "@rspress-plugin/oncesaid-ui-demo-manifest"
 import type { DemoSourceFile } from "../types.js"
 import {
+  EMBED_HEIGHT_MESSAGE,
+  type EmbedHeightMessage,
+  MOBILE_PREVIEW_MIN_HEIGHT,
+  MOBILE_PREVIEW_WIDTH,
+} from "./constants.js"
+import {
   CheckIcon,
   CodeIcon,
   CopyIcon,
   ExternalLinkIcon,
   EyeIcon,
+  MonitorIcon,
+  SmartphoneIcon,
 } from "./icons.js"
 
 // Shiki is only needed once a demo source tab is opened.
@@ -79,9 +87,14 @@ export function DemoFrame({
       ? `${withBase(previewOptions.route)}?demo=${encodeURIComponent(key)}`
       : undefined
   const hasTabs = sourceFiles.length > 0
+  const mobileSrc = previewHref ? `${previewHref}&embed=1` : undefined
   const id = useId()
 
   const [view, setView] = useState<"preview" | "code">("preview")
+  const [viewport, setViewport] = useState<"desktop" | "mobile">("desktop")
+  const [mobileHeight, setMobileHeight] = useState(
+    MOBILE_PREVIEW_MIN_HEIGHT
+  )
   const [activeFilePath, setActiveFilePath] = useState("")
   const [sources, setSources] = useState<Record<string, string>>({})
   const [fileStates, setFileStates] = useState<
@@ -93,7 +106,32 @@ export function DemoFrame({
   const previewTabRef = useRef<HTMLButtonElement>(null)
   const codeTabRef = useRef<HTMLButtonElement>(null)
   const codeBodyRef = useRef<HTMLDivElement>(null)
+  const mobileFrameRef = useRef<HTMLIFrameElement>(null)
   const copyTimer = useRef<number | undefined>(undefined)
+
+  useEffect(() => {
+    if (viewport !== "mobile" || !mobileSrc) return
+
+    const onMessage = (event: MessageEvent) => {
+      if (event.origin !== window.location.origin) return
+      if (event.source !== mobileFrameRef.current?.contentWindow) return
+
+      const data = event.data as EmbedHeightMessage | undefined
+      if (data?.type !== EMBED_HEIGHT_MESSAGE) return
+      if (typeof data.height !== "number" || !Number.isFinite(data.height)) {
+        return
+      }
+      setMobileHeight(
+        Math.min(
+          2400,
+          Math.max(MOBILE_PREVIEW_MIN_HEIGHT, Math.ceil(data.height))
+        )
+      )
+    }
+
+    window.addEventListener("message", onMessage)
+    return () => window.removeEventListener("message", onMessage)
+  }, [viewport, mobileSrc])
 
   useEffect(() => {
     if (standalone || view !== "code" || sourceFiles.length === 0) return
@@ -234,7 +272,25 @@ export function DemoFrame({
     })
   }
 
-  const preview = <div data-example={name + "/basic"}>{children}</div>
+  const desktopPreview = <div data-example={name + "/basic"}>{children}</div>
+  const showsMobile =
+    viewport === "mobile" && view === "preview" && Boolean(mobileSrc)
+  const preview = showsMobile ? (
+    <div className="demo-frame__mobile">
+      <iframe
+        ref={mobileFrameRef}
+        className="demo-frame__mobile-frame"
+        title={`${name} 移动端预览`}
+        src={mobileSrc}
+        style={{ height: mobileHeight }}
+      />
+      <span className="demo-frame__mobile-label">
+        {MOBILE_PREVIEW_WIDTH}px
+      </span>
+    </div>
+  ) : (
+    desktopPreview
+  )
 
   const content = (
     <>
@@ -283,19 +339,52 @@ export function DemoFrame({
             <span />
           )}
 
-          {previewHref && (
-            <a
-              className="demo-frame__action"
-              data-slot="demo-frame-action"
-              href={previewHref}
-              target="_blank"
-              rel="noreferrer"
-              title="在新窗口打开预览"
-            >
-              <ExternalLinkIcon />
-              新窗口
-            </a>
-          )}
+          <div className="demo-frame__toolbar-end">
+            {view === "preview" && mobileSrc && (
+              <div
+                className="demo-frame__viewports"
+                role="group"
+                aria-label="预览宽度"
+              >
+                <button
+                  type="button"
+                  className="demo-frame__viewport"
+                  data-slot="demo-frame-viewport"
+                  aria-label="桌面预览"
+                  aria-pressed={viewport === "desktop"}
+                  title="桌面预览"
+                  onClick={() => setViewport("desktop")}
+                >
+                  <MonitorIcon />
+                </button>
+                <button
+                  type="button"
+                  className="demo-frame__viewport"
+                  data-slot="demo-frame-viewport"
+                  aria-label="移动端预览"
+                  aria-pressed={viewport === "mobile"}
+                  title="移动端预览"
+                  onClick={() => setViewport("mobile")}
+                >
+                  <SmartphoneIcon />
+                </button>
+              </div>
+            )}
+
+            {previewHref && (
+              <a
+                className="demo-frame__action"
+                data-slot="demo-frame-action"
+                href={previewHref}
+                target="_blank"
+                rel="noreferrer"
+                title="在新窗口打开预览"
+              >
+                <ExternalLinkIcon />
+                新窗口
+              </a>
+            )}
+          </div>
         </div>
       )}
 

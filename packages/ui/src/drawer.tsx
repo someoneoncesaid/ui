@@ -14,10 +14,15 @@ import {
 import { CloseIcon } from "./icons"
 
 export type DrawerProps = ComponentProps<typeof DrawerPrimitive> & {
+  /** 触发元素 */
   trigger?: ReactNode
+  /** 标题 */
   title?: ReactNode
+  /** 辅助说明 */
   description?: ReactNode
+  /** 底部操作区 */
   footer?: ReactNode
+  /** 关闭按钮的无障碍标签 */
   closeLabel?: string
 }
 

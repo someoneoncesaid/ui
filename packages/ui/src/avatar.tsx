@@ -8,8 +8,11 @@ import {
 } from "@ui-sdk/react/avatar"
 
 export type AvatarProps = ComponentProps<typeof AvatarPrimitive> & {
+  /** 图片地址 */
   src?: string
+  /** 图片替代文本 */
   alt?: string
+  /** 图片加载失败时的回退内容 */
   fallback?: ReactNode
 }
 

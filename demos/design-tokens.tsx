@@ -983,8 +983,8 @@ export default function DesignTokens() {
                 preserveAspectRatio="none"
                 role="img"
                 aria-label={`${item.label}缓动曲线`}
-                title={values[item.token]}
               >
+                <title>{values[item.token]}</title>
                 <line
                   className="dt-ease__axis"
                   x1="0"

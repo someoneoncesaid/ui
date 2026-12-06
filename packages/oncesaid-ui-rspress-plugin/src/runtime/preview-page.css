@@ -145,3 +145,27 @@
     padding: 20px 14px 48px;
   }
 }
+
+/* Embedded mobile preview: the parent sizes the iframe from this wrapper. */
+html[data-demo-embed] body {
+  margin: 0;
+  background: var(--rp-c-bg-soft);
+}
+
+.demo-preview-embed {
+  box-sizing: border-box;
+  padding: 16px;
+  background: var(--rp-c-bg-soft);
+  color: var(--rp-c-text-1);
+  font-family: var(--rp-font-family, var(--rp-font-body, inherit));
+}
+
+.demo-preview-embed *,
+.demo-preview-embed *::before,
+.demo-preview-embed *::after {
+  box-sizing: border-box;
+}
+
+.demo-preview-embed__stage {
+  min-width: 0;
+}

@@ -8,8 +8,11 @@ import {
 } from "@ui-sdk/react/tooltip"
 
 export type TooltipProps = ComponentProps<typeof TooltipPrimitive> & {
+  /** 触发元素 */
   trigger?: ReactNode
+  /** 浮层内容 */
   content?: ReactNode
+  /** 标签 */
   label?: string
 }
 

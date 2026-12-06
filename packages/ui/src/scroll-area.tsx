@@ -10,7 +10,9 @@ import {
 } from "@ui-sdk/react/scroll-area"
 
 export type ScrollAreaProps = ComponentProps<typeof ScrollAreaPrimitive> & {
+  /** 子节点 */
   children?: ReactNode
+  /** 滚动区域的无障碍标签 */
   viewportLabel?: string
 }
 

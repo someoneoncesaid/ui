@@ -15,8 +15,11 @@ import { Field, FieldControl, FieldLabel } from "@ui-sdk/react/field"
 import { TriggerMenuHighlight } from "./trigger-menu-highlight"
 
 export type TriggerMenuProps = ComponentProps<typeof TriggerMenuPrimitive> & {
+  /** 子节点 */
   children?: ReactNode
+  /** 标签 */
   label?: ReactNode
+  /** 占位文案 */
   placeholder?: string
 }
 

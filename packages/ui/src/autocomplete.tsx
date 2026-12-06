@@ -13,9 +13,13 @@ import {
 import { SuggestionHeight } from "./suggestion-height"
 
 export type AutocompleteProps = ComponentProps<typeof AutocompletePrimitive> & {
+  /** 子节点 */
   children?: ReactNode
+  /** 标签 */
   label?: ReactNode
+  /** 占位文案 */
   placeholder?: string
+  /** 空状态文案 */
   emptyMessage?: ReactNode
 }
 

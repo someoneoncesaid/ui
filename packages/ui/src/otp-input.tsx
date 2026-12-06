@@ -12,11 +12,15 @@ import {
   OTPInputSeparator,
   OTPInputSlot
 } from "@ui-sdk/react/otp-input"
-import { Field, FieldDescription, FieldLabel } from "@ui-sdk/react/field"
+import { Field, FieldLabel } from "@ui-sdk/react/field"
+import { TextControlMessages } from "./text-control-messages"
 
 export type OTPInputProps = ComponentProps<typeof OTPInputPrimitive> & {
+  /** 标签 */
   label?: ReactNode
+  /** 辅助说明 */
   description?: ReactNode
+  /** 输入位数 */
   length?: number
 }
 
@@ -63,7 +67,47 @@ function OTPFocusRing() {
       attributes: true,
       attributeFilter: ["dir"]
     })
+    const root = group.closest('[data-slot="otp-input"]')
+    const field = root?.closest('[data-slot="field"]')
+    const preference = matchMedia("(prefers-reduced-motion: reduce)")
+    const error = () => {
+      if (!root?.querySelector('[aria-invalid="true"]')) return null
+      return (
+        field?.querySelector('[data-slot="field-error"]')?.textContent ?? ""
+      )
+    }
+    let previous = error()
+    let shake: Animation | undefined
+    const cancelShake = () => shake?.cancel()
+    const errors = new MutationObserver(() => {
+      const current = error()
+      if (previous === current) return
+      previous = current
+      cancelShake()
+      if (current === null || preference.matches) return
+      shake = group.animate(
+        [0, -6, 5, -3, 2, 0].map((x) => ({ translate: `${x}px` })),
+        { duration: 360, easing: "cubic-bezier(.2,0,.2,1)" }
+      )
+    })
+    if (root)
+      errors.observe(root, {
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["aria-invalid"]
+      })
+    if (field) {
+      errors.observe(field, {
+        subtree: true,
+        childList: true,
+        characterData: true
+      })
+    }
+    preference.addEventListener("change", cancelShake)
     return () => {
+      errors.disconnect()
+      preference.removeEventListener("change", cancelShake)
+      cancelShake()
       resize.disconnect()
       focus.disconnect()
       direction.disconnect()
@@ -110,7 +154,7 @@ export function OTPInput({
     <Field>
       {label ? <FieldLabel>{label}</FieldLabel> : null}
       {control}
-      {description ? <FieldDescription>{description}</FieldDescription> : null}
+      <TextControlMessages description={description} />
     </Field>
   )
 }

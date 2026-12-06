@@ -10,7 +10,9 @@ import {
 } from "@ui-sdk/react/meter"
 
 export type MeterProps = ComponentProps<typeof MeterPrimitive> & {
+  /** 标签 */
   label?: ReactNode
+  /** 是否显示当前值 */
   showValue?: boolean
 }
 

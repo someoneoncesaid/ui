@@ -280,3 +280,178 @@
     }
   }
 }
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="slider-track"] {
+    container-type: inline-size;
+  }
+  [data-slot="slider-thumb"][data-dragging] {
+    cursor: grabbing;
+  }
+  [data-slot="slider-thumb"]:has(:focus-visible) {
+    outline: 2px solid color-mix(in oklab, var(--accent) 72%, transparent);
+    outline-offset: 2px;
+    scale: 1;
+  }
+  [data-slot="slider-bubble"] {
+    --slider-x: calc(var(--slider-at) * 1cqw);
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 8px);
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 28px;
+    padding: 0 12px;
+    border: 1px solid color-mix(in oklab, var(--paper) 14%, var(--ink));
+    border-radius: 999px;
+    background: var(--ink);
+    box-shadow: var(--tile-shadow-raised, var(--shadow-2));
+    color: var(--paper);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    translate: clamp(
+        calc(-11px - var(--slider-x)),
+        -50%,
+        calc(100cqw + 11px - var(--slider-x) - 100%)
+      )
+      4px;
+    scale: 0.8;
+    filter: blur(2px);
+    transform-origin: 50% 100%;
+    transition:
+      opacity 100ms var(--ease-standard),
+      scale 100ms var(--ease-standard),
+      translate 100ms var(--ease-standard),
+      filter 100ms var(--ease-standard),
+      visibility 0s 100ms;
+    & > [data-slot="slider-value"] {
+      color: inherit;
+      font-weight: inherit;
+    }
+  }
+  [data-slot="slider-thumb"]:is([data-dragging], :has(:focus-visible))
+    > [data-slot="slider-bubble"],
+  [data-slot="slider-bubble"][data-linger] {
+    opacity: 1;
+    visibility: visible;
+    translate: clamp(
+        calc(-11px - var(--slider-x)),
+        -50%,
+        calc(100cqw + 11px - var(--slider-x) - 100%)
+      )
+      0;
+    scale: 1;
+    filter: blur(0);
+    transition:
+      opacity 160ms var(--ease-enter),
+      scale 260ms var(--ease-spring),
+      translate 260ms var(--ease-spring),
+      filter 160ms var(--ease-enter),
+      visibility 0s;
+  }
+  [dir="rtl"] [data-slot="slider-bubble"] {
+    --slider-x: calc((100 - var(--slider-at)) * 1cqw);
+  }
+  @media (pointer: coarse) {
+    [data-slot="slider-bubble"] {
+      bottom: calc(100% + 18px);
+    }
+  }
+  [data-slot="slider"][data-orientation="vertical"]
+    [data-slot="slider-bubble"] {
+    left: calc(100% + 8px);
+    top: 50%;
+    bottom: auto;
+    translate: 0 -50%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="slider-bubble"],
+    [data-slot="slider-thumb"]:is([data-dragging], :has(:focus-visible))
+      > [data-slot="slider-bubble"],
+    [data-slot="slider-bubble"][data-linger] {
+      transition: none;
+      scale: 1;
+      filter: none;
+    }
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="slider-thumb"][data-slider-default] {
+    scale: 1;
+    background: transparent;
+    box-shadow: none;
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: var(--switch-thumb);
+      box-shadow: var(--tile-control-thumb-shadow, var(--shadow-drop));
+      transition: scale 260ms var(--ease-spring);
+    }
+    &[data-dragging]::before {
+      scale: 1.16;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="slider-thumb"][data-slider-default]::before {
+      transition: none;
+      scale: 1;
+    }
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="rolling-number"] {
+    direction: ltr;
+    unicode-bidi: isolate;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  [data-slot="rolling-symbol"] {
+    white-space: pre;
+  }
+  [data-slot="rolling-text"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  [data-slot="rolling-column"] {
+    --feather: 0.2em;
+    position: relative;
+    display: inline-block;
+    overflow-x: visible;
+    overflow-y: clip;
+    margin-block: calc(var(--feather) * -1);
+    padding-block: var(--feather);
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      #000 calc(var(--feather) * 1.5),
+      #000 calc(100% - var(--feather) * 1.5),
+      transparent
+    );
+    & > [data-slot="rolling-sizer"] {
+      visibility: hidden;
+    }
+    & > [data-digit] {
+      position: absolute;
+      inset: var(--feather) 0;
+      text-align: center;
+    }
+  }
+}

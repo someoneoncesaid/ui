@@ -349,6 +349,16 @@
     font-weight: 500;
   }
 
+  [data-slot="label"][for]:not(:has(input, [data-slot="radio"], [data-slot="checkbox"])) {
+    min-width: 0;
+    color: var(--ink);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+  }
+
   [data-slot="label"]:has(
     > input:not([type="checkbox"], [type="radio"], [type="color"])
   ) {

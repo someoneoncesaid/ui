@@ -18,13 +18,21 @@ import {
 import { ClockIcon } from "./icons"
 
 export type TimePickerProps = {
+  /** 标签 */
   label?: ReactNode
+  /** 辅助说明 */
   description?: ReactNode
+  /** 错误提示 */
   error?: ReactNode
+  /** 当前值 */
   value?: string | null
+  /** 默认值 */
   defaultValue?: string | null
+  /** 值变更回调 */
   onValueChange?: (value: string | null) => void
+  /** 小时制（12 或 24 小时） */
   hourCycle?: 12 | 24
+  /** 是否禁用 */
   disabled?: boolean
 }
 

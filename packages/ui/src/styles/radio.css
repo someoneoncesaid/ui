@@ -303,3 +303,48 @@
     }
   }
 }
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="radio-group"]:has(> [data-slot="radio-highlight"]) {
+    position: relative;
+    isolation: isolate;
+  }
+
+  [data-slot="radio-highlight"] {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+    box-sizing: border-box;
+    border: 1px solid var(--selection-fill);
+    border-radius: var(--radius-control);
+    background: color-mix(in oklab, var(--selection-fill) 5%, transparent);
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  [data-radio-highlight-ready] {
+    & > [data-slot="radio-highlight"] {
+      visibility: visible;
+    }
+
+    & > [data-radio-option]:has(> [data-slot="radio"][data-checked]) {
+      border-color: var(--tile-border);
+      background: transparent;
+    }
+
+    &
+      > [data-radio-option]
+      > :is([data-slot="radio"], [data-slot="radio-copy"]) {
+      position: relative;
+      z-index: 2;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-slot="radio-highlight"][data-glide] {
+      transition:
+        translate 420ms var(--ease-spring),
+        height 420ms var(--ease-spring);
+    }
+  }
+}

@@ -323,3 +323,9 @@
     }
   }
 }
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="autocomplete-frame"][data-height-moving] {
+    overflow: hidden;
+  }
+}

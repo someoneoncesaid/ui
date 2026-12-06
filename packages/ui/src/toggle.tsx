@@ -22,7 +22,9 @@ export type ToggleGroupItem = {
 }
 
 export type ToggleGroupProps = ComponentProps<typeof ToggleGroupPrimitive> & {
+  /** 子节点 */
   children?: ReactNode
+  /** 项目列表 */
   items?: ToggleGroupItem[]
 }
 

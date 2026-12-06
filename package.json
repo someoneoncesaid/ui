@@ -39,7 +39,11 @@
     "test:autocomplete": "node tests/autocomplete-browser-check.mjs",
     "test:trigger-menu": "node tests/trigger-menu-browser-check.mjs",
     "test:alert-dialog": "node tests/alert-dialog-browser-check.mjs",
-    "test:bottom-sheet": "node tests/bottom-sheet-browser-check.mjs"
+    "test:bottom-sheet": "node tests/bottom-sheet-browser-check.mjs",
+    "test:accordion": "node tests/accordion-browser-check.mjs",
+    "test:collapsible": "node tests/collapsible-browser-check.mjs",
+    "test:progress": "node tests/progress-browser-check.mjs",
+    "test:slider": "node tests/slider-browser-check.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.8.1",

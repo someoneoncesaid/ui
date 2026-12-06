@@ -27,7 +27,9 @@ oncesaid-ui 是一个基于 ui-sdk React 的组件包，每个组件都可以直
 - `pnpm docs:rspress:dev` 启动开发服务器。
 - `pnpm docs:rspress:build` 生成静态站点到 `docs-site/doc_build`。
 - `pnpm docs:rspress:preview` 预览构建产物。
-- 组件文档直接写 `<Demo name="button" />`，无需 import；预览卡片支持「预览 / 源码」切换，并可通过「新窗口」打开 `/preview?demo=button` 独立预览。
+- 组件文档直接写 `<Demo name="button" />`，无需 import；预览卡片支持「预览 / 源码」切换，工具栏可切换桌面 / 移动端，并可通过「新窗口」打开 `/preview?demo=button` 独立预览。
+- 组件页的 API 表格由 `@rspress/plugin-api-docgen` 根据 `packages/ui/src` 的 Props 类型和 JSDoc 自动生成；需要 API 表格的组件在 `docs-site/api/` 有一个只引用真实 Props 类型的入口文件。
+- 新增公开 props 时补上 JSDoc，API 表格会自动出现对应行。Props 完全继承自 ui-sdk 的组件（如 Label、Separator）暂不生成表格，需要时可补一个 API 入口。
 - 新增 demo 名称后需要重启 Rspress dev server，插件会在启动时重新生成 demo manifest。
 
 ## 使用

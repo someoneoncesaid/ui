@@ -130,3 +130,42 @@
     filter: blur(2px);
   }
 }
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="progress-indicator"][data-progress-motion]:not(
+      [data-indeterminate]
+    ) {
+    width: 100% !important;
+    flex: none;
+    border-radius: inherit;
+    translate: calc(var(--progress-value) - 100%) 0;
+    transition:
+      translate 400ms var(--ease-spring),
+      background-color var(--duration-standard) var(--ease-standard);
+  }
+  [dir="rtl"]
+    [data-slot="progress-indicator"][data-progress-motion]:not(
+      [data-indeterminate]
+    ) {
+    translate: calc(100% - var(--progress-value)) 0;
+  }
+  [data-slot="progress"][data-complete] [data-progress-motion] {
+    transition-delay: 0ms, 200ms;
+  }
+  [data-slot="progress-done"] {
+    display: inline-grid;
+    place-items: center;
+    & > svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="progress-indicator"][data-progress-motion]:not(
+        [data-indeterminate]
+      ),
+    [data-slot="progress"][data-complete] [data-progress-motion] {
+      transition: none;
+    }
+  }
+}

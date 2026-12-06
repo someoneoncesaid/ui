@@ -1,0 +1,12 @@
+diff --git a/dist/index.js b/dist/index.js
+index 0d3de365e026040b4f11f400fe44ecd9f82c297f..6c67fab2c8080d5ff2c8956b10f213bd19e86b25 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -271,7 +271,6 @@ function pluginApiDocgen(options) {
+                         [VIRTUAL_MODULE_NAME]: async (context)=>{
+                             docgenOptions.i18nSource = await getI18nData(context);
+                             if (isFirstTransform) isFirstTransform = false;
+-                            else await docgen(docgenOptions);
+                             for (const filePath of sourceFiles)context.addDependency(filePath);
+                             return `export default ${JSON.stringify(apiDocMap)};`;
+                         }

@@ -1,39 +1,52 @@
 "use client"
 
-import type { ComponentProps, ReactNode } from "react"
+import type { ReactNode } from "react"
 import {
   Combobox as ComboboxPrimitive,
+  type ComboboxProps as ComboboxPrimitiveProps,
   ComboboxContent,
   ComboboxEmpty,
   ComboboxInput,
   ComboboxLabel,
   ComboboxList,
-  ComboboxTrigger,
+  ComboboxTrigger
 } from "@ui-sdk/react/combobox"
 import { ChevronDownIcon } from "./icons"
 
-export type ComboboxProps = ComponentProps<typeof ComboboxPrimitive> & {
-  children?: ReactNode
-  label?: ReactNode
-  placeholder?: string
-  emptyMessage?: ReactNode
-  triggerLabel?: string
-}
+export type ComboboxProps<Multiple extends boolean | undefined = false> =
+  ComboboxPrimitiveProps<string, Multiple> & {
+    /** 子节点 */
+    children?: ReactNode
+    /** 标签 */
+    label?: ReactNode
+    /** 占位文案 */
+    placeholder?: string
+    /** 空状态文案 */
+    emptyMessage?: ReactNode
+    /** 触发器标签 */
+    triggerLabel?: string
+  }
 
-export function Combobox({
+export function Combobox<Multiple extends boolean | undefined = false>({
   label,
   placeholder,
   emptyMessage = "No results found.",
   triggerLabel = "Show options",
   children,
   ...props
-}: ComboboxProps) {
+}: ComboboxProps<Multiple>) {
+  // Object rest loses the conditional multiple/value relationship.
+  const primitiveProps = props as ComboboxPrimitiveProps<string, Multiple>
   if (children) {
-    return <ComboboxPrimitive {...props}>{children}</ComboboxPrimitive>
+    return (
+      <ComboboxPrimitive<string, Multiple> {...primitiveProps}>
+        {children}
+      </ComboboxPrimitive>
+    )
   }
 
   return (
-    <ComboboxPrimitive {...props}>
+    <ComboboxPrimitive<string, Multiple> {...primitiveProps}>
       <div data-slot="stack">
         {label ? <ComboboxLabel>{label}</ComboboxLabel> : null}
         <div data-slot="row">
@@ -57,5 +70,5 @@ export {
   ComboboxInput,
   ComboboxLabel,
   ComboboxList,
-  ComboboxTrigger,
+  ComboboxTrigger
 }

@@ -18,7 +18,9 @@ export type TabItem = {
 }
 
 export type TabsProps = ComponentProps<typeof TabsPrimitive> & {
+  /** 项目列表 */
   items?: TabItem[]
+  /** 标签 */
   label?: string
 }
 

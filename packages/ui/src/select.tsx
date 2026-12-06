@@ -1,20 +1,21 @@
 "use client"
 
-import type { ComponentProps, ReactNode } from "react"
+import type { ReactNode } from "react"
 import {
   Select as SelectPrimitive,
+  type SelectProps as SelectPrimitiveProps,
   SelectContent,
   SelectItem,
   SelectItemIndicator,
   SelectLabel,
   SelectTrigger,
-  SelectValue,
+  SelectValue
 } from "@ui-sdk/react/select"
 import {
   Field,
   FieldDescription,
   FieldError,
-  FieldLabel,
+  FieldLabel
 } from "@ui-sdk/react/field"
 import { CheckIcon, ChevronDownIcon } from "./icons"
 
@@ -24,24 +25,32 @@ export type SelectOption = {
   disabled?: boolean
 }
 
-export type SelectProps = ComponentProps<typeof SelectPrimitive> & {
-  children?: ReactNode
-  options?: SelectOption[]
-  label?: ReactNode
-  description?: ReactNode
-  error?: ReactNode
-}
+export type SelectProps<Multiple extends boolean | undefined = false> =
+  SelectPrimitiveProps<string, Multiple> & {
+    /** 子节点 */
+    children?: ReactNode
+    /** 选项列表 */
+    options?: SelectOption[]
+    /** 标签 */
+    label?: ReactNode
+    /** 辅助说明 */
+    description?: ReactNode
+    /** 错误提示 */
+    error?: ReactNode
+  }
 
-export function Select({
+export function Select<Multiple extends boolean | undefined = false>({
   options,
   label,
   description,
   error,
   children,
   ...props
-}: SelectProps) {
+}: SelectProps<Multiple>) {
+  // Object rest loses the conditional multiple/value relationship.
+  const primitiveProps = props as SelectPrimitiveProps<string, Multiple>
   const control = (
-    <SelectPrimitive {...props}>
+    <SelectPrimitive<string, Multiple> {...primitiveProps}>
       {children ?? (
         <>
           <SelectTrigger>
@@ -85,5 +94,5 @@ export {
   SelectItemIndicator,
   SelectLabel,
   SelectTrigger,
-  SelectValue,
+  SelectValue
 }

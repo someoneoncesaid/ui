@@ -269,3 +269,21 @@
     border-color: var(--danger);
   }
 }
+
+@scope ([data-example], [data-theme-components]) {
+  @media (hover: hover) and (pointer: fine) {
+    [data-slot="otp-input"]:not(:has([aria-invalid="true"], [readonly]))
+      [data-slot="otp-input-slot"]:hover:not(
+        [data-disabled],
+        [data-filled],
+        [data-active]
+      ) {
+      border-color: var(--tile-border-strong);
+      background: var(--tint);
+    }
+  }
+
+  [data-slot="otp-input-slot"][data-disabled] {
+    cursor: not-allowed;
+  }
+}

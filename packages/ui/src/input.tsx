@@ -15,10 +15,15 @@ import {
 import { CloseIcon } from "./icons"
 
 export type InputProps = ComponentProps<typeof InputPrimitive> & {
+  /** 标签 */
   label?: ReactNode
+  /** 辅助说明 */
   description?: ReactNode
+  /** 错误提示 */
   error?: ReactNode
+  /** 前缀内容 */
   prefix?: ReactNode
+  /** 是否显示清除按钮 */
   clearable?: boolean
 }
 

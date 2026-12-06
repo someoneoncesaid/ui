@@ -8,8 +8,11 @@ import {
 } from "@ui-sdk/react/hover-card"
 
 export type HoverCardProps = ComponentProps<typeof HoverCardPrimitive> & {
+  /** 触发元素 */
   trigger?: ReactNode
+  /** 链接地址 */
   href?: string
+  /** 浮层内容 */
   content?: ReactNode
 }
 

@@ -12,6 +12,7 @@ import {
 export type { MenuData }
 
 export type MenuProps = ComponentProps<typeof MenuPrimitive> & {
+  /** 触发元素 */
   trigger?: ReactNode
 }
 

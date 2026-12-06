@@ -18,11 +18,14 @@ export type ThemeTone =
 export type ThemeAppearance = "light" | "dark"
 
 export type ThemeCardProps = ComponentProps<"article"> & {
+  /** 色调 */
   tone?: ThemeTone
+  /** 明暗外观 */
   appearance?: ThemeAppearance
 }
 
 export type ButtonGroupProps = ComponentProps<"div"> & {
+  /** 排列方向 */
   orientation?: "horizontal" | "vertical"
 }
 
@@ -439,7 +442,9 @@ export type { TimePickerProps } from "./time-picker"
 export type { WaterfallProps } from "./waterfall"
 
 export type ThemeRootProps = ComponentProps<"div"> & {
+  /** 色调 */
   tone?: ThemeTone
+  /** 明暗外观 */
   appearance?: ThemeAppearance
 }
 

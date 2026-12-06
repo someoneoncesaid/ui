@@ -13,9 +13,13 @@ import { SearchIcon } from "./icons"
 export type { CommandData }
 
 export type CommandProps = ComponentProps<typeof CommandPrimitive> & {
+  /** 子节点 */
   children?: ReactNode
+  /** 标签 */
   label?: string
+  /** 占位文案 */
   placeholder?: string
+  /** 空状态文案 */
   emptyMessage?: ReactNode
 }
 

@@ -14,9 +14,13 @@ import {
 export type AlertDialogProps = ComponentProps<
   typeof AlertDialogPrimitive
 > & {
+  /** 触发元素 */
   trigger?: ReactNode
+  /** 标题 */
   title?: ReactNode
+  /** 辅助说明 */
   description?: ReactNode
+  /** 底部操作区 */
   footer?: ReactNode
 }
 

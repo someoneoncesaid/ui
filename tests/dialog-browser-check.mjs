@@ -129,7 +129,7 @@ try {
     deviceScaleFactor: 1,
     mobile: false,
   })
-  await send("Page.navigate", { url: new URL("components/dialog", url).href })
+  await send("Page.navigate", { url: new URL("preview?demo=dialog", url).href })
   await waitFor(
     () => evaluate('!!document.querySelector("[data-slot=dialog-trigger]")'),
     "Dialog trigger"
@@ -228,7 +228,7 @@ try {
     deviceScaleFactor: 1,
     mobile: false,
   })
-  await send("Page.navigate", { url: new URL("components/drawer", url).href })
+  await send("Page.navigate", { url: new URL("preview?demo=drawer", url).href })
   await waitFor(
     () => evaluate('!!document.querySelector("[data-slot=drawer-trigger]")'),
     "Drawer trigger"

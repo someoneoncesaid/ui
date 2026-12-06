@@ -15,7 +15,9 @@ import { CarouselVisuals } from "./carousel-visuals"
 import { ChevronLeftIcon, ChevronRightIcon } from "./icons"
 
 export type CarouselProps = ComponentProps<typeof CarouselPrimitive> & {
+  /** 项目列表 */
   items?: ReactNode[]
+  /** 标签 */
   label?: string
 }
 

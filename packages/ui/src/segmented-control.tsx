@@ -21,7 +21,9 @@ export type SegmentedControlOption = {
 export type SegmentedControlProps = ComponentProps<
   typeof SegmentedControlPrimitive
 > & {
+  /** 子节点 */
   children?: ReactNode
+  /** 选项列表 */
   options?: SegmentedControlOption[]
 }
 

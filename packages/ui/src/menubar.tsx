@@ -17,6 +17,7 @@ export type MenubarMenu = {
 }
 
 export type MenubarProps = ComponentProps<typeof MenubarPrimitive> & {
+  /** 菜单列表 */
   menus?: MenubarMenu[]
 }
 

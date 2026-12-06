@@ -1,3 +1,9 @@
+@property --rating-fill {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
 @scope ([data-example], [data-theme-components]) {
   [data-slot="rating"] {
     display: inline-flex;
@@ -12,6 +18,7 @@
   [data-slot="rating-item"] {
     --rating-color: var(--tile-warning);
     --rating-direction: to right;
+    transition: --rating-fill 260ms var(--ease-spring);
 
     display: grid;
     place-items: center;
@@ -118,10 +125,36 @@
     scale: 0.86;
   }
   @media (prefers-reduced-motion: reduce) {
+    [data-slot="rating-item"] {
+      transition: none;
+    }
     [data-slot="rating-item"] > svg,
     [data-slot="rating-item"]::before {
       transition: none;
       scale: none;
     }
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="rating-value"] {
+    display: inline-grid;
+  }
+
+  :is([data-slot="rating-value-sizer"], [data-slot="rating-value-words"]) {
+    grid-area: 1 / 1;
+  }
+
+  [data-slot="rating-value-sizer"] {
+    visibility: hidden;
+  }
+
+  [data-slot="rating-value-words"] {
+    position: relative;
+  }
+
+  [data-slot="rating-value-word"] {
+    display: inline-block;
+    white-space: pre;
   }
 }

@@ -33,7 +33,18 @@
       outline-offset: 2px;
     }
 
+    @media (hover: hover) and (pointer: fine) {
+      &:hover:not(:disabled, [aria-invalid="true"]) {
+        border-color: var(--ink);
+      }
+    }
+
+    &[aria-invalid="true"] {
+      border-color: var(--danger);
+    }
+
     &:disabled {
+      cursor: not-allowed;
       opacity: 0.6;
       background: var(--tile-surface-2);
     }
@@ -41,5 +52,39 @@
     @media (prefers-reduced-motion: reduce) {
       transition: none;
     }
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="field"]:has(> [data-slot="text-control-messages"]) {
+    gap: 0;
+
+    & > [data-slot="field-label"] {
+      margin-block-end: var(--space-2);
+    }
+  }
+
+  [data-slot="text-control-messages"] {
+    &[data-height-moving] {
+      overflow: clip;
+    }
+
+    & :is([data-slot="field-description"], [data-slot="field-error"]) {
+      padding-block-start: var(--space-2);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      & :is([data-slot="field-description"], [data-slot="field-error"]) {
+        animation: text-control-message-in 240ms var(--ease-enter);
+      }
+    }
+  }
+}
+
+@keyframes text-control-message-in {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+    filter: blur(2px);
   }
 }

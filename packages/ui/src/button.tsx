@@ -7,7 +7,9 @@ export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger"
 export type ButtonSize = "sm" | "md" | "lg"
 
 export type ButtonProps = ComponentProps<typeof ButtonPrimitive> & {
+  /** 按钮视觉变体，默认 primary。 */
   variant?: ButtonVariant
+  /** 按钮尺寸，默认 md。 */
   size?: ButtonSize
 }
 

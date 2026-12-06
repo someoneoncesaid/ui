@@ -8,6 +8,7 @@ import {
 import { CheckIcon } from "./icons"
 
 export type CheckboxProps = ComponentProps<typeof CheckboxPrimitive> & {
+  /** 标签 */
   label?: ReactNode
 }
 

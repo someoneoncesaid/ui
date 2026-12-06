@@ -173,3 +173,99 @@
     }
   }
 }
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="number-input-group"]:has(> [data-slot="number-input-increment"]) {
+    gap: 2px;
+    width: var(--number-field-width, 196px);
+    min-height: 44px;
+
+    &:has([data-slot="number-input-control"]:focus) {
+      border-color: var(--ink);
+    }
+
+    &
+      > :is(
+        [data-slot="number-input-increment"],
+        [data-slot="number-input-decrement"]
+      ) {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: calc(var(--radius-control) - 4px);
+      touch-action: manipulation;
+
+      & > svg {
+        transition: scale 260ms var(--ease-spring);
+      }
+
+      &:is(:active, [data-pressed]):not(
+          :disabled,
+          [data-disabled],
+          [aria-disabled="true"]
+        ) {
+        background: color-mix(in oklab, var(--ink) 10%, var(--surface-1));
+        box-shadow: none;
+
+        & > svg {
+          scale: 0.82;
+          transition-duration: 90ms;
+        }
+      }
+
+      &:is(:disabled, [data-disabled], [aria-disabled="true"]) {
+        cursor: not-allowed;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        & > svg,
+        &:active > svg,
+        &[data-pressed] > svg {
+          scale: none;
+          transition: none;
+        }
+      }
+    }
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="number-input-value"] {
+    position: relative;
+    display: flex;
+    align-self: stretch;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+
+    &:has([data-slot="number-input-readout"]:not(:empty))
+      > input:not(:focus, :disabled) {
+      color: transparent;
+    }
+
+    &:focus-within [data-slot="number-input-readout"],
+    &:has(> input:disabled) [data-slot="number-input-readout"] {
+      visibility: hidden;
+    }
+  }
+
+  [data-slot="number-input-readout"] {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    overflow: clip;
+    font-weight: 500;
+    pointer-events: none;
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="number-input-group"]:has(
+    > [data-slot="number-input-value"] > input:not(:disabled, [readonly])
+  ) {
+    & > button[data-at-bound]:disabled {
+      pointer-events: none;
+    }
+  }
+}

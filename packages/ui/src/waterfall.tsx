@@ -17,8 +17,11 @@ import {
 export type { WaterfallData }
 
 export type WaterfallProps = ComponentProps<typeof WaterfallPrimitive> & {
+  /** 子节点 */
   children?: ReactNode
+  /** 项目列表 */
   items: WaterfallData
+  /** 尺寸列表 */
   sizes?: Record<string, ReactNode>
 }
 

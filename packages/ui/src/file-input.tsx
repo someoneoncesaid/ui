@@ -20,10 +20,15 @@ import { FileListMotion } from "./file-list-motion"
 import { CloseIcon, FileIcon, UploadIcon } from "./icons"
 
 export type FileInputProps = ComponentProps<typeof FileInputPrimitive> & {
+  /** 标签 */
   label?: ReactNode
+  /** 辅助说明 */
   description?: ReactNode
+  /** 错误提示 */
   error?: ReactNode
+  /** 拖拽区域文案 */
   dropLabel?: ReactNode
+  /** 触发器标签 */
   triggerLabel?: ReactNode
 }
 

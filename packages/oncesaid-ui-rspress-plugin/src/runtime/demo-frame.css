@@ -111,6 +111,7 @@
 }
 
 .demo-frame__tab[data-slot]:focus-visible,
+.demo-frame__viewport[data-slot]:focus-visible,
 .demo-frame__action:focus-visible,
 .demo-frame__copy[data-slot]:focus-visible,
 .demo-frame__file[data-slot]:focus-visible,
@@ -121,11 +122,81 @@
 }
 
 .demo-frame__bar .demo-frame__tab svg,
+.demo-frame__viewports .demo-frame__viewport svg,
 .demo-frame__bar .demo-frame__action svg,
 .demo-frame__code-head .demo-frame__copy svg {
   flex: none;
   width: 13px;
   height: 13px;
+}
+
+.demo-frame__toolbar-end {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.demo-frame__viewports {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--tile-border);
+  border-radius: 999px;
+  background: var(--tile-surface-2);
+}
+
+.demo-frame__viewport[data-slot] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--tile-ink-2);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.demo-frame__viewport[data-slot]:hover {
+  color: var(--tile-ink);
+}
+
+.demo-frame__viewport[data-slot][aria-pressed="true"] {
+  background: var(--tile-surface);
+  box-shadow: var(--shadow-drop);
+  color: var(--tile-ink);
+}
+
+.demo-frame__mobile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 0 4px;
+}
+
+.demo-frame__mobile-frame {
+  box-sizing: border-box;
+  display: block;
+  width: min(390px, 100%);
+  max-width: 100%;
+  border: 1px solid var(--tile-border);
+  border-radius: 24px;
+  background: var(--tile-surface);
+  box-shadow: var(--shadow-drop);
+}
+
+.demo-frame__mobile-label {
+  color: var(--tile-ink-3);
+  font: 500 10px/1 var(--tile-font-mono);
+  letter-spacing: 0.02em;
 }
 
 /* Source panel ---------------------------------------------------------- */
@@ -323,10 +394,15 @@
   .demo-frame__code-body {
     max-height: 320px;
   }
+
+  .demo-frame__mobile-label {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .demo-frame__tab[data-slot],
+  .demo-frame__viewport[data-slot],
   .demo-frame__file[data-slot],
   .demo-frame__action,
   .demo-frame__copy[data-slot],

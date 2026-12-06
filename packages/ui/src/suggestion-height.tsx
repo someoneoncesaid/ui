@@ -2,7 +2,13 @@
 
 import { useLayoutEffect, useRef, type ReactNode } from "react"
 
-function SuggestionHeight({ children }: { children: ReactNode }) {
+function SuggestionHeight({
+  children,
+  slot = "autocomplete-frame"
+}: {
+  children: ReactNode
+  slot?: string
+}) {
   const frame = useRef<HTMLDivElement>(null)
   const inner = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
@@ -17,7 +23,7 @@ function SuggestionHeight({ children }: { children: ReactNode }) {
       animation?.cancel()
       animation = undefined
       host.style.height = ""
-      host.style.overflow = ""
+      host.removeAttribute("data-height-moving")
     }
     const resize = new ResizeObserver(([entry]) => {
       const next = entry.borderBoxSize[0].blockSize
@@ -31,7 +37,7 @@ function SuggestionHeight({ children }: { children: ReactNode }) {
       reset()
       if (!animate) return
       host.style.height = `${next}px`
-      host.style.overflow = "hidden"
+      host.setAttribute("data-height-moving", "")
       animation = host.animate(
         [{ height: `${from}px` }, { height: `${next}px` }],
         { duration: 400, easing: ease, fill: "both" }
@@ -50,7 +56,7 @@ function SuggestionHeight({ children }: { children: ReactNode }) {
     }
   }, [])
   return (
-    <div ref={frame} data-slot="autocomplete-frame">
+    <div ref={frame} data-slot={slot}>
       <div ref={inner}>{children}</div>
     </div>
   )

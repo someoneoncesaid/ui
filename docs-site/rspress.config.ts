@@ -1,6 +1,19 @@
 import * as path from "node:path";
 import { defineConfig } from "@rspress/core";
+import { pluginApiDocgen } from "@rspress/plugin-api-docgen";
 import { demoPlugin } from "oncesaid-ui-rspress-plugin";
+import { apiComponents } from "./api/components";
+
+const docgenTsconfig = path.join(
+  __dirname,
+  "../packages/ui/tsconfig.docgen.json"
+);
+const apiEntries = Object.fromEntries(
+  apiComponents.map((slug) => [slug, `docs-site/api/${slug}.tsx`])
+);
+const apiTsconfigPath = Object.fromEntries(
+  apiComponents.map((slug) => [slug, docgenTsconfig])
+);
 
 export default defineConfig({
   root: path.join(__dirname, "docs"),
@@ -25,6 +38,17 @@ export default defineConfig({
         "date-range-picker-unavailable": "Date Range Picker · 不可用日期",
         "otp-input": "OTP Input",
         "select-multiple": "Select · 多选",
+      },
+    }),
+    pluginApiDocgen({
+      appDir: path.join(__dirname, ".."),
+      apiParseTool: "react-docgen-typescript",
+      entries: apiEntries,
+      parseToolOptions: {
+        "react-docgen-typescript": {
+          tsconfigPath: apiTsconfigPath,
+          shouldRemoveUndefinedFromOptional: true,
+        },
       },
     }),
   ],

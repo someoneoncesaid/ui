@@ -21,7 +21,9 @@ import { ChevronRightIcon, FileIcon, FolderIcon } from "./icons"
 export type { TreeItemData }
 
 export type TreeProps = ComponentProps<typeof TreePrimitive> & {
+  /** 子节点 */
   children?: ReactNode
+  /** 项目列表 */
   items?: TreeItemData[]
 }
 

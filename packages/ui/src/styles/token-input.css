@@ -254,3 +254,108 @@
     }
   }
 }
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="token-input-editor"] {
+    min-height: 44px;
+    padding: 7px 12px;
+    box-shadow: 0 0 0 6px transparent;
+    transition:
+      border-color var(--duration-fast) var(--ease-standard),
+      box-shadow var(--duration-standard) var(--ease-standard),
+      background-color var(--duration-fast) var(--ease-standard);
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover:not([data-disabled], [data-readonly], [aria-invalid="true"]) {
+        border-color: var(--tile-border-strong);
+      }
+    }
+
+    &:focus-within:not([data-disabled], [data-readonly]) {
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px var(--arc-focus-ring, transparent);
+      outline: 2px solid transparent;
+      outline-offset: 2px;
+    }
+
+    &[aria-invalid="true"] {
+      border-color: var(--danger);
+    }
+
+    &[data-disabled] {
+      cursor: not-allowed;
+    }
+  }
+
+  [data-slot="token-input-token-remove"] {
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background: var(--surface-1);
+        box-shadow: none;
+      }
+    }
+
+    &:focus-visible {
+      background: var(--surface-1);
+      color: var(--ink);
+      outline-offset: -2px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-slot="token-input-editor"][data-empty]::before {
+      animation: token-placeholder-in 160ms var(--ease-enter);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="token-input-editor"] {
+      transition: none;
+    }
+  }
+}
+
+@keyframes token-placeholder-in {
+  from {
+    opacity: 0;
+    translate: 0 3px;
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="token-input-frame"][data-height-moving] {
+    overflow: clip;
+    overflow-clip-margin: 3px;
+  }
+
+  [data-slot="token-input-frame"] [data-slot="token-input-editor"] {
+    width: 100%;
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="token-input-frame"] > div {
+    position: relative;
+  }
+
+  [data-slot="token-motion"] {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  [data-slot="token-exit"] {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    padding-inline: 9px 4px;
+    overflow: hidden;
+    border: 1px solid var(--tile-border);
+    border-radius: 999px;
+    background: var(--tint);
+    color: var(--ink);
+    font-size: var(--text-sm);
+    white-space: nowrap;
+  }
+}

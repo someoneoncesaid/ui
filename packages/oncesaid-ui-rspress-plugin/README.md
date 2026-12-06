@@ -4,6 +4,7 @@ Rspress v2 的 demo 预览插件。它从组件文档里的 `<Demo name="..." />
 
 - 全局 `<Demo>` MDX 组件，组件文档不需要 import。
 - 预览卡片上的「预览 / 源码」标签、源码文件切换、复制和相对 import 跳转。
+- 预览工具栏的桌面 / 移动端切换；移动端用 390px iframe 加载独立预览页，视口至少 640px 高，内容更高时自动增长，`@media` 查询会按真实窄视口生效。
 - `/preview?demo=<name>` 独立预览页。
 - 可注入的预览卡片外壳（`frame`），插件本身不依赖任何 UI 库。
 
@@ -82,6 +83,7 @@ export default function DemoShell({ children }: { children: ReactNode }) {
 - manifest 只包含 `demoComponents`、`demoSourceFiles`、`demoLabels`、`demoDocs` 和预览页选项；卡片的 frame 通过独立的 bundler alias 注入。
 - 预览内容会被包在 `[data-example="<name>/basic"]` 中，组件库的 `@scope ([data-example], [data-theme-components])` 样式因此可以生效；toolbar 不在这个作用域内。
 - 独立预览页通过 `addPages` 注入 `pageType: blank` 页面，并带 `robots: noindex`。
+- 移动端预览通过 `/preview?demo=<name>&embed=1` 在 iframe 中渲染；embed 页面会把内容高度 postMessage 给父页面，iframe 高度自动跟随。`previewRoute: false` 时移动端切换会隐藏。
 - 预览页和 `<Demo>` 都不在 SSR 阶段加载 demo 模块，只渲染加载占位；demo 在浏览器端动态 import。
 
 ## 包导出
