@@ -80,10 +80,6 @@
       height: 18px;
       stroke-width: 1.75;
     }
-    &:not(:has(> [data-slot="checkbox-indicator"]))::before,
-    &:not(:has(> [data-slot="checkbox-indicator"]))::after {
-      display: none;
-    }
   }
 
   [data-slot="checkbox-indicator"] {
