@@ -233,7 +233,7 @@
     &:focus-visible {
       border-color: var(--accent);
       outline: 0;
-      box-shadow: 0 0 0 3px var(--arc-focus-ring, transparent);
+      box-shadow: var(--control-focus-ring, none);
     }
     &[aria-expanded="true"] {
       border-color: var(--tile-border-strong);

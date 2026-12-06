@@ -12,8 +12,7 @@ import { useId, useState, type ComponentProps, type ReactNode } from "react"
 import { Button, ThemeButton } from "./button"
 import "./theme.css"
 
-export type ThemeTone =
-  "white" | "paper" | "ink" | "blueprint" | "signal" | "sage" | "sky" | "butter"
+export type ThemeTone = "white" | "paper" | "ink" | "klein"
 
 export type ThemeAppearance = "light" | "dark"
 

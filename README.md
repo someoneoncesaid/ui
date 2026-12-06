@@ -48,7 +48,7 @@ export function Example() {
 }
 ```
 
-`ThemeCard` 是主题作用域，提供 `--tile-*` 与 ui-sdk 的 `--ui-*` token。支持 white、paper、ink、blueprint、signal、sage、sky、butter 八种色调，以及 light / dark 外观。
+`ThemeCard` 是主题作用域，提供 `--tile-*` 与 ui-sdk 的 `--ui-*` token。支持 white、paper、ink、klein 四种色调，以及 light / dark 外观。
 
 `ThemeButton` 支持 primary、secondary、ghost、danger 四种变体和 sm、md、lg 三档尺寸，其他属性透传给 ui-sdk Button。
 

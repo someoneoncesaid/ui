@@ -268,24 +268,8 @@
   background: #60a5fa;
 }
 
-.tone-choice[data-tone="blueprint"] .tone-choice__dot {
-  background: #7dd3fc;
-}
-
-.tone-choice[data-tone="signal"] .tone-choice__dot {
-  background: #c2410c;
-}
-
-.tone-choice[data-tone="sage"] .tone-choice__dot {
-  background: #256d4b;
-}
-
-.tone-choice[data-tone="sky"] .tone-choice__dot {
-  background: #0369a1;
-}
-
-.tone-choice[data-tone="butter"] .tone-choice__dot {
-  background: #92400e;
+.tone-choice[data-tone="klein"] .tone-choice__dot {
+  background: #002fa7;
 }
 
 .appearance-toggle {

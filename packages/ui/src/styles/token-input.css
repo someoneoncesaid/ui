@@ -273,7 +273,7 @@
 
     &:focus-within:not([data-disabled], [data-readonly]) {
       border-color: var(--ink);
-      box-shadow: 0 0 0 3px var(--arc-focus-ring, transparent);
+      box-shadow: var(--control-focus-ring, none);
       outline: 2px solid transparent;
       outline-offset: 2px;
     }
