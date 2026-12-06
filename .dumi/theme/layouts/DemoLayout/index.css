@@ -1,0 +1,25 @@
+.demo-route {
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: 24px;
+  background: #f5f7fa;
+}
+
+html.dark .demo-route,
+html[data-prefers-color="dark"] .demo-route {
+  background: #0b1120;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-prefers-color="light"]) .demo-route {
+    background: #0b1120;
+  }
+}
+
+/* DemoFrame is transparent inside the docs previewer; restore the card when
+   the demo is opened on its own route. */
+.demo-route .sink-demo[data-sink-theme] {
+  border-color: var(--tile-border);
+  background: var(--tile-bg);
+  box-shadow: var(--tile-shadow);
+}
