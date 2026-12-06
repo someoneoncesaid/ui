@@ -1,6 +1,3 @@
-"use client"
-
-import { DemoFrame } from "./demo-frame"
 import { Autocomplete } from "oncesaid-ui"
 
 const fruits = [
@@ -18,25 +15,19 @@ const fruits = [
   "Peach",
   "Pear",
   "Pineapple",
-  "Strawberry",
+  "Strawberry"
 ]
 
-function Example() {
+export default function Demo() {
   return (
     <Autocomplete
       label="Favorite fruit"
       placeholder="e.g. Mango"
-      items={fruits}
+      items={fruits.map((fruit) => ({
+        value: fruit,
+        label: fruit,
+        disabled: fruit === "Avocado"
+      }))}
     />
-  )
-}
-
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="autocomplete">
-      <Example />
-    </DemoFrame>
   )
 }

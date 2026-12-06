@@ -1,7 +1,6 @@
-import { DemoFrame } from "./demo-frame"
 import { Input, Popover, PopoverClose } from "oncesaid-ui"
 
-function Example() {
+export default function Demo() {
   return (
     <Popover
       trigger="Share"
@@ -16,15 +15,5 @@ function Example() {
     >
       <Input label="Link" readOnly defaultValue="acme.app/d/q3-roadmap" />
     </Popover>
-  )
-}
-
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="popover">
-      <Example />
-    </DemoFrame>
   )
 }

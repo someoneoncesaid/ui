@@ -5,10 +5,13 @@ import {
   Carousel as CarouselPrimitive,
   CarouselContent,
   CarouselItem,
+  CarouselIndicator,
+  CarouselIndicatorGroup,
   CarouselNext,
   CarouselPrevious,
-  CarouselViewport,
+  CarouselViewport
 } from "@ui-sdk/react/carousel"
+import { CarouselVisuals } from "./carousel-visuals"
 import { ChevronLeftIcon, ChevronRightIcon } from "./icons"
 
 export type CarouselProps = ComponentProps<typeof CarouselPrimitive> & {
@@ -22,23 +25,42 @@ export function Carousel({ items, label, children, ...props }: CarouselProps) {
   }
 
   return (
-    <CarouselPrimitive {...props} aria-label={label}>
-      <div data-slot="row">
-        <CarouselPrevious aria-label="Previous slide">
-          <ChevronLeftIcon />
-        </CarouselPrevious>
-        <CarouselViewport>
-          <CarouselContent>
-            {items.map((item, index) => (
-              <CarouselItem key={index}>
-                <div data-slot="tile">{item}</div>
-              </CarouselItem>
-            ))}
-          </CarouselContent>
-        </CarouselViewport>
-        <CarouselNext aria-label="Next slide">
-          <ChevronRightIcon />
-        </CarouselNext>
+    <CarouselPrimitive
+      align="center"
+      {...props}
+      aria-label={label ?? props["aria-label"]}
+      data-carousel-items=""
+    >
+      <CarouselVisuals />
+      <CarouselViewport>
+        <CarouselContent>
+          {items.map((item, index) => (
+            <CarouselItem key={index}>
+              <div data-slot="tile">{item}</div>
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+      </CarouselViewport>
+      <div data-slot="carousel-controls">
+        <CarouselIndicatorGroup aria-label="Choose slide">
+          {items.map((_, index) => (
+            <CarouselIndicator
+              key={index}
+              page={index + 1}
+              aria-label={`Go to slide ${index + 1}`}
+            >
+              <span data-slot="carousel-dot" />
+            </CarouselIndicator>
+          ))}
+        </CarouselIndicatorGroup>
+        <div data-slot="carousel-arrows">
+          <CarouselPrevious aria-label="Previous slide">
+            <ChevronLeftIcon />
+          </CarouselPrevious>
+          <CarouselNext aria-label="Next slide">
+            <ChevronRightIcon />
+          </CarouselNext>
+        </div>
       </div>
     </CarouselPrimitive>
   )
@@ -49,5 +71,5 @@ export {
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-  CarouselViewport,
+  CarouselViewport
 }

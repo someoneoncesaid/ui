@@ -1,9 +1,6 @@
-"use client"
-
-import { DemoFrame } from "./demo-frame"
 import { HoverCard } from "oncesaid-ui"
 
-function Example() {
+export default function Demo() {
   return (
     <HoverCard
       trigger="@hollis"
@@ -24,15 +21,5 @@ function Example() {
         </div>
       }
     />
-  )
-}
-
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="hover-card">
-      <Example />
-    </DemoFrame>
   )
 }

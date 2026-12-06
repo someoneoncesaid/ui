@@ -1,6 +1,3 @@
-"use client"
-
-import { DemoFrame } from "./demo-frame"
 import * as React from "react"
 import {
   formatColor,
@@ -15,7 +12,7 @@ import {
   ColorPickerSliderThumb,
   ColorPickerSwatch,
   ColorPickerSwatches,
-  ColorPickerSwatchItem,
+  ColorPickerSwatchItem
 } from "oncesaid-ui"
 
 import { Pipette } from "lucide-react"
@@ -24,7 +21,7 @@ const formats: { label: string; value: ColorFormat }[] = [
   { label: "Hex", value: "hex" },
   { label: "RGB", value: "srgb" },
   { label: "HSL", value: "hsl" },
-  { label: "OKLCH", value: "oklch" },
+  { label: "OKLCH", value: "oklch" }
 ]
 
 const presets = [
@@ -35,10 +32,10 @@ const presets = [
   "#0ea5e9",
   "#6366f1",
   "#a855f7",
-  "#ec4899",
+  "#ec4899"
 ]
 
-function Example() {
+export default function Demo() {
   const [format, setFormat] = React.useState<ColorFormat>("hex")
   const [value, setValue] = React.useState("#0ea5e9")
 
@@ -71,7 +68,7 @@ function Example() {
         </div>
         <ColorPickerSwatch />
       </div>
-      <div data-slot="row">
+      <div data-slot="color-picker-field">
         <select
           aria-label="Format"
           value={format}
@@ -91,15 +88,5 @@ function Example() {
         ))}
       </ColorPickerSwatches>
     </ColorPicker>
-  )
-}
-
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="color-picker">
-      <Example />
-    </DemoFrame>
   )
 }

@@ -1,4 +1,4 @@
-@scope ([data-example]) {
+@scope ([data-example], [data-theme-components]) {
   [data-slot="autocomplete-label"] {
     font-weight: 500;
 
@@ -211,5 +211,115 @@
   :scope[data-example="autocomplete/positioning"] [data-slot="card"] {
     width: 352px;
     max-width: 100%;
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="autocomplete-label"] {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  [data-slot="autocomplete-input"] {
+    height: 44px;
+    padding-inline: 12px;
+    border: 1px solid var(--tile-border);
+    border-radius: 18px;
+    box-shadow: none;
+    background: var(--tile-surface);
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.4;
+    &:focus-visible {
+      border-color: var(--accent);
+      outline: 0;
+      box-shadow: 0 0 0 3px var(--arc-focus-ring, transparent);
+    }
+    &[aria-expanded="true"] {
+      border-color: var(--tile-border-strong);
+      background: var(--tint);
+    }
+    &[data-disabled] {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+  [data-slot="autocomplete-content"]:not([data-presentation="sheet"]) {
+    width: var(--anchor-width);
+    min-width: 0;
+    max-width: calc(100vw - 32px);
+    max-height: min(312px, var(--available-height));
+    padding: 5px;
+    border: 1px solid var(--tile-border);
+    border-radius: 26px;
+    background: var(--tile-surface-raised);
+    box-shadow: var(--tile-shadow-floating);
+    overflow: hidden;
+    font-size: 14px;
+    --popup-enter-y: -6px;
+    &[data-side="top"] {
+      --popup-enter-y: 6px;
+    }
+    transition:
+      opacity var(--duration-fast) var(--ease-enter),
+      scale 260ms var(--ease-spring),
+      translate 260ms var(--ease-spring);
+    &[data-ending-style] {
+      opacity: 0;
+      scale: 0.98;
+      translate: 0 -4px;
+      transition-duration: var(--duration-instant);
+      transition-timing-function: var(--ease-standard);
+    }
+  }
+  [data-slot="autocomplete-list"] {
+    max-height: min(300px, 40vh, calc(var(--available-height, 100vh) - 12px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  [data-slot="autocomplete-frame"] {
+    min-width: 0;
+  }
+  [data-slot="autocomplete-item"] {
+    min-height: 36px;
+    padding: 0 12px;
+    gap: 12px;
+    border-radius: 21px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.4;
+    cursor: pointer;
+    transition:
+      background-color 80ms var(--ease-standard),
+      color 80ms var(--ease-standard);
+    &[data-disabled] {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+    & + & {
+      margin-top: 0;
+    }
+  }
+  [data-slot="autocomplete-item-text"] :is(mark, strong) {
+    font-weight: 500;
+    text-decoration: none;
+  }
+  [data-slot="autocomplete-empty"] {
+    padding: 12px;
+    font-size: 14px;
+    text-align: start;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="autocomplete-input"],
+    [data-slot="autocomplete-item"] {
+      transition: none;
+    }
+    [data-slot="autocomplete-content"]:not([data-presentation="sheet"]) {
+      transition: opacity var(--duration-instant) var(--ease-standard);
+      &:is([data-starting-style], [data-ending-style]) {
+        scale: none;
+        translate: none;
+      }
+    }
   }
 }

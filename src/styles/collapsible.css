@@ -78,13 +78,15 @@
     justify-content: flex-start;
   }
 
-  /* A card whose header is the trigger. */
+  /* A card whose header is the trigger. The card owns the rounded shape and
+     clips the header to it, so opening never changes any corner radius. */
   [data-slot="collapsible"][data-variant="card"] {
     flex-direction: column;
     align-items: stretch;
     gap: 0;
     width: 352px;
     padding: 0;
+    overflow: hidden;
 
     & > h3 {
       display: block;
@@ -95,8 +97,9 @@
       justify-content: space-between;
       width: 100%;
       height: auto;
-      padding: var(--space-3);
-      border-radius: var(--radius-surface);
+      min-height: 64px;
+      padding: var(--space-4) var(--space-5);
+      border-radius: 0;
       background: transparent;
       box-shadow: none;
       font-weight: 400;
@@ -113,9 +116,8 @@
         box-shadow: none;
       }
 
-      &[data-open] {
-        border-end-start-radius: 0;
-        border-end-end-radius: 0;
+      &:focus-visible {
+        outline-offset: -3px;
       }
 
       & > [data-slot="stack"] {
@@ -123,6 +125,11 @@
 
         & > :first-child {
           font-weight: 500;
+        }
+
+        & > [data-slot="hint"] {
+          margin-top: var(--space-1);
+          font-size: var(--text-xs);
         }
       }
 
@@ -143,7 +150,7 @@
 
       & > :not([data-slot="row"]) {
         margin: 0;
-        padding: var(--space-3);
+        padding: var(--space-4) var(--space-5) var(--space-5);
       }
 
       & > [data-slot="field"] {
@@ -172,13 +179,13 @@
       }
 
       & > ul:not([data-slot]) {
-        padding-inline-start: calc(var(--space-3) + 1.25em);
+        padding-inline-start: calc(var(--space-5) + 1.25em);
         list-style: disc;
       }
 
       & > [data-slot="row"] {
         justify-content: space-between;
-        padding: var(--space-2) var(--space-3);
+        padding: var(--space-3) var(--space-5);
         font-variant-numeric: tabular-nums;
       }
 

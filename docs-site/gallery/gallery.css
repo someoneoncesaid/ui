@@ -1,0 +1,194 @@
+/* The gallery uses ThemeCard only as a token scope. Its own surface is the
+   page, not another card. */
+.ui-gallery[data-sink-theme] {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.ui-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  margin-block: 8px 48px;
+}
+
+.ui-gallery__group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ui-gallery__group-title {
+  margin: 0;
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.ui-gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+
+/* The accordion demo centers its own scope's top-level group; the gallery
+   grid is the top-level group here, so keep it full width. */
+.ui-gallery > .ui-gallery__group > .ui-gallery__grid {
+  align-self: stretch;
+  width: auto;
+  max-width: none;
+}
+
+.ui-gallery__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 26px;
+  background: var(--surface-1);
+  box-shadow:
+    inset 0 0 0 1px var(--line-faint),
+    var(--shadow-drop);
+  color: inherit;
+}
+
+.ui-gallery__card--wide {
+  grid-column: span 2;
+}
+
+.ui-gallery__stage {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-height: 176px;
+  padding: 20px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line-faint);
+  background: var(--tint);
+}
+
+.ui-gallery__stage--tall {
+  min-height: 320px;
+}
+
+.ui-gallery__preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.ui-gallery__preview > * {
+  max-width: 100%;
+}
+
+.ui-gallery__meta.rp-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+.ui-gallery__meta.rp-link:hover {
+  background: var(--tint);
+}
+
+.ui-gallery__meta.rp-link:focus-visible {
+  outline: 2px solid var(--halo);
+  outline-offset: -2px;
+  border-radius: 0 0 26px 26px;
+}
+
+.ui-gallery__meta-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ui-gallery__name {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.ui-gallery__desc {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.ui-gallery__arrow {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  margin-inline-start: auto;
+  color: var(--muted);
+  opacity: 0.45;
+  transition:
+    opacity var(--duration-fast) var(--ease-standard),
+    translate var(--duration-fast) var(--ease-standard);
+}
+
+.ui-gallery__meta:hover .ui-gallery__arrow {
+  opacity: 1;
+  translate: 1px -1px;
+}
+
+/* Preferences preview */
+.ui-gallery__files {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ui-gallery__files li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.ui-gallery .ui-gallery__preview .ui-gallery__calendar {
+  width: 340px;
+}
+
+.ui-gallery__stage:has(.ui-gallery__calendar) {
+  min-height: 420px;
+}
+
+@media (max-width: 720px) {
+  .ui-gallery__card--wide {
+    grid-column: auto;
+  }
+
+  .ui-gallery__stage {
+    min-height: 160px;
+  }
+
+  .ui-gallery__stage--tall {
+    min-height: 280px;
+  }
+
+  .ui-gallery__stage:has(.ui-gallery__calendar) {
+    min-height: 400px;
+  }
+}

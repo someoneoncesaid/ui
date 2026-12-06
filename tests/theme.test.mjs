@@ -349,3 +349,59 @@ test("the demos import their components from the package entry", () => {
     )
   }
 })
+
+test("ToggleGroup keeps both the icon and visible label in each option", () => {
+  const html = renderToStaticMarkup(
+    React.createElement(moduleExports.ToggleGroup, {
+      "aria-label": "Text formatting",
+      multiple: true,
+      defaultValue: ["bold"],
+      items: [
+        {
+          value: "bold",
+          label: "Bold",
+          icon: React.createElement("svg", { "data-test-icon": "bold" }),
+        },
+        {
+          value: "italic",
+          ariaLabel: "Italic",
+          icon: React.createElement("svg", { "data-test-icon": "italic" }),
+        },
+        { value: "underline", label: "Underline", disabled: true },
+      ],
+    }),
+  );
+  assert.match(html, /data-test-icon="bold"/);
+  assert.match(html, />Bold<\/span>/);
+  assert.match(html, /aria-label="Italic"/);
+  assert.match(html, />Underline<\/span>/);
+  assert.match(html, /aria-pressed="true"/);
+});
+
+test("Pagination preserves current-page and disabled navigation semantics before hydration", () => {
+  const html = renderToStaticMarkup(React.createElement(moduleExports.Pagination, {
+    pageCount: 10,
+    defaultPage: 1,
+  }))
+  assert.equal([...html.matchAll(/aria-current="page"/g)].length, 1)
+  assert.match(html, /data-slot="pagination-mark"[^>]*role="presentation"[^>]*aria-hidden="true"/)
+  assert.match(html, /data-slot="pagination-previous"[^>]*aria-disabled="true"|aria-disabled="true"[^>]*data-slot="pagination-previous"/)
+  assert.doesNotMatch(html, /data-mark-ready/)
+})
+
+test("Tree data rendering preserves links, disabled items and checkable rows", () => {
+  const html = renderToStaticMarkup(React.createElement(moduleExports.Tree, {
+    "aria-label": "Files",
+    checkable: true,
+    defaultExpanded: ["src"],
+    items: [
+      { value: "src", label: "src", children: [{ value: "index.ts", label: "index.ts", disabled: true }] },
+      { value: "readme", label: "README", href: "#readme" },
+    ],
+  }))
+  assert.match(html, /href="#readme"/)
+  assert.match(html, /data-slot="tree-indicator"/)
+  assert.match(html, /data-slot="tree-checkbox"/)
+  assert.match(html, /aria-disabled="true"/)
+  assert.match(html, /index\.ts/)
+})

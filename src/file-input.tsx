@@ -8,15 +8,16 @@ import {
   FileInputItemRemove,
   FileInputList,
   FileInputTrigger,
-  formatFileSize,
+  formatFileSize
 } from "@ui-sdk/react/file-input"
 import {
   Field,
   FieldDescription,
   FieldError,
-  FieldLabel,
+  FieldLabel
 } from "@ui-sdk/react/field"
-import { CloseIcon, UploadIcon } from "./icons"
+import { FileListMotion } from "./file-list-motion"
+import { CloseIcon, FileIcon, UploadIcon } from "./icons"
 
 export type FileInputProps = ComponentProps<typeof FileInputPrimitive> & {
   label?: ReactNode
@@ -42,21 +43,33 @@ export function FileInput({
           <FileInputDropzone>
             <UploadIcon />
             <p>{dropLabel}</p>
-            <FileInputTrigger>{triggerLabel}</FileInputTrigger>
+            <span data-slot="file-input-browse" aria-hidden="true">
+              {triggerLabel}
+            </span>
+            <FileInputTrigger data-dropzone-trigger="">
+              <span data-slot="visually-hidden">{triggerLabel}</span>
+            </FileInputTrigger>
           </FileInputDropzone>
-          <FileInputList aria-label="Files">
-            <FileInputItem>
-              {({ file }) => (
-                <>
-                  <span>{file.name}</span>
-                  <span data-slot="hint">{formatFileSize(file.size)}</span>
-                  <FileInputItemRemove>
-                    <CloseIcon />
-                  </FileInputItemRemove>
-                </>
-              )}
-            </FileInputItem>
-          </FileInputList>
+          <FileListMotion>
+            <FileInputList aria-label="Files">
+              <FileInputItem>
+                {({ file }) => (
+                  <>
+                    <FileIcon data-slot="file-input-icon" />
+                    <div data-slot="file-input-copy">
+                      <strong>{file.name}</strong>
+                      <span data-slot="file-input-size">
+                        {formatFileSize(file.size)}
+                      </span>
+                    </div>
+                    <FileInputItemRemove>
+                      <CloseIcon />
+                    </FileInputItemRemove>
+                  </>
+                )}
+              </FileInputItem>
+            </FileInputList>
+          </FileListMotion>
         </>
       )}
     </FileInputPrimitive>
@@ -80,5 +93,5 @@ export {
   FileInputItemRemove,
   FileInputList,
   FileInputTrigger,
-  formatFileSize,
+  formatFileSize
 }

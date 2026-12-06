@@ -1,6 +1,3 @@
-"use client"
-
-import { DemoFrame } from "./demo-frame"
 import * as React from "react"
 import {
   cropImage,
@@ -19,7 +16,6 @@ import {
   SelectValue,
 } from "oncesaid-ui"
 
-
 import { CheckIcon, ChevronDownIcon } from "lucide-react"
 
 const photo = `data:image/svg+xml,${encodeURIComponent(
@@ -35,7 +31,7 @@ const ratios = [
 
 const handles = ["nw", "n", "ne", "e", "se", "s", "sw", "w"] as const
 
-function Example() {
+export default function Demo() {
   const [ratio, setRatio] = React.useState<string | null>("free")
   const [crop, setCrop] = React.useState<ImageCrop>()
   const [result, setResult] = React.useState<string>()
@@ -103,15 +99,5 @@ function Example() {
         {result && <img src={result} alt="Your crop" />}
       </div>
     </div>
-  )
-}
-
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="image-cropper">
-      <Example />
-    </DemoFrame>
   )
 }

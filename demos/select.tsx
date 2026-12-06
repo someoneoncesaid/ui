@@ -1,4 +1,3 @@
-import { DemoFrame } from "./demo-frame"
 import { Select } from "oncesaid-ui"
 
 const roles = [
@@ -8,7 +7,7 @@ const roles = [
   { value: "admin", label: "Admin" },
 ]
 
-function Example() {
+export default function Demo() {
   return (
     <Select
       label="Role"
@@ -16,15 +15,5 @@ function Example() {
       options={roles}
       defaultValue="viewer"
     />
-  )
-}
-
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="select">
-      <Example />
-    </DemoFrame>
   )
 }

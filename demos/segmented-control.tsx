@@ -1,9 +1,6 @@
-"use client"
-
-import { DemoFrame } from "./demo-frame"
 import { SegmentedControl } from "oncesaid-ui"
 
-function Example() {
+export default function Demo() {
   return (
     <div data-slot="stack">
       <SegmentedControl
@@ -26,15 +23,5 @@ function Example() {
         ]}
       />
     </div>
-  )
-}
-
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="segmented-control">
-      <Example />
-    </DemoFrame>
   )
 }

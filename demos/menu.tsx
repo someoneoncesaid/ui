@@ -1,6 +1,3 @@
-"use client"
-
-import { DemoFrame } from "./demo-frame"
 import { Menu, type MenuData } from "oncesaid-ui"
 import { useLog } from "./log"
 
@@ -25,7 +22,7 @@ const projectMenu: MenuData = [
   },
 ]
 
-function Example() {
+export default function Demo() {
   const log = useLog()
 
   return (
@@ -34,15 +31,5 @@ function Example() {
       items={projectMenu}
       onAction={(value) => log(`Chose ${value}`)}
     />
-  )
-}
-
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="menu">
-      <Example />
-    </DemoFrame>
   )
 }

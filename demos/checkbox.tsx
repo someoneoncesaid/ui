@@ -1,4 +1,3 @@
-import { DemoFrame } from "./demo-frame"
 import { Checkbox } from "oncesaid-ui"
 
 const options = [
@@ -11,7 +10,7 @@ const options = [
   { label: "Unavailable option", checked: false, disabled: true },
 ]
 
-function Example() {
+export default function Demo() {
   return (
     <div data-slot="stack">
       {options.map((option) => (
@@ -23,15 +22,5 @@ function Example() {
         />
       ))}
     </div>
-  )
-}
-
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="checkbox">
-      <Example />
-    </DemoFrame>
   )
 }

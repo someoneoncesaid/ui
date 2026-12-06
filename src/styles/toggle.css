@@ -141,8 +141,8 @@
       height: var(--size-sm);
       min-width: var(--size-sm);
 
-      /* An icon-only toggle, named by its aria-label, is square. */
-      &[aria-label] {
+      &[data-icon-only],
+      &[aria-label]:has(> [data-slot="toggle-icon"]:only-child) {
         width: var(--size-sm);
         padding-inline: 0;
       }

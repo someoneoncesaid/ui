@@ -9,7 +9,7 @@ import {
   DrawerDescription,
   DrawerHandle,
   DrawerTitle,
-  DrawerTrigger,
+  DrawerTrigger
 } from "@ui-sdk/react/drawer"
 import { CloseIcon } from "./icons"
 
@@ -56,10 +56,8 @@ export function Drawer({
 
   return (
     <DrawerPrimitive {...props} side={side}>
-      {trigger !== undefined ? (
-        <DrawerTrigger>{trigger}</DrawerTrigger>
-      ) : null}
-      <DrawerBackdrop />
+      {trigger !== undefined ? <DrawerTrigger>{trigger}</DrawerTrigger> : null}
+      <DrawerBackdrop data-bottom-sheet={side === "bottom" ? "" : undefined} />
       <DrawerContent>
         {side === "bottom" ? (
           <div data-slot="drawer-header">
@@ -79,16 +77,29 @@ export function Drawer({
             </DrawerClose>
           </div>
         ) : null}
-        <div data-slot="drawer-body">{children}</div>
+        <div
+          data-slot="drawer-body"
+          onScroll={
+            side === "bottom"
+              ? (event) =>
+                  event.currentTarget
+                    .closest('[data-slot="drawer-content"]')
+                    ?.toggleAttribute(
+                      "data-scrolled",
+                      event.currentTarget.scrollTop > 0
+                    )
+              : undefined
+          }
+        >
+          {children}
+        </div>
         {footer ? <div data-slot="drawer-footer">{footer}</div> : null}
       </DrawerContent>
     </DrawerPrimitive>
   )
 }
 
-export function BottomSheet(
-  props: Omit<DrawerProps, "side">
-) {
+export function BottomSheet(props: Omit<DrawerProps, "side">) {
   return <Drawer {...props} side="bottom" />
 }
 
@@ -99,7 +110,7 @@ export {
   DrawerDescription,
   DrawerHandle,
   DrawerTitle,
-  DrawerTrigger,
+  DrawerTrigger
 }
 export {
   DrawerBackdrop as BottomSheetBackdrop,
@@ -108,5 +119,5 @@ export {
   DrawerDescription as BottomSheetDescription,
   DrawerHandle as BottomSheetHandle,
   DrawerTitle as BottomSheetTitle,
-  DrawerTrigger as BottomSheetTrigger,
+  DrawerTrigger as BottomSheetTrigger
 } from "@ui-sdk/react/drawer"

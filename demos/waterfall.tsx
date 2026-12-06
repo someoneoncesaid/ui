@@ -1,6 +1,3 @@
-"use client"
-
-import { DemoFrame } from "./demo-frame"
 import { Waterfall, type WaterfallData } from "oncesaid-ui"
 
 const requests: WaterfallData = [
@@ -21,22 +18,12 @@ const sizes: Record<string, string> = {
   avatar: "36 kB",
 }
 
-function Example() {
+export default function Demo() {
   return (
     <Waterfall
       aria-label="Network requests"
       items={requests}
       sizes={sizes}
     />
-  )
-}
-
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="waterfall">
-      <Example />
-    </DemoFrame>
   )
 }

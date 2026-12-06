@@ -1,0 +1,3 @@
+/* Load every component style once for the whole docs site, instead of
+   relying on each demo chunk to pull its own stylesheet. */
+@import "../../src/components.css";

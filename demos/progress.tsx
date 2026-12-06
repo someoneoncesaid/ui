@@ -1,5 +1,3 @@
-"use client"
-
 import { useState } from "react"
 import { CheckIcon } from "lucide-react"
 import {
@@ -10,10 +8,7 @@ import {
   ProgressTrack,
   ProgressValue,
 } from "oncesaid-ui"
-import { DemoFrame } from "./demo-frame"
-
-
-function Example() {
+export default function Demo() {
   const [value, setValue] = useState<number | null>(60)
   return (
     <div data-slot="stack">
@@ -53,13 +48,3 @@ function Example() {
     </div>
   )
 }
-
-function Demo() {
-  return (
-    <DemoFrame name="progress">
-      <Example />
-    </DemoFrame>
-  )
-}
-
-export { Example, Demo as default }

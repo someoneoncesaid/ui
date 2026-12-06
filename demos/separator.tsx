@@ -1,9 +1,8 @@
-import { DemoFrame } from "./demo-frame"
 import {
   Separator,
 } from "oncesaid-ui"
 
-function Example() {
+export default function Demo() {
   return (
     <div data-slot="stack">
       <div data-slot="stack">
@@ -16,15 +15,5 @@ function Example() {
         page.
       </p>
     </div>
-  )
-}
-
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="separator">
-      <Example />
-    </DemoFrame>
   )
 }

@@ -1,6 +1,3 @@
-"use client"
-
-import { DemoFrame } from "./demo-frame"
 import { Timeline } from "oncesaid-ui"
 
 const events = [
@@ -30,16 +27,6 @@ const events = [
   },
 ]
 
-function Example() {
-  return <Timeline aria-label="Activity" items={events} />
-}
-
-export { Example }
-
 export default function Demo() {
-  return (
-    <DemoFrame name="timeline">
-      <Example />
-    </DemoFrame>
-  )
+  return <Timeline aria-label="Activity" items={events} />
 }

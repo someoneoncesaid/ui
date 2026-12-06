@@ -42,12 +42,16 @@ export function ToggleGroup({
           key={item.value}
           value={item.value}
           disabled={item.disabled}
+          data-icon-only={item.icon && item.label == null ? "" : undefined}
           aria-label={
             item.ariaLabel ??
             (typeof item.label === "string" ? item.label : undefined)
           }
         >
-          {item.icon ? <ToggleIcon>{item.icon}</ToggleIcon> : item.label}
+          <span data-slot="toggle-content">
+            {item.icon ? <ToggleIcon>{item.icon}</ToggleIcon> : null}
+            {item.label}
+          </span>
         </Toggle>
       ))}
     </ToggleGroupPrimitive>

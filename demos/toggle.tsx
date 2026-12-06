@@ -1,8 +1,8 @@
-import { DemoFrame } from "./demo-frame";
+;
 import { Toggle, ToggleGroup, ToggleIcon } from "oncesaid-ui"
 import { BoldIcon, ItalicIcon, StarIcon, UnderlineIcon } from "lucide-react";
 
-function Example() {
+export default function Demo() {
   return (
     <div data-slot="stack">
       <div data-slot="card">
@@ -26,16 +26,16 @@ function Example() {
           { value: "underline", ariaLabel: "underline", icon: <UnderlineIcon /> },
         ]}
       />
+      <ToggleGroup
+        multiple
+        defaultValue={["bold"]}
+        aria-label="Text formatting with labels"
+        items={[
+          { value: "bold", label: "Bold", icon: <BoldIcon /> },
+          { value: "italic", label: "Italic", icon: <ItalicIcon /> },
+          { value: "underline", label: "Underline", icon: <UnderlineIcon /> },
+        ]}
+      />
     </div>
-  );
-}
-
-export { Example };
-
-export default function Demo() {
-  return (
-    <DemoFrame name="toggle">
-      <Example />
-    </DemoFrame>
   );
 }

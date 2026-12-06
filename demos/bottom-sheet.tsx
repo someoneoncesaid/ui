@@ -1,12 +1,9 @@
-"use client"
-
-import { DemoFrame } from "./demo-frame"
 import * as React from "react"
 import { BottomSheet, BottomSheetClose } from "oncesaid-ui"
 
 const goal = { initial: 350, min: 200, max: 400, step: 10 }
 
-function Example() {
+export default function Demo() {
   const [calories, setCalories] = React.useState(goal.initial)
   return (
     <BottomSheet
@@ -45,15 +42,5 @@ function Example() {
         </button>
       </div>
     </BottomSheet>
-  )
-}
-
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="bottom-sheet">
-      <Example />
-    </DemoFrame>
   )
 }

@@ -1,6 +1,3 @@
-"use client"
-
-import { DemoFrame } from "./demo-frame"
 import { Listbox } from "oncesaid-ui"
 
 const topics = [
@@ -8,10 +5,10 @@ const topics = [
   { value: "mentions", label: "Mentions" },
   { value: "reactions", label: "Reactions" },
   { value: "sign-ins", label: "New sign-ins" },
-  { value: "billing", label: "Billing" },
+  { value: "billing", label: "Billing", disabled: true }
 ]
 
-function Example() {
+export default function Demo() {
   return (
     <Listbox
       label="Email me about"
@@ -21,15 +18,5 @@ function Example() {
       defaultValue={["mentions"]}
       options={topics}
     />
-  )
-}
-
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="listbox">
-      <Example />
-    </DemoFrame>
   )
 }

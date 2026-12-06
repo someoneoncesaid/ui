@@ -1,4 +1,3 @@
-import { DemoFrame } from "./demo-frame"
 import {
   Field,
   FieldDescription,
@@ -6,8 +5,7 @@ import {
   Input,
 } from "oncesaid-ui"
 
-
-function Example() {
+export default function Demo() {
   return (
     <div data-slot="stack">
       <Field>
@@ -18,15 +16,5 @@ function Example() {
         </FieldDescription>
       </Field>
     </div>
-  )
-}
-
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="field">
-      <Example />
-    </DemoFrame>
   )
 }

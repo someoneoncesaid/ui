@@ -1,6 +1,3 @@
-"use client"
-
-import { DemoFrame } from "./demo-frame"
 import { Collapsible } from "oncesaid-ui"
 import { ChevronDownIcon } from "lucide-react"
 
@@ -10,7 +7,7 @@ const items = [
   { name: "Wool socks", price: "$18.00" },
 ]
 
-function Example() {
+export default function Demo() {
   return (
     <Collapsible
       data-variant="card"
@@ -31,15 +28,5 @@ function Example() {
         </div>
       ))}
     </Collapsible>
-  )
-}
-
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="collapsible">
-      <Example />
-    </DemoFrame>
   )
 }

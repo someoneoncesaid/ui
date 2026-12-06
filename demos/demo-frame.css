@@ -1,0 +1,301 @@
+/* Rspress demo toolbar: preview/source tabs and the standalone preview
+   action. Dumi keeps its own previewer toolbar, so this is only loaded by
+   the Rspress theme. */
+
+.demo-frame__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: -4px 0 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--tile-rule);
+}
+
+.demo-frame__tabs {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--tile-border);
+  border-radius: 999px;
+  background: var(--tile-surface-2);
+}
+
+.demo-frame__tab[data-slot] {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--tile-ink-2);
+  font-family: var(--tile-font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.demo-frame__tab[data-slot]:hover {
+  color: var(--tile-ink);
+}
+
+.demo-frame__tab[data-slot][aria-selected="true"] {
+  background: var(--tile-surface);
+  box-shadow: var(--shadow-drop);
+  color: var(--tile-ink);
+}
+
+.demo-frame .demo-frame__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 9px;
+  border-radius: 999px;
+  color: var(--tile-ink-2);
+  font-family: var(--tile-font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.demo-frame .demo-frame__action:hover {
+  background: var(--tile-surface-2);
+  color: var(--tile-ink);
+}
+
+.demo-frame__tab[data-slot]:focus-visible,
+.demo-frame__action:focus-visible,
+.demo-frame__copy[data-slot]:focus-visible,
+.demo-frame__file[data-slot]:focus-visible,
+.demo-frame__code-import:focus-visible,
+.demo-frame__code-body pre:focus-visible {
+  outline: 2px solid var(--tile-accent);
+  outline-offset: 2px;
+}
+
+.demo-frame__bar .demo-frame__tab svg,
+.demo-frame__bar .demo-frame__action svg,
+.demo-frame__code-head .demo-frame__copy svg {
+  flex: none;
+  width: 13px;
+  height: 13px;
+}
+
+/* Source panel ---------------------------------------------------------- */
+
+.demo-frame__code {
+  overflow: hidden;
+  border: 1px solid var(--tile-border);
+  border-radius: 14px;
+  background: var(--tile-surface-2);
+}
+
+.demo-frame__code[hidden] {
+  display: none;
+}
+
+.demo-frame__code-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 8px 10px 8px 12px;
+  border-bottom: 1px solid var(--tile-rule);
+  background: var(--tile-surface);
+}
+
+.demo-frame__code-path {
+  overflow: hidden;
+  color: var(--tile-ink-2);
+  font: 500 10.5px/1.4 var(--tile-font-mono);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* File tabs, shown when a demo imports sibling modules. */
+.demo-frame__code-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  min-width: 0;
+}
+
+.demo-frame__file[data-slot] {
+  overflow: hidden;
+  max-width: 100%;
+  height: 24px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--tile-ink-3);
+  font: 500 10.5px/1 var(--tile-font-mono);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.demo-frame__file[data-slot]:hover {
+  color: var(--tile-ink);
+}
+
+.demo-frame__file[data-slot][aria-selected="true"] {
+  background: var(--tile-surface-2);
+  box-shadow: inset 0 0 0 1px var(--tile-border);
+  color: var(--tile-ink);
+}
+
+.demo-frame__code-count {
+  flex: none;
+  color: var(--tile-ink-3);
+  font: 400 10px/1.4 var(--tile-font-mono);
+}
+
+.demo-frame__copy[data-slot] {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  margin-inline-start: auto;
+  padding: 0 9px;
+  border: 1px solid var(--tile-border);
+  border-radius: 999px;
+  background: var(--tile-surface);
+  color: var(--tile-ink-2);
+  font-family: var(--tile-font-sans);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.demo-frame__copy[data-slot]:hover {
+  border-color: var(--tile-control-border);
+  color: var(--tile-ink);
+}
+
+.demo-frame__copy[data-slot]:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.demo-frame__code-body {
+  max-height: 440px;
+  overflow: auto;
+}
+
+.demo-frame .demo-frame__code-body pre {
+  margin: 0;
+  padding: 12px 0 14px;
+  color: var(--tile-ink);
+  font: 400 12px/1.65 var(--tile-font-mono);
+  tab-size: 2;
+}
+
+.demo-frame .demo-frame__code-body code {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  white-space: normal;
+}
+
+.demo-frame__code-line {
+  display: block;
+  padding-right: 16px;
+  white-space: pre;
+}
+
+.demo-frame__code-line::before {
+  display: inline-block;
+  width: 3ch;
+  padding: 0 12px 0 0;
+  color: var(--tile-ink-3);
+  content: attr(data-line);
+  text-align: right;
+  user-select: none;
+}
+
+/* Relative imports that resolve to another file in the source panel.
+   The data-slot attribute also opts the button out of the library's
+   global `button:not([data-slot])` styles. */
+.demo-frame__code-import {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  vertical-align: baseline;
+  cursor: pointer;
+  appearance: none;
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+.demo-frame__code-import:hover {
+  background: var(--tile-surface);
+}
+
+.demo-frame__code-status {
+  padding: 24px 16px;
+  color: var(--tile-ink-3);
+  font-family: var(--tile-font-sans);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.demo-loading {
+  margin: 0;
+  padding: 6px 0;
+  color: var(--tile-ink-3);
+  font-family: var(--tile-font-sans);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .demo-frame__bar {
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+  }
+
+  .demo-frame__code-body {
+    max-height: 320px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-frame__tab[data-slot],
+  .demo-frame__file[data-slot],
+  .demo-frame__action,
+  .demo-frame__copy[data-slot],
+  .demo-frame__code-import {
+    transition: none;
+  }
+}

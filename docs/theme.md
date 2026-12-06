@@ -1,72 +1,54 @@
 # 主题系统
 
-默认 `white` 主题使用中性角色色，`ThemeCard` 与 `ThemeRoot` 限定主题作用域。包内每个组件都可以直接使用，并共享同一套 token 与状态规则。
+`oncesaid-ui` 的全部组件共享一套以 `--tile-*` 为源的语义 token。下面的面板直接读取当前主题的计算值：切换色调与外观时，色板与状态会同步更新；字号、间距、圆角、阴影与动效展示真实 token 值。点击任意色板即可复制对应的 CSS 变量。
 
-## 默认角色色
+## 设计 Token
 
-| Token                     | 用途         | 亮色               | 暗色               |
-| ------------------------- | ------------ | ------------------ | ------------------ |
-| `--tile-bg`               | 画布         | `oklch(100% 0 0)`  | `oklch(19% 0 0)`   |
-| `--tile-surface`          | 基础表面     | `oklch(100% 0 0)`  | `oklch(21.5% 0 0)` |
-| `--tile-surface-raised`   | 抬升表面     | `oklch(100% 0 0)`  | `oklch(24% 0 0)`   |
-| `--tile-surface-2`        | 次级填充     | `oklch(97.8% 0 0)` | `oklch(26% 0 0)`   |
-| `--tile-ink`              | 主要文字     | `oklch(15% 0 0)`   | `oklch(96% 0 0)`   |
-| `--tile-ink-2`            | 次要文字     | `oklch(46% 0 0)`   | `oklch(77% 0 0)`   |
-| `--tile-ink-3`            | 辅助文字     | `oklch(59% 0 0)`   | `oklch(64% 0 0)`   |
-| `--tile-border`           | 容器边框     | `oklch(93.5% 0 0)` | `oklch(29% 0 0)`   |
-| `--tile-control-border`   | 输入描边     | `oklch(82% 0 0)`   | `oklch(40% 0 0)`   |
-| `--tile-rule`             | 分隔线       | `oklch(96.5% 0 0)` | `oklch(25% 0 0)`   |
-| `--tile-accent`           | 强调色       | `oklch(33% 0 0)`   | `oklch(80% 0 0)`   |
-| `--tile-accent-hover`     | 强调色加深   | `oklch(24% 0 0)`   | `oklch(91% 0 0)`   |
-| `--tile-selection-fill`   | 选择控件填充 | `oklch(23% 0 0)`   | `oklch(93% 0 0)`   |
-| `--tile-selection-glyph`  | 勾选符号     | 白色               | `oklch(19% 0 0)`   |
-| `--tile-control-track`    | 开关轨道     | `oklch(89.5% 0 0)` | `oklch(33% 0 0)`   |
-| `--tile-control-thumb-on` | 选中滑块     | 白色               | `oklch(19% 0 0)`   |
+<code src="../demos/design-tokens.tsx"></code>
 
-主要按钮以前景色填充。危险、成功和警告分别映射 rose、green 和 amber 角色。相关 token 同时映射到 ui-sdk 的 `--ui-*`。
+## 作用域
 
-## 色调与外观
+`ThemeCard` 与 `ThemeRoot` 通过 `tone` 和 `appearance` 建立主题作用域，作用域内的所有组件共享同一套 token，并映射到 ui-sdk 的 `--ui-*` 变量。
 
-`white` 默认跟随系统明暗偏好，`appearance="light"` 或 `appearance="dark"` 可以固定外观。`paper`、`ink`、`blueprint`、`signal`、`sage`、`sky`、`butter` 保留原有配色，不能将这些色调视为中性默认主题。
+```text
+import { ThemeCard, ThemeButton } from "oncesaid-ui"
+import "oncesaid-ui/components.css"
 
-## 尺寸
+export function Example() {
+  return (
+    <ThemeCard tone="white" appearance="dark">
+      <ThemeButton>保存更改</ThemeButton>
+    </ThemeCard>
+  )
+}
+```
 
-| Token                 | 值     |
-| --------------------- | ------ |
-| `--control-height-sm` | `36px` |
-| `--control-height`    | `44px` |
-| `--control-height-lg` | `50px` |
-| `--control-text-size` | `14px` |
-| `--radius-control`    | `18px` |
-| `--radius-popup`      | `26px` |
-| `--radius-surface`    | `34px` |
-| `--radius-row`        | `15px` |
+`white` 是默认色调：未显式传入 `appearance` 时跟随系统明暗偏好，传入 `light` 或 `dark` 可以固定外观。`paper`、`ink`、`blueprint`、`signal`、`sage`、`sky`、`butter` 保留各自原有的配色，其中 `ink` 与 `blueprint` 使用深色表面。自定义控件可以读取最近一层主题的 `--tile-bg`、`--tile-surface`、`--tile-ink`、`--tile-border`、`--tile-accent`、`--tile-accent-tint` 与 `--tile-accent-ink`。
 
-复选框点击区域为 44×44px，内部方框为 18×18px。开关轨道为 42×24px，滑块为 18px。Dialog 关闭按钮为 32px；Drawer 桌面侧边圆角为 22px，窄屏为 18px。
+## 与 ui-sdk 的映射
 
-按当前约定保留现有字体，不引入字体文件。基础字号使用 0.75/0.875/1/1.125rem，在 16px 根字号下为 12/14/16/18px；字号、字重、行高和间距按组件核对。
+| 主题 token              | ui-sdk token       | 用途     |
+| ----------------------- | ------------------ | -------- |
+| `--tile-bg`             | `--ui-background`  | 画布     |
+| `--tile-ink`            | `--ui-foreground`  | 主要文字 |
+| `--tile-surface-2`      | `--ui-muted`       | 次级填充 |
+| `--tile-control-border` | `--ui-input`       | 输入描边 |
+| `--tile-accent`         | `--ui-primary`     | 主要操作 |
+| `--tile-danger`         | `--ui-destructive` | 危险操作 |
+| `--tile-overlay`        | `--ui-overlay`     | 遮罩     |
 
-## 状态与边框
+`--ui-radius`、`--ui-spacing` 与 `--ui-font-size` 继续沿用控件尺寸：18px 圆角、4px 间距基准和 14px 控件字号。
 
-- 输入框以 1px 描边和边框颜色变化反馈悬停、焦点及错误。
-- 按钮按实际宽度缩放：图标等窄按钮为 96%，普通按钮为 97%，超过 220px 的按钮为 98.5%。浮层锚点保持位置稳定。
-- Checkbox 保留混合、只读和禁用状态；日期不可选时置灰显示。
-- Switch 的暗色选中轨道配深色滑块，支持 RTL。
-- 键盘可操作部件保留焦点提示。输入框通过边框反馈焦点。
+## 状态约定
 
-## 动效
+- 输入框使用 1px 描边，并通过边框颜色反馈悬停、焦点与错误；焦点环为 3px 的强调色混合。
+- 按钮按压按实际宽度缩放：图标等窄按钮为 96%，普通按钮为 97%，超过 220px 的按钮为 98.5%；锚定浮层的触发器保持位置稳定。
+- Checkbox 覆盖选中、混合、只读与禁用状态；Switch 的选中轨道与滑块使用独立的角色色，并支持 RTL。
+- 键盘可操作部件保留 `:focus-visible` 提示；减少动态效果时取消位移与缩放，保留必要的淡入淡出。
 
-| Token                | 值      |
-| -------------------- | ------- |
-| `--duration-instant` | `120ms` |
-| `--duration-fast`    | `160ms` |
-| `--duration`         | `240ms` |
-| `--duration-slow`    | `480ms` |
-| `--duration-spring`  | `580ms` |
+## 动效补充
 
-组件可有独立时序。Dialog 从向下 8px、96% 大小进入，退出到向下 4px、98% 大小，退出时停止拦截指针。减少动态效果时取消位移和缩放，并保留短淡入淡出。
-
-CSS 与 Web Animations 的缓动共享同一组曲线；按钮标签与 Tabs 高度在状态切换时保持连续过渡。
+组件可拥有独立时序。Dialog 从向下 8px、96% 大小进入，退出到向下 4px、98% 大小，退出时停止拦截指针。CSS 与 Web Animations 的缓动共享同一组曲线；按钮标签与 Tabs 高度在状态切换时保持连续过渡。
 
 ## 验证
 

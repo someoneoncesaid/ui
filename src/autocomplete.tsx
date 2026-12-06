@@ -7,12 +7,12 @@ import {
   AutocompleteEmpty,
   AutocompleteInput,
   AutocompleteLabel,
-  AutocompleteList,
+  AutocompleteList
 } from "@ui-sdk/react/autocomplete"
 
-export type AutocompleteProps = ComponentProps<
-  typeof AutocompletePrimitive
-> & {
+import { SuggestionHeight } from "./suggestion-height"
+
+export type AutocompleteProps = ComponentProps<typeof AutocompletePrimitive> & {
   children?: ReactNode
   label?: ReactNode
   placeholder?: string
@@ -27,11 +27,7 @@ export function Autocomplete({
   ...props
 }: AutocompleteProps) {
   if (children) {
-    return (
-      <AutocompletePrimitive {...props}>
-        {children}
-      </AutocompletePrimitive>
-    )
+    return <AutocompletePrimitive {...props}>{children}</AutocompletePrimitive>
   }
 
   return (
@@ -41,8 +37,10 @@ export function Autocomplete({
         <AutocompleteInput placeholder={placeholder} />
       </div>
       <AutocompleteContent>
-        <AutocompleteEmpty>{emptyMessage}</AutocompleteEmpty>
-        <AutocompleteList />
+        <SuggestionHeight>
+          <AutocompleteEmpty>{emptyMessage}</AutocompleteEmpty>
+          <AutocompleteList />
+        </SuggestionHeight>
       </AutocompleteContent>
     </AutocompletePrimitive>
   )
@@ -53,5 +51,5 @@ export {
   AutocompleteEmpty,
   AutocompleteInput,
   AutocompleteLabel,
-  AutocompleteList,
+  AutocompleteList
 }

@@ -1,11 +1,7 @@
-"use client"
-
 import {
   ThemeButton,
 } from "oncesaid-ui"
 import { ArrowRight, Download, LoaderCircle, Plus, Trash2 } from "lucide-react"
-import { DemoFrame } from "./demo-frame"
-
 const variants = [
   { value: "primary", label: "主要操作" },
   { value: "secondary", label: "次要操作" },
@@ -19,7 +15,7 @@ const sizes = [
   { value: "lg", label: "大尺寸" },
 ] as const
 
-function Example() {
+export default function Demo() {
   return (
     <div data-slot="button-examples">
       <section>
@@ -106,15 +102,5 @@ function Example() {
         </div>
       </section>
     </div>
-  )
-}
-
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="button">
-      <Example />
-    </DemoFrame>
   )
 }

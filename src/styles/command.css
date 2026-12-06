@@ -1,4 +1,4 @@
-@scope ([data-example]) {
+@scope ([data-example], [data-theme-components]) {
   [data-slot="command"] {
     display: flex;
     flex-direction: column;
@@ -197,6 +197,130 @@
       border-radius: 0;
       background: none;
       box-shadow: none;
+    }
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="command"] {
+    padding: 0;
+    max-height: none;
+    border: 1px solid var(--tile-border);
+    border-radius: var(--radius-popup);
+    background: var(--surface-1);
+    box-shadow: var(--tile-shadow-floating);
+    font-size: var(--text-sm);
+    line-height: 1.4;
+  }
+  [data-slot="command"] > [data-slot="row"]:has([data-slot="command-input"]) {
+    box-sizing: border-box;
+    min-height: 54px;
+    gap: 10px;
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--tile-rule);
+    box-shadow: none;
+    color: var(--quiet);
+    transition: background-color var(--duration-fast) var(--ease-standard);
+    &:focus-within {
+      background: var(--tint);
+    }
+    & > svg {
+      width: 22px;
+      height: 22px;
+      flex: none;
+    }
+  }
+  [data-slot="command-input"] {
+    height: auto;
+    min-height: 36px;
+    font-size: var(--text-sm);
+    line-height: 1.4;
+    &::placeholder {
+      color: var(--quiet);
+    }
+  }
+  [data-slot="command-list"] {
+    flex: 0 1 auto;
+    max-height: 342px;
+    padding: 6px 8px;
+    scroll-padding-block: 6px;
+  }
+  [data-slot="command-group-label"] {
+    padding: 8px 10px 4px;
+    color: var(--quiet);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  [data-slot="command-item"] {
+    box-sizing: border-box;
+    height: 38px;
+    min-height: 38px;
+    gap: 10px;
+    padding: 0 10px;
+    border-radius: 8px;
+    font-size: var(--text-sm);
+    font-weight: 400;
+    line-height: 1.4;
+    cursor: pointer;
+    & + [data-slot="command-item"] {
+      margin-top: 0;
+    }
+    & [data-slot="command-item-text"] mark {
+      font-weight: 500;
+      text-decoration: none;
+    }
+    &[data-disabled] {
+      cursor: not-allowed;
+    }
+    &[aria-posinset] {
+      height: 38px;
+      inset-inline: 8px;
+    }
+  }
+  [data-slot="command-item-icon"] svg {
+    width: 16px;
+    height: 16px;
+  }
+  [data-slot="command-shortcut"] {
+    display: inline-grid;
+    place-items: center;
+    min-width: 20px;
+    height: 20px;
+    margin-inline-start: auto;
+    padding: 0 5px;
+    border: 1px solid var(--tile-border);
+    border-radius: 5px;
+    background: var(--surface-1);
+    color: var(--quiet);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1;
+  }
+  [data-slot="command-empty"] {
+    padding: 26px 12px 28px;
+    font-size: var(--text-sm);
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    [data-slot="command"] > [data-slot="row"]:has([data-slot="command-input"]) {
+      gap: 8px;
+      padding: 8px 11px;
+    }
+    [data-slot="command-list"] {
+      padding: 6px;
+    }
+    [data-slot="command-item"] {
+      gap: 8px;
+    }
+    [data-slot="command-shortcut"] {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="command"] > [data-slot="row"]:has([data-slot="command-input"]) {
+      transition: none;
     }
   }
 }

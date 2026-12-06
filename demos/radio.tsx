@@ -1,4 +1,3 @@
-import { DemoFrame } from "./demo-frame"
 import { RadioGroup } from "oncesaid-ui"
 
 const speeds = [
@@ -7,22 +6,12 @@ const speeds = [
   { value: "overnight", label: "Overnight", description: "Next business day" },
 ]
 
-function Example() {
+export default function Demo() {
   return (
     <RadioGroup
       label="Shipping speed"
       defaultValue="standard"
       options={speeds}
     />
-  )
-}
-
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="radio">
-      <Example />
-    </DemoFrame>
   )
 }

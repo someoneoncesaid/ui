@@ -1,7 +1,6 @@
-import { DemoFrame } from "./demo-frame"
 import { Drawer, DrawerClose, Input } from "oncesaid-ui"
 
-function Example() {
+export default function Demo() {
   return (
     <Drawer
       trigger="Open Drawer"
@@ -23,15 +22,5 @@ function Example() {
         autoComplete="username"
       />
     </Drawer>
-  )
-}
-
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="drawer">
-      <Example />
-    </DemoFrame>
   )
 }

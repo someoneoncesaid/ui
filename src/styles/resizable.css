@@ -1,13 +1,12 @@
-@scope ([data-example]) {
+@scope ([data-example], [data-theme-components]) {
   [data-slot="resizable"] {
     box-sizing: border-box;
     width: 448px;
     max-width: 100%;
     height: 208px;
     overflow: hidden;
-    border-radius: var(--radius-surface);
-    background: var(--surface-1);
-    box-shadow: var(--shadow-1);
+    min-width: 0;
+    min-height: 0;
 
     & & {
       width: auto;
@@ -24,7 +23,6 @@
     max-width: 100%;
   }
 
-  /* A panel lists its title and content from the top, clipping what no longer fits. */
   [data-slot="resizable-panel"] {
     display: flex;
     flex-direction: column;
@@ -67,88 +65,244 @@
       display: none;
     }
   }
+}
 
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="resizable"] {
+    &[data-dragging] > [data-slot="resizable-panel"] {
+      pointer-events: none;
+    }
+  }
+  [data-slot="resizable-panel"] {
+    font-size: var(--text-sm);
+    line-height: 1.4;
+    & > h3 {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      line-height: 1.4;
+    }
+    & > [data-slot="hint"] {
+      font-size: var(--text-xs);
+      line-height: 1.4;
+      color: var(--quiet);
+    }
+  }
   [data-slot="resizable-handle"] {
     position: relative;
-    z-index: 1;
+    z-index: 2;
     display: flex;
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
     width: 1px;
-    background: var(--line);
     outline: none;
     cursor: col-resize;
-
+    background: var(--tile-border);
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color var(--duration-fast) var(--ease-standard);
     &::before {
       position: absolute;
-      inset: 0 -5px;
       content: "";
+      inset: 0 -6px;
     }
-
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 4px;
+      height: 32px;
+      border-radius: 999px;
+      background: var(--tile-border-strong);
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scaleY(0.6);
+      transition:
+        opacity var(--duration-fast) var(--ease-standard),
+        background-color var(--duration-fast) var(--ease-standard),
+        transform var(--duration-spring) var(--ease-spring);
+    }
+    &:is(:hover, [data-hovering], [data-dragging], :focus-visible) {
+      background: var(--tile-border-strong);
+      box-shadow: none;
+      &::after {
+        opacity: 1;
+        transform: translate(-50%, -50%) scaleY(1);
+      }
+    }
+    &[data-dragging]::after {
+      background: var(--ink);
+    }
     &[aria-orientation="horizontal"] {
       width: 100%;
       height: 1px;
       cursor: row-resize;
-
       &::before {
-        inset: -5px 0;
+        inset: -6px 0;
+      }
+      &::after {
+        width: 32px;
+        height: 4px;
+        transform: translate(-50%, -50%) scaleX(0.6);
+      }
+      &:is(:hover, [data-hovering], [data-dragging], :focus-visible)::after {
+        transform: translate(-50%, -50%) scaleX(1);
       }
     }
-
-    &:is(:hover, [data-hovering], [data-dragging]) {
-      background: var(--ink);
-    }
-
-    &:focus-visible {
-      background: var(--ink);
-      box-shadow: 0 0 0 3px var(--halo);
-    }
-
     &[data-disabled] {
-      background: var(--line-faint);
-      cursor: default;
+      cursor: not-allowed;
+      background: var(--tile-border);
+      opacity: 0.45;
     }
-
+    &[data-disabled]::after {
+      opacity: 0;
+    }
     & > div {
-      flex-shrink: 0;
-      box-sizing: border-box;
-      width: 8px;
-      height: 20px;
-      border-radius: var(--radius-control);
-      background: var(--surface-1);
-      box-shadow: inset 0 0 0 1px var(--line);
+      display: none;
     }
-
-    &[aria-orientation="horizontal"] > div {
-      width: 20px;
-      height: 8px;
-    }
-
-    &:is(:hover, [data-hovering], [data-dragging], :focus-visible) > div {
-      box-shadow: inset 0 0 0 1px var(--ink);
-    }
-
-    /* A finger needs a wider target than a pointer. */
     @media (pointer: coarse), (max-width: 640px) {
       &::before {
         inset: 0 -12px;
       }
-
       &[aria-orientation="horizontal"]::before {
         inset: -12px 0;
       }
-
-      & > div {
-        width: 10px;
-        height: 28px;
-        border-radius: var(--radius-control);
+    }
+  }
+  [data-slot="resizable-restore"] {
+    position: absolute;
+    top: 50%;
+    display: grid;
+    box-sizing: content-box;
+    width: 18px;
+    height: 40px;
+    margin-top: -20px;
+    place-items: center;
+    border: 1px solid var(--tile-border);
+    border-radius: 999px;
+    background: var(--tile-surface);
+    box-shadow: var(--tile-shadow-resting);
+    color: var(--muted);
+    opacity: 0;
+    scale: 0.6;
+    filter: blur(2px);
+    pointer-events: none;
+    transition:
+      opacity var(--duration-fast) var(--ease-standard),
+      filter var(--duration-fast) var(--ease-standard),
+      scale 260ms var(--ease-spring),
+      border-color var(--duration-fast) var(--ease-standard),
+      color var(--duration-fast) var(--ease-standard);
+    &[data-side="before"] {
+      left: 5px;
+      transform-origin: 0 50%;
+      & > svg {
+        rotate: -90deg;
       }
-
-      &[aria-orientation="horizontal"] > div {
-        width: 28px;
-        height: 10px;
+    }
+    &[data-side="after"] {
+      right: 5px;
+      transform-origin: 100% 50%;
+      & > svg {
+        rotate: 90deg;
       }
+    }
+    & > svg {
+      width: 14px;
+      height: 14px;
+      & path {
+        stroke-width: 1.75;
+      }
+    }
+  }
+  :is(
+    [data-slot="resizable-panel"][data-collapsed]
+      + [data-slot="resizable-handle"],
+    [data-slot="resizable-handle"]:has(
+      + [data-slot="resizable-panel"][data-collapsed]
+    )
+  ) {
+    background: transparent;
+    cursor: pointer !important;
+    &::after {
+      opacity: 0;
+    }
+    &::before {
+      inset: 0 -30px;
+    }
+    &:is(:hover, :focus-visible) > [data-slot="resizable-restore"] {
+      border-color: var(--tile-border-strong);
+      color: var(--ink);
+    }
+  }
+  [data-slot="resizable-panel"][data-collapsed]
+    + [data-slot="resizable-handle"] {
+    &::before {
+      left: 0;
+    }
+    & > [data-slot="resizable-restore"][data-side="before"] {
+      opacity: 1;
+      scale: 1;
+      filter: blur(0);
+    }
+  }
+  [data-slot="resizable-handle"]:has(
+    + [data-slot="resizable-panel"][data-collapsed]
+  ) {
+    &::before {
+      right: 0;
+    }
+    & > [data-slot="resizable-restore"][data-side="after"] {
+      opacity: 1;
+      scale: 1;
+      filter: blur(0);
+    }
+  }
+  [data-slot="resizable-handle"][aria-orientation="horizontal"]
+    > [data-slot="resizable-restore"] {
+    left: 50%;
+    right: auto;
+    width: 40px;
+    height: 18px;
+    margin-left: -20px;
+    margin-top: 0;
+    &[data-side="before"] {
+      top: 5px;
+      transform-origin: 50% 0;
+      & > svg {
+        rotate: 0deg;
+      }
+    }
+    &[data-side="after"] {
+      top: auto;
+      bottom: 5px;
+      transform-origin: 50% 100%;
+      & > svg {
+        rotate: 180deg;
+      }
+    }
+  }
+  [data-slot="resizable-panel"][data-collapsed]
+    + [data-slot="resizable-handle"][aria-orientation="horizontal"]::before {
+    inset: 0 0 -30px;
+  }
+  [data-slot="resizable-handle"][aria-orientation="horizontal"]:has(
+      + [data-slot="resizable-panel"][data-collapsed]
+    )::before {
+    inset: -30px 0 0;
+  }
+  [data-slot="resizable-handle"][data-disabled] {
+    cursor: not-allowed !important;
+  }
+  [data-slot="resizable-panel"][data-collapsed] {
+    padding: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="resizable-handle"],
+    [data-slot="resizable-handle"]::after,
+    [data-slot="resizable-restore"] {
+      transition: none;
     }
   }
 }

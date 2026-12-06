@@ -1,10 +1,7 @@
-"use client"
-
-import { DemoFrame } from "./demo-frame"
 import { Tooltip } from "oncesaid-ui"
 import { BookmarkIcon } from "lucide-react"
 
-function Example() {
+export default function Demo() {
   return (
     <Tooltip
       delay={250}
@@ -12,15 +9,5 @@ function Example() {
       trigger={<BookmarkIcon aria-hidden="true" />}
       content="Add to library"
     />
-  )
-}
-
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="tooltip">
-      <Example />
-    </DemoFrame>
   )
 }

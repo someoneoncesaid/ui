@@ -4,7 +4,7 @@ import type { ComponentProps, ReactNode } from "react"
 import {
   HoverCard as HoverCardPrimitive,
   HoverCardContent,
-  HoverCardTrigger,
+  HoverCardTrigger
 } from "@ui-sdk/react/hover-card"
 
 export type HoverCardProps = ComponentProps<typeof HoverCardPrimitive> & {
@@ -18,17 +18,25 @@ export function HoverCard({
   href,
   content,
   children,
+  delay = 500,
+  closeDelay = 140,
   ...props
 }: HoverCardProps) {
   if (trigger === undefined) {
-    return <HoverCardPrimitive {...props}>{children}</HoverCardPrimitive>
+    return (
+      <HoverCardPrimitive {...props} delay={delay} closeDelay={closeDelay}>
+        {children}
+      </HoverCardPrimitive>
+    )
   }
 
   return (
-    <HoverCardPrimitive {...props}>
+    <HoverCardPrimitive {...props} delay={delay} closeDelay={closeDelay}>
       <HoverCardTrigger href={href}>{trigger}</HoverCardTrigger>
       {content !== undefined ? (
-        <HoverCardContent>{content}</HoverCardContent>
+        <HoverCardContent side="bottom" align="start">
+          {content}
+        </HoverCardContent>
       ) : null}
     </HoverCardPrimitive>
   )

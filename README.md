@@ -12,6 +12,15 @@ oncesaid-ui 是一个基于 ui-sdk React 的组件包，每个组件都可以直
 - `npm run build` 生成组件模块、CSS 和 TypeScript 声明到 dist。
 - `npm run docs:build` 生成静态文档站到 docs-dist。
 
+## Rspress 文档站
+
+`docs-site/` 是 Rspress 文档站，内容由 `docs/` 与 `demos/` 生成：
+
+- `npm run docs:rspress:dev` 启动开发服务器。
+- `npm run docs:rspress:build` 生成静态站点到 `docs-site/doc_build`。
+- `npm run docs:rspress:preview` 预览构建产物。
+- 组件预览卡片支持「预览 / 源码」切换，并可通过「新窗口」打开独立预览。
+
 ## 使用
 
 ```tsx
@@ -40,7 +49,7 @@ export function Example() {
 - 状态：hover、active、focus-visible、selected、invalid、disabled 全套语义 token。
 - 动效：共享 CSS 时长为 120/160/240/480/580ms；减少动态效果时关闭位移，部分浮层保留短淡入淡出。
 
-组件源码位于 `src/`，示例位于 `demos/`，对应文档在 `docs/components/*.md`。组件样式集中在 `src/styles/`，透明预览容器样式位于 `demos/demo.css`。完整规范见 `docs/theme.md`。
+组件源码位于 `src/`，示例位于 `demos/`，对应文档在 `docs/components/*.md`。组件样式集中在 `src/styles/`，透明预览容器样式位于 `demos/demo.css`。完整规范见 `docs/theme.md`；主题页内嵌可交互的 Token 面板，支持切换色调与外观、查看计算值并复制变量。
 
 ## ButtonGroup
 

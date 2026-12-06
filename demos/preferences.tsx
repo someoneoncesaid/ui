@@ -1,6 +1,3 @@
-"use client"
-
-import { DemoFrame } from "./demo-frame"
 import {
   Button,
   Preferences,
@@ -25,7 +22,7 @@ const files = [
   { name: "Brand assets.zip", detail: "18 MB" },
 ]
 
-function Example() {
+export default function Demo() {
   const log = useLog()
   const { value } = usePreference(view)
 
@@ -63,15 +60,5 @@ function Example() {
         </ul>
       </div>
     </Preferences>
-  )
-}
-
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="preferences">
-      <Example />
-    </DemoFrame>
   )
 }

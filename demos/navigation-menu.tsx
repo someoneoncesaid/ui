@@ -1,6 +1,3 @@
-"use client"
-
-import { DemoFrame } from "./demo-frame"
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -82,7 +79,7 @@ const statuses = [
   { title: "All issues", href: "#", icon: ArrowRightIcon, mirror: true },
 ]
 
-function Example() {
+export default function Demo() {
   return (
     <NavigationMenu aria-label="Main">
       <NavigationMenuList>
@@ -157,15 +154,5 @@ function Example() {
       </NavigationMenuList>
       <NavigationMenuViewport sideOffset={8} />
     </NavigationMenu>
-  )
-}
-
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="navigation-menu">
-      <Example />
-    </DemoFrame>
   )
 }

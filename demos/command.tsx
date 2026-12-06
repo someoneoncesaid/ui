@@ -1,6 +1,3 @@
-"use client"
-
-import { DemoFrame } from "./demo-frame"
 import { Command, type CommandData } from "oncesaid-ui"
 import { useLog } from "./log"
 
@@ -26,7 +23,7 @@ const commands: CommandData = [
   },
 ]
 
-function Example() {
+export default function Demo() {
   const log = useLog()
 
   return (
@@ -36,15 +33,5 @@ function Example() {
       items={commands}
       onAction={(value) => log(`Ran ${value}`)}
     />
-  )
-}
-
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="command">
-      <Example />
-    </DemoFrame>
   )
 }

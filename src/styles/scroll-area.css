@@ -1,4 +1,4 @@
-@scope ([data-example]) {
+@scope ([data-example], [data-theme-components]) {
   [data-slot="scroll-area"] {
     position: relative;
     box-sizing: border-box;
@@ -282,6 +282,115 @@
       color: var(--muted);
       font-family: var(--mono);
       font-size: var(--text-xs);
+    }
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="scroll-area"] {
+    min-width: 0;
+    min-height: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  [data-slot="scroll-area-viewport"] {
+    --scroll-area-overflow-y-start: inherit;
+    --scroll-area-overflow-y-end: inherit;
+    --fade-top: min(28px, var(--scroll-area-overflow-y-start, 0px));
+    --fade-bottom: min(28px, var(--scroll-area-overflow-y-end, 0px));
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      #000 var(--fade-top),
+      #000 calc(100% - var(--fade-bottom)),
+      transparent
+    );
+  }
+  [data-slot="scroll-area-scrollbar"] {
+    padding: 0;
+    pointer-events: none;
+    transition: opacity var(--duration-slow) var(--ease-standard);
+    &[data-orientation="vertical"] {
+      width: 11px;
+      margin-block: 3px;
+      margin-inline-end: 1px;
+    }
+    &[data-orientation="horizontal"] {
+      height: 11px;
+      margin-inline: 3px;
+      margin-bottom: 1px;
+    }
+    &[data-visible] {
+      pointer-events: auto;
+      transition-duration: var(--duration-fast);
+    }
+    & > [data-slot="scroll-area-thumb"] {
+      background: transparent;
+      &[data-dragging] {
+        background: transparent;
+      }
+      &::after {
+        content: "";
+        position: absolute;
+        border-radius: 999px;
+        background: color-mix(in oklab, var(--ink) 30%, transparent);
+        transition:
+          width var(--duration-fast) var(--ease-standard),
+          height var(--duration-fast) var(--ease-standard),
+          background-color var(--duration-fast) var(--ease-standard);
+      }
+      &[data-orientation="vertical"] {
+        width: 100%;
+      }
+      &[data-orientation="vertical"]::after {
+        inset-block: 0;
+        inset-inline-end: 3px;
+        width: 5px;
+      }
+      &[data-orientation="horizontal"] {
+        height: 100%;
+      }
+      &[data-orientation="horizontal"]::after {
+        inset-inline: 0;
+        bottom: 3px;
+        height: 5px;
+      }
+    }
+    @media (hover: hover) and (pointer: fine) {
+      &:hover > [data-slot="scroll-area-thumb"]::after {
+        background: color-mix(in oklab, var(--ink) 46%, transparent);
+      }
+      &:hover
+        > [data-slot="scroll-area-thumb"][data-orientation="vertical"]::after {
+        width: 7px;
+        inset-inline-end: 2px;
+      }
+      &:hover
+        > [data-slot="scroll-area-thumb"][data-orientation="horizontal"]::after {
+        height: 7px;
+        bottom: 2px;
+      }
+    }
+    & > [data-slot="scroll-area-thumb"][data-dragging]::after {
+      background: color-mix(in oklab, var(--ink) 46%, transparent);
+    }
+    &
+      > [data-slot="scroll-area-thumb"][data-dragging][data-orientation="vertical"]::after {
+      width: 7px;
+      inset-inline-end: 2px;
+    }
+    &
+      > [data-slot="scroll-area-thumb"][data-dragging][data-orientation="horizontal"]::after {
+      height: 7px;
+      bottom: 2px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="scroll-area-scrollbar"],
+    [data-slot="scroll-area-scrollbar"]
+      > [data-slot="scroll-area-thumb"]::after {
+      transition: none;
     }
   }
 }

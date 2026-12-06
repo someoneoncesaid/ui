@@ -1,6 +1,3 @@
-"use client"
-
-import { DemoFrame } from "./demo-frame"
 import {
   Field,
   FieldLabel,
@@ -23,7 +20,7 @@ const languages = [
   { value: "es", label: "Spanish" },
 ]
 
-function Example() {
+export default function Demo() {
   return (
     <Field>
       <FieldLabel>Languages</FieldLabel>
@@ -58,13 +55,3 @@ function Example() {
     </Field>
   )
 }
-
-function Demo() {
-  return (
-    <DemoFrame name="select">
-      <Example />
-    </DemoFrame>
-  )
-}
-
-export { Example, Demo as default }

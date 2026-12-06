@@ -1,7 +1,6 @@
-import { DemoFrame } from "./demo-frame"
 import { AlertDialog, AlertDialogClose } from "oncesaid-ui"
 
-function Example() {
+export default function Demo() {
   return (
     <AlertDialog
       trigger="Delete Project"
@@ -16,15 +15,5 @@ function Example() {
         </>
       }
     />
-  )
-}
-
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="alert-dialog">
-      <Example />
-    </DemoFrame>
   )
 }

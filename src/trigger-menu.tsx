@@ -8,9 +8,11 @@ import {
   TriggerMenuInput,
   TriggerMenuItem,
   TriggerMenuList,
-  TriggerMenuStatus,
+  TriggerMenuStatus
 } from "@ui-sdk/react/trigger-menu"
 import { Field, FieldControl, FieldLabel } from "@ui-sdk/react/field"
+
+import { TriggerMenuHighlight } from "./trigger-menu-highlight"
 
 export type TriggerMenuProps = ComponentProps<typeof TriggerMenuPrimitive> & {
   children?: ReactNode
@@ -25,19 +27,19 @@ export function TriggerMenu({
   ...props
 }: TriggerMenuProps) {
   if (children) {
-    return (
-      <TriggerMenuPrimitive {...props}>{children}</TriggerMenuPrimitive>
-    )
+    return <TriggerMenuPrimitive {...props}>{children}</TriggerMenuPrimitive>
   }
 
   return (
     <TriggerMenuPrimitive {...props}>
       <Field>
         {label ? <FieldLabel>{label}</FieldLabel> : null}
-        <FieldControl
-          render={<TriggerMenuInput placeholder={placeholder} />}
-        />
+        <FieldControl render={<TriggerMenuInput placeholder={placeholder} />} />
       </Field>
+      <TriggerMenuContent>
+        <TriggerMenuHighlight />
+        <TriggerMenuList />
+      </TriggerMenuContent>
     </TriggerMenuPrimitive>
   )
 }
@@ -48,6 +50,6 @@ export {
   TriggerMenuInput,
   TriggerMenuItem,
   TriggerMenuList,
-  TriggerMenuStatus,
+  TriggerMenuStatus
 }
 export type { TriggerMenuDataItem } from "@ui-sdk/react/trigger-menu"

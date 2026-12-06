@@ -1,5 +1,3 @@
-"use client"
-
 import {
   CalendarDay,
   CalendarGrid,
@@ -21,9 +19,7 @@ import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 import { useState } from "react"
 
 import { CalendarViewport, CalendarTitle } from "./calendar-viewport"
-import { DemoFrame } from "./demo-frame"
-
-function Example() {
+export default function Demo() {
   const [field, setField] = useState<HTMLElement | null>(null)
   return (
     <Field>
@@ -108,13 +104,3 @@ function Example() {
     </Field>
   )
 }
-
-function Demo() {
-  return (
-    <DemoFrame name="date-range-picker">
-      <Example />
-    </DemoFrame>
-  )
-}
-
-export { Example, Demo as default }

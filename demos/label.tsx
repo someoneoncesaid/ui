@@ -1,4 +1,3 @@
-import { DemoFrame } from "./demo-frame"
 import {
   Label,
   Radio,
@@ -6,14 +5,13 @@ import {
   RadioIndicator,
 } from "oncesaid-ui"
 
-
 const speeds = [
   { value: "standard", label: "Standard" },
   { value: "express", label: "Express" },
   { value: "overnight", label: "Overnight" },
 ]
 
-function Example() {
+export default function Demo() {
   return (
     <div data-slot="stack">
       <Label htmlFor="shipping-speed">Shipping speed</Label>
@@ -28,15 +26,5 @@ function Example() {
         ))}
       </RadioGroup>
     </div>
-  )
-}
-
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="label">
-      <Example />
-    </DemoFrame>
   )
 }

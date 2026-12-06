@@ -1,4 +1,4 @@
-@scope ([data-example]) {
+@scope ([data-example], [data-theme-components]) {
   /* The menu sits near the top, centered, with room below for its open panels inside the preview. */
   :scope:is(
     [data-example="navigation-menu/basic"],
@@ -350,6 +350,233 @@
           translate: 64px 0;
         }
       }
+    }
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="navigation-menu"]:not([data-nested]) {
+    box-sizing: border-box;
+    max-width: 100%;
+    border: 1px solid var(--tile-border);
+    border-radius: var(--radius-control);
+    box-shadow: none;
+  }
+  [data-slot="navigation-menu-trigger"],
+  [data-slot="navigation-menu-link"]:not(
+    [data-slot="navigation-menu-content"] *
+  ) {
+    height: var(--size-sm);
+    padding-inline: 12px;
+    border: 1px solid transparent;
+    border-radius: calc(var(--radius-control) - 4px);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    line-height: 1.4;
+    cursor: pointer;
+    &[data-open] {
+      border-color: var(--tile-border-strong);
+      box-shadow: none;
+    }
+    &[data-current] {
+      font-weight: 500;
+    }
+    &[data-disabled] {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    & > svg {
+      width: 16px;
+      height: 16px;
+      stroke-width: 1.75;
+      transition: rotate 260ms var(--ease-spring);
+    }
+  }
+  [data-slot="navigation-menu-viewport"],
+  [data-slot="navigation-menu-content"][popover] {
+    --navigation-enter-x: 0px;
+    --navigation-enter-y: -5px;
+    border: 1px solid var(--tile-border);
+    border-radius: var(--radius-popup);
+    background: var(--tile-surface-raised);
+    box-shadow: var(--tile-shadow-floating);
+    font-size: var(--text-sm);
+    line-height: 1.4;
+    transition:
+      opacity 160ms var(--ease-enter),
+      scale 580ms var(--ease-spring),
+      translate 580ms var(--ease-spring),
+      width 420ms var(--ease-spring),
+      height 420ms var(--ease-spring);
+    &[data-side="top"] {
+      --navigation-enter-y: 5px;
+    }
+    &[data-side="left"] {
+      --navigation-enter-x: 5px;
+      --navigation-enter-y: 0px;
+    }
+    &[data-side="right"] {
+      --navigation-enter-x: -5px;
+      --navigation-enter-y: 0px;
+    }
+    &:is([data-starting-style], [data-ending-style]) {
+      opacity: 0;
+      scale: 0.97;
+      translate: var(--navigation-enter-x) var(--navigation-enter-y);
+    }
+    &[data-ending-style] {
+      scale: 0.985;
+      translate: calc(var(--navigation-enter-x) / 2)
+        calc(var(--navigation-enter-y) / 2);
+      pointer-events: none;
+      transition:
+        opacity 130ms var(--ease-standard),
+        scale 130ms var(--ease-standard),
+        translate 130ms var(--ease-standard);
+    }
+  }
+  [data-slot="navigation-menu-content"] {
+    font-size: var(--text-sm);
+    line-height: 1.4;
+  }
+  [data-slot="navigation-menu-content"] [data-slot="navigation-menu-link"] {
+    min-height: 36px;
+    padding: 0 11px;
+    gap: 10px;
+    border-radius: calc(var(--radius-popup) - 6px);
+    color: var(--ink);
+    font-size: var(--text-sm);
+    font-weight: 400;
+    line-height: 1.4;
+    cursor: pointer;
+    &:is(:hover, :focus-visible) {
+      box-shadow: none;
+    }
+    &[data-current] {
+      font-weight: 400;
+    }
+    &:has(> [data-slot="hint"]:not([data-show])) {
+      padding: 8px 11px;
+      gap: 2px;
+      & > :first-child {
+        font-weight: 400;
+      }
+      & > [data-slot="hint"] {
+        font-size: var(--text-xs);
+        line-height: 1.4;
+        color: var(--quiet);
+      }
+      &[data-variant="featured"] {
+        padding: var(--space-4);
+        & > :first-child {
+          font-size: var(--text-md);
+          font-weight: 500;
+          line-height: 1.4;
+        }
+      }
+    }
+  }
+  [data-slot="navigation-menu-link-icon"] svg {
+    width: 16px;
+    height: 16px;
+    stroke-width: 1.75;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :is(
+        [data-slot="navigation-menu-trigger"],
+        [data-slot="navigation-menu-link"]:not(
+          [data-slot="navigation-menu-content"] *
+        )
+      )
+      > svg {
+      transition: none;
+    }
+    :is(
+      [data-slot="navigation-menu-viewport"],
+      [data-slot="navigation-menu-content"][popover]
+    ),
+    :is(
+      [data-slot="navigation-menu-viewport"],
+      [data-slot="navigation-menu-content"][popover]
+    )[data-ending-style] {
+      transition: opacity 120ms var(--ease-standard);
+    }
+    :is(
+      [data-slot="navigation-menu-viewport"],
+      [data-slot="navigation-menu-content"][popover]
+    ):is([data-starting-style], [data-ending-style]) {
+      scale: none;
+      translate: none;
+    }
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="navigation-menu-list"]:not([data-orientation="vertical"]) {
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="navigation-menu-trigger"]:focus-visible,
+  [data-slot="navigation-menu-link"]:not(
+      [data-slot="navigation-menu-content"] *
+    ):focus-visible {
+    outline-offset: -2px;
+    border-color: var(--tile-border-strong);
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="navigation-menu-viewport"]
+    [data-slot="navigation-menu-content"]:not([popover]) {
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity 240ms var(--ease-enter),
+      translate 400ms var(--ease-spring);
+    &[data-starting-style] {
+      opacity: 0;
+    }
+    &:is(
+      [data-motion="from-end"][data-starting-style],
+      [data-motion="to-end"][data-ending-style]
+    ) {
+      translate: 5px 0;
+    }
+    &:is(
+      [data-motion="from-start"][data-starting-style],
+      [data-motion="to-start"][data-ending-style]
+    ) {
+      translate: -5px 0;
+    }
+    &[data-ending-style] {
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        opacity 130ms var(--ease-standard),
+        translate 130ms var(--ease-standard);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="navigation-menu-viewport"]
+      [data-slot="navigation-menu-content"]:not([popover]) {
+      transition: none;
+    }
+    [data-slot="navigation-menu-viewport"]
+      [data-slot="navigation-menu-content"]:not([popover]):is(
+        [data-starting-style],
+        [data-ending-style]
+      ) {
+      translate: none;
     }
   }
 }

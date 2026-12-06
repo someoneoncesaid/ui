@@ -1,8 +1,5 @@
-"use client"
-
 import { useEffect, useState } from "react"
 import { CalendarViewport, CalendarTitle } from "./calendar-viewport"
-import { DemoFrame } from "./demo-frame"
 import {
   Calendar,
   type CalendarValue,
@@ -17,7 +14,7 @@ import {
 } from "oncesaid-ui"
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 
-function Example() {
+export default function Demo() {
   const [value, setValue] = useState<CalendarValue>("2026-12-07")
   const [month, setMonth] = useState("2026-12")
   const [today, setToday] = useState("")
@@ -82,15 +79,5 @@ function Example() {
         </CalendarGrid>
       </CalendarViewport>
     </Calendar>
-  )
-}
-
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="calendar">
-      <Example />
-    </DemoFrame>
   )
 }

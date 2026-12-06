@@ -1,0 +1,16 @@
+---
+pageType: blank
+title: 组件预览
+description: 单个组件的独立预览
+head:
+  - - meta
+    - name: robots
+      content: noindex
+---
+
+import { BrowserOnly } from "@rspress/core/runtime";
+import DemoPreviewPage from "../theme/demo-preview-page";
+
+<BrowserOnly fallback={<p style={{ padding: 48 }}>正在加载预览…</p>}>
+  {() => <DemoPreviewPage />}
+</BrowserOnly>

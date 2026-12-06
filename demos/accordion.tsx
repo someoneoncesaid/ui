@@ -1,6 +1,3 @@
-"use client"
-
-import { DemoFrame } from "./demo-frame"
 import { Accordion } from "oncesaid-ui"
 
 const items = [
@@ -28,7 +25,7 @@ const items = [
   },
 ]
 
-function Example() {
+export default function Demo() {
   return (
     <Accordion
       defaultValue={["shipping"]}
@@ -44,15 +41,5 @@ function Example() {
         ),
       }))}
     />
-  )
-}
-
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="accordion">
-      <Example />
-    </DemoFrame>
   )
 }

@@ -1,6 +1,3 @@
-"use client"
-
-import { DemoFrame } from "./demo-frame"
 import { Combobox } from "oncesaid-ui"
 
 const frameworks = [
@@ -13,22 +10,12 @@ const frameworks = [
   { value: "qwik", label: "Qwik City" },
 ]
 
-function Example() {
+export default function Demo() {
   return (
     <Combobox
       label="Framework"
       placeholder="Select a framework"
       items={frameworks}
     />
-  )
-}
-
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="combobox">
-      <Example />
-    </DemoFrame>
   )
 }

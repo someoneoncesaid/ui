@@ -1,9 +1,6 @@
-"use client"
-
-import { DemoFrame } from "./demo-frame"
 import { Tabs } from "oncesaid-ui"
 
-function Example() {
+export default function Demo() {
   return (
     <Tabs
       defaultValue="account"
@@ -23,15 +20,5 @@ function Example() {
         },
       ]}
     />
-  )
-}
-
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="tabs">
-      <Example />
-    </DemoFrame>
   )
 }

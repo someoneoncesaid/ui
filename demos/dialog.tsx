@@ -1,4 +1,3 @@
-import { DemoFrame } from "./demo-frame"
 import {
   Dialog,
   DialogClose,
@@ -6,7 +5,7 @@ import {
   Input,
 } from "oncesaid-ui"
 
-function Example() {
+export default function Demo() {
   return (
     <Dialog
       trigger="Share"
@@ -27,15 +26,5 @@ function Example() {
         />
       </Field>
     </Dialog>
-  )
-}
-
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="dialog">
-      <Example />
-    </DemoFrame>
   )
 }

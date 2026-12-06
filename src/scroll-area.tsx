@@ -6,7 +6,7 @@ import {
   ScrollAreaContent,
   ScrollAreaScrollbar,
   ScrollAreaThumb,
-  ScrollAreaViewport,
+  ScrollAreaViewport
 } from "@ui-sdk/react/scroll-area"
 
 export type ScrollAreaProps = ComponentProps<typeof ScrollAreaPrimitive> & {
@@ -17,10 +17,16 @@ export type ScrollAreaProps = ComponentProps<typeof ScrollAreaPrimitive> & {
 export function ScrollArea({
   children,
   viewportLabel,
+  type = "hover",
+  scrollHideDelay = 900,
   ...props
 }: ScrollAreaProps) {
   return (
-    <ScrollAreaPrimitive {...props}>
+    <ScrollAreaPrimitive
+      {...props}
+      type={type}
+      scrollHideDelay={scrollHideDelay}
+    >
       <ScrollAreaViewport role="region" aria-label={viewportLabel}>
         <ScrollAreaContent>{children}</ScrollAreaContent>
       </ScrollAreaViewport>
@@ -35,5 +41,5 @@ export {
   ScrollAreaContent,
   ScrollAreaScrollbar,
   ScrollAreaThumb,
-  ScrollAreaViewport,
+  ScrollAreaViewport
 }

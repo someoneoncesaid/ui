@@ -1,10 +1,7 @@
-"use client"
-
-import { DemoFrame } from "./demo-frame"
 import { NumberInput } from "oncesaid-ui"
 import { useLog } from "./log"
 
-function Example() {
+export default function Demo() {
   const log = useLog()
 
   return (
@@ -14,15 +11,5 @@ function Example() {
       min={1}
       onValueCommit={(value) => log(`Quantity ${value ?? "empty"}`)}
     />
-  )
-}
-
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="number-input">
-      <Example />
-    </DemoFrame>
   )
 }

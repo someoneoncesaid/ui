@@ -1,0 +1,96 @@
+[
+  {
+    "type": "file",
+    "name": "index",
+    "label": "组件总览"
+  },
+  {
+    "type": "section-header",
+    "label": "基础组件"
+  },
+  "button",
+  "button-group",
+  "label",
+  "avatar",
+  "separator",
+  {
+    "type": "section-header",
+    "label": "表单输入"
+  },
+  "field",
+  "input",
+  "textarea",
+  "number-input",
+  "password-input",
+  "otp-input",
+  "autocomplete",
+  "combobox",
+  "select",
+  "token-input",
+  "file-input",
+  "color-picker",
+  "slider",
+  "rating",
+  {
+    "type": "section-header",
+    "label": "选择与切换"
+  },
+  "checkbox",
+  "radio",
+  "switch",
+  "toggle",
+  "segmented-control",
+  "preferences",
+  {
+    "type": "section-header",
+    "label": "日期与时间"
+  },
+  "time-picker",
+  "date-picker",
+  "calendar",
+  "date-range-picker",
+  {
+    "type": "section-header",
+    "label": "导航与菜单"
+  },
+  "navigation-menu",
+  "menu",
+  "menubar",
+  "command",
+  "trigger-menu",
+  "toolbar",
+  "tabs",
+  "pagination",
+  {
+    "type": "section-header",
+    "label": "弹层与反馈"
+  },
+  "dialog",
+  "alert-dialog",
+  "drawer",
+  "bottom-sheet",
+  "popover",
+  "hover-card",
+  "tooltip",
+  "toast",
+  "progress",
+  "meter",
+  {
+    "type": "section-header",
+    "label": "数据展示"
+  },
+  "listbox",
+  "tree",
+  "timeline",
+  "carousel",
+  "waterfall",
+  {
+    "type": "section-header",
+    "label": "布局与容器"
+  },
+  "accordion",
+  "collapsible",
+  "resizable",
+  "scroll-area",
+  "image-cropper"
+]

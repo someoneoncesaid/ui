@@ -1,6 +1,3 @@
-"use client"
-
-import { DemoFrame } from "./demo-frame"
 import { TokenInput } from "oncesaid-ui"
 
 const people = [
@@ -11,22 +8,12 @@ const people = [
   { value: "tomasz", label: "Tomasz Wójcik" },
 ]
 
-function Example() {
+export default function Demo() {
   return (
     <TokenInput
       label="Message"
       placeholder="Type @ to mention someone…"
       triggers={[{ char: "@", type: "mention", items: people }]}
     />
-  )
-}
-
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="token-input">
-      <Example />
-    </DemoFrame>
   )
 }

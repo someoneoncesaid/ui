@@ -1,10 +1,7 @@
-"use client"
-
-import { DemoFrame } from "./demo-frame"
 import { Menubar, type MenubarMenu } from "oncesaid-ui"
 import { useLog } from "./log"
 
-function Example() {
+export default function Demo() {
   const log = useLog()
 
   const menus: MenubarMenu[] = [
@@ -60,14 +57,4 @@ function Example() {
   ]
 
   return <Menubar menus={menus} />
-}
-
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="menubar">
-      <Example />
-    </DemoFrame>
-  )
 }

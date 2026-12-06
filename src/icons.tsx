@@ -1,3 +1,5 @@
+import type { ComponentProps } from "react"
+
 export function CheckIcon() {
   return (
     <svg viewBox="0 0 18 18" fill="none" aria-hidden="true" focusable="false">
@@ -173,3 +175,42 @@ export function ClockIcon() {
     </svg>
   )
 }
+
+function FileIcon(props: ComponentProps<"svg">) {
+  return (
+    <svg
+      {...props}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.75}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+      <path d="M14 2v6h6" />
+    </svg>
+  )
+}
+
+function FolderIcon(props: ComponentProps<"svg">) {
+  return (
+    <svg
+      {...props}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.75}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M20 20H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h4l2 3h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2Z" />
+    </svg>
+  )
+}
+
+export { FileIcon, FolderIcon }

@@ -1,0 +1,19 @@
+import { BrowserOnly } from "@rspress/core/runtime";
+import { Demo } from "../../theme/demo";
+
+
+# Select
+
+<BrowserOnly fallback={<p>此示例在浏览器中渲染。</p>}>
+  {() => <Demo name="select" />}
+</BrowserOnly>
+
+
+## 多选
+
+设置 `multiple` 后，选中值为数组。点击选项可切换选中状态，列表保持打开；超过两项时，触发器显示首项和其余选中项的数量。
+
+<BrowserOnly fallback={<p>此示例在浏览器中渲染。</p>}>
+  {() => <Demo name="select-multiple" />}
+</BrowserOnly>
+

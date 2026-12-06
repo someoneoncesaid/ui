@@ -1,13 +1,9 @@
-"use client"
-
 import {
   ButtonGroup,
   ThemeButton,
 } from "oncesaid-ui"
 import { Copy, Download, Share2 } from "lucide-react"
-import { DemoFrame } from "./demo-frame"
-
-function Example() {
+export default function Demo() {
   return (
     <div data-slot="button-examples">
       <section>
@@ -55,15 +51,5 @@ function Example() {
         </ButtonGroup>
       </section>
     </div>
-  )
-}
-
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="button-group">
-      <Example />
-    </DemoFrame>
   )
 }

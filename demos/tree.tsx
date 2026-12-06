@@ -1,6 +1,3 @@
-"use client"
-
-import { DemoFrame } from "./demo-frame"
 import { Tree, type TreeItemData } from "oncesaid-ui"
 
 const files: TreeItemData[] = [
@@ -30,16 +27,6 @@ const files: TreeItemData[] = [
   { value: "README.md", label: "README.md" },
 ]
 
-function Example() {
-  return <Tree aria-label="Files" items={files} />
-}
-
-export { Example }
-
 export default function Demo() {
-  return (
-    <DemoFrame name="tree">
-      <Example />
-    </DemoFrame>
-  )
+  return <Tree aria-label="Files" items={files} />
 }

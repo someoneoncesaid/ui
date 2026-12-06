@@ -1,6 +1,3 @@
-"use client"
-
-import { DemoFrame } from "./demo-frame"
 import { TriggerMenu } from "oncesaid-ui"
 
 const people = [
@@ -8,25 +5,15 @@ const people = [
   { value: "ines", label: "Inès Moreau" },
   { value: "kofi", label: "Kofi Mensah" },
   { value: "wren", label: "Wren Takahashi" },
-  { value: "tomasz", label: "Tomasz Wójcik" },
+  { value: "tomasz", label: "Tomasz Wójcik", disabled: true }
 ]
 
-function Example() {
+export default function Demo() {
   return (
     <TriggerMenu
       label="Message"
       placeholder="Type @ to mention someone…"
       triggers={[{ char: "@", type: "mention", items: people }]}
     />
-  )
-}
-
-export { Example }
-
-export default function Demo() {
-  return (
-    <DemoFrame name="trigger-menu">
-      <Example />
-    </DemoFrame>
   )
 }
