@@ -6,8 +6,10 @@ import {
   MenuContent,
   MenuItems,
   MenuTrigger,
-  type MenuData,
+  type MenuData
 } from "@ui-sdk/react/menu"
+
+import { TriggerMenuHighlight } from "./trigger-menu-highlight"
 
 export type { MenuData }
 
@@ -24,7 +26,12 @@ export function Menu({ trigger, children, ...props }: MenuProps) {
   return (
     <MenuPrimitive {...props}>
       {trigger !== undefined ? <MenuTrigger>{trigger}</MenuTrigger> : null}
-      <MenuContent>
+      <MenuContent data-menu-moving="">
+        <TriggerMenuHighlight
+          listSlot={null}
+          itemSelector='[data-highlighted]:is([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"])'
+          highlightSlot="menu-highlight"
+        />
         {props.items ? <MenuItems items={props.items} /> : null}
       </MenuContent>
     </MenuPrimitive>

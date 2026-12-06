@@ -241,7 +241,15 @@
 }
 
 @scope ([data-example], [data-theme-components]) {
+  [data-slot="popover-trigger"]:active:not(:disabled, [data-disabled]) {
+    scale: none;
+    transform: none;
+  }
+
   [data-slot="popover-content"] {
+    z-index: 80;
+    min-width: min(192px, var(--available-width, calc(100vw - 20px)));
+    max-width: min(352px, var(--available-width, calc(100vw - 20px)));
     --popup-enter-x: 0px;
     --popup-enter-y: -5px;
     transition:
@@ -258,6 +266,11 @@
     &[data-side="right"] {
       --popup-enter-x: -5px;
       --popup-enter-y: 0px;
+    }
+    &[data-starting-style] {
+      opacity: 0;
+      scale: 0.97;
+      translate: var(--popup-enter-x) var(--popup-enter-y);
     }
     &[data-ending-style] {
       scale: 0.98;

@@ -115,19 +115,6 @@
     height: 14px;
     stroke-width: 1.75;
     color: var(--tile-success);
-    animation: progress-done-in 260ms var(--ease-spring) 240ms both;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    [data-slot="progress-done"] {
-      animation: none;
-    }
-  }
-}
-@keyframes progress-done-in {
-  from {
-    opacity: 0;
-    scale: 0.6;
-    filter: blur(2px);
   }
 }
 
@@ -138,7 +125,7 @@
     width: 100% !important;
     flex: none;
     border-radius: inherit;
-    translate: calc(var(--progress-value) - 100%) 0;
+    translate: calc(var(--progress-animated, var(--progress-value)) - 100%) 0;
     transition:
       translate 400ms var(--ease-spring),
       background-color var(--duration-standard) var(--ease-standard);
@@ -147,10 +134,16 @@
     [data-slot="progress-indicator"][data-progress-motion]:not(
       [data-indeterminate]
     ) {
-    translate: calc(100% - var(--progress-value)) 0;
+    translate: calc(100% - var(--progress-animated, var(--progress-value))) 0;
+  }
+  [data-slot="progress-indicator"][data-progress-animated] {
+    transition: background-color var(--duration-standard) var(--ease-standard);
   }
   [data-slot="progress"][data-complete] [data-progress-motion] {
     transition-delay: 0ms, 200ms;
+  }
+  [data-slot="progress"][data-complete] [data-progress-animated] {
+    transition-delay: 200ms;
   }
   [data-slot="progress-done"] {
     display: inline-grid;
@@ -167,5 +160,17 @@
     [data-slot="progress"][data-complete] [data-progress-motion] {
       transition: none;
     }
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="progress-label-text"] {
+    position: relative;
+    display: block;
+    min-width: 0;
+  }
+
+  [data-slot="progress-label-line"] {
+    display: block;
   }
 }

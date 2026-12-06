@@ -390,3 +390,39 @@
     margin-block-start: 0;
   }
 }
+
+@scope ([data-example], [data-theme-components]) {
+  @scope ([data-menu-moving]) to ([data-slot="menu-content"]) {
+    :scope {
+      isolation: isolate;
+    }
+
+    [data-slot="menu-highlight"] {
+      position: absolute;
+      top: 0;
+      z-index: -1;
+      border-radius: var(--radius-row);
+      background: var(--tint);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    :scope[data-moving-highlight]
+      [data-highlighted]:is(
+        [role="menuitem"],
+        [role="menuitemcheckbox"],
+        [role="menuitemradio"]
+      ) {
+      background: transparent;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      [data-slot="menu-highlight"] {
+        transition:
+          translate 260ms var(--ease-spring),
+          height 260ms var(--ease-spring),
+          opacity var(--duration-fast) var(--ease-standard);
+      }
+    }
+  }
+}

@@ -39,6 +39,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 6px;
+    -webkit-tap-highlight-color: transparent;
     min-height: var(--size-sm);
     padding: 0 12px;
     border: 0;
@@ -58,6 +60,7 @@
       }
     }
 
+    &:active:not([data-disabled]),
     &[data-checked] {
       color: var(--ink);
     }

@@ -2,19 +2,37 @@
 
 import { useLayoutEffect, useRef } from "react"
 
-function TriggerMenuHighlight() {
+function TriggerMenuHighlight({
+  listSlot = "trigger-menu-list",
+  itemSlot = "trigger-menu-item",
+  itemSelector,
+  highlightSlot = "trigger-menu-highlight"
+}: {
+  listSlot?: string | null
+  itemSelector?: string
+  itemSlot?: string
+  highlightSlot?: string
+}) {
   const highlight = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
     const mark = highlight.current!
     const root = mark.parentElement!
-    const list = root.querySelector<HTMLElement>(
-      '[data-slot="trigger-menu-list"]'
-    )!
+    const list =
+      listSlot === null
+        ? root
+        : root.querySelector<HTMLElement>(`[data-slot="${listSlot}"]`)
+    if (!list) return
     let frame = 0
     const measure = () => {
       frame = 0
-      const item = list.querySelector<HTMLElement>(
-        '[data-slot="trigger-menu-item"][data-highlighted]'
+      const item = Array.from(
+        list.querySelectorAll<HTMLElement>(
+          itemSelector ?? `[data-slot="${itemSlot}"][data-highlighted]`
+        )
+      ).find(
+        (candidate) =>
+          listSlot !== null ||
+          candidate.closest('[data-slot="menu-content"]') === root
       )
       if (!item) {
         root.removeAttribute("data-moving-highlight")
@@ -29,7 +47,9 @@ function TriggerMenuHighlight() {
       root.toggleAttribute("data-moving-highlight", shown)
       mark.style.opacity = shown ? "1" : "0"
       if (!shown) return
-      mark.style.translate = `0 ${(row.top - bounds.top) / scale - root.clientTop}px`
+      mark.style.translate = `0 ${(row.top - bounds.top) / scale - root.clientTop + root.scrollTop}px`
+      mark.style.left = `${(row.left - bounds.left) / scale - root.clientLeft + root.scrollLeft}px`
+      mark.style.width = `${row.width / scale}px`
       mark.style.height = `${row.height / scale}px`
     }
     const schedule = () => {
@@ -54,14 +74,8 @@ function TriggerMenuHighlight() {
       list.removeEventListener("scroll", schedule)
       root.removeAttribute("data-moving-highlight")
     }
-  }, [])
-  return (
-    <div
-      ref={highlight}
-      data-slot="trigger-menu-highlight"
-      aria-hidden="true"
-    />
-  )
+  }, [listSlot, itemSlot, itemSelector])
+  return <div ref={highlight} data-slot={highlightSlot} aria-hidden="true" />
 }
 
 export { TriggerMenuHighlight }

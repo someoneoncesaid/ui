@@ -8,11 +8,21 @@ import {
   WaterfallCell,
   WaterfallColumnHeader,
   WaterfallHeaderRow,
+  WaterfallIndicator,
   WaterfallMark,
   WaterfallRow,
   WaterfallRowHeader,
-  type WaterfallData,
+  type WaterfallData
 } from "@ui-sdk/react/waterfall"
+
+import { ChevronRightIcon } from "./icons"
+import { SuggestionHeight } from "./suggestion-height"
+
+function flattenSpans(items: WaterfallData): WaterfallData {
+  return items.flatMap((item) =>
+    item.children?.length ? [item, ...flattenSpans(item.children)] : [item]
+  )
+}
 
 export type { WaterfallData }
 
@@ -40,22 +50,31 @@ export function Waterfall({
   }
 
   return (
-    <WaterfallPrimitive {...props} items={items}>
-      <WaterfallHeaderRow>
-        <WaterfallColumnHeader>Name</WaterfallColumnHeader>
-        <WaterfallColumnHeader>Size</WaterfallColumnHeader>
-        <WaterfallColumnHeader aria-label="Timeline">
-          <WaterfallAxis maxTicks={5} />
-        </WaterfallColumnHeader>
-      </WaterfallHeaderRow>
-      {items.map((item) => (
-        <WaterfallRow key={item.value} value={item.value}>
-          <WaterfallRowHeader>{item.label}</WaterfallRowHeader>
-          <WaterfallCell>{sizes?.[item.value]}</WaterfallCell>
-          <WaterfallBar />
-        </WaterfallRow>
-      ))}
-    </WaterfallPrimitive>
+    <SuggestionHeight slot="waterfall-frame">
+      <WaterfallPrimitive {...props} items={items}>
+        <WaterfallHeaderRow>
+          <WaterfallColumnHeader>Name</WaterfallColumnHeader>
+          <WaterfallColumnHeader>Size</WaterfallColumnHeader>
+          <WaterfallColumnHeader aria-label="Timeline">
+            <WaterfallAxis maxTicks={5} />
+          </WaterfallColumnHeader>
+        </WaterfallHeaderRow>
+        {flattenSpans(items).map((item) => (
+          <WaterfallRow key={item.value} value={item.value}>
+            <WaterfallRowHeader>
+              {item.children?.length ? (
+                <WaterfallIndicator>
+                  <ChevronRightIcon />
+                </WaterfallIndicator>
+              ) : null}
+              {item.label}
+            </WaterfallRowHeader>
+            <WaterfallCell>{sizes?.[item.value]}</WaterfallCell>
+            <WaterfallBar />
+          </WaterfallRow>
+        ))}
+      </WaterfallPrimitive>
+    </SuggestionHeight>
   )
 }
 
@@ -67,5 +86,5 @@ export {
   WaterfallHeaderRow,
   WaterfallMark,
   WaterfallRow,
-  WaterfallRowHeader,
+  WaterfallRowHeader
 }

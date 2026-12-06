@@ -6,8 +6,10 @@ import {
   MeterIndicator,
   MeterLabel,
   MeterTrack,
-  MeterValue,
+  MeterValue
 } from "@ui-sdk/react/meter"
+
+import { RollingNumber } from "./rolling-number"
 
 export type MeterProps = ComponentProps<typeof MeterPrimitive> & {
   /** 标签 */
@@ -29,7 +31,11 @@ export function Meter({
   return (
     <MeterPrimitive {...props}>
       {label ? <MeterLabel>{label}</MeterLabel> : null}
-      {showValue ? <MeterValue /> : null}
+      {showValue ? (
+        <MeterValue data-meter-readout="">
+          {(state) => <RollingNumber value={state.value} text={state.text} />}
+        </MeterValue>
+      ) : null}
       <MeterTrack>
         <MeterIndicator />
       </MeterTrack>

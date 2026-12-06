@@ -537,3 +537,19 @@
     margin-block-start: 0;
   }
 }
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="select-value-motion"] {
+    position: relative;
+    display: block;
+    min-width: 0;
+    overflow: clip;
+  }
+
+  [data-slot="select-value-line"] {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

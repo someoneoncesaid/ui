@@ -12,6 +12,7 @@ import {
   ComboboxTrigger
 } from "@ui-sdk/react/combobox"
 import { ChevronDownIcon } from "./icons"
+import { SuggestionHeight } from "./suggestion-height"
 
 export type ComboboxProps<Multiple extends boolean | undefined = false> =
   ComboboxPrimitiveProps<string, Multiple> & {
@@ -57,8 +58,10 @@ export function Combobox<Multiple extends boolean | undefined = false>({
         </div>
       </div>
       <ComboboxContent>
-        <ComboboxEmpty>{emptyMessage}</ComboboxEmpty>
-        <ComboboxList />
+        <SuggestionHeight slot="combobox-results-frame">
+          <ComboboxEmpty>{emptyMessage}</ComboboxEmpty>
+          <ComboboxList />
+        </SuggestionHeight>
       </ComboboxContent>
     </ComboboxPrimitive>
   )

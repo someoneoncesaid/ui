@@ -1,6 +1,7 @@
 "use client"
 
 import { useLayoutEffect, useRef } from "react"
+import { animate, useMotionValue } from "motion/react"
 
 function ProgressCount({
   percent,
@@ -10,51 +11,52 @@ function ProgressCount({
   text: string
 }) {
   const count = useRef<HTMLSpanElement>(null)
+  const progress = useMotionValue(percent ?? 0)
+
   useLayoutEffect(() => {
-    const node = count.current!
-    if (percent === null || text !== `${Math.round(percent)}%`) return
-    const root = node.closest('[data-slot="progress"]')!
-    const track = root.querySelector<HTMLElement>(
-      '[data-slot="progress-track"]'
-    )!
-    const indicator = root.querySelector<HTMLElement>("[data-progress-motion]")!
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)")
-    const started = performance.now()
-    let frame = 0
-    const sync = () => {
-      cancelAnimationFrame(frame)
-      if (reduced.matches || !track.checkVisibility()) {
-        node.textContent = text
-        return
-      }
-      const box = track.getBoundingClientRect()
-      const fill = indicator.getBoundingClientRect()
-      if (!fill.width) {
-        node.textContent = text
-        return
-      }
-      const style = getComputedStyle(track)
-      const border = (track.clientLeft * box.width) / track.offsetWidth
-      const distance =
-        style.direction === "rtl"
-          ? box.right - border - fill.left
-          : fill.right - box.left - border
-      const visible = Math.min(100, Math.max(0, (distance / fill.width) * 100))
-      const shown = `${Math.round(visible)}%`
-      if (node.textContent !== shown) node.textContent = shown
-      if (
-        performance.now() - started < 480 &&
-        Math.abs(visible - percent) > 0.01
-      )
-        frame = requestAnimationFrame(sync)
+    const node = count.current
+    const indicator = node
+      ?.closest('[data-slot="progress"]')
+      ?.querySelector<HTMLElement>("[data-progress-motion]")
+    if (!node || !indicator) return
+    if (percent === null) {
+      indicator.style.removeProperty("--progress-animated")
+      indicator.removeAttribute("data-progress-animated")
+      return
     }
-    sync()
-    reduced.addEventListener("change", sync)
+
+    const preference = matchMedia("(prefers-reduced-motion: reduce)")
+    const formattedPercent = text === `${Math.round(percent)}%`
+    let animation: ReturnType<typeof animate> | undefined
+    const paint = (value: number) => {
+      indicator.style.setProperty("--progress-animated", `${value}%`)
+      if (formattedPercent) node.textContent = `${Math.round(value)}%`
+    }
+    const update = () => {
+      animation?.stop()
+      if (preference.matches) progress.jump(percent)
+      else
+        animation = animate(progress, percent, {
+          type: "spring",
+          visualDuration: 0.4,
+          bounce: 0
+        })
+      paint(progress.get())
+    }
+
+    indicator.setAttribute("data-progress-animated", "")
+    const unsubscribe = progress.on("change", paint)
+    preference.addEventListener("change", update)
+    update()
     return () => {
-      cancelAnimationFrame(frame)
-      reduced.removeEventListener("change", sync)
+      animation?.stop()
+      unsubscribe()
+      indicator.style.removeProperty("--progress-animated")
+      indicator.removeAttribute("data-progress-animated")
+      preference.removeEventListener("change", update)
     }
-  }, [percent, text])
+  }, [percent, progress, text])
+
   return (
     <span ref={count} data-slot="progress-count">
       {text}

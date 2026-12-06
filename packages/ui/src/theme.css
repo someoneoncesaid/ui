@@ -480,6 +480,7 @@
 [data-sink-theme] [data-sink-button-group] {
   --group-surface: var(--tile-surface);
   --group-ink: var(--tile-ink);
+  --group-divider-inset: 11px;
   --group-divider: var(--tile-rule);
   --group-highlight: var(--tile-surface-2);
   --group-pressed: color-mix(in srgb, var(--tile-ink) 8%, var(--tile-surface));
@@ -522,6 +523,7 @@
 
   & > [data-sink-button] {
     position: relative;
+    flex: none;
     min-width: calc(var(--control-height) - 2px);
     height: calc(var(--control-height) - 2px);
     padding-inline: 14px;
@@ -568,7 +570,12 @@
     }
 
     &:focus-visible {
+      z-index: 1;
       outline-offset: -3px;
+    }
+
+    &:focus-visible::after {
+      background: var(--group-highlight);
     }
 
     &[data-variant]:is(:hover, :active, :focus-visible) {
@@ -608,11 +615,33 @@
     & + [data-sink-button]::before {
       content: "";
       position: absolute;
-      inset-block: 10px;
+      inset-block: var(--group-divider-inset);
       inset-inline-start: -0.5px;
       width: 1px;
       background: var(--group-divider);
       pointer-events: none;
+    }
+  }
+
+  &:has(> [data-sink-button][data-size="sm"]):not(
+      :has(> [data-sink-button]:not([data-size="sm"]))
+    ) {
+    --group-divider-inset: 9px;
+  }
+
+  & > [data-sink-button] + [data-sink-button]::before {
+    transition: opacity var(--tile-duration-fast) var(--tile-ease);
+  }
+
+  & > [data-sink-button]:focus-visible::before,
+  & > [data-sink-button]:focus-visible + [data-sink-button]::before {
+    opacity: 0;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    & > [data-sink-button]:hover:not(:disabled, [aria-disabled="true"], [data-disabled], [data-pending])::before,
+    & > [data-sink-button]:hover:not(:disabled, [aria-disabled="true"], [data-disabled], [data-pending]) + [data-sink-button]::before {
+      opacity: 0;
     }
   }
 
@@ -639,7 +668,8 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    & > [data-sink-button]::after {
+    & > [data-sink-button]::after,
+    & > [data-sink-button] + [data-sink-button]::before {
       transition: none;
     }
   }
@@ -779,5 +809,53 @@
     --tile-shadow-raised: 0 8px 22px oklch(0% 0 0 / 0.22);
     --tile-shadow-floating: 0 22px 55px oklch(0% 0 0 / 0.34);
     color-scheme: dark;
+  }
+}
+
+[data-sink-theme] [data-sink-button-group] {
+  position: relative;
+
+  & > [data-sink-group-highlight] {
+    position: absolute;
+    inset: 0 auto auto 0;
+    pointer-events: none;
+    opacity: 0;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: max(0px, calc(var(--radius-control) - 4px));
+      background: var(--group-highlight);
+      transition: background-color var(--tile-duration-fast) var(--tile-ease);
+    }
+
+    &[data-shown] {
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &[data-glide] {
+        transition:
+          translate 420ms var(--ease-spring, ease-out),
+          width 420ms var(--ease-spring, ease-out),
+          height 420ms var(--ease-spring, ease-out);
+      }
+    }
+  }
+
+  &:has(> [data-sink-group-highlight][data-shown]) {
+    & > [data-sink-button] {
+      z-index: 1;
+    }
+
+    & > [data-sink-button]:is(:hover, :focus-visible, :active)::after {
+      background: transparent;
+    }
+
+    &:has(> [data-sink-button]:active:not(:disabled, [aria-disabled="true"], [data-disabled], [data-pending]))
+      > [data-sink-group-highlight]::before {
+      background: var(--group-pressed);
+    }
   }
 }

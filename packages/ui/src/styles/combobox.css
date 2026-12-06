@@ -568,3 +568,23 @@
     margin-block-start: 0;
   }
 }
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="combobox-results-frame"] {
+    min-width: 0;
+
+    &[data-height-moving] {
+      overflow: clip;
+    }
+
+    & [data-slot="combobox-list"] {
+      max-height: min(
+        300px,
+        40vh,
+        max(0px, calc(var(--available-height, 100vh) - 12px))
+      );
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+  }
+}

@@ -24,18 +24,20 @@ import { RollingNumber } from "./rolling-number"
 
 function NumberReadout({ value }: { value: number | null }) {
   const mirror = useRef<HTMLSpanElement>(null)
-  const [text, setText] = useState("")
+  const [readout, setReadout] = useState({ value, text: "" })
   useLayoutEffect(() => {
     const input = mirror.current?.parentElement?.querySelector("input")
     if (!input) return
-    const frame = requestAnimationFrame(() => setText(input.value))
+    const frame = requestAnimationFrame(() =>
+      setReadout({ value, text: input.value })
+    )
     return () => cancelAnimationFrame(frame)
   }, [value])
 
   return (
     <span ref={mirror} data-slot="number-input-readout" aria-hidden="true">
-      {value !== null && text ? (
-        <RollingNumber value={value} text={text} />
+      {readout.value !== null && readout.text ? (
+        <RollingNumber value={readout.value} text={readout.text} />
       ) : null}
     </span>
   )
@@ -58,8 +60,9 @@ function showNumberLimit(event: KeyboardEvent<HTMLDivElement>) {
 }
 
 function showPointerLimit(event: PointerEvent<HTMLDivElement>) {
-  if (event.button !== 0 || event.target !== event.currentTarget) return
+  if (event.button !== 0) return
   const group = event.currentTarget
+  if (event.target !== group) return
   const input = group.querySelector("input")
   if (!input || input.disabled || input.readOnly) return
 
@@ -118,9 +121,31 @@ export type NumberInputProps = ComponentProps<typeof NumberInputPrimitive> & {
   label?: ReactNode
 }
 
-export function NumberInput({ label, children, ...props }: NumberInputProps) {
+export function NumberInput({
+  label,
+  children,
+  onValueChange,
+  ...props
+}: NumberInputProps) {
+  const display = useRef<HTMLSpanElement>(null)
   const control = (
-    <NumberInputPrimitive {...props}>
+    <NumberInputPrimitive
+      {...props}
+      onValueChange={(value, details) => {
+        onValueChange?.(value, details)
+        if (details.canceled) return
+
+        if (
+          details.reason === "step-key" ||
+          details.reason === "increment-press" ||
+          details.reason === "decrement-press" ||
+          details.reason === "wheel" ||
+          details.reason === "scrub"
+        ) {
+          display.current?.removeAttribute("data-editing")
+        }
+      }}
+    >
       {children ?? (
         <>
           {label ? (
@@ -138,7 +163,28 @@ export function NumberInput({ label, children, ...props }: NumberInputProps) {
             </NumberInputDecrement>
             <NumberInputControl
               render={(input, state) => (
-                <span data-slot="number-input-value">
+                <span
+                  ref={display}
+                  data-slot="number-input-value"
+                  onFocus={(event) =>
+                    event.currentTarget.setAttribute("data-editing", "")
+                  }
+                  onBlur={(event) =>
+                    event.currentTarget.removeAttribute("data-editing")
+                  }
+                  onPointerDown={(event) =>
+                    event.currentTarget.setAttribute("data-editing", "")
+                  }
+                  onBeforeInput={(event) =>
+                    event.currentTarget.setAttribute("data-editing", "")
+                  }
+                  onInput={(event) =>
+                    event.currentTarget.setAttribute("data-editing", "")
+                  }
+                  onCompositionStart={(event) =>
+                    event.currentTarget.setAttribute("data-editing", "")
+                  }
+                >
                   <input {...input} />
                   <NumberReadout value={state.value} />
                 </span>

@@ -9,6 +9,7 @@ import {
   DrawerClose as PrimitiveDrawerClose,
 } from "@ui-sdk/react/drawer"
 import { useId, useState, type ComponentProps, type ReactNode } from "react"
+import { ButtonGroupHighlight } from "./button-group-highlight"
 import { Button, ThemeButton } from "./button"
 import "./theme.css"
 
@@ -42,6 +43,7 @@ function ThemeCard({ tone = "white", appearance, ...props }: ThemeCardProps) {
 
 function ButtonGroup({
   orientation = "horizontal",
+  children,
   ...props
 }: ButtonGroupProps) {
   return (
@@ -50,7 +52,10 @@ function ButtonGroup({
       {...props}
       data-sink-button-group=""
       data-orientation={orientation}
-    />
+    >
+      <ButtonGroupHighlight />
+      {children}
+    </div>
   )
 }
 

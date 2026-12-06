@@ -65,6 +65,10 @@
   }
 
   [data-slot="text-control-messages"] {
+    & > div {
+      position: relative;
+    }
+
     &[data-height-moving] {
       overflow: clip;
     }
@@ -74,7 +78,7 @@
     }
 
     @media (prefers-reduced-motion: no-preference) {
-      & :is([data-slot="field-description"], [data-slot="field-error"]) {
+      & [data-slot="text-control-message"]:not([inert]) {
         animation: text-control-message-in 240ms var(--ease-enter);
       }
     }

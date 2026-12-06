@@ -6,18 +6,18 @@ export default function Demo() {
       trigger="@hollis"
       href="https://example.com/people/hollis"
       content={
-        <div data-slot="row">
-          <span data-slot="initials" aria-hidden="true">
-            HG
-          </span>
-          <div data-slot="stack">
-            <p>Hollis Grant</p>
-            <p>
-              Design engineer on the payments team. Writes about forms and
-              motion.
-            </p>
-            <p data-slot="hint">Joined March 2021</p>
+        <div data-slot="hover-card-profile">
+          <div data-slot="hover-card-profile-head">
+            <span data-slot="initials" aria-hidden="true">
+              HG
+            </span>
+            <div data-slot="hover-card-identity">
+              <p>Hollis Grant</p>
+              <p>Design engineer</p>
+            </div>
           </div>
+          <p>Works on the payments team. Writes about forms and motion.</p>
+          <p data-slot="hint">Joined March 2021</p>
         </div>
       }
     />

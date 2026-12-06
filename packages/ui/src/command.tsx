@@ -6,9 +6,11 @@ import {
   CommandEmpty,
   CommandInput,
   CommandList,
-  type CommandData,
+  type CommandData
 } from "@ui-sdk/react/command"
 import { SearchIcon } from "./icons"
+import { TriggerMenuHighlight } from "./trigger-menu-highlight"
+import { SuggestionHeight } from "./suggestion-height"
 
 export type { CommandData }
 
@@ -40,8 +42,17 @@ export function Command({
         <SearchIcon />
         <CommandInput aria-label={label} placeholder={placeholder} />
       </div>
-      <CommandEmpty>{emptyMessage}</CommandEmpty>
-      <CommandList />
+      <SuggestionHeight slot="command-results-frame">
+        <div data-slot="command-results">
+          <TriggerMenuHighlight
+            listSlot="command-list"
+            itemSlot="command-item"
+            highlightSlot="command-highlight"
+          />
+          <CommandEmpty>{emptyMessage}</CommandEmpty>
+          <CommandList />
+        </div>
+      </SuggestionHeight>
     </CommandPrimitive>
   )
 }

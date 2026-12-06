@@ -282,3 +282,39 @@
     }
   }
 }
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="toggle-group"]:not([data-slot="toolbar"] *):has(
+      > [data-slot="toggle-highlight"]
+    ) {
+    position: relative;
+    isolation: isolate;
+
+    & > [data-slot="toggle-highlight"] {
+      position: absolute;
+      inset: 0 auto auto 0;
+      border-radius: calc(var(--radius-control) - 3px);
+      background: var(--toggle-fill);
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    &[data-toggle-highlight-ready] > [data-slot="toggle-highlight"] {
+      visibility: visible;
+    }
+
+    &[data-toggle-highlight-ready]
+      > [data-slot="toggle"][data-pressed]::before {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-slot="toggle-highlight"][data-glide] {
+      transition:
+        translate 420ms var(--ease-spring),
+        width 420ms var(--ease-spring),
+        height 420ms var(--ease-spring);
+    }
+  }
+}

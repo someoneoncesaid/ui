@@ -220,3 +220,26 @@
     }
   }
 }
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="tooltip-text-frame"] {
+    position: relative;
+    display: block;
+    max-width: min(208px, calc(var(--available-width, 100vw) - 32px));
+    overflow-wrap: anywhere;
+    overflow: clip;
+  }
+
+  :is([data-slot="tooltip-text-measure"], [data-slot="tooltip-text-line"]) {
+    display: block;
+    width: max-content;
+    max-width: min(208px, calc(var(--available-width, 100vw) - 32px));
+  }
+
+  [data-slot="tooltip-text-measure"] {
+    position: absolute;
+    inset: 0 auto auto 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}

@@ -4,8 +4,10 @@ import type { ComponentProps, ReactNode } from "react"
 import {
   Toggle as TogglePrimitive,
   ToggleGroup as ToggleGroupPrimitive,
-  ToggleIcon,
+  ToggleIcon
 } from "@ui-sdk/react/toggle"
+
+import { SelectionHighlight } from "./radio-highlight"
 
 export type ToggleProps = ComponentProps<typeof TogglePrimitive>
 
@@ -28,17 +30,14 @@ export type ToggleGroupProps = ComponentProps<typeof ToggleGroupPrimitive> & {
   items?: ToggleGroupItem[]
 }
 
-export function ToggleGroup({
-  items,
-  children,
-  ...props
-}: ToggleGroupProps) {
+export function ToggleGroup({ items, children, ...props }: ToggleGroupProps) {
   if (children || !items) {
     return <ToggleGroupPrimitive {...props}>{children}</ToggleGroupPrimitive>
   }
 
   return (
     <ToggleGroupPrimitive {...props}>
+      {props.multiple ? null : <SelectionHighlight kind="toggle" />}
       {items.map((item) => (
         <Toggle
           key={item.value}

@@ -324,3 +324,45 @@
     }
   }
 }
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="command-results-frame"] {
+    flex: none;
+    min-height: 0;
+
+    &[data-height-moving] {
+      overflow: clip;
+    }
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="command-results"] {
+    position: relative;
+    isolation: isolate;
+  }
+
+  [data-slot="command-highlight"] {
+    position: absolute;
+    top: 0;
+    z-index: -1;
+    border-radius: 8px;
+    background: var(--tint);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  [data-slot="command-results"][data-moving-highlight]
+    [data-slot="command-item"][data-highlighted] {
+    background: transparent;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-slot="command-highlight"] {
+      transition:
+        translate 260ms var(--ease-spring),
+        height 260ms var(--ease-spring),
+        opacity var(--duration-fast) var(--ease-standard);
+    }
+  }
+}

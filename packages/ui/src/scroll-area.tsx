@@ -35,6 +35,9 @@ export function ScrollArea({
       <ScrollAreaScrollbar>
         <ScrollAreaThumb />
       </ScrollAreaScrollbar>
+      <ScrollAreaScrollbar orientation="horizontal">
+        <ScrollAreaThumb />
+      </ScrollAreaScrollbar>
     </ScrollAreaPrimitive>
   )
 }

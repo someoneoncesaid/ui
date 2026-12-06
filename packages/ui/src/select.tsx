@@ -1,6 +1,7 @@
 "use client"
 
-import type { ReactNode } from "react"
+import { useState, type ReactNode } from "react"
+import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import {
   Select as SelectPrimitive,
   type SelectProps as SelectPrimitiveProps,
@@ -18,6 +19,55 @@ import {
   FieldLabel
 } from "@ui-sdk/react/field"
 import { CheckIcon, ChevronDownIcon } from "./icons"
+
+const selectValueMotion = {
+  enter: (direction: number) => ({
+    opacity: 0,
+    y: `${direction * 0.35}em`,
+    filter: "blur(3px)"
+  }),
+  center: { opacity: 1, y: 0, filter: "blur(0px)" },
+  exit: (direction: number) => ({
+    opacity: 0,
+    y: `${direction * -0.25}em`,
+    filter: "blur(2px)",
+    transition: { duration: 0.1 }
+  })
+}
+
+function SelectValueText({ text, index }: { text: string; index: number }) {
+  const reduced = useReducedMotion()
+  const [previous, setPrevious] = useState({ index, direction: 1 })
+  const direction =
+    index === previous.index
+      ? previous.direction
+      : index > previous.index
+        ? 1
+        : -1
+  if (index !== previous.index) setPrevious({ index, direction })
+  if (reduced) return text
+
+  return (
+    <span data-slot="select-value-motion">
+      <span data-slot="visually-hidden">{text}</span>
+      <AnimatePresence initial={false} mode="popLayout" custom={direction}>
+        <motion.span
+          key={text}
+          data-slot="select-value-line"
+          aria-hidden="true"
+          custom={direction}
+          variants={selectValueMotion}
+          initial="enter"
+          animate="center"
+          exit="exit"
+          transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+        >
+          {text}
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  )
+}
 
 export type SelectOption = {
   value: string
@@ -54,7 +104,26 @@ export function Select<Multiple extends boolean | undefined = false>({
       {children ?? (
         <>
           <SelectTrigger>
-            <SelectValue />
+            {primitiveProps.multiple ? (
+              <SelectValue />
+            ) : (
+              <SelectValue>
+                {(state) => (
+                  <SelectValueText
+                    text={
+                      state.placeholder
+                        ? (primitiveProps.placeholder ?? "")
+                        : state.label
+                    }
+                    index={
+                      options?.findIndex(
+                        (option) => option.value === state.value
+                      ) ?? -1
+                    }
+                  />
+                )}
+              </SelectValue>
+            )}
             <ChevronDownIcon />
           </SelectTrigger>
           <SelectContent>

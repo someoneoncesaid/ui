@@ -8,7 +8,7 @@ import {
 } from "@ui-sdk/react/radio"
 import { Field, FieldDescription, FieldLabel } from "@ui-sdk/react/field"
 
-import { RadioHighlight } from "./radio-highlight"
+import { SelectionHighlight } from "./radio-highlight"
 
 export type RadioOption = {
   value: string
@@ -37,7 +37,7 @@ export function RadioGroup({
     <RadioGroupPrimitive {...props}>
       {children ?? (
         <>
-          <RadioHighlight />
+          <SelectionHighlight />
           {options?.map((option) => (
             <label data-slot="label" data-radio-option="" key={option.value}>
               <Radio value={option.value} disabled={option.disabled}>

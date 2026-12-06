@@ -257,7 +257,9 @@
     opacity: 1;
     transition:
       left 420ms var(--ease-spring),
-      top 420ms var(--ease-spring);
+      top 420ms var(--ease-spring),
+      width 420ms var(--ease-spring),
+      height 420ms var(--ease-spring);
   }
   :is(
     [data-slot="pagination-previous"],
@@ -298,6 +300,48 @@
       [data-slot="pagination-last"]
     ):active {
       transform: none;
+    }
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  [data-pagination-window-item] {
+    position: relative;
+
+    &[inert] {
+      pointer-events: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-pagination-window-item="forward"] {
+      --pagination-entry-x: calc(var(--size-sm) + 4px);
+    }
+
+    [data-pagination-window-item="backward"] {
+      --pagination-entry-x: calc(-1 * (var(--size-sm) + 4px));
+    }
+
+    [data-pagination-window-item]:dir(rtl) {
+      --pagination-direction: -1;
+    }
+
+    [data-pagination-window-item]:not([data-pagination-window-item="none"])
+      > :is([data-slot="pagination-link"], [data-slot="pagination-ellipsis"]) {
+      transition-property: opacity, translate, background-color, color;
+      transition-duration:
+        240ms, 400ms, var(--duration-fast), var(--duration-fast);
+      transition-timing-function:
+        var(--ease-enter), var(--ease-spring), var(--ease-standard),
+        var(--ease-standard);
+
+      @starting-style {
+        opacity: 0;
+        translate: calc(
+            var(--pagination-entry-x) * var(--pagination-direction, 1)
+          )
+          0;
+      }
     }
   }
 }

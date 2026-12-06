@@ -238,14 +238,15 @@
     flex: 1;
     min-width: 0;
 
-    &:has([data-slot="number-input-readout"]:not(:empty))
-      > input:not(:focus, :disabled) {
+    &:not([data-editing]):has(> [data-slot="number-input-readout"]:not(:empty))
+      > input:not(:disabled) {
       color: transparent;
+      caret-color: transparent;
     }
 
-    &:focus-within [data-slot="number-input-readout"],
-    &:has(> input:disabled) [data-slot="number-input-readout"] {
-      visibility: hidden;
+    &:is([data-editing], :has(> input:disabled))
+      > [data-slot="number-input-readout"] {
+      opacity: 0;
     }
   }
 

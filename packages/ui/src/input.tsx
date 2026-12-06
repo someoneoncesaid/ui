@@ -4,15 +4,11 @@ import type { ComponentProps, ReactNode } from "react"
 import {
   Input as InputPrimitive,
   InputClear,
-  InputGroup,
+  InputGroup
 } from "@ui-sdk/react/input"
-import {
-  Field,
-  FieldDescription,
-  FieldError,
-  FieldLabel,
-} from "@ui-sdk/react/field"
+import { Field, FieldLabel } from "@ui-sdk/react/field"
 import { CloseIcon } from "./icons"
+import { TextControlMessages } from "./text-control-messages"
 
 export type InputProps = ComponentProps<typeof InputPrimitive> & {
   /** 标签 */
@@ -57,8 +53,7 @@ export function Input({
     <Field>
       {label ? <FieldLabel>{label}</FieldLabel> : null}
       {control}
-      {description ? <FieldDescription>{description}</FieldDescription> : null}
-      {error ? <FieldError>{error}</FieldError> : null}
+      <TextControlMessages description={description} error={error} />
     </Field>
   )
 }
