@@ -1,7 +1,5 @@
-import Highlight, {
-  defaultProps,
-  type PrismTheme,
-} from "prism-react-renderer"
+import Highlight, { defaultProps } from "prism-react-renderer"
+import type { PrismTheme } from "prism-react-renderer"
 
 /* Reuse Rspress's Shiki token colors so the source panel matches the rest
    of the docs in both light and dark mode. */

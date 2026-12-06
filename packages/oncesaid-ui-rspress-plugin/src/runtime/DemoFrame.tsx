@@ -1,5 +1,7 @@
+import { withBase } from "@rspress/core/runtime"
 import {
-  useContext,
+  lazy,
+  Suspense,
   useEffect,
   useId,
   useMemo,
@@ -8,13 +10,22 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react"
-import { ThemeCard, type ThemeAppearance } from "oncesaid-ui"
-import { Check, Code2, Copy, ExternalLink, Eye } from "lucide-react"
+import Frame from "@rspress-plugin/oncesaid-ui-demo-frame"
 import {
-  DemoFrameToolsContext,
-  type DemoSourceFile,
-} from "./demo-frame-context"
-import "./styles"
+  demoSourceFiles,
+  previewOptions,
+} from "@rspress-plugin/oncesaid-ui-demo-manifest"
+import type { DemoSourceFile } from "../types.js"
+import {
+  CheckIcon,
+  CodeIcon,
+  CopyIcon,
+  ExternalLinkIcon,
+  EyeIcon,
+} from "./icons.js"
+
+// Shiki is only needed once a demo source tab is opened.
+const DemoSourceCode = lazy(() => import("./DemoSourceCode.js"))
 
 const EMPTY_SOURCE_FILES: DemoSourceFile[] = []
 
@@ -27,46 +38,6 @@ function resolveSourcePath(basePath: string, specifier: string) {
     else stack.push(part)
   }
   return stack.join("/")
-}
-
-function readAppearance(): ThemeAppearance {
-  const root = document.documentElement
-  const explicit =
-    root.dataset.theme ||
-    root.dataset.prefersColor ||
-    (root.classList.contains("dark")
-      ? "dark"
-      : root.classList.contains("light")
-        ? "light"
-        : "")
-  if (explicit === "dark" || explicit === "light") return explicit
-  return matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
-}
-
-/** Follows the docs color mode, whether it comes from dumi or Rspress. */
-function useDocsAppearance() {
-  const [appearance, setAppearance] = useState<ThemeAppearance | undefined>(
-    undefined
-  )
-
-  useEffect(() => {
-    const root = document.documentElement
-    const update = () => setAppearance(readAppearance())
-    update()
-    const observer = new MutationObserver(update)
-    observer.observe(root, {
-      attributes: true,
-      attributeFilter: ["class", "data-theme", "data-prefers-color"],
-    })
-    const media = matchMedia("(prefers-color-scheme: dark)")
-    media.addEventListener("change", update)
-    return () => {
-      observer.disconnect()
-      media.removeEventListener("change", update)
-    }
-  }, [])
-
-  return appearance
 }
 
 async function writeClipboard(text: string) {
@@ -90,14 +61,23 @@ async function writeClipboard(text: string) {
 export type DemoFrameProps = {
   name: string
   children: ReactNode
+  /** Standalone preview: no toolbar and no source panel. */
+  standalone?: boolean
 }
 
-export function DemoFrame({ name, children }: DemoFrameProps) {
-  const appearance = useDocsAppearance()
-  const tools = useContext(DemoFrameToolsContext)
+export function DemoFrame({
+  name,
+  children,
+  standalone = false,
+}: DemoFrameProps) {
   const key = name
-  const sourceFiles = tools?.sourceFiles[key] ?? EMPTY_SOURCE_FILES
-  const previewHref = tools?.previewHref(key)
+  const sourceFiles = standalone
+    ? EMPTY_SOURCE_FILES
+    : demoSourceFiles[key] ?? EMPTY_SOURCE_FILES
+  const previewHref =
+    !standalone && previewOptions.route
+      ? `${withBase(previewOptions.route)}?demo=${encodeURIComponent(key)}`
+      : undefined
   const hasTabs = sourceFiles.length > 0
   const id = useId()
 
@@ -116,7 +96,7 @@ export function DemoFrame({ name, children }: DemoFrameProps) {
   const copyTimer = useRef<number | undefined>(undefined)
 
   useEffect(() => {
-    if (view !== "code" || sourceFiles.length === 0) return
+    if (standalone || view !== "code" || sourceFiles.length === 0) return
 
     const target =
       sourceFiles.find((file) => file.path === activeFilePath) ?? sourceFiles[0]
@@ -156,7 +136,7 @@ export function DemoFrame({ name, children }: DemoFrameProps) {
     // `sources` is intentionally omitted: it only changes after a load, and
     // including it would cancel the in-flight request.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [view, sourceFiles, activeFilePath])
+  }, [standalone, view, sourceFiles, activeFilePath])
 
   useEffect(() => () => window.clearTimeout(copyTimer.current), [])
 
@@ -256,9 +236,9 @@ export function DemoFrame({ name, children }: DemoFrameProps) {
 
   const preview = <div data-example={name + "/basic"}>{children}</div>
 
-  return (
-    <ThemeCard className="demo-frame sink-demo rp-not-doc" appearance={appearance}>
-      {(hasTabs || previewHref) && (
+  const content = (
+    <>
+      {!standalone && (hasTabs || previewHref) && (
         <div className="demo-frame__bar">
           {hasTabs ? (
             <div
@@ -279,7 +259,7 @@ export function DemoFrame({ name, children }: DemoFrameProps) {
                 onClick={() => setView("preview")}
                 onKeyDown={onTabKeyDown}
               >
-                <Eye aria-hidden="true" />
+                <EyeIcon />
                 预览
               </button>
               <button
@@ -295,7 +275,7 @@ export function DemoFrame({ name, children }: DemoFrameProps) {
                 onClick={() => setView("code")}
                 onKeyDown={onTabKeyDown}
               >
-                <Code2 aria-hidden="true" />
+                <CodeIcon />
                 源码
               </button>
             </div>
@@ -312,7 +292,7 @@ export function DemoFrame({ name, children }: DemoFrameProps) {
               rel="noreferrer"
               title="在新窗口打开预览"
             >
-              <ExternalLink aria-hidden="true" />
+              <ExternalLinkIcon />
               新窗口
             </a>
           )}
@@ -382,11 +362,7 @@ export function DemoFrame({ name, children }: DemoFrameProps) {
                 onClick={copySource}
                 disabled={!source}
               >
-                {copied ? (
-                  <Check aria-hidden="true" />
-                ) : (
-                  <Copy aria-hidden="true" />
-                )}
+                {copied ? <CheckIcon /> : <CopyIcon />}
                 {copyState || "复制"}
               </button>
             </div>
@@ -403,29 +379,17 @@ export function DemoFrame({ name, children }: DemoFrameProps) {
             }
           >
             {source ? (
-              tools?.renderCode ? (
-                tools.renderCode(source, {
-                  resolveImport,
-                  onOpenFile: openFile,
-                })
-              ) : (
-                <pre
-                  tabIndex={0}
-                  aria-label={`${activeFile?.path ?? key} 源码`}
-                >
-                  <code>
-                    {lines.map((line, index) => (
-                      <span
-                        className="demo-frame__code-line"
-                        data-line={index + 1}
-                        key={index}
-                      >
-                        {line || " "}
-                      </span>
-                    ))}
-                  </code>
-                </pre>
-              )
+              <Suspense
+                fallback={
+                  <pre className="demo-frame__code-fallback">{source}</pre>
+                }
+              >
+                <DemoSourceCode
+                  code={source}
+                  resolveImport={resolveImport}
+                  onOpenFile={openFile}
+                />
+              </Suspense>
             ) : (
               <div className="demo-frame__code-status" aria-live="polite">
                 {activeFileState === "error"
@@ -436,6 +400,8 @@ export function DemoFrame({ name, children }: DemoFrameProps) {
           </div>
         </div>
       )}
-    </ThemeCard>
+    </>
   )
+
+  return <Frame name={name}>{content}</Frame>
 }

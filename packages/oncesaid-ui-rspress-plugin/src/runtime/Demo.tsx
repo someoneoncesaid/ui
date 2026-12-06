@@ -1,15 +1,14 @@
 import { useEffect, useState, type ComponentType } from "react"
-import { DemoFrame } from "../../demos/demo-frame"
-import { demoComponents } from "./demo-manifest.generated"
+import { demoComponents } from "@rspress-plugin/oncesaid-ui-demo-manifest"
+import { DemoFrame } from "./DemoFrame.js"
 
 type LoadState = "loading" | "ready" | "missing"
 
 /**
- * Rspress component pages render this instead of importing a demo file
- * directly. DemoFrame stays the single place that owns the theme card,
- * preview/source tabs and the standalone preview action.
+ * Global Rspress MDX component. Docs render `<Demo name="button" />` without
+ * importing anything; the plugin discovers the references at build time.
  */
-export function Demo({ name }: { name: string }) {
+export default function Demo({ name }: { name: string }) {
   const [Example, setExample] = useState<ComponentType | null>(null)
   const [state, setState] = useState<LoadState>("loading")
 

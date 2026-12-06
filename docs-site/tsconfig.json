@@ -12,7 +12,8 @@
     "moduleDetection": "force",
     "moduleResolution": "bundler",
     "paths": {
-      "oncesaid-ui": ["../src/index.tsx"]
+      "oncesaid-ui": ["../packages/ui/src/index.tsx"],
+      "oncesaid-ui/*": ["../packages/ui/src/*"]
     },
     "verbatimModuleSyntax": true,
     "resolveJsonModule": true,
@@ -24,7 +25,7 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true
   },
-  "include": ["docs", "theme", "rspress.config.ts"],
+  "include": ["docs", "gallery", "env.d.ts", "rspress.config.ts"],
   "mdx": {
     "checkMdx": true
   }

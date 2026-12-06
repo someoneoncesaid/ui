@@ -93,12 +93,6 @@
   min-width: 0;
 }
 
-/* The standalone page only shows the rendered component, not its docs
-   toolbar. */
-.demo-preview-page__demo .demo-frame__bar {
-  display: none;
-}
-
 .demo-preview-page__loading {
   margin: 48px 0;
   color: var(--rp-c-text-3);

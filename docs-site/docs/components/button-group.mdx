@@ -1,5 +1,3 @@
-import { BrowserOnly } from "@rspress/core/runtime";
-import { Demo } from "../../theme/demo";
 
 
 # Button Group
@@ -8,7 +6,5 @@ import { Demo } from "../../theme/demo";
 
 从 `oncesaid-ui` 导入 `ButtonGroup` 和 `ThemeButton`。同一组内使用一致的按钮尺寸。需要方向键导航的工具条使用 Toolbar，需要选中状态的切换使用 Toggle 或 Segmented Control。
 
-<BrowserOnly fallback={<p>此示例在浏览器中渲染。</p>}>
-  {() => <Demo name="button-group" />}
-</BrowserOnly>
+<Demo name="button-group" />
 

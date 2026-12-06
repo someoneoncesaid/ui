@@ -8,10 +8,10 @@ import { renderToStaticMarkup } from "react-dom/server"
 import ts from "typescript"
 
 const themeCss = readFileSync(
-  new URL("../src/theme.css", import.meta.url),
+  new URL("../packages/ui/src/theme.css", import.meta.url),
   "utf8"
 )
-const sourcePath = new URL("../src/index.tsx", import.meta.url).pathname
+const sourcePath = new URL("../packages/ui/src/index.tsx", import.meta.url).pathname
 const sourceRequire = createRequire(sourcePath)
 
 function transpile(filePath) {

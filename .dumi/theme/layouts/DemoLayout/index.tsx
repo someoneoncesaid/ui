@@ -1,5 +1,5 @@
 import { useLocation, useOutlet } from "dumi"
-import { DemoFrame } from "../../../../demos/demo-frame"
+import DemoShell from "../../../../demos/demo-shell"
 import "./index.css"
 
 const fullPageDemos = ["theme-demo", "design-tokens", "admin-demo"]
@@ -17,7 +17,9 @@ export default function DemoLayout() {
 
   return (
     <div className="demo-route">
-      <DemoFrame name={pathname}>{outlet}</DemoFrame>
+      <DemoShell>
+        <div data-example={`${pathname}/basic`}>{outlet}</div>
+      </DemoShell>
     </div>
   )
 }

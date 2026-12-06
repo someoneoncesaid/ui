@@ -1,6 +1,41 @@
 /* Rspress demo toolbar: preview/source tabs and the standalone preview
-   action. Dumi keeps its own previewer toolbar, so this is only loaded by
-   the Rspress theme. */
+   action. The plugin's plain shell gets fallback tokens; apps that inject a
+   themed frame (for example a ThemeCard) keep their own tokens. */
+
+.demo-frame:not([data-sink-theme]) {
+  --tile-ink: var(--rp-c-text-1, #111827);
+  --tile-ink-2: var(--rp-c-text-2, #4b5563);
+  --tile-ink-3: var(--rp-c-text-3, #6b7280);
+  --tile-surface: var(--rp-c-bg, #ffffff);
+  --tile-surface-2: var(--rp-c-bg-soft, #f5f7fa);
+  --tile-rule: var(--rp-c-divider-light, #e5e9ef);
+  --tile-border: var(--rp-c-divider, #d5dae3);
+  --tile-control-border: var(--rp-c-divider, #d5dae3);
+  --tile-accent: var(--rp-c-brand, #1f2937);
+  --tile-font-sans: var(
+    --rp-font-body,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    sans-serif
+  );
+  --tile-font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --duration-fast: 120ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --shadow-drop: 0 1px 2px rgba(15, 23, 42, 0.08);
+
+  box-sizing: border-box;
+  padding: 20px;
+  border: 1px solid var(--tile-border);
+  border-radius: 16px;
+  background: var(--tile-surface);
+}
+
+.demo-frame:not([data-sink-theme]) *,
+.demo-frame:not([data-sink-theme]) *::before,
+.demo-frame:not([data-sink-theme]) *::after {
+  box-sizing: border-box;
+}
 
 .demo-frame__bar {
   display: flex;

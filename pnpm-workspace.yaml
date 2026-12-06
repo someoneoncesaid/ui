@@ -1,0 +1,9 @@
+packages:
+  - "packages/*"
+  - "docs-site"
+allowBuilds:
+  '@parcel/watcher': true
+  '@swc/core': true
+  core-js: true
+  core-js-pure: true
+  esbuild: true
