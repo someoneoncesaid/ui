@@ -130,6 +130,7 @@ function FileListMotion({ children }: { children: ReactNode }) {
       const scaleX = container.width / parseFloat(hostStyle.width) || 1
       const scaleY = container.height / parseFloat(hostStyle.height) || scaleX
       for (const row of rows) {
+        if (immediate) row.removeAttribute("data-file-input-entering")
         const previous = snapshots.get(row)
         const box = row.getBoundingClientRect()
         const style = getComputedStyle(row)
@@ -152,7 +153,10 @@ function FileListMotion({ children }: { children: ReactNode }) {
         const dy = previous ? previous.y + transform.m42 - y : 0
         if (previous && Math.abs(dx) < 0.01 && Math.abs(dy) < 0.01) continue
         movements.get(row)?.cancel()
-        if (!previous) snapshot.opacity = 0
+        if (!previous) {
+          snapshot.opacity = 0
+          row.setAttribute("data-file-input-entering", "")
+        }
         const movement = row.animate(
           previous
             ? [

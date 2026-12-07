@@ -23,8 +23,13 @@ function TriggerMenuHighlight({
         : root.querySelector<HTMLElement>(`[data-slot="${listSlot}"]`)
     if (!list) return
     let frame = 0
-    const measure = () => {
-      frame = 0
+    const panels = new Map<HTMLElement, HTMLElement>()
+    const contents = '[data-slot="menu-content"]'
+    const measureHighlight = (
+      root: HTMLElement,
+      list: HTMLElement,
+      mark: HTMLElement
+    ) => {
       const item = Array.from(
         list.querySelectorAll<HTMLElement>(
           itemSelector ?? `[data-slot="${itemSlot}"][data-highlighted]`
@@ -32,7 +37,7 @@ function TriggerMenuHighlight({
       ).find(
         (candidate) =>
           listSlot !== null ||
-          candidate.closest('[data-slot="menu-content"]') === root
+          candidate.closest(contents) === root
       )
       if (!item) {
         root.removeAttribute("data-moving-highlight")
@@ -43,6 +48,7 @@ function TriggerMenuHighlight({
       const row = item.getBoundingClientRect()
       const clip = list.getBoundingClientRect()
       const scale = bounds.width / root.offsetWidth
+      if (!scale) return
       const shown = row.bottom > clip.top && row.top < clip.bottom
       root.toggleAttribute("data-moving-highlight", shown)
       mark.style.opacity = shown ? "1" : "0"
@@ -51,6 +57,34 @@ function TriggerMenuHighlight({
       mark.style.left = `${(row.left - bounds.left) / scale - root.clientLeft + root.scrollLeft}px`
       mark.style.width = `${row.width / scale}px`
       mark.style.height = `${row.height / scale}px`
+    }
+    const measure = () => {
+      frame = 0
+      measureHighlight(root, list, mark)
+      if (listSlot !== null) return
+
+      for (const [panel, highlight] of panels) {
+        if (root.contains(panel)) continue
+        highlight.remove()
+        panel.removeAttribute("data-menu-moving")
+        panel.removeAttribute("data-moving-highlight")
+        resize.unobserve(panel)
+        panels.delete(panel)
+      }
+      for (const panel of root.querySelectorAll<HTMLElement>(contents)) {
+        let highlight = panels.get(panel)
+        if (!highlight) {
+          if (panel.hasAttribute("data-menu-moving")) continue
+          highlight = mark.ownerDocument.createElement("div")
+          highlight.dataset.slot = highlightSlot
+          highlight.setAttribute("aria-hidden", "true")
+          panel.setAttribute("data-menu-moving", "")
+          panel.prepend(highlight)
+          panels.set(panel, highlight)
+          resize.observe(panel)
+        }
+        measureHighlight(panel, panel, highlight)
+      }
     }
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(measure)
@@ -65,13 +99,18 @@ function TriggerMenuHighlight({
     const resize = new ResizeObserver(schedule)
     resize.observe(root)
     resize.observe(list)
-    list.addEventListener("scroll", schedule, { passive: true })
+    list.addEventListener("scroll", schedule, { capture: true, passive: true })
     measure()
     return () => {
       cancelAnimationFrame(frame)
       mutation.disconnect()
       resize.disconnect()
-      list.removeEventListener("scroll", schedule)
+      list.removeEventListener("scroll", schedule, true)
+      for (const [panel, highlight] of panels) {
+        highlight.remove()
+        panel.removeAttribute("data-menu-moving")
+        panel.removeAttribute("data-moving-highlight")
+      }
       root.removeAttribute("data-moving-highlight")
     }
   }, [listSlot, itemSlot, itemSelector])

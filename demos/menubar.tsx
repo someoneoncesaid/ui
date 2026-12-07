@@ -42,6 +42,14 @@ export default function Demo() {
       onAction: (value) => log(`Chose ${value}`),
       items: [
         {
+          type: "checkbox",
+          value: "sidebar",
+          label: "Show sidebar",
+          defaultChecked: true,
+          closeOnSelect: false,
+        },
+        { type: "separator" },
+        {
           type: "radio-group",
           name: "appearance",
           label: "Appearance",

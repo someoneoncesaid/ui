@@ -219,6 +219,40 @@
       font-weight: 500;
       line-height: 1.4;
     }
+    & > [data-dropzone-copy] {
+      display: grid;
+
+      & > span {
+        grid-area: 1 / 1;
+        transition:
+          opacity 240ms var(--ease-enter),
+          translate 240ms var(--ease-enter),
+          filter 240ms var(--ease-enter);
+      }
+    }
+    &:not([data-drag-accept]) [data-dropzone-active],
+    &[data-drag-accept] [data-dropzone-idle] {
+      visibility: hidden;
+      opacity: 0;
+      translate: 0 -0.3em;
+      filter: blur(2px);
+      transition:
+        opacity 160ms var(--ease-standard),
+        translate 160ms var(--ease-standard),
+        filter 160ms var(--ease-standard),
+        visibility 0s 160ms;
+    }
+    &:not([data-drag-accept]) [data-dropzone-active] {
+      translate: 0 0.3em;
+      filter: blur(4px);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      & > [data-dropzone-copy] > :is([data-dropzone-idle], [data-dropzone-active]) {
+        translate: none;
+        filter: none;
+        transition: none;
+      }
+    }
     & > [data-slot="file-input-trigger"] {
       flex: none;
       height: auto;
@@ -257,6 +291,26 @@
       }
     }
   }
+  [data-slot="file-input-status-frame"] {
+    position: relative;
+
+    &[data-height-moving] {
+      overflow: clip;
+    }
+  }
+  [data-slot="file-input-status"] {
+    margin: 0;
+    padding-block-start: 8px;
+    color: var(--quiet);
+    font-size: var(--text-xs);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+
+    &[data-rejected] {
+      color: var(--danger);
+    }
+  }
   [data-slot="file-input-list"] {
     gap: 0;
     padding: 0;
@@ -275,6 +329,8 @@
     background: var(--tint);
   }
   [data-slot="file-input-item"] > [data-slot="file-input-icon"] {
+    display: grid;
+    place-items: center;
     width: 24px;
     height: 24px;
     flex: none;
@@ -299,6 +355,19 @@
     font-size: var(--text-xs);
     line-height: 1.4;
     font-variant-numeric: tabular-nums;
+  }
+  [data-slot="file-input-ready"] {
+    display: grid;
+    width: 26px;
+    height: 26px;
+    flex: none;
+    place-items: center;
+    color: var(--tile-success);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-file-input-entering] [data-slot="file-input-ready"] > svg {
+      animation: file-input-ready-draw 240ms var(--ease-enter) 80ms both;
+    }
   }
   [data-slot="file-input-item-remove"] {
     width: 26px;
@@ -387,5 +456,16 @@
     position: absolute;
     overflow: clip;
     pointer-events: none;
+  }
+}
+
+@keyframes file-input-ready-draw {
+  from {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
   }
 }

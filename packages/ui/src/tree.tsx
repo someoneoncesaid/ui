@@ -4,6 +4,7 @@ import {
   useLayoutEffect,
   useRef,
   type ComponentProps,
+  type CSSProperties,
   type ReactNode
 } from "react"
 import {
@@ -119,14 +120,19 @@ function TreeRows({
   items: TreeItemData[]
   checkable?: boolean
 }) {
-  return items.map((item) => (
+  return items.map((item, index) => (
     <TreeItem
       key={item.value}
       value={item.value}
       branch={item.children !== undefined}
       disabled={item.disabled}
     >
-      <TreeItemLabel render={item.href ? <a href={item.href} /> : undefined}>
+      <TreeItemLabel
+        render={item.href ? <a href={item.href} /> : undefined}
+        style={
+          { "--tree-row-delay": `${Math.min(index, 7) * 35}ms` } as CSSProperties
+        }
+      >
         {item.children ? (
           <TreeItemIndicator>
             <ChevronRightIcon />
@@ -144,7 +150,7 @@ function TreeRows({
         <span>{item.label}</span>
       </TreeItemLabel>
       {item.children ? (
-        <TreeGroup>
+        <TreeGroup data-staggered="">
           <TreeRows items={item.children} checkable={checkable} />
         </TreeGroup>
       ) : null}

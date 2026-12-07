@@ -176,7 +176,7 @@ export function ClockIcon() {
   )
 }
 
-function FileIcon(props: ComponentProps<"svg">) {
+function FileIcon({ children, ...props }: ComponentProps<"svg">) {
   return (
     <svg
       {...props}
@@ -191,6 +191,7 @@ function FileIcon(props: ComponentProps<"svg">) {
     >
       <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
       <path d="M14 2v6h6" />
+      {children}
     </svg>
   )
 }
@@ -208,7 +209,14 @@ function FolderIcon(props: ComponentProps<"svg">) {
       aria-hidden="true"
       focusable="false"
     >
-      <path d="M20 20H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h4l2 3h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2Z" />
+      <path
+        data-folder-closed=""
+        d="M20 20H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h4l2 3h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2Z"
+      />
+      <g data-folder-open="">
+        <path d="M2 18V6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2" />
+        <path d="M2 18l2.7-6a2 2 0 0 1 1.8-1h13.9a1.6 1.6 0 0 1 1.5 2.2l-2.3 5.6A2 2 0 0 1 18 20H4a2 2 0 0 1-2-2Z" />
+      </g>
     </svg>
   )
 }

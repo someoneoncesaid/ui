@@ -2,13 +2,7 @@
 
 import type { ComponentProps } from "react"
 import { Menubar as MenubarPrimitive } from "@ui-sdk/react/menubar"
-import {
-  Menu,
-  MenuContent,
-  MenuItems,
-  MenuTrigger,
-  type MenuData,
-} from "@ui-sdk/react/menu"
+import { Menu, type MenuData } from "./menu"
 
 export type MenubarMenu = {
   label: string
@@ -29,12 +23,12 @@ export function Menubar({ menus, children, ...props }: MenubarProps) {
   return (
     <MenubarPrimitive {...props}>
       {menus.map((menu) => (
-        <Menu key={menu.label} items={menu.items} onAction={menu.onAction}>
-          <MenuTrigger>{menu.label}</MenuTrigger>
-          <MenuContent>
-            <MenuItems items={menu.items} />
-          </MenuContent>
-        </Menu>
+        <Menu
+          key={menu.label}
+          trigger={menu.label}
+          items={menu.items}
+          onAction={menu.onAction}
+        />
       ))}
     </MenubarPrimitive>
   )
