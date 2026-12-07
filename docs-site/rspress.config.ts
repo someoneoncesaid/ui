@@ -20,6 +20,9 @@ export default defineConfig({
   lang: "zh",
   title: "Oncesaid UI",
   description: "基于 ui-sdk React 的组件包文档。",
+  // GitHub Pages serves project sites from /<repo>/. The deploy workflow sets
+  // DOCS_BASE=/ui/; local dev and preview stay at the site root.
+  base: process.env.DOCS_BASE ?? "/",
   icon: "/logo.svg",
   globalStyles: path.join(__dirname, "styles/index.css"),
   plugins: [

@@ -32,6 +32,13 @@ oncesaid-ui 是一个基于 ui-sdk React 的组件包，每个组件都可以直
 - 新增公开 props 时补上 JSDoc，API 表格会自动出现对应行。Props 完全继承自 ui-sdk 的组件（如 Label、Separator）暂不生成表格，需要时可补一个 API 入口。
 - 新增 demo 名称后需要重启 Rspress dev server，插件会在启动时重新生成 demo manifest。
 
+### 部署到 GitHub Pages
+
+`.github/workflows/deploy-pages.yml` 会在推送到 `main` 或手动触发时构建 `docs-site/doc_build`，并发布到 <https://someoneoncesaid.github.io/ui/>。
+
+- 如果 Pages 尚未启用，在仓库 **Settings → Pages → Build and deployment** 将 **Source** 设为 **GitHub Actions**。
+- 工作流用 `DOCS_BASE=/ui/` 设置 Rspress 的 `base`；本地开发和构建默认仍使用站点根路径。
+
 ## 使用
 
 ```tsx
