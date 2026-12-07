@@ -1,9 +1,12 @@
 import { BrowserOnly } from "@rspress/core/runtime";
 import DesignTokens from "../../demos/design-tokens";
+import RadiusSpec from "../../demos/radius-spec";
+import StateSpec from "../../demos/state-spec";
+import MotionSpec from "../../demos/motion-spec";
 
 # 主题系统
 
-`oncesaid-ui` 的全部组件共享一套以 `--tile-*` 为源的语义 token。下面的面板直接读取当前主题的计算值：切换色调与外观时，色板与状态会同步更新；字号、间距、圆角、阴影与动效展示真实 token 值。点击任意色板即可复制对应的 CSS 变量。
+`oncesaid-ui` 的全部组件共享一套以 `--tile-*` 为源的语义 token。下面的面板直接读取当前主题的计算值：切换色调与外观时，色板与状态会同步更新；字号、间距、圆角、阴影与动效展示真实 token 值。点击任意色板即可复制对应的 CSS 变量。圆角、状态与动效章节同样以可操作的可视化面板呈现。
 
 ## 设计 Token
 
@@ -28,7 +31,7 @@ export function Example() {
 }
 ```
 
-`white` 是默认色调：未显式传入 `appearance` 时跟随系统明暗偏好，传入 `light` 或 `dark` 可以固定外观。`paper`、`ink`、`blueprint`、`signal`、`sage`、`sky`、`butter` 保留各自原有的配色，其中 `ink` 与 `blueprint` 使用深色表面。自定义控件可以读取最近一层主题的 `--tile-bg`、`--tile-surface`、`--tile-ink`、`--tile-border`、`--tile-accent`、`--tile-accent-tint` 与 `--tile-accent-ink`。
+`white` 是默认色调：未显式传入 `appearance` 时跟随系统明暗偏好，传入 `light` 或 `dark` 可以固定外观。`paper` 是暖白画布，`ink` 使用深色表面，`klein` 以纯白画布搭配克莱因蓝强调。自定义控件可以读取最近一层主题的 `--tile-bg`、`--tile-surface`、`--tile-ink`、`--tile-border`、`--tile-accent`、`--tile-accent-tint` 与 `--tile-accent-ink`。
 
 ## 与 ui-sdk 的映射
 
@@ -46,12 +49,29 @@ export function Example() {
 
 `--ui-radius`、`--ui-spacing` 与 `--ui-font-size` 继续沿用控件尺寸：18px 圆角、4px 间距基准和 14px 控件字号。
 
+## 样式与圆角规范
+
+组件库使用「**四级基础圆角 + 同心嵌套递减**」规则。下面的面板把圆角标尺、嵌套公式与常见场景放在一起：切换外框与内边距，即可看到内层圆角的实时计算结果；卡片、浮层、工具栏与抽屉会同步展示真实弧度。
+
+<BrowserOnly fallback={<p>此示例在浏览器中渲染。</p>}>
+  {() => <RadiusSpec />}
+</BrowserOnly>
+
 ## 状态约定
 
-- 输入框使用 1px 描边，并通过边框颜色反馈悬停、焦点与错误；焦点环为 3px 的强调色混合。
-- 按钮按压按实际宽度缩放：图标等窄按钮为 96%，普通按钮为 97%，超过 220px 的按钮为 98.5%；锚定浮层的触发器保持位置稳定。
-- Checkbox 覆盖选中、混合、只读与禁用状态；Switch 的选中轨道与滑块使用独立的角色色，并支持 RTL。
-- 键盘可操作部件保留 `:focus-visible` 提示；减少动态效果时取消位移与缩放，保留必要的淡入淡出。
+输入框以 1px 描边反馈悬停、焦点与错误；按钮按压按实际宽度缩放，松手由弹簧回弹；选择控件覆盖选中、混合、只读、禁用与 RTL。按住按钮或按 Tab 键即可体验。
+
+<BrowserOnly fallback={<p>此示例在浏览器中渲染。</p>}>
+  {() => <StateSpec />}
+</BrowserOnly>
+
+## 动效规律
+
+组件库以「**无过冲临界阻尼弹簧**」为主基调：浮层慢进快退、可中断；指示器首帧瞬移、切换滑行；列表以 35ms 步长交错入场。下面的面板可以重播时序、对比曲线，并直接操作浮层、滑行指示器与交错演示。
+
+<BrowserOnly fallback={<p>此示例在浏览器中渲染。</p>}>
+  {() => <MotionSpec />}
+</BrowserOnly>
 
 ## 完整界面示例
 
@@ -67,3 +87,7 @@ export function Example() {
 - `npm run test:calendar` 检查 Calendar 圆盘、翻月、Today 与减少动态效果。
 
 浏览器检查连接已运行的文档站，地址可通过 `THEME_TEST_URL` 指定。
+
+## ThemeCard API
+
+<API moduleName="theme-card" />

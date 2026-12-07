@@ -1,0 +1,289 @@
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="otp-input"] {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  /* A field around a code takes the code's width, so its label, description and error line up with the slots. */
+  [data-slot="field"]:has(> [data-slot="otp-input"]) {
+    width: min-content;
+  }
+
+  /* The form's fields share one column as wide as the longest code, with the buttons below. */
+  :scope[data-example="otp-input/form"] [data-slot="stack"] {
+    width: min-content;
+
+    & > form,
+    & [data-slot="field"] {
+      align-self: stretch;
+      width: auto;
+    }
+  }
+
+  /* Letters display in uppercase without changing the stored value. */
+  :scope[data-example="otp-input/pattern"] [data-slot="otp-input-slot"] {
+    text-transform: uppercase;
+  }
+
+  [data-slot="otp-input-group"] {
+    display: flex;
+    border-radius: var(--radius-control);
+
+    [data-focused] > & {
+      outline: none;
+    }
+  }
+
+  [data-slot="otp-input-slot"] {
+    position: relative;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: var(--size);
+    height: var(--size);
+    background: var(--surface-1);
+    box-shadow:
+      inset 0 0 0 1px var(--line-button),
+      var(--shadow-drop);
+    color: var(--ink);
+    font-size: var(--text-md);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+
+    & + & {
+      margin-inline-start: -1px;
+    }
+
+    &:first-child {
+      border-start-start-radius: var(--radius-control);
+      border-end-start-radius: var(--radius-control);
+    }
+
+    &:last-child {
+      border-start-end-radius: var(--radius-control);
+      border-end-end-radius: var(--radius-control);
+    }
+
+    &[data-active] {
+      z-index: 1;
+      outline: none;
+    }
+
+    &[data-fake-caret]:empty::after,
+    & > span:empty {
+      content: "";
+      width: 1px;
+      height: var(--size-icon);
+      background: var(--ink);
+      animation: otp-input-caret 1s step-end infinite;
+    }
+
+    [data-slot="otp-input"]:has([readonly]) & {
+      box-shadow: inset 0 0 0 1px var(--line-faint);
+    }
+
+    [data-slot="otp-input"]:has([aria-invalid="true"]) & {
+      box-shadow: inset 0 0 0 1px var(--danger);
+
+      &[data-active] {
+        box-shadow: inset 0 0 0 1px var(--danger);
+      }
+    }
+
+    &[data-disabled] {
+      background-color: var(--tint);
+      box-shadow: inset 0 0 0 1px var(--line-faint);
+      color: var(--line-disabled);
+    }
+  }
+
+  [data-slot="otp-input-separator"] {
+    display: flex;
+    color: var(--muted);
+
+    &[data-disabled] {
+      color: var(--line-disabled);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="otp-input-slot"]::after,
+    [data-slot="otp-input-slot"] > span {
+      animation: none;
+    }
+  }
+}
+
+@keyframes otp-input-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="otp-input"] {
+    width: fit-content;
+    max-width: 100%;
+  }
+  [data-slot="otp-input-group"] {
+    min-width: 0;
+    gap: 8px;
+  }
+  [data-slot="field"]:has(> [data-slot="otp-input"]) {
+    width: fit-content;
+  }
+  [data-slot="otp-input-slot"] {
+    flex: 0 1 42px;
+    min-width: 0;
+    width: 42px;
+    height: 48px;
+    border: 1px solid var(--tile-border);
+    border-radius: var(--radius-control);
+    background: var(--surface-1);
+    box-shadow: none;
+    font-size: var(--text-lg);
+    font-weight: 400;
+    transition:
+      border-color var(--duration-fast) var(--ease-standard),
+      background-color var(--duration-fast) var(--ease-standard);
+    & + [data-slot="otp-input-slot"] {
+      margin-inline-start: 0;
+    }
+    &[data-filled] {
+      border-color: var(--accent);
+      background: var(--accent-tint);
+    }
+    &[data-active] {
+      border-color: var(--accent-hover);
+    }
+    &[data-disabled] {
+      opacity: 0.48;
+      background: var(--tint);
+      color: var(--ink);
+      box-shadow: none;
+    }
+    [data-slot="otp-input"]:has([readonly]) & {
+      box-shadow: none;
+    }
+    [data-slot="otp-input"]:has([aria-invalid="true"]) & {
+      border-color: var(--danger);
+      background: color-mix(in srgb, var(--danger) 7%, var(--surface-1));
+      box-shadow: none;
+      &[data-active] {
+        box-shadow: none;
+      }
+    }
+    &[data-fake-caret]:empty::after {
+      background: var(--accent);
+    }
+  }
+  [data-slot="otp-glyph"] {
+    animation: otp-glyph-in 240ms var(--ease-enter) both;
+  }
+  @media (max-width: 360px) {
+    [data-slot="otp-input-group"] {
+      gap: 6px;
+    }
+    [data-slot="otp-input-slot"] {
+      height: 44px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="otp-input-slot"] {
+      transition: none;
+    }
+    [data-slot="otp-glyph"] {
+      animation: none;
+    }
+  }
+  @media (forced-colors: active) {
+    [data-slot="otp-input-slot"][data-active] {
+      outline: 2px solid CanvasText;
+      outline-offset: 2px;
+    }
+  }
+}
+@keyframes otp-glyph-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="otp-input-group"] {
+    position: relative;
+  }
+  [data-ring-ready] [data-slot="otp-input-slot"][data-active] {
+    border-color: var(--tile-border);
+  }
+  [data-ring-ready] [data-slot="otp-input-slot"][data-active][data-filled] {
+    border-color: var(--accent);
+  }
+  [data-slot="otp-focus-ring"] {
+    position: absolute;
+    z-index: 2;
+    box-sizing: border-box;
+    border: 1px solid var(--accent-hover);
+    border-radius: var(--radius-control);
+    opacity: 0;
+    scale: 0.94;
+    pointer-events: none;
+    transition:
+      left var(--ring-glide-duration, 0ms) var(--ease-spring),
+      top var(--ring-glide-duration, 0ms) var(--ease-spring),
+      scale 260ms var(--ease-spring),
+      opacity var(--duration-fast) var(--ease-standard),
+      border-color var(--duration-fast) var(--ease-standard);
+    &[data-shown] {
+      opacity: 1;
+      scale: 1;
+    }
+    [data-slot="otp-input"]:has([aria-invalid="true"]) & {
+      border-color: var(--danger);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="otp-focus-ring"] {
+      transition: none;
+    }
+  }
+  @media (forced-colors: active) {
+    [data-slot="otp-focus-ring"] {
+      display: none;
+    }
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="otp-input"]:has([aria-invalid="true"])
+    [data-ring-ready]
+    [data-slot="otp-input-slot"][data-active] {
+    border-color: var(--danger);
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  @media (hover: hover) and (pointer: fine) {
+    [data-slot="otp-input"]:not(:has([aria-invalid="true"], [readonly]))
+      [data-slot="otp-input-slot"]:hover:not(
+        [data-disabled],
+        [data-filled],
+        [data-active]
+      ) {
+      border-color: var(--tile-border-strong);
+      background: var(--tint);
+    }
+  }
+
+  [data-slot="otp-input-slot"][data-disabled] {
+    cursor: not-allowed;
+  }
+}

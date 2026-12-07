@@ -2,24 +2,42 @@
 
 oncesaid-ui 是一个基于 ui-sdk React 的组件包，每个组件都可以直接使用。需要 React 19。
 
-- `npm ci` 安装锁定的依赖。
-- `npm run dev` 启动 dumi 文档站，首页可切换色调、明暗外观并体验核心组件。
-- `npm test` 运行主题 API、设计 token 与对比度检查。
-- `npm run test:browser` 在本地文档站上检查四种视口、交互与截图；默认访问 `http://127.0.0.1:4173/`，可用 `THEME_TEST_URL` 覆盖。
-- `npm run test:popups` 检查选择器、菜单等组件的字号、字重、行高、内边距与间距。
-- `npm run test:palette` 在浏览器中验证默认明暗主题角色色。
-- `npm run test:dialog` 验证 Dialog/Drawer 尺寸、关闭、焦点和手机布局。
-- `npm run build` 生成组件模块、CSS 和 TypeScript 声明到 dist。
-- `npm run docs:build` 生成静态文档站到 docs-dist。
+- `pnpm install` 安装 workspace 依赖。
+- `pnpm dev` 启动 dumi 文档站，首页可切换色调、明暗外观并体验核心组件。
+- `pnpm test` 运行主题 API、设计 token 与对比度检查。
+- `pnpm run test:browser` 在本地文档站上检查四种视口、交互与截图；默认访问 `http://127.0.0.1:4173/`，可用 `THEME_TEST_URL` 覆盖。
+- `pnpm run test:popups` 检查选择器、菜单等组件的字号、字重、行高、内边距与间距。
+- `pnpm run test:palette` 在浏览器中验证默认明暗主题角色色。
+- `pnpm run test:dialog` 验证 Dialog/Drawer 尺寸、关闭、焦点和手机布局。
+- `pnpm build` 递归构建 `packages/*`，生成组件模块、CSS 和 TypeScript 声明。
+- `pnpm docs:build` 生成静态 dumi 文档站到 `docs-dist`。
+
+## 仓库结构
+
+仓库使用 pnpm workspaces：
+
+- `packages/ui`：基础包 `oncesaid-ui`，组件源码在 `packages/ui/src/`。
+- `packages/oncesaid-ui-rspress-plugin`：Rspress demo 预览插件。
+- `docs/`、`demos/`、`docs-site/`、`tests/`：dumi 与 Rspress 共用文档、示例和测试。
 
 ## Rspress 文档站
 
-`docs-site/` 是 Rspress 文档站，内容由 `docs/` 与 `demos/` 生成：
+`docs-site/` 是 Rspress 文档站，demo 预览由 `oncesaid-ui-rspress-plugin` 提供：
 
-- `npm run docs:rspress:dev` 启动开发服务器。
-- `npm run docs:rspress:build` 生成静态站点到 `docs-site/doc_build`。
-- `npm run docs:rspress:preview` 预览构建产物。
-- 组件预览卡片支持「预览 / 源码」切换，并可通过「新窗口」打开独立预览。
+- `pnpm docs:rspress:dev` 启动开发服务器。
+- `pnpm docs:rspress:build` 生成静态站点到 `docs-site/doc_build`。
+- `pnpm docs:rspress:preview` 预览构建产物。
+- 组件文档直接写 `<Demo name="button" />`，无需 import；预览卡片支持「预览 / 源码」切换，工具栏可切换桌面 / 移动端，并可通过「新窗口」打开 `/preview?demo=button` 独立预览。
+- 组件页的 API 表格由 `@rspress/plugin-api-docgen` 根据 `packages/ui/src` 的 Props 类型和 JSDoc 自动生成；需要 API 表格的组件在 `docs-site/api/` 有一个只引用真实 Props 类型的入口文件。
+- 新增公开 props 时补上 JSDoc，API 表格会自动出现对应行。Props 完全继承自 ui-sdk 的组件（如 Label、Separator）暂不生成表格，需要时可补一个 API 入口。
+- 新增 demo 名称后需要重启 Rspress dev server，插件会在启动时重新生成 demo manifest。
+
+### 部署到 GitHub Pages
+
+`.github/workflows/deploy-pages.yml` 会在推送到 `main` 或手动触发时构建 `docs-site/doc_build`，并发布到 <https://someoneoncesaid.github.io/ui/>。
+
+- 如果 Pages 尚未启用，在仓库 **Settings → Pages → Build and deployment** 将 **Source** 设为 **GitHub Actions**。
+- 工作流用 `DOCS_BASE=/ui/` 设置 Rspress 的 `base`；本地开发和构建默认仍使用站点根路径。
 
 ## 使用
 
@@ -37,7 +55,7 @@ export function Example() {
 }
 ```
 
-`ThemeCard` 是主题作用域，提供 `--tile-*` 与 ui-sdk 的 `--ui-*` token。支持 white、paper、ink、blueprint、signal、sage、sky、butter 八种色调，以及 light / dark 外观。
+`ThemeCard` 是主题作用域，提供 `--tile-*` 与 ui-sdk 的 `--ui-*` token。支持 white、paper、ink、klein 四种色调，以及 light / dark 外观。
 
 `ThemeButton` 支持 primary、secondary、ghost、danger 四种变体和 sm、md、lg 三档尺寸，其他属性透传给 ui-sdk Button。
 
@@ -49,7 +67,7 @@ export function Example() {
 - 状态：hover、active、focus-visible、selected、invalid、disabled 全套语义 token。
 - 动效：共享 CSS 时长为 120/160/240/480/580ms；减少动态效果时关闭位移，部分浮层保留短淡入淡出。
 
-组件源码位于 `src/`，示例位于 `demos/`，对应文档在 `docs/components/*.md`。组件样式集中在 `src/styles/`，透明预览容器样式位于 `demos/demo.css`。完整规范见 `docs/theme.md`；主题页内嵌可交互的 Token 面板，支持切换色调与外观、查看计算值并复制变量。
+组件源码位于 `packages/ui/src/`，示例位于 `demos/`，对应 dumi 文档在 `docs/components/*.md`，Rspress 文档在 `docs-site/docs/components/*.mdx`。组件样式集中在 `packages/ui/src/styles/`，透明预览容器样式位于 `demos/demo.css`。完整规范见 `docs/theme.md`；主题页内嵌可交互的 Token 面板，支持切换色调与外观、查看计算值并复制变量。
 
 ## ButtonGroup
 

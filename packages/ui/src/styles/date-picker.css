@@ -1,0 +1,381 @@
+@scope ([data-example]) {
+  /* The field sits near the top, centered, with room below for the open calendar inside the preview. */
+  :scope:is(
+    [data-example^="date-picker/"],
+    [data-example^="date-range-picker/"]
+  ) {
+    justify-content: flex-start;
+    min-height: 416px;
+  }
+
+  :scope:is(
+    [data-example="date-picker/presets"],
+    [data-example="date-picker/dismissible"],
+    [data-example="date-picker/controller"]
+  ) {
+    min-height: 464px;
+  }
+
+  /* In a field, the picker takes the field's width. */
+  [data-slot="field"] > [data-slot="date-picker"] {
+    align-self: stretch;
+
+    & > [data-slot="row"]:has(> [data-slot="date-picker-input"]) {
+      width: 100%;
+    }
+  }
+
+  /* A picker inside a stack sits on the stack's center line. */
+  [data-slot="stack"]:has(> [data-slot="date-picker"]) {
+    align-items: center;
+  }
+
+  [data-slot="date-picker"] {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+    max-width: 100%;
+
+    /* The row around the inputs and trigger is the field. */
+    & > [data-slot="row"]:has(> [data-slot="date-picker-input"]) {
+      flex-wrap: nowrap;
+      gap: var(--space-1);
+      box-sizing: border-box;
+      width: 192px;
+      max-width: 100%;
+      height: var(--size);
+      padding-inline: 0 3px;
+      border-radius: var(--radius-control);
+      background: var(--surface-1);
+      box-shadow:
+        inset 0 0 0 1px var(--line-button),
+        var(--shadow-drop);
+      transition: box-shadow var(--duration-fast) var(--ease-standard);
+
+      &:focus-within {
+        outline: 2px solid var(--halo);
+        outline-offset: 2px;
+      }
+    }
+
+    &
+      > [data-slot="row"]:has(
+        > [data-slot="date-picker-input"] ~ [data-slot="date-picker-input"]
+      ) {
+      width: 256px;
+    }
+
+    &:has([aria-invalid="true"]) > [data-slot="row"] {
+      box-shadow: inset 0 0 0 1px var(--danger);
+    }
+
+    &[data-disabled] > [data-slot="row"] {
+      box-shadow: inset 0 0 0 1px var(--line-faint);
+      color: var(--line-disabled);
+    }
+
+    &[data-readonly] > [data-slot="row"] {
+      background: var(--tint);
+    }
+  }
+
+  /* The input reaches the field's start edge, so the calendar lines up with the field. */
+  [data-slot="date-picker-input"] {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    padding-inline-start: 10px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    outline: none;
+
+    &::placeholder {
+      color: var(--muted);
+    }
+
+    &[data-disabled]::placeholder {
+      color: var(--line-disabled);
+    }
+  }
+
+  :is([data-slot="date-picker-trigger"], [data-slot="date-picker-clear"]) {
+    width: var(--size-sm);
+    height: var(--size-sm);
+    padding: 0;
+    border-radius: var(--radius-row);
+    color: var(--muted);
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover:not(:disabled, [data-disabled]) {
+        color: var(--ink);
+      }
+    }
+  }
+
+  [data-slot="date-picker-hint"] {
+    min-height: var(--leading);
+    color: var(--muted);
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+
+    &[data-placeholder] {
+      font-size: var(--text-xs);
+    }
+  }
+
+  [data-slot="date-picker-clear"][data-empty] {
+    visibility: hidden;
+  }
+
+  [data-slot="date-picker-content"] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    box-sizing: border-box;
+    max-width: var(--available-width);
+    max-height: var(--available-height);
+    overflow-y: auto;
+    padding: var(--space-4);
+    border-radius: var(--radius-popup);
+    background: var(--surface-2);
+    box-shadow: var(--shadow-2);
+    font-size: var(--text-sm);
+    outline: none;
+    transform-origin: var(--transform-origin);
+
+    /* As in Calendar, the header takes the grid's width rather than widening the popup for a long heading. */
+    & > [data-slot="row"]:first-child {
+      flex-wrap: nowrap;
+      justify-content: space-between;
+      width: 0;
+      min-width: 100%;
+      padding-bottom: var(--space-1);
+    }
+
+    & > [data-slot="row"]:has(> [data-slot="date-picker-preset"]) {
+      gap: var(--space-1);
+      padding-top: 6px;
+      border-top: 1px solid var(--line-faint);
+    }
+
+    /* Messages wrap to the grid's width instead of widening the popup. */
+    & > [data-slot="hint"] {
+      width: 0;
+      min-width: 100%;
+      margin: 0;
+      padding-top: var(--space-2);
+      border-top: 1px solid var(--line-faint);
+    }
+
+    & [data-slot="calendar"] {
+      padding: 0;
+      background: none;
+      box-shadow: none;
+    }
+  }
+
+  [data-slot="date-picker-preset"] {
+    height: var(--size-sm);
+    padding-inline: 10px;
+    border-radius: var(--radius-row);
+    font-size: var(--text-sm);
+
+    &[data-selected] {
+      background: var(--tint);
+    }
+  }
+}
+
+@scope ([data-example]) {
+  :scope[data-example^="date-range-picker/"] [data-slot="field"] {
+    width: min(352px, 100%);
+  }
+
+  /* Two dates share one field: let each input use its share and keep the text from clipping. */
+  :scope[data-example^="date-range-picker/"]
+    [data-slot="date-picker"]
+    > [data-slot="row"]:has(
+      > [data-slot="date-picker-input"] ~ [data-slot="date-picker-input"]
+    ) {
+    gap: 0;
+    padding-inline-end: 2px;
+  }
+
+  :scope[data-example^="date-range-picker/"] [data-slot="date-picker-input"] {
+    padding-inline-start: 8px;
+  }
+
+  [data-slot="date-picker-content"][data-date-range] {
+    & [data-slot="calendar-day"][data-range-middle] {
+      background: var(--accent-tint);
+      color: var(--ink);
+    }
+
+    & [data-slot="calendar-day"]:is([data-range-start], [data-range-end]) {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    & [data-slot="calendar-grid"] {
+      border-spacing: 0 6px;
+    }
+
+    & > [data-slot="row"] > [data-slot="calendar-grid"] {
+      flex: none;
+    }
+
+    @media (max-width: 640px) {
+      & > [data-slot="row"]:has(> [data-slot="calendar-viewport"]) {
+        flex-direction: column;
+      }
+
+      /* Like arc on a phone: one month, navigated from the heading. */
+      &
+        > [data-slot="row"]:has(
+          > [data-slot="calendar-grid"] + [data-slot="calendar-grid"]
+        )
+        > [data-slot="calendar-grid"]:nth-child(2) {
+        display: none;
+      }
+
+      &
+        > [data-slot="row"]:has(
+          > [data-slot="calendar-viewport"] + [data-slot="calendar-viewport"]
+        )
+        > [data-slot="calendar-viewport"]:nth-child(2) {
+        display: none;
+      }
+    }
+  }
+
+  @media (max-width: 640px) {
+    :scope[data-example^="date-range-picker/"]
+      [data-slot="date-picker"]
+      > [data-slot="row"]:has(
+        > [data-slot="date-picker-input"] ~ [data-slot="date-picker-input"]
+      ) {
+      font-size: var(--text-sm);
+    }
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  [data-date-range]
+    [data-slot="calendar-day"]:is(
+      [data-range-start],
+      [data-range-middle],
+      [data-range-end]
+    ):not([data-unavailable], [data-disabled]) {
+    isolation: isolate;
+    border-radius: 50%;
+    background: transparent;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 3px 0;
+      z-index: -2;
+      background: var(--accent-tint);
+      pointer-events: none;
+    }
+
+    &[data-range-middle] {
+      color: var(--ink);
+    }
+
+    &:is([data-range-start], [data-range-end]) {
+      color: var(--accent-ink);
+      font-weight: 500;
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 3px;
+        z-index: -1;
+        border-radius: 50%;
+        background: var(--accent);
+        pointer-events: none;
+      }
+    }
+
+    &[data-range-start]::before {
+      inset-inline-start: 50%;
+    }
+
+    &[data-range-end]::before {
+      inset-inline-end: 50%;
+    }
+
+    &:is(
+        [data-range-start][data-range-end],
+        td:last-child > [data-range-start],
+        td:first-child > [data-range-end]
+      )::before {
+      display: none;
+    }
+  }
+
+  [data-date-range] td:first-child > [data-range-middle]::before {
+    border-start-start-radius: 999px;
+    border-end-start-radius: 999px;
+  }
+
+  [data-date-range] td:last-child > [data-range-middle]::before {
+    border-start-end-radius: 999px;
+    border-end-end-radius: 999px;
+  }
+
+  [data-date-range]
+    [data-slot="calendar-day"]:is([data-unavailable], [data-disabled]) {
+    background: transparent;
+    color: var(--line-disabled);
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="date-picker"]
+    > [data-slot="row"]:has(> [data-slot="date-picker-input"]) {
+    &:has(> [data-slot="date-picker-trigger"][aria-expanded="true"]) {
+      box-shadow: inset 0 0 0 1px var(--tile-border-strong);
+    }
+
+    &:has(> [data-slot="date-picker-input"][aria-invalid="true"]) {
+      box-shadow: inset 0 0 0 1px var(--danger);
+    }
+
+    & > [data-slot="date-picker-trigger"] {
+      flex: none;
+      --press-scale: 1;
+      -webkit-tap-highlight-color: transparent;
+      transition:
+        color var(--duration-fast) var(--ease-standard),
+        background-color var(--duration-fast) var(--ease-standard);
+
+      &[aria-expanded="true"]:not(:disabled, [data-disabled]) {
+        background: var(--tint);
+        color: var(--ink);
+      }
+
+      &:active {
+        scale: none;
+      }
+
+      & > svg {
+        width: 16px;
+        height: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &,
+      & > [data-slot="date-picker-trigger"] {
+        transition: none;
+      }
+    }
+  }
+}

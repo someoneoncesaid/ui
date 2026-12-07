@@ -1,12 +1,10 @@
-import { BrowserOnly } from "@rspress/core/runtime";
-import { Demo } from "../../theme/demo";
 
 
 # Bottom Sheet
 
 从底部弹出的面板，保留原 Drawer 的活动目标示例。
 
-<BrowserOnly fallback={<p>此示例在浏览器中渲染。</p>}>
-  {() => <Demo name="bottom-sheet" />}
-</BrowserOnly>
+<Demo name="bottom-sheet" />
+
+Bottom Sheet 的 props 与 [Drawer](/components/drawer#api) 相同，只是默认从底部打开，并且不包含 `side`。
 

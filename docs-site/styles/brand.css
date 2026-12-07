@@ -1,0 +1,101 @@
+/* Oncesaid UI brand palette for the Rspress site.
+   See https://rspress.rs/ui/vars for the full variable list. */
+
+:root {
+  /* Graphite action color shared by both modes. */
+  --rp-c-brand: #1f2937;
+  --rp-c-brand-dark: #111827;
+  --rp-c-brand-darker: #0b1120;
+  --rp-c-brand-light: #374151;
+  --rp-c-brand-lighter: #e5e7eb;
+  --rp-c-brand-tint: rgba(17, 24, 39, 0.12);
+
+  --rp-home-hero-secondary-color: #111827;
+  --rp-radius: 0.75rem;
+  --rp-radius-small: 0.5rem;
+  --rp-radius-large: 1rem;
+}
+
+/* Light — graphite text on a cool neutral canvas. */
+html:not(.dark) {
+  --rp-c-link: #111827;
+  --rp-c-bg: #ffffff;
+  --rp-c-bg-soft: #f5f7fa;
+  --rp-c-bg-mute: #eef2f7;
+  --rp-c-bg-alt: #f5f7fa;
+
+  --rp-c-text-0: #0b1120;
+  --rp-c-text-1: #111827;
+  --rp-c-text-2: #4b5563;
+  --rp-c-text-3: #6b7280;
+  --rp-c-text-4: rgba(17, 24, 39, 0.16);
+
+  --rp-c-divider: #d5dae3;
+  --rp-c-divider-light: #e5e9ef;
+
+  --rp-code-title-bg: #f5f7fa;
+
+  --rp-home-hero-secondary-color: #4b5563;
+  --rp-home-background-bg:
+    radial-gradient(
+      75% 60% at 100% 0%,
+      rgba(17, 24, 39, 0.08) 0%,
+      rgba(255, 255, 255, 0) 70%
+    ),
+    radial-gradient(
+      65% 65% at 50% 0%,
+      rgba(17, 24, 39, 0.05) 0%,
+      rgba(255, 255, 255, 0) 60%
+    ),
+    radial-gradient(
+      90% 70% at 0% 0%,
+      rgba(148, 163, 184, 0.18) 0%,
+      rgba(255, 255, 255, 0) 65%
+    ),
+    #f5f7fa;
+}
+
+/* Dark — ink canvas with light graphite for links and highlights. */
+html.dark {
+  --rp-c-brand: #e5e7eb;
+  --rp-c-brand-dark: #d1d5db;
+  --rp-c-brand-light: #f3f4f6;
+  --rp-c-brand-lighter: #4b5563;
+  --rp-c-brand-tint: rgba(229, 231, 235, 0.14);
+
+  --rp-c-link: #e5e7eb;
+  --rp-c-bg: #0b1120;
+  --rp-c-bg-soft: #111827;
+  --rp-c-bg-mute: #1f2937;
+  --rp-c-bg-alt: #070d1a;
+
+  --rp-c-text-0: #f8fafc;
+  --rp-c-text-1: #e5e7eb;
+  --rp-c-text-2: #a8b3c4;
+  --rp-c-text-3: #7c8798;
+  --rp-c-text-4: rgba(148, 163, 184, 0.32);
+
+  --rp-c-divider: rgba(148, 163, 184, 0.24);
+  --rp-c-divider-light: rgba(148, 163, 184, 0.14);
+
+  --rp-code-title-bg: #111827;
+
+  --rp-home-hero-secondary-color: #d1d5db;
+  --rp-home-background-bg:
+    radial-gradient(
+      80% 60% at 100% 0%,
+      rgba(148, 163, 184, 0.18) 0%,
+      rgba(11, 17, 32, 0) 75%
+    ),
+    radial-gradient(
+      70% 70% at 50% 0%,
+      rgba(148, 163, 184, 0.12) 0%,
+      rgba(11, 17, 32, 0) 60%
+    ),
+    radial-gradient(
+      90% 70% at 0% 0%,
+      rgba(148, 163, 184, 0.1) 0%,
+      rgba(11, 17, 32, 0) 65%
+    ),
+    #0b1120;
+}

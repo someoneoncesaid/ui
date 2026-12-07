@@ -77,7 +77,8 @@ export default function Demo() {
             toast("Upload complete", {
               id: "upload",
               type: "success",
-              description: "Your files are ready to share."
+              description:
+                "Your files are ready to share. Anyone with the link can open the uploaded files."
             })
           }
         >

@@ -1,0 +1,320 @@
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="toggle"] {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    box-sizing: border-box;
+    min-width: var(--size);
+    height: var(--size);
+    padding-inline: var(--space-3);
+    border: 0;
+    border-radius: var(--radius-control);
+    background: transparent;
+    box-shadow: none;
+    color: var(--ink);
+    font: inherit;
+    font-weight: 500;
+    white-space: nowrap;
+    user-select: none;
+    cursor: default;
+    --press-scale: 0.97;
+    transition:
+      scale var(--duration-spring) var(--ease-spring),
+      box-shadow var(--duration-fast) var(--ease-standard),
+      background-color var(--duration-fast) var(--ease-standard),
+      color var(--duration-fast) var(--ease-standard);
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover:not([data-disabled], [data-pressed]) {
+        background: var(--tint);
+      }
+    }
+
+    &:active:not([data-disabled]) {
+      scale: var(--press-scale);
+      transition-duration: var(--duration-instant);
+
+      @media (prefers-reduced-motion: reduce) {
+        scale: none;
+      }
+    }
+
+    /* A toggle that anchors a layer answers in color only. */
+    &:is([aria-haspopup]:not([aria-haspopup="false"]), [role="combobox"]) {
+      --press-scale: 1;
+    }
+
+    &[data-pressed] {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    &[data-disabled] {
+      color: var(--line-disabled);
+    }
+
+    &[data-disabled][data-pressed] {
+      background: var(--line-faint);
+    }
+
+    &[aria-label]:has(> [data-slot="toggle-icon"]:only-child) {
+      width: var(--size);
+      padding: 0;
+    }
+
+    &:focus-visible {
+      position: relative;
+      z-index: 1;
+    }
+  }
+
+  /* A toggle on its own looks like an outline button, and fills in while pressed. */
+  [data-slot="toggle"]:not(
+    [data-variant="ghost"],
+    [data-slot="toggle-group"] *
+  ) {
+    padding-inline: 14px;
+    background: var(--surface-1);
+    box-shadow:
+      inset 0 0 0 1px var(--line-button),
+      var(--shadow-drop);
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover:not([data-disabled], [data-pressed]) {
+        background: var(--tint);
+      }
+    }
+
+    &:active:not([data-disabled]) {
+      box-shadow:
+        inset 0 0 0 1px var(--ink),
+        var(--shadow-drop-pressed);
+    }
+
+    &[data-pressed] {
+      background: var(--ink);
+      box-shadow: none;
+    }
+
+    &[data-disabled] {
+      background: var(--surface-1);
+      box-shadow: inset 0 0 0 1px var(--line-faint);
+    }
+
+    &[data-disabled][data-pressed] {
+      background: var(--line-faint);
+    }
+  }
+
+  [data-slot="toggle-icon"] {
+    display: flex;
+  }
+
+  [data-pressed] > [data-slot="toggle-icon"][data-variant="fill"] svg {
+    fill: currentColor;
+  }
+
+  [data-slot="toggle-group"] {
+    display: flex;
+    gap: 2px;
+    width: fit-content;
+
+    &[data-orientation="vertical"] {
+      flex-direction: column;
+    }
+
+    & [data-slot="toggle"] {
+      border-radius: var(--radius-row);
+    }
+  }
+
+  /* A group outside a toolbar sits on its own track, sized like a menubar or toolbar so it lines up with inputs. */
+  [data-slot="toggle-group"]:not([data-slot="toolbar"] *) {
+    padding: 3px;
+    border-radius: var(--radius-surface);
+    background: var(--surface-1);
+    box-shadow: var(--shadow-1);
+
+    & [data-slot="toggle"] {
+      height: var(--size-sm);
+      min-width: var(--size-sm);
+
+      &[data-icon-only],
+      &[aria-label]:has(> [data-slot="toggle-icon"]:only-child) {
+        width: var(--size-sm);
+        padding-inline: 0;
+      }
+    }
+  }
+
+  /* Basic: a document's title and details, with its star toggle at the end. */
+  :scope[data-example="toggle/basic"] [data-slot="card"] {
+    align-items: center;
+    width: 320px;
+    max-width: 100%;
+
+    & [data-slot="stack"] {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="toggle-group"]:not([data-slot="toolbar"] *) {
+    --toggle-fill: light-dark(
+      color-mix(in oklab, var(--selection-fill) 11%, var(--surface-1)),
+      color-mix(in oklab, var(--selection-fill) 14%, var(--surface-1))
+    );
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    border: 1px solid var(--tile-border);
+    border-radius: var(--radius-control);
+    background: var(--surface-1);
+    box-shadow: none;
+  }
+  [data-slot="toggle"] {
+    font-size: var(--text-sm);
+    line-height: 1;
+    cursor: pointer;
+  }
+  [data-slot="toggle-group"] [data-slot="toggle"] {
+    border-radius: calc(var(--radius-control) - 3px);
+    padding-inline: 10px;
+    color: var(--muted);
+    scale: none;
+    --press-scale: 1;
+    isolation: isolate;
+    position: relative;
+    background: transparent;
+    box-shadow: none;
+
+    &::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      border-radius: inherit;
+      background: var(--toggle-fill);
+      opacity: 0;
+      transform: scale(0.86);
+      transition:
+        opacity var(--duration-fast) var(--ease-standard),
+        transform 360ms var(--ease-spring),
+        inset-inline-end var(--duration-standard) var(--ease-standard),
+        border-radius var(--duration-standard) var(--ease-standard);
+    }
+    &[data-pressed] {
+      color: var(--ink);
+      background: transparent;
+    }
+    &[data-pressed]::before {
+      opacity: 1;
+      transform: none;
+    }
+    &[data-disabled] {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    &:has(+ [data-slot="toggle"][data-pressed])[data-pressed]::before {
+      inset-inline-end: -2px;
+      border-start-end-radius: 0;
+      border-end-end-radius: 0;
+    }
+    &[data-pressed] + [data-slot="toggle"][data-pressed]::before {
+      border-start-start-radius: 0;
+      border-end-start-radius: 0;
+    }
+  }
+  [data-slot="toggle-content"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 320ms var(--ease-spring);
+    & svg {
+      width: 16px;
+      height: 16px;
+      stroke-width: 1.75;
+    }
+  }
+  [data-slot="toggle"]:active:not([data-disabled])
+    [data-slot="toggle-content"] {
+    transform: scale(0.92);
+    transition: transform 90ms var(--ease-standard);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="toggle-content"],
+    [data-slot="toggle-group"] [data-slot="toggle"]::before {
+      transition: none;
+      transform: none;
+    }
+    [data-slot="toggle"]:active [data-slot="toggle-content"] {
+      transform: none;
+    }
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="toggle"]:not(
+    [data-variant="ghost"],
+    [data-slot="toggle-group"] *
+  ) {
+    border: 1px solid var(--tile-border);
+    box-shadow: none;
+    color: var(--muted);
+    &[data-pressed] {
+      color: var(--ink);
+      background: color-mix(
+        in oklab,
+        var(--selection-fill) 11%,
+        var(--surface-1)
+      );
+    }
+    &:active:not([data-disabled]) {
+      box-shadow: none;
+    }
+    &[data-disabled] {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="toggle-group"]:not([data-slot="toolbar"] *):has(
+      > [data-slot="toggle-highlight"]
+    ) {
+    position: relative;
+    isolation: isolate;
+
+    & > [data-slot="toggle-highlight"] {
+      position: absolute;
+      inset: 0 auto auto 0;
+      border-radius: calc(var(--radius-control) - 3px);
+      background: var(--toggle-fill);
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    &[data-toggle-highlight-ready] > [data-slot="toggle-highlight"] {
+      visibility: visible;
+    }
+
+    &[data-toggle-highlight-ready]
+      > [data-slot="toggle"][data-pressed]::before {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-slot="toggle-highlight"][data-glide] {
+      transition:
+        translate 420ms var(--ease-spring),
+        width 420ms var(--ease-spring),
+        height 420ms var(--ease-spring);
+    }
+  }
+}

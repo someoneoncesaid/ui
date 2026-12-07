@@ -1,24 +1,12 @@
 {
+  "extends": "./tsconfig.base.json",
   "compilerOptions": {
-    "target": "ES2022",
-    "module": "ESNext",
-    "moduleResolution": "Bundler",
-    "jsx": "react-jsx",
-    "strict": true,
-    "skipLibCheck": true,
-    "declaration": true,
-    "rootDir": "src",
-    "outDir": "dist",
+    "noEmit": true,
     "paths": {
-      "oncesaid-ui": [
-        "./src/index.tsx"
-      ],
-      "@@/*": [
-        "./.dumi/tmp/*"
-      ]
+      "oncesaid-ui": ["./packages/ui/src/index.tsx"],
+      "oncesaid-ui/*": ["./packages/ui/src/*"],
+      "@@/*": ["./.dumi/tmp/*"]
     }
   },
-  "include": [
-    "src"
-  ]
+  "include": ["demos", "docs", ".dumi"]
 }

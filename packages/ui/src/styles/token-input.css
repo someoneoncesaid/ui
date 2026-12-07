@@ -1,0 +1,361 @@
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="token-input"] {
+    width: 320px;
+    max-width: 100%;
+
+    [data-slot="field"] > & {
+      width: 100%;
+    }
+  }
+
+  [data-slot="token-input-editor"] {
+    position: relative;
+    box-sizing: border-box;
+    width: 320px;
+    max-width: 100%;
+    min-height: 80px;
+    padding: var(--space-2) 10px;
+    border-radius: var(--radius-control);
+    background: var(--surface-1);
+    box-shadow:
+      inset 0 0 0 1px var(--line-button),
+      var(--shadow-drop);
+    color: var(--ink);
+    line-height: 24px;
+
+    &:focus-visible {
+      outline: none;
+    }
+
+    &[data-empty]::before {
+      content: attr(aria-placeholder);
+      position: absolute;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    &[data-readonly] {
+      box-shadow: inset 0 0 0 1px var(--line-faint);
+    }
+
+    &[data-disabled] {
+      background: var(--tint);
+      box-shadow: inset 0 0 0 1px var(--line-faint);
+      color: var(--line-disabled);
+    }
+
+    :is([data-slot="field"], [data-slot="field"] > [data-slot="token-input"])
+      > & {
+      width: 100%;
+    }
+
+    [data-slot="card"] > & {
+      width: auto;
+      max-width: none;
+      min-height: 56px;
+      padding: var(--space-3) 14px 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      outline: none;
+    }
+  }
+
+  [data-slot="card"]:has(> [data-slot="token-input-editor"]) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    width: 320px;
+    max-width: 100%;
+    padding: 0;
+    box-shadow:
+      inset 0 0 0 1px var(--line-button),
+      var(--shadow-drop);
+
+    &:has(> [data-slot="token-input-editor"]:focus-visible) {
+      outline: none;
+    }
+
+    & > [data-slot="row"] {
+      justify-content: space-between;
+      padding: var(--space-2);
+    }
+  }
+
+  [data-slot="token-input-host"] {
+    display: inline-flex;
+    vertical-align: bottom;
+    white-space: normal;
+
+    & > span:not([data-slot]) {
+      display: contents;
+    }
+  }
+
+  [data-slot="token-input-host"]:has([data-slot="token-input-token"]) {
+    display: inline;
+  }
+
+  :is(
+    [data-slot="token-input-token"],
+    [data-slot="token-input-host"]:not(:has([data-slot="token-input-token"]))
+  ) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    box-sizing: border-box;
+    height: 22px;
+    padding-inline: 8px;
+    border-radius: calc(var(--radius-control) - 2px);
+    background: var(--surface-1);
+    box-shadow: inset 0 0 0 1px var(--line);
+    color: var(--ink);
+    font-size: var(--text-xs);
+    line-height: 20px;
+    white-space: nowrap;
+    vertical-align: 1px;
+
+    &:has(
+      [data-slot="token-input-token-remove"]:not(
+        [data-disabled],
+        [data-readonly]
+      )
+    ) {
+      padding-inline-end: 3px;
+    }
+
+    & > svg {
+      width: 14px;
+      height: 14px;
+      color: var(--muted);
+    }
+
+    &[data-token-type="skill"] {
+      background: var(--tint);
+    }
+
+    &[data-pending] {
+      background: var(--tint);
+      color: var(--muted);
+    }
+
+    &[data-unresolved] {
+      box-shadow: inset 0 0 0 1px var(--line-faint);
+      color: var(--muted);
+    }
+
+    &[data-selected] {
+      background: var(--tint);
+    }
+
+    &[data-disabled],
+    [data-disabled] > & {
+      box-shadow: inset 0 0 0 1px var(--line-faint);
+      color: var(--line-disabled);
+    }
+  }
+
+  [data-slot="token-input-token-remove"] {
+    display: inline-grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: var(--size-icon);
+    height: var(--size-icon);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: transparent;
+    color: var(--muted);
+    cursor: default;
+    transition:
+      background-color var(--duration-instant) var(--ease-standard),
+      color var(--duration-instant) var(--ease-standard);
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background: var(--tint);
+        box-shadow: inset 0 0 0 1px var(--ink);
+        color: var(--ink);
+      }
+    }
+
+    &:is([data-disabled], [data-readonly]) {
+      display: none;
+    }
+
+    & svg {
+      width: 12px;
+      height: 12px;
+    }
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="token-input-editor"] {
+    padding: 11px 14px;
+    border: 1px solid var(--tile-border);
+    border-radius: var(--radius-control);
+    box-shadow: none;
+    font-size: var(--text-md);
+    line-height: 24px;
+    transition:
+      border-color var(--duration-fast) var(--ease-standard),
+      background-color var(--duration-fast) var(--ease-standard);
+    &:focus-visible {
+      border-color: var(--tile-border-strong);
+    }
+    &[data-empty]::before {
+      color: var(--quiet);
+    }
+    &[data-readonly],
+    &[data-disabled] {
+      box-shadow: none;
+    }
+    &[data-disabled] {
+      opacity: 0.55;
+    }
+  }
+  :is(
+    [data-slot="token-input-token"],
+    [data-slot="token-input-host"]:not(:has([data-slot="token-input-token"]))
+  ) {
+    min-height: 28px;
+    height: auto;
+    gap: 3px;
+    padding: 0 4px 0 9px;
+    border: 1px solid var(--tile-border);
+    border-radius: 999px;
+    background: var(--tint);
+    box-shadow: none;
+    font-size: var(--text-sm);
+    line-height: 24px;
+  }
+  [data-slot="token-input-token-remove"] {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast) var(--ease-standard),
+      color var(--duration-fast) var(--ease-standard),
+      transform var(--duration-spring) var(--ease-spring);
+    &:active {
+      transform: scale(0.96);
+      transition-duration: var(--duration-instant);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="token-input-editor"],
+    [data-slot="token-input-token-remove"] {
+      transition: none;
+    }
+    [data-slot="token-input-token-remove"]:active {
+      transform: none;
+    }
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="token-input-editor"] {
+    min-height: 44px;
+    padding: 7px 12px;
+    box-shadow: 0 0 0 6px transparent;
+    transition:
+      border-color var(--duration-fast) var(--ease-standard),
+      box-shadow var(--duration-standard) var(--ease-standard),
+      background-color var(--duration-fast) var(--ease-standard);
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover:not([data-disabled], [data-readonly], [aria-invalid="true"]) {
+        border-color: var(--tile-border-strong);
+      }
+    }
+
+    &:focus-within:not([data-disabled], [data-readonly]) {
+      border-color: var(--ink);
+      box-shadow: var(--control-focus-ring, none);
+      outline: 2px solid transparent;
+      outline-offset: 2px;
+    }
+
+    &[aria-invalid="true"] {
+      border-color: var(--danger);
+    }
+
+    &[data-disabled] {
+      cursor: not-allowed;
+    }
+  }
+
+  [data-slot="token-input-token-remove"] {
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background: var(--surface-1);
+        box-shadow: none;
+      }
+    }
+
+    &:focus-visible {
+      background: var(--surface-1);
+      color: var(--ink);
+      outline-offset: -2px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-slot="token-input-editor"][data-empty]::before {
+      animation: token-placeholder-in 160ms var(--ease-enter);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="token-input-editor"] {
+      transition: none;
+    }
+  }
+}
+
+@keyframes token-placeholder-in {
+  from {
+    opacity: 0;
+    translate: 0 3px;
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="token-input-frame"][data-height-moving] {
+    overflow: clip;
+    overflow-clip-margin: 3px;
+  }
+
+  [data-slot="token-input-frame"] [data-slot="token-input-editor"] {
+    width: 100%;
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="token-input-frame"] > div {
+    position: relative;
+  }
+
+  [data-slot="token-motion"] {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  [data-slot="token-exit"] {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    padding-inline: 9px 4px;
+    overflow: hidden;
+    border: 1px solid var(--tile-border);
+    border-radius: 999px;
+    background: var(--tint);
+    color: var(--ink);
+    font-size: var(--text-sm);
+    white-space: nowrap;
+  }
+}

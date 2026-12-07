@@ -1,0 +1,108 @@
+@scope ([data-example]) {
+  /* The view switch above a file list, one 320px column; Preferences itself renders as display: contents. */
+  :scope[data-example="preferences/basic"] [data-slot="stack"] {
+    align-self: center;
+    align-items: stretch;
+    width: 320px;
+    max-width: 100%;
+  }
+
+  [data-slot="files"] {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--tile-border);
+    border-radius: var(--radius-control);
+    background: var(--surface-1);
+    color: var(--ink);
+    font-size: var(--text-sm);
+    line-height: 1.4;
+    list-style: none;
+
+    & > li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      min-height: 44px;
+      min-width: 0;
+      padding: var(--space-2) var(--space-3);
+
+      & + li {
+        border-top: 1px solid var(--line-faint);
+      }
+    }
+  }
+
+  /* The grid view: tiles with a thumbnail area, two to a row. */
+  [data-view="grid"] [data-slot="files"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+    border-color: transparent;
+    background: transparent;
+
+    & > li {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 2px;
+      padding: var(--space-2);
+      border-radius: var(--radius-control);
+      box-shadow: inset 0 0 0 1px var(--line);
+
+      &::before {
+        content: "";
+        height: 56px;
+        margin-bottom: var(--space-1);
+        border-radius: calc(var(--radius-control) - 2px);
+        background: var(--tint);
+      }
+
+      & + li {
+        border-top: 0;
+      }
+
+      & > span:first-child {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+    }
+  }
+  [data-slot="files"] [data-slot="file-name"] {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  [data-slot="files"] [data-slot="hint"] {
+    flex: none;
+    color: var(--quiet);
+    font-size: var(--text-xs);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-view="grid"] [data-slot="files"] > li {
+      animation: preferences-grid-in 240ms var(--ease-enter);
+    }
+
+    [data-view="list"] [data-slot="files"] > li {
+      animation: preferences-list-in 240ms var(--ease-enter);
+    }
+  }
+}
+
+@keyframes preferences-grid-in {
+  from {
+    opacity: 0.45;
+    translate: 0 4px;
+  }
+}
+
+@keyframes preferences-list-in {
+  from {
+    opacity: 0.45;
+    translate: 0 -4px;
+  }
+}

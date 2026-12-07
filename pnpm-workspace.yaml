@@ -1,0 +1,11 @@
+packages:
+  - "packages/*"
+  - "docs-site"
+allowBuilds:
+  '@parcel/watcher': true
+  '@swc/core': true
+  core-js: true
+  core-js-pure: true
+  esbuild: true
+patchedDependencies:
+  '@rspress/plugin-api-docgen@2.1.6': patches/@rspress__plugin-api-docgen@2.1.6.patch

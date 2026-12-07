@@ -8,10 +8,10 @@ import { renderToStaticMarkup } from "react-dom/server"
 import ts from "typescript"
 
 const themeCss = readFileSync(
-  new URL("../src/theme.css", import.meta.url),
+  new URL("../packages/ui/src/theme.css", import.meta.url),
   "utf8"
 )
-const sourcePath = new URL("../src/index.tsx", import.meta.url).pathname
+const sourcePath = new URL("../packages/ui/src/index.tsx", import.meta.url).pathname
 const sourceRequire = createRequire(sourcePath)
 
 function transpile(filePath) {
@@ -154,13 +154,9 @@ test("ThemeButton defaults to the primary medium button", () => {
 
 test("custom tones retain their text and control contrast", () => {
   assert.deepEqual(Object.keys(palettes).sort(), [
-    "blueprint",
-    "butter",
     "ink",
+    "klein",
     "paper",
-    "sage",
-    "signal",
-    "sky",
     "white",
   ])
 
@@ -404,4 +400,61 @@ test("Tree data rendering preserves links, disabled items and checkable rows", (
   assert.match(html, /data-slot="tree-checkbox"/)
   assert.match(html, /aria-disabled="true"/)
   assert.match(html, /index\.ts/)
+})
+
+
+test("Collapsible keeps function children and their open state in the default composition", () => {
+  const html = renderToStaticMarkup(
+    React.createElement(
+      moduleExports.Collapsible,
+      { trigger: "Show details", defaultOpen: true },
+      ({ open }) => React.createElement("span", null, open ? "Expanded details" : "Collapsed details")
+    )
+  )
+  assert.match(html, /Expanded details/)
+  assert.doesNotMatch(html, /Collapsed details/)
+  assert.match(html, /aria-expanded="true"/)
+})
+
+test("Progress preserves custom value labels and optional readouts", () => {
+  const html = renderToStaticMarkup(
+    React.createElement(moduleExports.Progress, {
+      value: 60,
+      label: "Upload",
+      getValueLabel: () => "3 of 5 files"
+    })
+  )
+  assert.match(html, /3 of 5 files/)
+  assert.match(html, /aria-valuenow="60"/)
+  const hidden = renderToStaticMarkup(
+    React.createElement(moduleExports.Progress, { value: 100, showValue: false })
+  )
+  assert.doesNotMatch(hidden, /data-slot="progress-value"/)
+  assert.match(hidden, /aria-valuenow="100"/)
+})
+
+
+test("Slider keeps formatted text and native input semantics with rolling readouts", () => {
+  const html = renderToStaticMarkup(
+    React.createElement(moduleExports.Slider, {
+      label: "Volume",
+      defaultValue: 44,
+      showValue: true,
+      format: (value) => `${value} dB`
+    })
+  )
+  assert.match(html, /data-slot="rolling-text">44 dB/)
+  assert.match(html, /data-slot="slider-thumb-input"/)
+  assert.match(html, /type="range"/)
+  assert.match(html, /value="44"/)
+  assert.match(html, /data-slot="rolling-column" aria-hidden="true"/)
+  const localized = renderToStaticMarkup(
+    React.createElement(moduleExports.Slider, {
+      defaultValue: 44,
+      showValue: true,
+      format: () => "٤٤ ديسيبل"
+    })
+  )
+  assert.match(localized, /data-slot="rolling-static">٤٤ ديسيبل/)
+  assert.doesNotMatch(localized, /data-slot="rolling-column"/)
 })

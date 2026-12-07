@@ -1,10 +1,12 @@
-import { BrowserOnly } from "@rspress/core/runtime";
-import { Demo } from "../../theme/demo";
 
 
 # Toggle
 
-<BrowserOnly fallback={<p>此示例在浏览器中渲染。</p>}>
-  {() => <Demo name="toggle" />}
-</BrowserOnly>
+<Demo name="toggle" />
 
+
+## API
+
+Toggle 本身继承原生按钮属性；下面是 ToggleGroup 的 props。
+
+<API moduleName="toggle" />

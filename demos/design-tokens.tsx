@@ -128,11 +128,7 @@ const tones: Array<{
   { value: "white", label: "White", description: "默认石墨灰，跟随明暗外观。" },
   { value: "paper", label: "Paper", description: "暖白画布与蓝色操作色。" },
   { value: "ink", label: "Ink", description: "深色表面与亮蓝强调。" },
-  { value: "blueprint", label: "Blueprint", description: "蓝图网格与浅青状态色。" },
-  { value: "signal", label: "Signal", description: "高对比橙色，用于关键提醒。" },
-  { value: "sage", label: "Sage", description: "低饱和绿色，适合完成状态。" },
-  { value: "sky", label: "Sky", description: "轻盈蓝灰，适合信息场景。" },
-  { value: "butter", label: "Butter", description: "暖黄浅底与琥珀强调。" },
+  { value: "klein", label: "Klein", description: "纯白画布与克莱因蓝强调。" },
 ]
 
 const typeScale = [
@@ -202,7 +198,7 @@ const environmentOptions = [
 ]
 
 function toneAppearance(tone: ThemeTone): ThemeAppearance {
-  return tone === "ink" || tone === "blueprint" ? "dark" : "light"
+  return tone === "ink" ? "dark" : "light"
 }
 
 async function writeClipboard(text: string) {
@@ -678,10 +674,33 @@ export default function DesignTokens() {
         </div>
       </section>
 
+      <section className="dt-section" aria-labelledby="dt-tones">
+        <div className="dt-section__head">
+          <h3 className="dt-section__title" id="dt-tones">
+            <span className="dt-section__index">01</span>
+            色调库
+          </h3>
+          <p className="dt-section__hint">
+            点击卡片切换色调；尺寸与状态规则保持一致。
+          </p>
+        </div>
+
+        <div className="dt-tones">
+          {tones.map((item) => (
+            <ToneCard
+              key={item.value}
+              tone={item}
+              active={tone === item.value}
+              onSelect={chooseTone}
+            />
+          ))}
+        </div>
+      </section>
+
       <section className="dt-section" aria-labelledby="dt-colors">
         <div className="dt-section__head">
           <h3 className="dt-section__title" id="dt-colors">
-            <span className="dt-section__index">01</span>
+            <span className="dt-section__index">02</span>
             颜色角色
           </h3>
           <p className="dt-section__hint" role="status" aria-live="polite">
@@ -722,29 +741,6 @@ export default function DesignTokens() {
         <p className="dt-note">
           色板数值转换为 sRGB hex，透明度以第 8 位表示；悬停可查看浏览器计算值。
         </p>
-      </section>
-
-      <section className="dt-section" aria-labelledby="dt-tones">
-        <div className="dt-section__head">
-          <h3 className="dt-section__title" id="dt-tones">
-            <span className="dt-section__index">02</span>
-            色调库
-          </h3>
-          <p className="dt-section__hint">
-            点击卡片切换色调；尺寸与状态规则保持一致。
-          </p>
-        </div>
-
-        <div className="dt-tones">
-          {tones.map((item) => (
-            <ToneCard
-              key={item.value}
-              tone={item}
-              active={tone === item.value}
-              onSelect={chooseTone}
-            />
-          ))}
-        </div>
       </section>
 
       <section className="dt-section" aria-labelledby="dt-type">
@@ -983,8 +979,8 @@ export default function DesignTokens() {
                 preserveAspectRatio="none"
                 role="img"
                 aria-label={`${item.label}缓动曲线`}
-                title={values[item.token]}
               >
+                <title>{values[item.token]}</title>
                 <line
                   className="dt-ease__axis"
                   x1="0"

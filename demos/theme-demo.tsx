@@ -82,34 +82,10 @@ const tones: Array<{
     swatch: "#60a5fa",
   },
   {
-    value: "blueprint",
-    label: "Blueprint",
-    description: "技术蓝图底色与浅青状态色。",
-    swatch: "#7dd3fc",
-  },
-  {
-    value: "signal",
-    label: "Signal",
-    description: "用于强调状态、提醒与关键转化。",
-    swatch: "#c2410c",
-  },
-  {
-    value: "sage",
-    label: "Sage",
-    description: "低饱和绿色，适合稳健与完成状态。",
-    swatch: "#256d4b",
-  },
-  {
-    value: "sky",
-    label: "Sky",
-    description: "轻盈蓝灰，适合信息与协作场景。",
-    swatch: "#0369a1",
-  },
-  {
-    value: "butter",
-    label: "Butter",
-    description: "温暖浅底，用琥珀色承载重点。",
-    swatch: "#92400e",
+    value: "klein",
+    label: "Klein",
+    description: "纯白画布与克莱因蓝强调。",
+    swatch: "#002fa7",
   },
 ]
 
@@ -143,12 +119,12 @@ export default function Demo() {
 
   const chooseTone = (nextTone: ThemeTone) => {
     setTone(nextTone)
-    setAppearance(nextTone === "ink" || nextTone === "blueprint" ? "dark" : "light")
+    setAppearance(nextTone === "ink" ? "dark" : "light")
     setSaved(false)
   }
 
   const toggleAppearance = () => {
-    if (appearance === "dark" && (tone === "ink" || tone === "blueprint")) {
+    if (appearance === "dark" && tone === "ink") {
       setTone("white")
       setAppearance("light")
       return
@@ -478,7 +454,7 @@ export default function Demo() {
         <div className="section-heading">
           <div>
             <p className="showcase-eyebrow">TONE LIBRARY</p>
-            <h2 id="tone-library-title">八种色调，一套规则</h2>
+            <h2 id="tone-library-title">四种色调，一套规则</h2>
           </div>
           <p>每种色调共享相同的尺寸、圆角、焦点与禁用状态。</p>
         </div>

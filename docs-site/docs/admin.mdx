@@ -1,5 +1,5 @@
 import { BrowserOnly } from "@rspress/core/runtime";
-import Demo from "../../demos/admin-demo";
+import AdminDemo from "../../demos/admin-demo";
 
 
 # 项目管理工作台
@@ -9,6 +9,6 @@ import Demo from "../../demos/admin-demo";
 数据仅保存在当前浏览器中，不连接服务端。工作区偏好也会保存在当前浏览器，可在设置中重置项目数据。
 
 <BrowserOnly fallback={<p>此示例在浏览器中渲染。</p>}>
-  {() => <Demo />}
+  {() => <AdminDemo />}
 </BrowserOnly>
 

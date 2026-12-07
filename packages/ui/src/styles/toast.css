@@ -1,0 +1,376 @@
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="toast-region"] {
+    --dir: -1;
+    box-sizing: border-box;
+    width: 360px;
+    max-width: calc(100vw - 64px);
+    height: calc(
+      var(--toast-front-height) + max(0, var(--toast-count) - 1) * 14px
+    );
+    margin: var(--space-6);
+    padding: 0;
+    list-style: none;
+    outline: none;
+    transition: height 420ms var(--ease-spring);
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+
+    &[data-side="top"] {
+      --dir: 1;
+    }
+
+    /* Centered on the page: the default translate already centers it, so a side margin would push it over. */
+    &[data-align="center"] {
+      margin-inline: 0;
+    }
+
+    &[data-expanded] {
+      transition-duration: var(--duration);
+      transition-timing-function: var(--ease-standard);
+      height: calc(
+        var(--toast-stack-height) + (var(--toast-count) - 1) * var(--space-3)
+      );
+    }
+  }
+
+  [data-slot="toast"] {
+    --y: calc(var(--dir) * var(--toast-index) * 14px);
+    position: absolute;
+    inset-inline: 0;
+    z-index: calc(100 - var(--toast-index));
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    box-sizing: border-box;
+    overflow: hidden;
+    padding: 12px 12px 12px 16px;
+    border: 1px solid var(--tile-border);
+    border-radius: var(--radius-popup);
+    background: var(--tile-surface-raised);
+    box-shadow: var(--tile-shadow-floating);
+    color: var(--ink);
+    height: var(--toast-height);
+    font-size: var(--text-sm);
+    line-height: 20px;
+    outline-offset: 2px;
+    translate: calc(var(--toast-swipe-x, 0px) + var(--exit-x, 0px))
+      calc(
+        var(--y) + var(--toast-swipe-y, 0px) + var(--exit-y, 0px) *
+          var(--slide, 1)
+      );
+    scale: calc(1 - var(--toast-index) * 0.05);
+    transition-property: translate, scale, opacity, height, box-shadow;
+    transition-duration: 420ms;
+    transition-timing-function: var(--ease-spring);
+    transform-origin: 50% 0;
+    -webkit-user-select: none;
+    user-select: none;
+
+    /* Covers the content of the toasts behind a collapsed stack, so only the front one reads. */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: inherit;
+      opacity: 0;
+      pointer-events: none;
+      transition: inherit;
+    }
+
+    [data-side="bottom"] & {
+      bottom: 0;
+    }
+
+    [data-side="top"] & {
+      top: 0;
+    }
+
+    &:not([data-front], [data-expanded]) {
+      height: var(--toast-front-height);
+      background: var(--tint);
+      box-shadow: var(--tile-shadow-raised);
+
+      &::before {
+        opacity: 1;
+      }
+    }
+
+    &[data-expanded] {
+      --y: calc(
+        var(--dir) * (var(--toast-offset) + var(--toast-index) * var(--space-3))
+      );
+      scale: 1;
+      transition-duration: var(--duration);
+      transition-timing-function: var(--ease-standard);
+    }
+
+    /* The newest toast slides in from the edge; the ones behind it fade in where they are. */
+    &[data-starting-style] {
+      transition: none;
+
+      &:not([data-front]) {
+        opacity: 0;
+      }
+
+      &[data-front] {
+        --y: calc(var(--dir) * -1 * (100% + 14px));
+        opacity: 0;
+      }
+    }
+
+    /* A closing toast slides back out the way it came, or off to the side it was swiped toward. */
+    &[data-ending-style] {
+      opacity: 0;
+      transition-duration: 180ms;
+      transition-timing-function: var(--ease-standard);
+
+      @media (prefers-reduced-motion: no-preference) {
+        --exit-y: calc(var(--dir) * -100%);
+
+        &[data-swipe-direction="left"] {
+          --exit-x: -100%;
+        }
+
+        &[data-swipe-direction="right"] {
+          --exit-x: 100%;
+        }
+      }
+
+      &:not([data-front], [data-expanded]) {
+        --exit-y: 0px;
+      }
+    }
+
+    &:is([data-swipe-direction="left"], [data-swipe-direction="right"]) {
+      --slide: 0;
+    }
+
+    &[data-swiping] {
+      transition: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      --exit-x: 0px;
+      --exit-y: 0px;
+      transition-property: opacity;
+      transition-duration: 160ms;
+      &[data-starting-style][data-front] {
+        --y: calc(var(--dir) * var(--toast-index) * 14px);
+      }
+    }
+
+    & > [data-slot="stack"] {
+      flex: 1;
+      align-items: flex-start;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    & > [data-slot="toast-title"] {
+      flex: 1;
+    }
+
+    & > svg {
+      flex-shrink: 0;
+      width: var(--size-icon);
+      height: var(--size-icon);
+      color: var(--muted);
+    }
+
+    /* A toast holds one icon per type; the type rules below choose which one shows. */
+    & > svg + svg {
+      display: block;
+    }
+
+    &[data-type="error"] [data-show="error"] {
+      color: var(--danger);
+    }
+
+    &:not([data-type="success"]) [data-show="success"],
+    &:not([data-type="info"]) [data-show="info"],
+    &:not([data-type="warning"]) [data-show="warning"],
+    &:not([data-type="error"]) [data-show="error"],
+    &:not([data-type="loading"]) [data-show="loading"] {
+      display: none;
+    }
+
+    & [data-show="loading"] {
+      animation: example-spin 800ms linear infinite;
+    }
+  }
+
+  [data-slot="toast-title"] {
+    margin: 0;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    line-height: 20px;
+  }
+
+  [data-slot="toast-description"] {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--text-sm);
+    line-height: 20px;
+  }
+
+  [data-slot="toast-icon"] {
+    display: grid;
+    flex: none;
+    width: 18px;
+    height: 20px;
+    place-items: center;
+    color: var(--quiet);
+    & > svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+  [data-slot="toast"][data-type="success"] [data-slot="toast-icon"] {
+    color: var(--tile-success);
+  }
+  [data-slot="toast"][data-type="error"] [data-slot="toast-icon"] {
+    color: var(--danger);
+  }
+  [data-slot="toast"][data-type="info"] [data-slot="toast-icon"] {
+    color: var(--tile-accent);
+  }
+  [data-slot="toast"][data-type="warning"] [data-slot="toast-icon"] {
+    color: var(--tile-warning);
+  }
+  [data-slot="toast"][data-type="loading"] [data-slot="toast-icon"] > svg {
+    animation: example-spin 800ms linear infinite;
+  }
+  [data-slot="toast"]
+    :is([data-slot="toast-action"], [data-slot="toast-close"]) {
+    flex: none;
+    min-width: 0;
+    height: 28px;
+    margin-top: -4px;
+    padding: 0 12px;
+    border: 1px solid var(--tile-border);
+    border-radius: 999px;
+    background: var(--tile-surface);
+    box-shadow: none;
+    color: var(--ink);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    line-height: 20px;
+    white-space: nowrap;
+    transition:
+      scale var(--duration-spring) var(--ease-spring),
+      background-color var(--duration-fast) var(--ease-standard),
+      border-color var(--duration-fast) var(--ease-standard),
+      color var(--duration-fast) var(--ease-standard);
+    &:active {
+      scale: 0.96;
+      transition-duration: var(--duration-instant);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--tile-border-strong);
+      outline-offset: 2px;
+    }
+  }
+  [data-slot="toast"]
+    [data-slot="toast-close"][aria-label]:has(> svg:only-child) {
+    display: grid;
+    width: 28px;
+    margin: -4px -2px 0 0;
+    padding: 0;
+    place-items: center;
+    border-color: transparent;
+    background: transparent;
+    color: var(--quiet);
+    & > svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    [data-slot="toast"]
+      :is([data-slot="toast-action"], [data-slot="toast-close"]):hover {
+      border-color: var(--tile-border-strong);
+      background: var(--tint);
+      color: var(--ink);
+    }
+    [data-slot="toast"] [data-slot="toast-close"]:hover {
+      border-color: transparent;
+    }
+  }
+  @media (max-width: 480px) {
+    [data-slot="toast-region"] {
+      inset-inline: 0;
+      margin: 16px auto;
+    }
+    [data-slot="toast"] {
+      flex-wrap: wrap;
+      row-gap: 8px;
+    }
+    [data-slot="toast"] > [data-slot="stack"] {
+      flex-basis: calc(100% - 70px);
+    }
+    [data-slot="toast"] > [data-slot="toast-action"] {
+      order: 1;
+      margin: 0 0 0 30px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="toast"]
+      :is([data-slot="toast-action"], [data-slot="toast-close"]) {
+      transition: none;
+      &:active {
+        scale: none;
+      }
+    }
+    [data-slot="toast"][data-type="loading"] [data-slot="toast-icon"] > svg,
+    [data-slot="toast"] [data-show="loading"] {
+      animation: none;
+    }
+  }
+
+  /* Each select beside its label, one per line, so the controls fit a phone. */
+  :scope[data-example="toast/position"] [data-slot="controls"] {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: var(--space-2) var(--space-3);
+
+    & [data-slot="select-label"] {
+      justify-self: end;
+    }
+
+    & [data-slot="select-trigger"] {
+      min-width: 128px;
+    }
+  }
+
+  :scope[data-example="toast/position"]
+    [data-slot="stack"]:has(> [data-slot="controls"]) {
+    width: auto;
+  }
+
+  /* The projects list, with each row's Delete at its end. */
+  :scope[data-example="toast/overlay-host"]
+    :is([data-slot="list"], [data-slot="controls"]) {
+    width: 320px;
+  }
+
+  :scope[data-example="toast/overlay-host"]
+    [data-slot="list"]
+    > [data-slot="row"] {
+    justify-content: space-between;
+    padding-inline-end: var(--space-1);
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  :is([data-slot="toast-title"], [data-slot="toast-description"]):has(
+    > [data-slot="toast-text-line"]
+  ) {
+    position: relative;
+  }
+
+  [data-slot="toast-text-line"] {
+    display: block;
+  }
+}

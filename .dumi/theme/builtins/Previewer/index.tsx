@@ -1,6 +1,6 @@
 import type { IPreviewerProps } from "dumi"
 import OriginalPreviewer from "dumi/theme-default/builtins/Previewer"
-import { DemoFrame } from "../../../../demos/demo-frame"
+import DemoShell from "../../../../demos/demo-shell"
 
 /* Demos that already render their own full-page layout or iframe. */
 const fullPageDemos = new Set([
@@ -24,7 +24,9 @@ export default function Previewer(props: IPreviewerProps) {
 
   return (
     <OriginalPreviewer {...props}>
-      <DemoFrame name={filename ?? "demo"}>{children}</DemoFrame>
+      <DemoShell>
+        <div data-example={`${filename ?? "demo"}/basic`}>{children}</div>
+      </DemoShell>
     </OriginalPreviewer>
   )
 }
