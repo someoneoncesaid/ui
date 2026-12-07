@@ -17,7 +17,7 @@ function readAppearance(): ThemeAppearance {
 }
 
 /** Follows the docs color mode, whether it comes from dumi or Rspress. */
-function useDocsAppearance() {
+export function useDocsAppearance() {
   const [appearance, setAppearance] = useState<ThemeAppearance | undefined>(
     undefined
   )
