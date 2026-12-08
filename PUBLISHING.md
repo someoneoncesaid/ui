@@ -1,7 +1,8 @@
 # 发布 npm 包到阿里云效 Packages
 
 仓库通过 GitHub Actions 流水线 `.github/workflows/publish-npm.yml` 构建并发布
-`@oncesaid/ui` 与 `@oncesaid/rspress-plugin` 到阿里云效制品仓库 Packages 的 npm 仓库。
+`packages/*` 下所有非 private 的包（当前为 `@oncesaid/ui` 与
+`@oncesaid/rspress-plugin`）到阿里云效制品仓库 Packages 的 npm 仓库。
 
 ## 一次性准备
 
@@ -39,9 +40,30 @@
 中对应 registry 的 `_authToken`，或者按仓库指南执行一次 `npm login` 后复制生成的
 `.npmrc`。没有令牌时才会退回使用仓库账号 + 密码。流水线不会把密码或令牌输出到日志。
 
+## 发布通道
+
+流水线根据触发分支自动选择发布通道（npm dist-tag）：
+
+| 触发来源 | dist-tag | 实际发布版本 |
+| --- | --- | --- |
+| `main` 分支 | `latest` | `package.json` 里的版本 |
+| tag（`v*`） | `latest` | `package.json` 里的版本 |
+| 其他分支（手动触发，通道选 `auto`） | `beta` | `<version>-beta.<GITHUB_RUN_NUMBER>` |
+| 手动选 `latest` / `next` | 指定 tag | `package.json` 里的版本 |
+| 手动选 `beta` | `beta` | 同其他分支，自动追加 beta 后缀 |
+
+其他分支发 beta 时只会临时改写 `package.json`，发布结束后恢复，因此 beta 版本不会占用
+正式版本号：例如分支上发布的是 `0.1.1-beta.42`，之后 `main` 仍然可以正常发布
+`0.1.1`。如果 `package.json` 里已经是 `1.2.3-beta.1` 这类预发布版本，则保持原样，
+不会重复追加后缀。
+
+手动触发时可以同时选择分支和发布通道；`auto` 表示按上面的规则判断。
+
 ## 发布流程
 
-1. 修改需要发布的包的 `version`（`packages/ui/package.json` 或
+### 正式版本（`main` / tag）
+
+1. 在 `main` 上修改需要发布的包的 `version`（`packages/ui/package.json` 或
    `packages/oncesaid-ui-rspress-plugin/package.json`）。版本没变的包会自动跳过。
 2. 提交并推送到 `main`。
 3. 打 tag 并推送：
@@ -52,14 +74,31 @@
    ```
 
 4. GitHub Actions 会依次执行：安装依赖 → `pnpm test` → `pnpm build` →
-   写入 npm 认证 → 发布版本尚未存在的包。
+   写入 npm 认证 → 以 `latest` 发布版本尚未存在的包。
 
-也可以在 **Actions → Publish npm packages to Yunxiao → Run workflow** 手动触发。
+### Beta 版本（其他分支）
+
+1. 把功能分支推到远端。
+2. 打开 **Actions → Publish npm packages to Yunxiao → Run workflow**，
+   选择该分支，发布通道保持 `auto`。
+3. 流水线会以 `beta` 发布，版本自动变成 `<version>-beta.<run_number>`，
+   例如 `0.1.1-beta.42`。安装时使用：
+
+   ```bash
+   pnpm add @oncesaid/ui@beta
+   ```
+
+当前流水线不会在普通分支 push 时自动触发；如果希望每次 push 都发 beta，可以在
+[`publish-npm.yml`](.github/workflows/publish-npm.yml) 的 `on.push` 下增加对应的
+`branches` 配置。
+
 重复运行是安全的：脚本先用 `npm view` 检查版本，已存在的版本会跳过。
 
 ## 流水线做了什么
 
 - 只有 `v*` tag 或手动触发才会发布，普通 push 不会发布。
+- `main` 分支和 tag 走 `latest`；其他分支默认走 `beta`，并自动生成
+  `<version>-beta.<run_number>` 版本（发布后恢复 `package.json`）。
 - `scripts/ci/setup-npmrc.sh` 根据 `NPM_REGISTRY` 和环境变量生成 `~/.npmrc`：
   - 有 `NPMRC_CONTENT` 时直接使用云效生成的 `.npmrc`；
   - 否则有 `NPM_TOKEN` 时写 `_authToken`；
@@ -81,15 +120,27 @@ export NPM_USERNAME="<仓库账号>"
 export NPM_PASSWORD="<仓库密码>"
 # 或者 export NPM_TOKEN="<令牌>"
 
+# 本地验证时写到临时文件，避免覆盖自己的 ~/.npmrc
+export NPM_CONFIG_USERCONFIG="${TMPDIR:-/tmp}/yunxiao-npmrc"
 bash scripts/ci/setup-npmrc.sh
 node scripts/publish-yunxiao.mjs
+
+# 模拟其他分支发 beta（先 dry-run 确认版本号）
+DRY_RUN=1 NPM_DIST_TAG=beta NPM_BETA=1 NPM_BETA_ID=local.1 \
+  node scripts/publish-yunxiao.mjs
+
+rm -f "$NPM_CONFIG_USERCONFIG"
 ```
 
-只想确认打包内容而不真正发布时，可以在任一包目录运行：
+环境准备好后，也可以直接用 `pnpm publish:packages`（会先执行 `pnpm build` 再发布）。
+
+只想确认打包和版本检查而不真正发布时：
 
 ```bash
-pnpm pack --dry-run
+DRY_RUN=1 node scripts/publish-yunxiao.mjs
 ```
+
+也可以进入任一包目录运行 `pnpm pack --dry-run` 查看打包内容。
 
 ## 在其他项目中使用
 
