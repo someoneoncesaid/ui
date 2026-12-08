@@ -7,10 +7,11 @@
  *   NPM_REGISTRY=... NPM_USERNAME=... NPM_PASSWORD=... bash scripts/ci/setup-npmrc.sh
  *   node scripts/publish-yunxiao.mjs
  *
- * 发布通道：
- *   - 默认发布 package.json 里的版本；
- *   - NPM_BETA=1 时，若版本还不是预发布版本，会临时改成
- *     <version>-beta.<NPM_BETA_ID> 再发布，发布后恢复 package.json。
+ * 版本规则：
+ *   - 正式版：已发布的最新正式版 patch + 1；package.json 更高时用 package.json 的版本；
+ *   - tag 触发时以 tag 版本为准，已存在则跳过；
+ *   - beta：基于 package.json 的核心版本，-beta.N 从已发布的最大值继续自增；
+ *   - 临时改写的 package.json 会在发布后恢复。
  *
  * 已存在的版本会被跳过，因此重复运行是安全的。
  */
@@ -19,6 +20,7 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import process from "node:process"
 import { fileURLToPath } from "node:url"
+import { resolveBetaVersion, resolveStableVersion } from "./lib/release-version.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const packagesDir = path.join(root, "packages")
@@ -26,9 +28,7 @@ const registry = process.env.NPM_REGISTRY
 const distTag = process.env.NPM_DIST_TAG || "latest"
 const dryRun = process.env.DRY_RUN === "1"
 const beta = process.env.NPM_BETA === "1"
-const betaId = String(
-  process.env.NPM_BETA_ID || process.env.GITHUB_RUN_NUMBER || Date.now()
-).replace(/[^0-9A-Za-z.-]/g, "-")
+const tagVersion = process.env.NPM_TAG_VERSION || ""
 
 if (!registry) {
   console.error("错误：缺少 NPM_REGISTRY（云效 npm 仓库地址）")
@@ -59,39 +59,54 @@ if (packages.length === 0) {
   process.exit(0)
 }
 
-function toBetaVersion(version) {
-  const base = version.split("+")[0]
-  return base.includes("-") ? version : `${base}-beta.${betaId}`
-}
-
-function versionExists({ name, version }) {
+function fetchPublishedVersions(name) {
   const result = spawnSync(
     "npm",
-    ["view", `${name}@${version}`, "version", "--json", "--registry", registry],
+    ["view", name, "versions", "--json", "--registry", registry],
     { cwd: root, encoding: "utf8", env: process.env }
   )
 
   if (result.status === 0) {
     const raw = result.stdout.trim()
     if (!raw) {
-      return false
+      return []
     }
     try {
       const value = JSON.parse(raw)
-      return value !== null && value !== undefined && value !== ""
+      if (Array.isArray(value)) {
+        return value
+      }
+      return typeof value === "string" ? [value] : []
     } catch {
-      return true
+      return []
     }
   }
 
   const output = `${result.stdout ?? ""}\n${result.stderr ?? ""}`.toLowerCase()
   if (output.includes("e404") || output.includes("not found") || output.includes("404")) {
-    return false
+    return []
   }
 
   throw new Error(
-    `检查 ${name}@${version} 是否已发布失败：\n${result.stderr || result.stdout}`
+    `获取 ${name} 已发布版本失败：\n${result.stderr || result.stdout}`
   )
+}
+
+function resolveVersion(pkg, publishedVersions) {
+  if (beta) {
+    return resolveBetaVersion({
+      currentVersion: pkg.version,
+      publishedVersions,
+    })
+  }
+  if (distTag === "latest") {
+    return resolveStableVersion({
+      currentVersion: pkg.version,
+      publishedVersions,
+      tagVersion,
+    })
+  }
+  return pkg.version
 }
 
 let published = 0
@@ -103,27 +118,26 @@ for (const pkg of packages) {
     process.exit(1)
   }
 
-  const version = beta ? toBetaVersion(pkg.version) : pkg.version
-  const modified = version !== pkg.version
-
-  if (modified) {
-    console.log(`Beta 版本：${pkg.name}@${pkg.version} -> ${version}`)
-    writeFileSync(
-      pkg.file,
-      `${JSON.stringify({ ...pkg.data, version }, null, 2)}\n`
-    )
-  }
-
+  let version = pkg.version
+  let modified = false
   let failure = null
 
   try {
-    if (versionExists({ name: pkg.name, version })) {
+    const publishedVersions = fetchPublishedVersions(pkg.name)
+    version = resolveVersion(pkg, publishedVersions)
+    modified = version !== pkg.version
+
+    if (modified) {
+      console.log(`${beta ? "Beta" : "正式"}版本：${pkg.name}@${pkg.version} -> ${version}`)
+      writeFileSync(
+        pkg.file,
+        `${JSON.stringify({ ...pkg.data, version }, null, 2)}\n`
+      )
+    }
+
+    if (publishedVersions.includes(version)) {
       console.log(`跳过 ${pkg.name}@${version}：该版本已存在`)
       skipped += 1
-    } else if (!beta && distTag === "latest" && version.includes("-")) {
-      failure =
-        `错误：latest 通道不能发布预发布版本 ${pkg.name}@${version}。` +
-        "请在 main 上使用正式版本号，或选择 beta 通道。"
     } else {
       console.log(
         `${dryRun ? "[dry-run] " : ""}发布 ${pkg.name}@${version} -> ${registry}（tag: ${distTag}）`
@@ -157,7 +171,7 @@ for (const pkg of packages) {
   } catch (error) {
     failure = error.message
   } finally {
-    // 无论成功失败都恢复 package.json，避免把临时 beta 版本留在工作区。
+    // 无论成功失败都恢复 package.json，避免把临时版本留在工作区。
     if (modified) {
       writeFileSync(pkg.file, pkg.raw)
     }
