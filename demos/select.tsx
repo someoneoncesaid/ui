@@ -1,4 +1,4 @@
-import { Select } from "oncesaid-ui"
+import { Select } from "@oncesaid/ui"
 
 const roles = [
   { value: "viewer", label: "Viewer" },

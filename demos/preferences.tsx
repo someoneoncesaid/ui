@@ -4,7 +4,7 @@ import {
   createLocalStorage,
   createPreference,
   usePreference
-} from "oncesaid-ui"
+} from "@oncesaid/ui"
 
 import { useLog } from "./log"
 

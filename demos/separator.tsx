@@ -1,6 +1,6 @@
 import {
   Separator,
-} from "oncesaid-ui"
+} from "@oncesaid/ui"
 
 export default function Demo() {
   return (

@@ -1,4 +1,4 @@
-import { Drawer, DrawerClose, Input } from "oncesaid-ui"
+import { Drawer, DrawerClose, Input } from "@oncesaid/ui"
 
 export default function Demo() {
   return (

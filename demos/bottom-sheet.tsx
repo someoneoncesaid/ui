@@ -1,5 +1,5 @@
 import * as React from "react"
-import { BottomSheet, BottomSheetClose } from "oncesaid-ui"
+import { BottomSheet, BottomSheetClose } from "@oncesaid/ui"
 
 const goal = { initial: 350, min: 200, max: 400, step: 10 }
 

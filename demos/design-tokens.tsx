@@ -17,7 +17,7 @@ import {
   ThemeCard,
   type ThemeAppearance,
   type ThemeTone,
-} from "oncesaid-ui"
+} from "@oncesaid/ui"
 import {
   Check,
   ChevronDown,

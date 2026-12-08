@@ -1,4 +1,4 @@
-import { Timeline } from "oncesaid-ui"
+import { Timeline } from "@oncesaid/ui"
 
 const events = [
   {

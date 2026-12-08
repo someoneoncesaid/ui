@@ -14,7 +14,7 @@ import {
   SelectItemIndicator,
   SelectTrigger,
   SelectValue,
-} from "oncesaid-ui"
+} from "@oncesaid/ui"
 
 import { CheckIcon, ChevronDownIcon } from "lucide-react"
 

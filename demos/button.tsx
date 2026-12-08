@@ -1,6 +1,6 @@
 import {
   ThemeButton,
-} from "oncesaid-ui"
+} from "@oncesaid/ui"
 import { ArrowRight, Download, LoaderCircle, Plus, Trash2 } from "lucide-react"
 const variants = [
   { value: "primary", label: "主要操作" },

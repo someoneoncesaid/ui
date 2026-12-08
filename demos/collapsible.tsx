@@ -1,4 +1,4 @@
-import { Collapsible } from "oncesaid-ui"
+import { Collapsible } from "@oncesaid/ui"
 import { ChevronDownIcon } from "lucide-react"
 
 const items = [

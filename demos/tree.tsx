@@ -1,4 +1,4 @@
-import { Tree, type TreeItemData } from "oncesaid-ui"
+import { Tree, type TreeItemData } from "@oncesaid/ui"
 
 const files: TreeItemData[] = [
   {

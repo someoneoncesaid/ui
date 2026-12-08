@@ -1,4 +1,4 @@
-import { Pagination } from "oncesaid-ui"
+import { Pagination } from "@oncesaid/ui"
 import { useLog } from "./log"
 
 export default function Demo() {

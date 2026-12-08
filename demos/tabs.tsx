@@ -1,4 +1,4 @@
-import { Tabs } from "oncesaid-ui"
+import { Tabs } from "@oncesaid/ui"
 
 export default function Demo() {
   return (

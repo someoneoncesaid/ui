@@ -12,8 +12,8 @@
     "moduleDetection": "force",
     "moduleResolution": "bundler",
     "paths": {
-      "oncesaid-ui": ["../packages/ui/src/index.tsx"],
-      "oncesaid-ui/*": ["../packages/ui/src/*"]
+      "@oncesaid/ui": ["../packages/ui/src/index.tsx"],
+      "@oncesaid/ui/*": ["../packages/ui/src/*"]
     },
     "verbatimModuleSyntax": true,
     "resolveJsonModule": true,

@@ -1,4 +1,4 @@
-import { Autocomplete } from "oncesaid-ui"
+import { Autocomplete } from "@oncesaid/ui"
 
 const fruits = [
   "Apple",

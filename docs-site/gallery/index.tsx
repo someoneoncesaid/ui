@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import { Link } from "@rspress/core/theme"
 import { ArrowUpRight } from "lucide-react"
-import { ThemeCard, type ThemeAppearance } from "oncesaid-ui"
+import { ThemeCard, type ThemeAppearance } from "@oncesaid/ui"
 import { GALLERY_GROUPS } from "./previews"
 import "./gallery.css"
 

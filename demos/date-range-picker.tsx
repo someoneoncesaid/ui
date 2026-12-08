@@ -1,4 +1,4 @@
-import { DateRangePicker } from "oncesaid-ui"
+import { DateRangePicker } from "@oncesaid/ui"
 
 export default function Demo() {
   return (

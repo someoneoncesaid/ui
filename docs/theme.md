@@ -1,6 +1,6 @@
 # 主题系统
 
-`oncesaid-ui` 的全部组件共享一套以 `--tile-*` 为源的语义 token。下面的面板直接读取当前主题的计算值：切换色调与外观时，色板与状态会同步更新；字号、间距、圆角、阴影与动效展示真实 token 值。点击任意色板即可复制对应的 CSS 变量。圆角、状态与动效章节同样以可操作的可视化面板呈现。
+`@oncesaid/ui` 的全部组件共享一套以 `--tile-*` 为源的语义 token。下面的面板直接读取当前主题的计算值：切换色调与外观时，色板与状态会同步更新；字号、间距、圆角、阴影与动效展示真实 token 值。点击任意色板即可复制对应的 CSS 变量。圆角、状态与动效章节同样以可操作的可视化面板呈现。
 
 ## 设计 Token
 
@@ -11,8 +11,8 @@
 `ThemeCard` 与 `ThemeRoot` 通过 `tone` 和 `appearance` 建立主题作用域，作用域内的所有组件共享同一套 token，并映射到 ui-sdk 的 `--ui-*` 变量。
 
 ```text
-import { ThemeCard, ThemeButton } from "oncesaid-ui"
-import "oncesaid-ui/components.css"
+import { ThemeCard, ThemeButton } from "@oncesaid/ui"
+import "@oncesaid/ui/components.css"
 
 export function Example() {
   return (

@@ -1,4 +1,4 @@
-import { Resizable, ResizableHandle, ResizablePanel } from "oncesaid-ui"
+import { Resizable, ResizableHandle, ResizablePanel } from "@oncesaid/ui"
 
 export default function Demo() {
   return (

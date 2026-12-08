@@ -1,4 +1,4 @@
-import { Checkbox } from "oncesaid-ui"
+import { Checkbox } from "@oncesaid/ui"
 
 const options = [
   { label: "Accept terms and conditions", checked: false, disabled: false },

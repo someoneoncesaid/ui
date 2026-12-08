@@ -30,7 +30,7 @@ import {
   TabsList,
   TabsPanel,
   TabsTab,
-} from "oncesaid-ui"
+} from "@oncesaid/ui"
 
 
 

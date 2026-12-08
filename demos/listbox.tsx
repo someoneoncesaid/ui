@@ -1,4 +1,4 @@
-import { Listbox } from "oncesaid-ui"
+import { Listbox } from "@oncesaid/ui"
 
 const topics = [
   { value: "comments", label: "Comments" },

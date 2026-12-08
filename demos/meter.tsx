@@ -1,5 +1,5 @@
 import { useId, useState } from "react"
-import { Button, Meter, MeterLabel, MeterTrack, MeterValue } from "oncesaid-ui"
+import { Button, Meter, MeterLabel, MeterTrack, MeterValue } from "@oncesaid/ui"
 
 const categories = [
   { label: "Documents", amount: 32 },

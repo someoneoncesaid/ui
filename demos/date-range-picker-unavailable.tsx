@@ -14,7 +14,7 @@ import {
   Field,
   FieldDescription,
   FieldLabel,
-} from "oncesaid-ui"
+} from "@oncesaid/ui"
 import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 import { useState } from "react"
 

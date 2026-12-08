@@ -1,4 +1,4 @@
-import { HoverCard } from "oncesaid-ui"
+import { HoverCard } from "@oncesaid/ui"
 
 export default function Demo() {
   return (

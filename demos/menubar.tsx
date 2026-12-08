@@ -1,4 +1,4 @@
-import { Menubar, type MenubarMenu } from "oncesaid-ui"
+import { Menubar, type MenubarMenu } from "@oncesaid/ui"
 import { useLog } from "./log"
 
 export default function Demo() {

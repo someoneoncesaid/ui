@@ -1,4 +1,4 @@
-import { Input, Popover, PopoverClose } from "oncesaid-ui"
+import { Input, Popover, PopoverClose } from "@oncesaid/ui"
 
 export default function Demo() {
   return (

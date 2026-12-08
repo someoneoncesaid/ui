@@ -1,4 +1,4 @@
-import { AlertDialog, AlertDialogClose } from "oncesaid-ui"
+import { AlertDialog, AlertDialogClose } from "@oncesaid/ui"
 
 export default function Demo() {
   return (

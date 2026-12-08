@@ -3,8 +3,8 @@
   "compilerOptions": {
     "noEmit": true,
     "paths": {
-      "oncesaid-ui": ["./packages/ui/src/index.tsx"],
-      "oncesaid-ui/*": ["./packages/ui/src/*"],
+      "@oncesaid/ui": ["./packages/ui/src/index.tsx"],
+      "@oncesaid/ui/*": ["./packages/ui/src/*"],
       "@@/*": ["./.dumi/tmp/*"]
     }
   },

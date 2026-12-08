@@ -1,6 +1,6 @@
-# oncesaid-ui
+# @oncesaid/ui
 
-oncesaid-ui 是一个基于 ui-sdk React 的组件包，每个组件都可以直接使用。默认 white 主题使用中性灰阶和明暗角色色；控件、弹层和内容容器的基础圆角分别为 18px、26px 和 34px。
+@oncesaid/ui 是一个基于 ui-sdk React 的组件包，每个组件都可以直接使用。默认 white 主题使用中性灰阶和明暗角色色；控件、弹层和内容容器的基础圆角分别为 18px、26px 和 34px。
 
 `ThemeCard` 提供主题 token，支持 8 种 tone 与 `appearance="light" | "dark"`。`ThemeButton` 保留 ui-sdk 的键盘、pending 与禁用行为，并提供 primary、secondary、ghost、danger 四种变体和三档尺寸。
 
@@ -74,7 +74,7 @@ oncesaid-ui 是一个基于 ui-sdk React 的组件包，每个组件都可以直
 `ThemeButton` 默认使用 `variant="primary"` 与 `size="md"`，也支持 secondary、ghost、danger 和 sm、lg。其他属性透传给 ui-sdk 的 Button。
 
 ```tsx | pure
-import { ThemeCard, ThemeButton } from "oncesaid-ui"
+import { ThemeCard, ThemeButton } from "@oncesaid/ui"
 
 ;<ThemeCard tone="white" appearance="dark">
   <ThemeButton variant="primary" size="md">

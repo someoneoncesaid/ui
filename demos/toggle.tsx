@@ -1,5 +1,5 @@
 ;
-import { Toggle, ToggleGroup, ToggleIcon } from "oncesaid-ui"
+import { Toggle, ToggleGroup, ToggleIcon } from "@oncesaid/ui"
 import { BoldIcon, ItalicIcon, StarIcon, UnderlineIcon } from "lucide-react";
 
 export default function Demo() {

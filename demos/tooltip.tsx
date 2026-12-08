@@ -1,4 +1,4 @@
-import { Tooltip } from "oncesaid-ui"
+import { Tooltip } from "@oncesaid/ui"
 import { BookmarkIcon } from "lucide-react"
 
 export default function Demo() {

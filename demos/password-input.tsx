@@ -1,4 +1,4 @@
-import { PasswordInput } from "oncesaid-ui"
+import { PasswordInput } from "@oncesaid/ui"
 
 export default function Demo() {
   return (

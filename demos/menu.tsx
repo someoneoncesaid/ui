@@ -1,4 +1,4 @@
-import { Menu, type MenuData } from "oncesaid-ui"
+import { Menu, type MenuData } from "@oncesaid/ui"
 import { useLog } from "./log"
 
 const projectMenu: MenuData = [

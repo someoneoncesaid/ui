@@ -1,4 +1,4 @@
-import { Rating } from "oncesaid-ui"
+import { Rating } from "@oncesaid/ui"
 
 export default function Demo() {
   return (

@@ -3,7 +3,7 @@ import {
   Radio,
   RadioGroup,
   RadioIndicator,
-} from "oncesaid-ui"
+} from "@oncesaid/ui"
 
 const speeds = [
   { value: "standard", label: "Standard" },

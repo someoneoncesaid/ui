@@ -65,7 +65,7 @@ import {
   EmptyState,
   Avatar,
   AvatarFallback,
-} from "oncesaid-ui"
+} from "@oncesaid/ui"
 import {
   ArrowDownToLine,
   ArrowUpDown,
@@ -95,7 +95,7 @@ import {
   type Project,
   type ProjectStatus,
 } from "./admin-data"
-import "oncesaid-ui/components.css"
+import "@oncesaid/ui/components.css"
 
 type Page = "projects" | "overview" | "members" | "settings"
 type Draft = Omit<Project, "id" | "progress" | "budget"> & {
@@ -1190,7 +1190,7 @@ function WorkspaceDemo({
             {loaded ? "项目更改已保存到当前浏览器" : "正在载入演示数据"}
           </Text>
           <Text tone="muted" size="sm">
-            使用 oncesaid-ui 默认组件
+            使用 @oncesaid/ui 默认组件
           </Text>
         </Inline>
       </AppShell>

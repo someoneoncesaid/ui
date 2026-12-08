@@ -300,15 +300,15 @@ test("the admin demo only composes the public theme components and stylesheet", 
   const imports = ast.statements
     .filter(ts.isImportDeclaration)
     .map((statement) => statement.moduleSpecifier.text)
-  assert.ok(imports.includes("oncesaid-ui"))
-  assert.ok(imports.includes("oncesaid-ui/components.css"))
+  assert.ok(imports.includes("@oncesaid/ui"))
+  assert.ok(imports.includes("@oncesaid/ui/components.css"))
   assert.equal(
     imports.some((name) => name.startsWith("@ui-sdk/")),
     false
   )
   assert.deepEqual(
     imports.filter((name) => name.endsWith(".css")),
-    ["oncesaid-ui/components.css"]
+    ["@oncesaid/ui/components.css"]
   )
   function visit(node) {
     if (ts.isJsxAttribute(node))
@@ -341,7 +341,7 @@ test("the demos import their components from the package entry", () => {
     assert.equal(
       imports.some((specifier) => specifier.startsWith("@ui-sdk/")),
       false,
-      `${name} must import from oncesaid-ui instead of ui-sdk`
+      `${name} must import from @oncesaid/ui instead of ui-sdk`
     )
   }
 })

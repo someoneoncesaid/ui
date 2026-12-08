@@ -37,14 +37,14 @@ export function demoPlugin(options: DemoPluginOptions): RspressPlugin {
   const docsFallback = options.docsFallback ?? "/components/"
 
   return {
-    name: "oncesaid-ui-rspress-plugin",
+    name: "@oncesaid/rspress-plugin",
 
     // Resolved from the consumer's node_modules, so pnpm/workspace layouts and
     // absolute plugin paths do not leak into the generated config.
-    globalStyles: "oncesaid-ui-rspress-plugin/styles.css",
+    globalStyles: "@oncesaid/rspress-plugin/styles.css",
     markdown: {
       // Rspress derives the binding from the specifier basename: "demo" -> Demo.
-      globalComponents: ["oncesaid-ui-rspress-plugin/demo"],
+      globalComponents: ["@oncesaid/rspress-plugin/demo"],
     },
 
     builderConfig: {
@@ -86,7 +86,7 @@ head:
       content: noindex
 ---
 
-import PreviewPage from "oncesaid-ui-rspress-plugin/preview";
+import PreviewPage from "@oncesaid/rspress-plugin/preview";
 
 <PreviewPage />
 `,

@@ -3,7 +3,7 @@ import {
   DialogClose,
   Field,
   Input,
-} from "oncesaid-ui"
+} from "@oncesaid/ui"
 
 export default function Demo() {
   return (

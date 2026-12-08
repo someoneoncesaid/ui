@@ -1,4 +1,4 @@
-# oncesaid-ui-rspress-plugin
+# @oncesaid/rspress-plugin
 
 Rspress v2 的 demo 预览插件。它从组件文档里的 `<Demo name="..." />` 自动发现示例，生成源码清单，并提供：
 
@@ -14,7 +14,7 @@ Rspress v2 的 demo 预览插件。它从组件文档里的 `<Demo name="..." />
 // rspress.config.ts
 import * as path from "node:path";
 import { defineConfig } from "@rspress/core";
-import { demoPlugin } from "oncesaid-ui-rspress-plugin";
+import { demoPlugin } from "@oncesaid/rspress-plugin";
 
 export default defineConfig({
   root: path.join(__dirname, "docs"),
@@ -88,7 +88,7 @@ export default function DemoShell({ children }: { children: ReactNode }) {
 
 ## 包导出
 
-- `oncesaid-ui-rspress-plugin`：插件工厂 `demoPlugin` / 默认导出。
-- `oncesaid-ui-rspress-plugin/demo`：全局 `<Demo>` 组件（Rspress 会自动注册）。
-- `oncesaid-ui-rspress-plugin/preview`：独立预览页组件。
-- `oncesaid-ui-rspress-plugin/styles.css`：toolbar 与预览页样式（插件通过 `globalStyles` 自动加载）。
+- `@oncesaid/rspress-plugin`：插件工厂 `demoPlugin` / 默认导出。
+- `@oncesaid/rspress-plugin/demo`：全局 `<Demo>` 组件（Rspress 会自动注册）。
+- `@oncesaid/rspress-plugin/preview`：独立预览页组件。
+- `@oncesaid/rspress-plugin/styles.css`：toolbar 与预览页样式（插件通过 `globalStyles` 自动加载）。

@@ -108,7 +108,7 @@ import {
   createPreference,
   createToaster,
   usePreference,
-} from "oncesaid-ui"
+} from "@oncesaid/ui"
 import {
   BoldIcon,
   BookmarkIcon,

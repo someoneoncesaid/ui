@@ -1,4 +1,4 @@
-import { Accordion } from "oncesaid-ui"
+import { Accordion } from "@oncesaid/ui"
 
 const items = [
   {

@@ -1,4 +1,4 @@
-import { Combobox } from "oncesaid-ui"
+import { Combobox } from "@oncesaid/ui"
 
 const frameworks = [
   { value: "next", label: "Next.js" },

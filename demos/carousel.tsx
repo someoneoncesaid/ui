@@ -1,4 +1,4 @@
-import { Carousel } from "oncesaid-ui"
+import { Carousel } from "@oncesaid/ui"
 
 const slides = [1, 2, 3, 4, 5]
 

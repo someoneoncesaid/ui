@@ -1,4 +1,4 @@
-import { Waterfall, type WaterfallData } from "oncesaid-ui"
+import { Waterfall, type WaterfallData } from "@oncesaid/ui"
 
 const requests: WaterfallData = [
   { value: "document", label: "/", start: 0, duration: 182 },

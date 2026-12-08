@@ -1,4 +1,4 @@
-import { SegmentedControl } from "oncesaid-ui"
+import { SegmentedControl } from "@oncesaid/ui"
 
 export default function Demo() {
   return (

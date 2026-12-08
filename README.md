@@ -1,6 +1,6 @@
-# oncesaid-ui
+# @oncesaid/ui
 
-oncesaid-ui 是一个基于 ui-sdk React 的组件包，每个组件都可以直接使用。需要 React 19。
+@oncesaid/ui 是一个基于 ui-sdk React 的组件包，每个组件都可以直接使用。需要 React 19。
 
 - `pnpm install` 安装 workspace 依赖。
 - `pnpm dev` 启动 dumi 文档站，首页可切换色调、明暗外观并体验核心组件。
@@ -16,13 +16,13 @@ oncesaid-ui 是一个基于 ui-sdk React 的组件包，每个组件都可以直
 
 仓库使用 pnpm workspaces：
 
-- `packages/ui`：基础包 `oncesaid-ui`，组件源码在 `packages/ui/src/`。
+- `packages/ui`：基础包 `@oncesaid/ui`，组件源码在 `packages/ui/src/`。
 - `packages/oncesaid-ui-rspress-plugin`：Rspress demo 预览插件。
 - `docs/`、`demos/`、`docs-site/`、`tests/`：dumi 与 Rspress 共用文档、示例和测试。
 
 ## Rspress 文档站
 
-`docs-site/` 是 Rspress 文档站，demo 预览由 `oncesaid-ui-rspress-plugin` 提供：
+`docs-site/` 是 Rspress 文档站，demo 预览由 `@oncesaid/rspress-plugin` 提供：
 
 - `pnpm docs:rspress:dev` 启动开发服务器。
 - `pnpm docs:rspress:build` 生成静态站点到 `docs-site/doc_build`。
@@ -42,8 +42,8 @@ oncesaid-ui 是一个基于 ui-sdk React 的组件包，每个组件都可以直
 ## 使用
 
 ```tsx
-import { ThemeCard, ThemeButton } from "oncesaid-ui"
-import "oncesaid-ui/components.css"
+import { ThemeCard, ThemeButton } from "@oncesaid/ui"
+import "@oncesaid/ui/components.css"
 
 export function Example() {
   return (
@@ -72,7 +72,7 @@ export function Example() {
 ## ButtonGroup
 
 ```tsx
-import { ButtonGroup, ThemeButton } from "oncesaid-ui"
+import { ButtonGroup, ThemeButton } from "@oncesaid/ui"
 
 ;<ButtonGroup aria-label="文档操作">
   <ThemeButton variant="secondary">编辑</ThemeButton>
@@ -87,8 +87,8 @@ import { ButtonGroup, ThemeButton } from "oncesaid-ui"
 常用组件提供简单 props，内部已经组合好子部件：
 
 ```tsx
-import { Input, Select } from "oncesaid-ui"
-import "oncesaid-ui/components.css"
+import { Input, Select } from "@oncesaid/ui"
+import "@oncesaid/ui/components.css"
 
 <Input
   label="网站"
@@ -118,13 +118,13 @@ import "oncesaid-ui/components.css"
 
 ## 中后台 Demo
 
-`docs/admin.md` 提供项目管理工作台，布局和交互组件统一从 `oncesaid-ui` 导入，样式使用 `oncesaid-ui/components.css`。`ThemeCard` 自动提供组件的样式作用域，不需要额外设置 demo 属性。
+`docs/admin.md` 提供项目管理工作台，布局和交互组件统一从 `@oncesaid/ui` 导入，样式使用 `@oncesaid/ui/components.css`。`ThemeCard` 自动提供组件的样式作用域，不需要额外设置 demo 属性。
 
-包入口导出文档中的全部组件及其子部件，Accordion、Calendar、DatePicker、Select、Combobox、Menu、Dialog、Drawer、BottomSheet 等都可以直接从 `oncesaid-ui` 导入。示例统一使用包入口，样式通过 `oncesaid-ui/components.css` 加载。Drawer 默认从右侧打开，BottomSheet 默认从底部打开；交互和无障碍行为由底层 ui-sdk 提供。
+包入口导出文档中的全部组件及其子部件，Accordion、Calendar、DatePicker、Select、Combobox、Menu、Dialog、Drawer、BottomSheet 等都可以直接从 `@oncesaid/ui` 导入。示例统一使用包入口，样式通过 `@oncesaid/ui/components.css` 加载。Drawer 默认从右侧打开，BottomSheet 默认从底部打开；交互和无障碍行为由底层 ui-sdk 提供。
 
 ```tsx
-import { ThemeCard, Input, Field, FieldLabel } from "oncesaid-ui"
-import "oncesaid-ui/components.css"
+import { ThemeCard, Input, Field, FieldLabel } from "@oncesaid/ui"
+import "@oncesaid/ui/components.css"
 
 ;<ThemeCard>
   <Field>
@@ -135,3 +135,7 @@ import "oncesaid-ui/components.css"
 ```
 
 中后台组合使用 `ThemeRoot`、`AppShell`、`PageHeader`、`Panel`、`Grid`、`Stack`、`Inline`、`NavigationItem`、`Table`、`Stat`、`Badge`、`Text` 和 `EmptyState` 等库组件。示例没有单独的 CSS，也不覆盖交互组件的默认样式。
+
+## 发布
+
+推送到 `v*` tag 会触发 GitHub Actions，把 `@oncesaid/ui` 和 `@oncesaid/rspress-plugin` 发布到阿里云效 Packages。配置方式、版本流程和本地发布命令见 [PUBLISHING.md](PUBLISHING.md)。

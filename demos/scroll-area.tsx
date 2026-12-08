@@ -1,4 +1,4 @@
-import { ScrollArea } from "oncesaid-ui"
+import { ScrollArea } from "@oncesaid/ui"
 
 const tags = Array.from(
   { length: 50 },

@@ -1,4 +1,4 @@
-import { Avatar } from "oncesaid-ui"
+import { Avatar } from "@oncesaid/ui"
 
 const person = {
   name: "shadcn",

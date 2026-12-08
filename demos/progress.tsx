@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { Button, Progress } from "oncesaid-ui"
+import { Button, Progress } from "@oncesaid/ui"
 export default function Demo() {
   const [value, setValue] = useState<number | null>(60)
   return (

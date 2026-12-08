@@ -1,4 +1,4 @@
-import { Command, type CommandData } from "oncesaid-ui"
+import { Command, type CommandData } from "@oncesaid/ui"
 import { useLog } from "./log"
 
 const commands: CommandData = [

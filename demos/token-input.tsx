@@ -1,4 +1,4 @@
-import { TokenInput } from "oncesaid-ui"
+import { TokenInput } from "@oncesaid/ui"
 
 const people = [
   { value: "hollis", label: "Hollis Grant" },

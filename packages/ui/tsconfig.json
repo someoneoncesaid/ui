@@ -4,7 +4,7 @@
     "rootDir": "src",
     "outDir": "dist",
     "paths": {
-      "oncesaid-ui": ["./src/index.tsx"]
+      "@oncesaid/ui": ["./src/index.tsx"]
     }
   },
   "include": ["src"]

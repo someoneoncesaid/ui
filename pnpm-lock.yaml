@@ -41,10 +41,10 @@ importers:
       '@rspress/core':
         specifier: ^2.1.5
         version: 2.1.6(@rspack/core@2.3.6(@swc/helpers@0.5.24))(core-js@3.34.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1)
-      oncesaid-ui:
+      '@oncesaid/ui':
         specifier: workspace:*
         version: link:../packages/ui
-      oncesaid-ui-rspress-plugin:
+      '@oncesaid/rspress-plugin':
         specifier: workspace:*
         version: link:../packages/oncesaid-ui-rspress-plugin
     devDependencies:

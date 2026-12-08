@@ -7,7 +7,7 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
   NavigationMenuViewport,
-} from "oncesaid-ui"
+} from "@oncesaid/ui"
 import {
   ArrowRightIcon,
   ChevronDownIcon,

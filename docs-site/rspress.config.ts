@@ -1,7 +1,7 @@
 import * as path from "node:path";
 import { defineConfig } from "@rspress/core";
 import { pluginApiDocgen } from "@rspress/plugin-api-docgen";
-import { demoPlugin } from "oncesaid-ui-rspress-plugin";
+import { demoPlugin } from "@oncesaid/rspress-plugin";
 import { apiComponents } from "./api/components";
 
 const docgenTsconfig = path.join(
@@ -58,12 +58,12 @@ export default defineConfig({
   builderConfig: {
     resolve: {
       alias: {
-        "oncesaid-ui": path.join(__dirname, "../packages/ui/src/index.tsx"),
-        "oncesaid-ui/components.css": path.join(
+        "@oncesaid/ui": path.join(__dirname, "../packages/ui/src/index.tsx"),
+        "@oncesaid/ui/components.css": path.join(
           __dirname,
           "../packages/ui/src/components.css"
         ),
-        "oncesaid-ui/theme.css": path.join(
+        "@oncesaid/ui/theme.css": path.join(
           __dirname,
           "../packages/ui/src/theme.css"
         ),

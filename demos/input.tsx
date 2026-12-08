@@ -1,4 +1,4 @@
-import { Input } from "oncesaid-ui"
+import { Input } from "@oncesaid/ui"
 import { useLog } from "./log"
 
 export default function Demo() {

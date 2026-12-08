@@ -1,4 +1,4 @@
-import { FileInput } from "oncesaid-ui"
+import { FileInput } from "@oncesaid/ui"
 
 export default function Demo() {
   return (

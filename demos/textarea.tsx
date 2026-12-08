@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { Textarea } from "oncesaid-ui"
+import { Textarea } from "@oncesaid/ui"
 
 export default function Demo() {
   const [value, setValue] = useState("")

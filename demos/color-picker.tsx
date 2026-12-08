@@ -13,7 +13,7 @@ import {
   ColorPickerSwatch,
   ColorPickerSwatches,
   ColorPickerSwatchItem
-} from "oncesaid-ui"
+} from "@oncesaid/ui"
 
 import { Pipette } from "lucide-react"
 

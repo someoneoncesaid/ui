@@ -1,4 +1,4 @@
-import { TriggerMenu } from "oncesaid-ui"
+import { TriggerMenu } from "@oncesaid/ui"
 
 const people = [
   { value: "hollis", label: "Hollis Grant" },

@@ -1,0 +1,63 @@
+name: Publish npm packages to Yunxiao
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      dist_tag:
+        description: "npm dist-tag（例如 latest、next、beta）"
+        required: false
+        default: latest
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-yunxiao-npm
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Build and publish
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11.28.11
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run tests
+        run: pnpm test
+
+      - name: Build packages
+        run: pnpm build
+
+      - name: Configure Yunxiao npm registry
+        env:
+          NPM_REGISTRY: ${{ secrets.YUNXIAO_NPM_REGISTRY }}
+          NPMRC_CONTENT: ${{ secrets.YUNXIAO_NPMRC }}
+          NPM_TOKEN: ${{ secrets.YUNXIAO_NPM_TOKEN }}
+          NPM_USERNAME: ${{ secrets.YUNXIAO_NPM_USERNAME }}
+          NPM_PASSWORD: ${{ secrets.YUNXIAO_NPM_PASSWORD }}
+        run: bash scripts/ci/setup-npmrc.sh
+
+      - name: Publish packages
+        env:
+          NPM_REGISTRY: ${{ secrets.YUNXIAO_NPM_REGISTRY }}
+          NPM_DIST_TAG: ${{ inputs.dist_tag || 'latest' }}
+        run: node scripts/publish-yunxiao.mjs

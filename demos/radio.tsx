@@ -1,4 +1,4 @@
-import { RadioGroup } from "oncesaid-ui"
+import { RadioGroup } from "@oncesaid/ui"
 
 const speeds = [
   { value: "standard", label: "Standard", description: "5–7 business days" },

@@ -1,4 +1,4 @@
-import { NumberInput } from "oncesaid-ui"
+import { NumberInput } from "@oncesaid/ui"
 import { useLog } from "./log"
 
 export default function Demo() {

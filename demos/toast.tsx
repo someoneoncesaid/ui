@@ -7,7 +7,7 @@ import {
   ToastRegion,
   ToastTitle,
   createToaster
-} from "oncesaid-ui"
+} from "@oncesaid/ui"
 import { useLog } from "./log"
 import {
   Check,

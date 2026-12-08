@@ -4,14 +4,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "pnpm --filter oncesaid-ui-rspress-plugin run build && rspress build",
-    "dev": "pnpm --filter oncesaid-ui-rspress-plugin run build && rspress dev",
+    "build": "pnpm --filter @oncesaid/rspress-plugin run build && rspress build",
+    "dev": "pnpm --filter @oncesaid/rspress-plugin run build && rspress dev",
     "preview": "rspress preview"
   },
   "dependencies": {
     "@rspress/core": "^2.1.5",
-    "oncesaid-ui": "workspace:*",
-    "oncesaid-ui-rspress-plugin": "workspace:*"
+    "@oncesaid/ui": "workspace:*",
+    "@oncesaid/rspress-plugin": "workspace:*"
   },
   "devDependencies": {
     "@rspress/plugin-api-docgen": "^2.1.6",

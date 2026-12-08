@@ -1,7 +1,7 @@
 import {
   ButtonGroup,
   ThemeButton,
-} from "oncesaid-ui"
+} from "@oncesaid/ui"
 import { Copy, Download, Share2 } from "lucide-react"
 export default function Demo() {
   return (

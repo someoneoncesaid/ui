@@ -11,7 +11,7 @@ import {
   CalendarWeekday,
   CalendarWeekdays,
   CalendarWeeks,
-} from "oncesaid-ui"
+} from "@oncesaid/ui"
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 
 export default function Demo() {

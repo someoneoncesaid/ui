@@ -4,7 +4,7 @@ import {
   Toolbar,
   ToolbarButton,
   ToolbarSeparator
-} from "oncesaid-ui"
+} from "@oncesaid/ui"
 
 import { BoldIcon, ItalicIcon, LinkIcon, UnderlineIcon } from "lucide-react"
 import { useLog } from "./log"
