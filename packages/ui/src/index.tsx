@@ -544,9 +544,21 @@ function Stack({
 
 function Inline({
   justify = "start",
+  toolbar = false,
   ...props
-}: ComponentProps<"div"> & { justify?: "start" | "between" | "end" }) {
-  return <div {...props} data-theme-part="inline" data-justify={justify} />
+}: ComponentProps<"div"> & {
+  justify?: "start" | "between" | "end"
+  /** 工具栏模式：输入框和下拉在行内保持合理宽度，空间不足时换行。 */
+  toolbar?: boolean
+}) {
+  return (
+    <div
+      {...props}
+      data-theme-part="inline"
+      data-justify={justify}
+      data-toolbar={toolbar ? "" : undefined}
+    />
+  )
 }
 
 function Grid({

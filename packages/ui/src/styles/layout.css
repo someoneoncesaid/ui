@@ -103,6 +103,11 @@
   [data-theme-part="inline"][data-justify="end"] {
     justify-content: flex-end;
   }
+  [data-theme-part="inline"][data-toolbar] > [data-slot="input"],
+  [data-theme-part="inline"][data-toolbar] > [data-slot="input-group"] {
+    flex: 0 1 264px;
+    min-width: 0;
+  }
   [data-theme-part="inline"] > svg,
   [data-theme-part="navigation-item"] > svg {
     flex: none;

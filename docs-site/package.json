@@ -4,17 +4,19 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "pnpm --filter @oncesaid/rspress-plugin run build && rspress build",
-    "dev": "pnpm --filter @oncesaid/rspress-plugin run build && rspress dev",
+    "build": "pnpm --filter @oncesaid/ui run build && pnpm --filter @oncesaid/rspress-plugin run build && pnpm --filter @oncesaid/filter-bar run build && rspress build",
+    "dev": "pnpm --filter @oncesaid/ui run build && pnpm --filter @oncesaid/rspress-plugin run build && pnpm --filter @oncesaid/filter-bar run build && rspress dev",
     "preview": "rspress preview"
   },
   "dependencies": {
     "@rspress/core": "^2.1.5",
     "@oncesaid/ui": "workspace:*",
+    "@oncesaid/filter-bar": "workspace:*",
     "@oncesaid/rspress-plugin": "workspace:*"
   },
   "devDependencies": {
     "@rspress/plugin-api-docgen": "^2.1.6",
+    "@rspress/plugin-llms": "^2.1.6",
     "@types/node": "^22.8.1",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",

@@ -1,0 +1,44 @@
+{
+  "name": "@oncesaid/filter-bar",
+  "version": "0.1.0",
+  "description": "Oncesaid UI 的搜索筛选栏与页面框架组件。",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/someoneoncesaid/ui.git",
+    "directory": "packages/filter-bar"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "lucide-react": "1.54.0"
+  },
+  "peerDependencies": {
+    "@oncesaid/ui": ">=0.1.0",
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@oncesaid/ui": "workspace:*",
+    "@types/react": "^19.0.0",
+    "react": "^19.0.0",
+    "typescript": "~5.9.3"
+  }
+}

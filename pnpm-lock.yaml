@@ -11,6 +11,9 @@ importers:
 
   .:
     devDependencies:
+      '@oncesaid/filter-bar':
+        specifier: workspace:*
+        version: link:packages/filter-bar
       '@types/node':
         specifier: ^22.8.1
         version: 22.20.7
@@ -38,19 +41,25 @@ importers:
 
   docs-site:
     dependencies:
-      '@rspress/core':
-        specifier: ^2.1.5
-        version: 2.1.6(@rspack/core@2.3.6(@swc/helpers@0.5.24))(core-js@3.34.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1)
-      '@oncesaid/ui':
+      '@oncesaid/filter-bar':
         specifier: workspace:*
-        version: link:../packages/ui
+        version: link:../packages/filter-bar
       '@oncesaid/rspress-plugin':
         specifier: workspace:*
         version: link:../packages/oncesaid-ui-rspress-plugin
+      '@oncesaid/ui':
+        specifier: workspace:*
+        version: link:../packages/ui
+      '@rspress/core':
+        specifier: ^2.1.5
+        version: 2.1.6(@rspack/core@2.3.6(@swc/helpers@0.5.24))(core-js@3.34.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1)
     devDependencies:
       '@rspress/plugin-api-docgen':
         specifier: ^2.1.6
         version: 2.1.6(patch_hash=1dbd76117949d5155613f80497da25a8a22913c5fca173021dcb7f3b42ac5a11)(@rspress/core@2.1.6(@rspack/core@2.3.6(@swc/helpers@0.5.24))(core-js@3.34.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1)(typescript@5.9.3)
+      '@rspress/plugin-llms':
+        specifier: ^2.1.6
+        version: 2.1.6(@rspress/core@2.1.6(@rspack/core@2.3.6(@swc/helpers@0.5.24))(core-js@3.34.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1))(supports-color@8.1.1)
       '@types/node':
         specifier: ^22.8.1
         version: 22.20.7
@@ -69,6 +78,25 @@ importers:
       react-dom:
         specifier: ^19.0.0
         version: 19.3.1(react@19.3.1)
+      typescript:
+        specifier: ~5.9.3
+        version: 5.9.3
+
+  packages/filter-bar:
+    dependencies:
+      lucide-react:
+        specifier: 1.54.0
+        version: 1.54.0(@types/react@19.3.3)(react@19.3.1)
+    devDependencies:
+      '@oncesaid/ui':
+        specifier: workspace:*
+        version: link:../ui
+      '@types/react':
+        specifier: ^19.0.0
+        version: 19.3.3
+      react:
+        specifier: ^19.0.0
+        version: 19.3.1
       typescript:
         specifier: ~5.9.3
         version: 5.9.3
@@ -1369,6 +1397,12 @@ packages:
     peerDependenciesMeta:
       typescript:
         optional: true
+
+  '@rspress/plugin-llms@2.1.6':
+    resolution: {integrity: sha512-Ln5mFk2r3it3LJDH1NHgSS4+rFBcP4DGasbc6eHo3MAg15GY9aan5hfuYemoUWWa6RPWbh6ulovkPQi4/7Ew9g==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    peerDependencies:
+      '@rspress/core': ^2.1.0-beta.2
 
   '@rspress/shared@2.1.6':
     resolution: {integrity: sha512-ecHmNItlMsMU5FEf0CeBKZa4XNCE5fpwCED+1/lmcwIhozyBvd4j4Ook/8IyTT3UqgruJDZ2DwQqfyvCW7zmLg==}
@@ -8736,6 +8770,17 @@ snapshots:
     transitivePeerDependencies:
       - '@types/react'
       - react
+      - supports-color
+
+  '@rspress/plugin-llms@2.1.6(@rspress/core@2.1.6(@rspack/core@2.3.6(@swc/helpers@0.5.24))(core-js@3.34.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1))(supports-color@8.1.1)':
+    dependencies:
+      '@rspress/core': 2.1.6(@rspack/core@2.3.6(@swc/helpers@0.5.24))(core-js@3.34.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1)
+      remark-mdx: 3.1.1(supports-color@8.1.1)
+      remark-parse: 11.0.0(supports-color@8.1.1)
+      remark-stringify: 11.0.0
+      unified: 11.0.5
+      unist-util-visit: 5.2.0
+    transitivePeerDependencies:
       - supports-color
 
   '@rspress/shared@2.1.6(core-js@3.34.0)(supports-color@8.1.1)':

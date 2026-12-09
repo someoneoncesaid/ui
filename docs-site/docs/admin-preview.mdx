@@ -1,0 +1,19 @@
+---
+pageType: blank
+sidebar: false
+title: 项目管理工作台
+description: 使用 @oncesaid/ui 搭建的项目管理工作台。
+head:
+  - - meta
+    - name: robots
+      content: noindex
+---
+
+import { BrowserOnly } from "@rspress/core/runtime";
+import AdminDemo from "../../demos/admin-demo";
+
+<div className="rp-not-doc">
+  <BrowserOnly fallback={<p>此示例在浏览器中渲染。</p>}>
+    {() => <AdminDemo />}
+  </BrowserOnly>
+</div>

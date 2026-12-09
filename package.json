@@ -47,6 +47,7 @@
     "test:slider": "node tests/slider-browser-check.mjs"
   },
   "devDependencies": {
+    "@oncesaid/filter-bar": "workspace:*",
     "@types/node": "^22.8.1",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",

@@ -51,12 +51,10 @@ import {
   ToastTitle,
   createToaster,
   createAgent,
-  AppShell,
   Stack,
   Inline,
   Grid,
   Panel,
-  PageHeader,
   NavigationItem,
   Stat,
   Badge,
@@ -66,6 +64,7 @@ import {
   Avatar,
   AvatarFallback,
 } from "@oncesaid/ui"
+import { ScreenShell, SearchFilterBar } from "@oncesaid/filter-bar"
 import {
   ArrowDownToLine,
   ArrowUpDown,
@@ -74,13 +73,14 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  CircleDashed,
+  ExternalLink,
   FolderKanban,
   LayoutDashboard,
   Layers3,
-  PanelLeftClose,
-  PanelLeftOpen,
   MoreHorizontal,
   Plus,
+  Search,
   Settings2,
   Trash2,
   Users,
@@ -553,12 +553,10 @@ function WorkspaceDemo({
 
   return (
     <ThemeRoot>
-      <AppShell
-        sidebar={{
-          collapsed,
-          onToggle,
-          icon: collapsed ? <PanelLeftOpen /> : <PanelLeftClose />,
-        }}
+      <ScreenShell
+        title={titles[page]}
+        collapsed={collapsed}
+        onToggle={onToggle}
         navigation={
           <Navigation
             page={page}
@@ -576,16 +574,34 @@ function WorkspaceDemo({
             }}
           />
         }
-        header={
+        actions={
           <>
-            <PageHeader title={titles[page]} />
-            <Inline>
-              {page === "projects" && (
+            {page === "projects" && (
                 <ThemeButton onClick={() => edit()}>
                   <Plus />
                   新建项目
                 </ThemeButton>
               )}
+              {typeof window !== "undefined" &&
+              /(^|\/)admin(?:\.html)?\/?$/.test(window.location.pathname) ? (
+                <ThemeButton
+                  variant="ghost"
+                  aria-label="在新窗口打开"
+                  onClick={() => {
+                    window.open(
+                      `${window.location.pathname.replace(
+                        /\/admin(?:\.html)?\/?$/,
+                        "/admin-preview",
+                      )}${window.location.search}`,
+                      "_blank",
+                      "noopener,noreferrer",
+                    )
+                  }}
+                >
+                  <ExternalLink aria-hidden="true" />
+                  新窗口
+                </ThemeButton>
+              ) : null}
               <Popover>
                 <PopoverTrigger aria-label="查看通知">
                   <Bell aria-hidden="true" />
@@ -631,7 +647,6 @@ function WorkspaceDemo({
                   </Stack>
                 </PopoverContent>
               </Popover>
-            </Inline>
           </>
         }
       >
@@ -650,52 +665,61 @@ function WorkspaceDemo({
         {page === "projects" && (
           <Stack gap="lg">
             <Inline justify="between">
-              <ButtonGroup aria-label="项目视图">
-                <ThemeButton
-                  size="sm"
-                  variant="ghost"
-                  aria-pressed={view === "list"}
-                  onClick={() => setView("list")}
-                >
-                  列表
-                </ThemeButton>
-                <ThemeButton
-                  size="sm"
-                  variant="ghost"
-                  aria-pressed={view === "board"}
-                  onClick={() => setView("board")}
-                >
-                  看板
-                </ThemeButton>
-              </ButtonGroup>
-              <Inline>
-                <Input
-                  aria-label="搜索项目"
-                  value={search}
-                  placeholder="搜索项目、编号或负责人"
-                  onValueChange={(value) => {
+              <SearchFilterBar
+                search={{
+                  value: search,
+                  label: "搜索项目",
+                  placeholder: "搜索项目、编号或负责人",
+                  icon: <Search aria-hidden="true" />,
+                  onChange: (value) => {
                     setSearch(value)
                     setPageNumber(1)
-                  }}
-                />
-                <Choice
-                  label="所属团队筛选"
-                  value={team}
-                  options={["全部团队", ...projectTeams]}
-                  onChange={(value) => {
-                    setTeam(value)
-                    setPageNumber(1)
-                  }}
-                />
-                <Choice
-                  label="项目状态"
-                  value={status}
-                  options={["全部项目", ...projectStatuses]}
-                  onChange={(value) => {
-                    setStatus(value)
-                    setPageNumber(1)
-                  }}
-                />
+                  },
+                }}
+                filters={[
+                  {
+                    key: "team",
+                    label: "所属团队筛选",
+                    icon: <Users aria-hidden="true" />,
+                    value: team,
+                    options: ["全部团队", ...projectTeams],
+                    onChange: (value) => {
+                      setTeam(value)
+                      setPageNumber(1)
+                    },
+                  },
+                  {
+                    key: "status",
+                    label: "项目状态",
+                    icon: <CircleDashed aria-hidden="true" />,
+                    value: status,
+                    options: ["全部项目", ...projectStatuses],
+                    onChange: (value) => {
+                      setStatus(value)
+                      setPageNumber(1)
+                    },
+                  },
+                ]}
+              />
+              <Inline>
+                <ButtonGroup aria-label="项目视图">
+                  <ThemeButton
+                    size="sm"
+                    variant="ghost"
+                    aria-pressed={view === "list"}
+                    onClick={() => setView("list")}
+                  >
+                    列表
+                  </ThemeButton>
+                  <ThemeButton
+                    size="sm"
+                    variant="ghost"
+                    aria-pressed={view === "board"}
+                    onClick={() => setView("board")}
+                  >
+                    看板
+                  </ThemeButton>
+                </ButtonGroup>
                 <ThemeButton
                   aria-label="导出列表"
                   variant="ghost"
@@ -1193,7 +1217,7 @@ function WorkspaceDemo({
             使用 @oncesaid/ui 默认组件
           </Text>
         </Inline>
-      </AppShell>
+      </ScreenShell>
       <Drawer open={drawerOpen} onOpenChange={setDrawerOpen}>
         <DrawerBackdrop />
         <DrawerContent initialFocus="content">

@@ -17,6 +17,7 @@
 仓库使用 pnpm workspaces：
 
 - `packages/ui`：基础包 `@oncesaid/ui`，组件源码在 `packages/ui/src/`。
+- `packages/filter-bar`：搜索筛选栏与页面框架 `@oncesaid/filter-bar`，中后台 demo 复用。
 - `packages/oncesaid-ui-rspress-plugin`：Rspress demo 预览插件。
 - `docs/`、`demos/`、`docs-site/`、`tests/`：dumi 与 Rspress 共用文档、示例和测试。
 
@@ -138,4 +139,4 @@ import "@oncesaid/ui/components.css"
 
 ## 发布
 
-推送到 `v*` tag 会触发 GitHub Actions，把 `@oncesaid/ui` 和 `@oncesaid/rspress-plugin` 发布到阿里云效 Packages。配置方式、版本流程和本地发布命令见 [PUBLISHING.md](PUBLISHING.md)。
+推送到 `v*` tag 会触发 GitHub Actions，把 `@oncesaid/ui`、`@oncesaid/filter-bar` 和 `@oncesaid/rspress-plugin` 发布到阿里云效 Packages。配置方式、版本流程和本地发布命令见 [PUBLISHING.md](PUBLISHING.md)。

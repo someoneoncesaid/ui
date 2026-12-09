@@ -1,6 +1,7 @@
 import * as path from "node:path";
 import { defineConfig } from "@rspress/core";
 import { pluginApiDocgen } from "@rspress/plugin-api-docgen";
+import { pluginLlms } from "@rspress/plugin-llms";
 import { demoPlugin } from "@oncesaid/rspress-plugin";
 import { apiComponents } from "./api/components";
 
@@ -24,8 +25,15 @@ export default defineConfig({
   // DOCS_BASE=/ui/; local dev and preview stay at the site root.
   base: process.env.DOCS_BASE ?? "/",
   icon: "/logo.svg",
+  // 使用 @rspress/plugin-llms 生成 llms.txt，关闭内置 SSG-MD。
+  llms: false,
   globalStyles: path.join(__dirname, "styles/index.css"),
   plugins: [
+    pluginLlms({
+      // 独立预览页是内部页面，不进入 llms.txt 索引。
+      exclude: ({ page }) =>
+        page.routePath === "/admin-preview" || page.routePath === "/preview",
+    }),
     demoPlugin({
       docsDir: path.join(__dirname, "docs"),
       demosDir: path.join(__dirname, "../demos"),
@@ -55,6 +63,9 @@ export default defineConfig({
       },
     }),
   ],
+  themeConfig: {
+    llmsUI: true,
+  },
   builderConfig: {
     resolve: {
       alias: {

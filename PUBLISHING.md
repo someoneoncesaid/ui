@@ -1,7 +1,7 @@
 # 发布 npm 包到阿里云效 Packages
 
 仓库通过 GitHub Actions 流水线 `.github/workflows/publish-npm.yml` 构建并发布
-`@oncesaid/ui` 与 `@oncesaid/rspress-plugin` 到阿里云效制品仓库 Packages 的 npm 仓库。
+`@oncesaid/ui`、`@oncesaid/filter-bar` 与 `@oncesaid/rspress-plugin` 到阿里云效制品仓库 Packages 的 npm 仓库。
 
 ## 一次性准备
 
@@ -121,4 +121,4 @@ pnpm add @oncesaid/ui
   提交更新后的 `pnpm-lock.yaml`。
 - **想发到 npmjs**：删除 `YUNXIAO_NPMRC`，把 `YUNXIAO_NPM_REGISTRY` 改为
   `https://registry.npmjs.org/`，`YUNXIAO_NPM_TOKEN` 换成 npm 的 automation token
-  即可；两个包已设置 `publishConfig.access: public`。
+  即可；三个包已设置 `publishConfig.access: public`。
