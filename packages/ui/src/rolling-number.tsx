@@ -5,7 +5,11 @@ import { AnimatePresence, motion } from "motion/react"
 
 const spring = (duration: number) => {
   const frequency = (2 * Math.PI) / (duration * 1.2)
-  return { stiffness: frequency * frequency, damping: 2 * frequency }
+  return {
+    type: "spring" as const,
+    stiffness: frequency * frequency,
+    damping: 2 * frequency
+  }
 }
 
 const slot = {

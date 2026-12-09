@@ -282,12 +282,37 @@
     width: 16px;
     height: 16px;
   }
+  [data-slot="command-row-content"] {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    align-items: center;
+    gap: inherit;
+  }
+  [data-command-exit] {
+    gap: 10px;
+
+    @media (prefers-reduced-motion: reduce) {
+      display: none;
+    }
+  }
   [data-slot="command-shortcut"] {
+    display: inline-flex;
+    flex: none;
+    gap: 3px;
+    margin-inline-start: auto;
+  }
+  :is([data-slot="command-item"], [data-slot="command-row-content"]):dir(rtl)
+    > [data-slot="command-shortcut"] {
+    margin-inline-start: 0;
+    margin-right: auto;
+  }
+  [data-slot="command-shortcut"] > kbd,
+  [data-slot="command-shortcut"]:not(:has(> kbd)) {
     display: inline-grid;
     place-items: center;
     min-width: 20px;
     height: 20px;
-    margin-inline-start: auto;
     padding: 0 5px;
     border: 1px solid var(--tile-border);
     border-radius: 5px;
@@ -303,6 +328,55 @@
     font-size: var(--text-sm);
     text-align: center;
   }
+  [data-slot="command-results"] > [data-slot="command-empty"]:empty,
+  [data-slot="command-results"]
+    > [data-slot="command-list"]:not(:has([data-slot="command-item"])) {
+    padding: 0;
+  }
+  [data-slot="command-empty-copy"] {
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    min-width: 0;
+
+    & > strong {
+      max-width: 100%;
+      overflow: hidden;
+      font-weight: 500;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    & > small {
+      color: var(--muted);
+      font-size: var(--text-xs);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        opacity 240ms var(--ease-enter),
+        translate 240ms var(--ease-enter),
+        filter 240ms var(--ease-enter);
+
+      @starting-style {
+        opacity: 0;
+        translate: 0 6px;
+        filter: blur(2px);
+      }
+    }
+  }
+  [data-slot="command-empty-icon"] {
+    display: grid;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    margin-block-end: 5px;
+    color: var(--quiet);
+
+    & > svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
   @media (max-width: 480px) {
     [data-slot="command"] > [data-slot="row"]:has([data-slot="command-input"]) {
       gap: 8px;
@@ -314,7 +388,7 @@
     [data-slot="command-item"] {
       gap: 8px;
     }
-    [data-slot="command-shortcut"] {
+    [data-slot="command"] [data-slot="command-shortcut"] {
       display: none;
     }
   }

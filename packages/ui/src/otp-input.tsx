@@ -3,6 +3,7 @@
 import {
   useLayoutEffect,
   useRef,
+  useState,
   type ComponentProps,
   type ReactNode
 } from "react"
@@ -12,6 +13,7 @@ import {
   OTPInputSeparator,
   OTPInputSlot
 } from "@ui-sdk/react/otp-input"
+import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "motion/react"
 import { Field, FieldLabel } from "@ui-sdk/react/field"
 import { TextControlMessages } from "./text-control-messages"
 
@@ -40,24 +42,37 @@ function OTPFocusRing() {
       }
       const box = selected.getBoundingClientRect()
       const container = group.getBoundingClientRect()
+      const style = getComputedStyle(selected)
+      const width = parseFloat(style.width)
+      const height = parseFloat(style.height)
+      if (!width || !height || !box.width || !box.height) return
+      const left = ((box.left - container.left) * width) / box.width
+      const top = ((box.top - container.top) * height) / box.height
       const glide = !instant && indicator.hasAttribute("data-shown")
       indicator.style.setProperty(
         "--ring-glide-duration",
         glide ? "260ms" : "0ms"
       )
-      indicator.style.left = `${box.left - container.left}px`
-      indicator.style.top = `${box.top - container.top}px`
-      indicator.style.width = `${box.width}px`
-      indicator.style.height = `${box.height}px`
+      indicator.style.left = `${left - group.clientLeft + group.scrollLeft}px`
+      indicator.style.top = `${top - group.clientTop + group.scrollTop}px`
+      indicator.style.width = `${width}px`
+      indicator.style.height = `${height}px`
       indicator.setAttribute("data-shown", "")
     }
     group.setAttribute("data-ring-ready", "")
     measure(true)
     const resize = new ResizeObserver(() => measure(true))
     resize.observe(group)
-    const focus = new MutationObserver(() => measure())
+    const focus = new MutationObserver((changes) => {
+      if (
+        changes.some(({ type, target }) => type === "attributes" || target === group)
+      ) {
+        measure()
+      }
+    })
     focus.observe(group, {
       subtree: true,
+      childList: true,
       attributes: true,
       attributeFilter: ["data-active"]
     })
@@ -118,6 +133,75 @@ function OTPFocusRing() {
   return <span ref={ring} data-slot="otp-focus-ring" aria-hidden="true" />
 }
 
+function OTPGlyph({
+  char,
+  delay,
+  reduced
+}: {
+  char: string
+  delay: number
+  reduced: boolean | null
+}) {
+  const [entryDelay] = useState(delay)
+  const present = useIsPresent()
+
+  return (
+    <motion.span
+      data-slot="otp-glyph"
+      data-exiting={present ? undefined : ""}
+      aria-hidden="true"
+      initial={reduced ? false : { opacity: 0, y: "0.35em", filter: "blur(4px)" }}
+      animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+      exit={{
+        opacity: 0,
+        scale: reduced ? 1 : 0.9,
+        filter: reduced ? "none" : "blur(2px)",
+        transition: { duration: reduced ? 0 : 0.12, ease: [0.22, 1, 0.36, 1] }
+      }}
+      transition={{
+        duration: reduced ? 0 : 0.24,
+        delay: reduced ? 0 : entryDelay / 1000,
+        ease: [0.16, 1, 0.3, 1]
+      }}
+    >
+      {char}
+    </motion.span>
+  )
+}
+
+function OTPSlots({ value, length }: { value: string; length: number }) {
+  const reduced = useReducedMotion()
+  const [fill, setFill] = useState({ value, stagger: false })
+  if (value !== fill.value) {
+    const changed = Array.from({ length }, (_, index) => index).filter(
+      (index) => value[index] && value[index] !== fill.value[index]
+    )
+    setFill({ value, stagger: changed.length > 1 })
+  }
+
+  return (
+    <OTPInputGroup>
+      {Array.from({ length }, (_, index) => (
+        <OTPInputSlot key={index} index={index}>
+          {({ char }) => (
+            <AnimatePresence initial={false}>
+              {char ? (
+                <OTPGlyph
+                  key={char}
+                  char={char}
+                  delay={fill.stagger ? index * 35 : 0}
+                  reduced={reduced}
+                />
+              ) : null}
+            </AnimatePresence>
+          )}
+        </OTPInputSlot>
+      ))}
+      <OTPFocusRing />
+    </OTPInputGroup>
+  )
+}
+
 export function OTPInput({
   label,
   description,
@@ -125,26 +209,9 @@ export function OTPInput({
   children,
   ...props
 }: OTPInputProps) {
-  const indexes = Array.from({ length }, (_, index) => index)
-
   const control = (
     <OTPInputPrimitive {...props} maxLength={props.maxLength ?? length}>
-      {children ?? (
-        <OTPInputGroup>
-          {indexes.map((index) => (
-            <OTPInputSlot key={index} index={index}>
-              {(state) =>
-                state.char ? (
-                  <span key={state.char} data-slot="otp-glyph">
-                    {state.char}
-                  </span>
-                ) : null
-              }
-            </OTPInputSlot>
-          ))}
-          <OTPFocusRing />
-        </OTPInputGroup>
-      )}
+      {children ?? (({ value }) => <OTPSlots value={value} length={length} />)}
     </OTPInputPrimitive>
   )
 

@@ -6,6 +6,7 @@ import {
   ColorPicker,
   ColorPickerArea,
   ColorPickerAreaThumb,
+  ColorPickerContrast,
   ColorPickerEyeDropper,
   ColorPickerInput,
   ColorPickerSlider,
@@ -35,9 +36,14 @@ const presets = [
   "#ec4899"
 ]
 
-export default function Demo() {
+export function ColorPickerPanel({
+  value,
+  setValue,
+}: {
+  value: string
+  setValue: (value: string) => void
+}) {
   const [format, setFormat] = React.useState<ColorFormat>("hex")
-  const [value, setValue] = React.useState("#0ea5e9")
 
   function changeFormat(next: ColorFormat) {
     setFormat(next)
@@ -82,6 +88,7 @@ export default function Demo() {
         </select>
         <ColorPickerInput aria-label="Color" />
       </div>
+      <ColorPickerContrast value={value} />
       <ColorPickerSwatches aria-label="Presets">
         {presets.map((preset) => (
           <ColorPickerSwatchItem key={preset} value={preset} />
@@ -89,4 +96,10 @@ export default function Demo() {
       </ColorPickerSwatches>
     </ColorPicker>
   )
+}
+
+
+export default function Demo() {
+  const [value, setValue] = React.useState("#0ea5e9")
+  return <ColorPickerPanel value={value} setValue={setValue} />
 }

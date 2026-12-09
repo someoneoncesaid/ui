@@ -10,6 +10,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@ui-sdk/react/alert-dialog"
+import { DialogText } from "./dialog-text"
 
 export type AlertDialogProps = ComponentProps<
   typeof AlertDialogPrimitive
@@ -52,9 +53,15 @@ export function AlertDialog({
       <AlertDialogContent>
         {title || description ? (
           <div data-slot="stack">
-            {title ? <AlertDialogTitle>{title}</AlertDialogTitle> : null}
+            {title ? (
+              <AlertDialogTitle>
+                  <DialogText>{title}</DialogText>
+              </AlertDialogTitle>
+            ) : null}
             {description ? (
-              <AlertDialogDescription>{description}</AlertDialogDescription>
+              <AlertDialogDescription>
+                <DialogText>{description}</DialogText>
+              </AlertDialogDescription>
             ) : null}
           </div>
         ) : null}

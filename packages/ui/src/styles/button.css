@@ -54,3 +54,30 @@
     rotate: 360deg;
   }
 }
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="button-label-slot"] {
+    display: inline-block;
+    min-width: 0;
+    overflow: clip;
+    gap: inherit;
+  }
+  [data-slot="button-label-content"] {
+    position: relative;
+    display: inline-flex;
+    width: max-content;
+    align-items: center;
+    gap: inherit;
+  }
+  [data-slot="button-label-phase"] {
+    display: inline-flex;
+    align-items: center;
+    gap: inherit;
+
+    & > svg {
+      flex: none;
+      width: 16px;
+      height: 16px;
+    }
+  }
+}

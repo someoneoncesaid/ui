@@ -12,6 +12,7 @@ import {
   DrawerTrigger
 } from "@ui-sdk/react/drawer"
 import { CloseIcon } from "./icons"
+import { DialogText } from "./dialog-text"
 
 export type DrawerProps = ComponentProps<typeof DrawerPrimitive> & {
   /** 触发元素 */
@@ -52,9 +53,15 @@ export function Drawer({
   const heading =
     title || description ? (
       <div data-slot="stack">
-        {title ? <DrawerTitle>{title}</DrawerTitle> : null}
+        {title ? (
+          <DrawerTitle>
+            <DialogText>{title}</DialogText>
+          </DrawerTitle>
+        ) : null}
         {description ? (
-          <DrawerDescription>{description}</DrawerDescription>
+          <DrawerDescription>
+            <DialogText>{description}</DialogText>
+          </DrawerDescription>
         ) : null}
       </div>
     ) : null

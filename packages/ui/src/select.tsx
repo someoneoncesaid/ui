@@ -1,10 +1,11 @@
 "use client"
 
 import { useState, type ReactNode } from "react"
-import { AnimatePresence, motion, useReducedMotion } from "motion/react"
+import { AnimatePresence, motion, useReducedMotion, type Variants } from "motion/react"
 import {
   Select as SelectPrimitive,
   type SelectProps as SelectPrimitiveProps,
+  SelectClear,
   SelectContent,
   SelectItem,
   SelectItemIndicator,
@@ -18,7 +19,8 @@ import {
   FieldError,
   FieldLabel
 } from "@ui-sdk/react/field"
-import { CheckIcon, ChevronDownIcon } from "./icons"
+import { CheckIcon, ChevronDownIcon, CloseIcon } from "./icons"
+import { RollingNumber } from "./rolling-number"
 
 const selectValueMotion = {
   enter: (direction: number) => ({
@@ -69,6 +71,91 @@ function SelectValueText({ text, index }: { text: string; index: number }) {
   )
 }
 
+const chipSlotMotion = {
+  enter: { width: 0, opacity: 0 },
+  shown: {
+    width: "auto",
+    opacity: 1,
+    transition: {
+      width: { type: "spring", visualDuration: 0.4, bounce: 0 },
+      opacity: { duration: 0.16 }
+    }
+  },
+  exit: {
+    width: 0,
+    opacity: 0,
+    transition: {
+      width: { type: "spring", visualDuration: 0.4, bounce: 0 },
+      opacity: { duration: 0.12 }
+    }
+  }
+} satisfies Variants
+
+const chipMotion = {
+  enter: { scale: 0.9, filter: "blur(4px)" },
+  shown: {
+    scale: 1,
+    filter: "blur(0px)",
+    transition: { type: "spring", visualDuration: 0.26, bounce: 0 }
+  },
+  exit: { scale: 0.9, filter: "blur(2px)", transition: { duration: 0.12 } }
+} satisfies Variants
+
+function SelectMultipleValue({
+  labels,
+  values,
+  placeholder
+}: {
+  labels: string[]
+  values: string[]
+  placeholder: string
+}) {
+  const reduced = useReducedMotion()
+  const remaining = labels.length - 2
+  return (
+    <>
+      <span data-slot="visually-hidden">{labels.join(", ") || placeholder}</span>
+      <span data-slot="select-multiple-values" aria-hidden="true">
+        <AnimatePresence initial={false}>
+          {labels.slice(0, 2).map((label, index) => (
+            <motion.span
+              key={`value:${values[index] ?? index}`}
+              data-slot="select-multiple-chip-slot"
+              variants={reduced ? undefined : chipSlotMotion}
+              initial="enter"
+              animate="shown"
+              exit="exit"
+            >
+              <motion.span
+                data-slot="select-multiple-chip"
+                variants={reduced ? undefined : chipMotion}
+              >
+                {label}
+              </motion.span>
+            </motion.span>
+          ))}
+          {remaining > 0 ? (
+            <motion.span
+              key="count"
+              data-slot="select-multiple-chip-slot"
+              data-count=""
+              variants={reduced ? undefined : chipSlotMotion}
+              initial="enter"
+              animate="shown"
+              exit="exit"
+            >
+              <span data-slot="select-multiple-count">
+                <RollingNumber value={remaining} text={`+${remaining}`} />
+              </span>
+            </motion.span>
+          ) : null}
+        </AnimatePresence>
+        {labels.length === 0 ? <span>{placeholder}</span> : null}
+      </span>
+    </>
+  )
+}
+
 export type SelectOption = {
   value: string
   label: ReactNode
@@ -99,33 +186,53 @@ export function Select<Multiple extends boolean | undefined = false>({
 }: SelectProps<Multiple>) {
   // Object rest loses the conditional multiple/value relationship.
   const primitiveProps = props as SelectPrimitiveProps<string, Multiple>
+  const trigger = (
+    <SelectTrigger>
+      {primitiveProps.multiple ? (
+        <SelectValue>
+          {({ labels, value }) => (
+            <SelectMultipleValue
+              labels={labels}
+              values={Array.isArray(value) ? value : []}
+              placeholder={primitiveProps.placeholder ?? ""}
+            />
+          )}
+        </SelectValue>
+      ) : (
+        <SelectValue>
+          {(state) => (
+            <SelectValueText
+              text={
+                state.placeholder
+                  ? (primitiveProps.placeholder ?? "")
+                  : state.label
+              }
+              index={
+                options?.findIndex(
+                  (option) => option.value === state.value
+                ) ?? -1
+              }
+            />
+          )}
+        </SelectValue>
+      )}
+      <ChevronDownIcon />
+    </SelectTrigger>
+  )
   const control = (
     <SelectPrimitive<string, Multiple> {...primitiveProps}>
       {children ?? (
         <>
-          <SelectTrigger>
-            {primitiveProps.multiple ? (
-              <SelectValue />
-            ) : (
-              <SelectValue>
-                {(state) => (
-                  <SelectValueText
-                    text={
-                      state.placeholder
-                        ? (primitiveProps.placeholder ?? "")
-                        : state.label
-                    }
-                    index={
-                      options?.findIndex(
-                        (option) => option.value === state.value
-                      ) ?? -1
-                    }
-                  />
-                )}
-              </SelectValue>
-            )}
-            <ChevronDownIcon />
-          </SelectTrigger>
+          {primitiveProps.multiple ? (
+            <div data-slot="row" data-select-multiple-control="">
+              {trigger}
+              <SelectClear aria-label="Clear selections">
+                <CloseIcon />
+              </SelectClear>
+            </div>
+          ) : (
+            trigger
+          )}
           <SelectContent>
             {options?.map((option) => (
               <SelectItem
@@ -134,7 +241,10 @@ export function Select<Multiple extends boolean | undefined = false>({
                 disabled={option.disabled}
               >
                 {option.label}
-                <SelectItemIndicator>
+                <SelectItemIndicator
+                  keepMounted={primitiveProps.multiple}
+                  data-draw-check={primitiveProps.multiple ? "" : undefined}
+                >
                   <CheckIcon />
                 </SelectItemIndicator>
               </SelectItem>

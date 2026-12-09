@@ -1,15 +1,4 @@
-import {
-  Field,
-  FieldLabel,
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectItemIndicator,
-  SelectTrigger,
-  SelectValue,
-} from "@oncesaid/ui"
-
-import { CheckIcon, ChevronDownIcon } from "lucide-react"
+import { Select } from "@oncesaid/ui"
 
 const languages = [
   { value: "en", label: "English" },
@@ -22,36 +11,12 @@ const languages = [
 
 export default function Demo() {
   return (
-    <Field>
-      <FieldLabel>Languages</FieldLabel>
-      <Select
-        multiple
-        defaultValue={["en", "ja"]}
-        placeholder="Select languages"
-      >
-        <SelectTrigger>
-          <SelectValue>
-            {(state) =>
-              state.placeholder
-                ? "Select languages"
-                : state.labels.length > 2
-                  ? `${state.labels[0]} and ${state.labels.length - 1} more`
-                  : state.label
-            }
-          </SelectValue>
-          <ChevronDownIcon aria-hidden="true" />
-        </SelectTrigger>
-        <SelectContent>
-          {languages.map((language) => (
-            <SelectItem key={language.value} value={language.value}>
-              {language.label}
-              <SelectItemIndicator>
-                <CheckIcon aria-hidden="true" />
-              </SelectItemIndicator>
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-    </Field>
+    <Select
+      multiple
+      label="Languages"
+      options={languages}
+      defaultValue={["en", "ja"]}
+      placeholder="Select languages"
+    />
   )
 }

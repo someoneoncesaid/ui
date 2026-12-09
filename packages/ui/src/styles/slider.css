@@ -418,6 +418,13 @@
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
   }
+  :is([data-slot="rolling-digit-slot"], [data-slot="rolling-symbol"]) {
+    display: inline-flex;
+    flex: none;
+    min-width: 0;
+    overflow-x: clip;
+    overflow-y: visible;
+  }
   [data-slot="rolling-symbol"] {
     white-space: pre;
   }

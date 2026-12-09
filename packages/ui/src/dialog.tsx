@@ -11,6 +11,7 @@ import {
   DialogTrigger,
 } from "@ui-sdk/react/dialog"
 import { CloseIcon } from "./icons"
+import { DialogText } from "./dialog-text"
 
 export type DialogProps = ComponentProps<typeof DialogPrimitive> & {
   /** 触发元素 */
@@ -52,9 +53,15 @@ export function Dialog({
       <DialogContent>
         {title || description ? (
           <div data-slot="stack">
-            {title ? <DialogTitle>{title}</DialogTitle> : null}
+            {title ? (
+              <DialogTitle>
+                <DialogText>{title}</DialogText>
+              </DialogTitle>
+            ) : null}
             {description ? (
-              <DialogDescription>{description}</DialogDescription>
+              <DialogDescription>
+                <DialogText>{description}</DialogText>
+              </DialogDescription>
             ) : null}
           </div>
         ) : null}

@@ -70,7 +70,7 @@
       outline: none;
     }
 
-    &[data-fake-caret]:empty::after,
+    &[data-fake-caret]:is(:empty, :has(> [data-slot="otp-glyph"][data-exiting]))::after,
     & > span:empty {
       content: "";
       width: 1px;
@@ -174,12 +174,16 @@
         box-shadow: none;
       }
     }
-    &[data-fake-caret]:empty::after {
+    &[data-fake-caret]:is(:empty, :has(> [data-slot="otp-glyph"][data-exiting]))::after {
       background: var(--accent);
     }
   }
-  [data-slot="otp-glyph"] {
-    animation: otp-glyph-in 240ms var(--ease-enter) both;
+  [data-slot="otp-glyph"][data-exiting] {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
   }
   @media (max-width: 360px) {
     [data-slot="otp-input-group"] {
@@ -193,8 +197,8 @@
     [data-slot="otp-input-slot"] {
       transition: none;
     }
-    [data-slot="otp-glyph"] {
-      animation: none;
+    [data-slot="otp-glyph"][data-exiting] {
+      display: none;
     }
   }
   @media (forced-colors: active) {
@@ -204,19 +208,6 @@
     }
   }
 }
-@keyframes otp-glyph-in {
-  from {
-    opacity: 0;
-    transform: translateY(0.35em);
-    filter: blur(4px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-    filter: none;
-  }
-}
-
 @scope ([data-example], [data-theme-components]) {
   [data-slot="otp-input-group"] {
     position: relative;

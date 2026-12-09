@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react"
-import { CalendarViewport, CalendarTitle } from "./calendar-viewport"
 import {
   Calendar,
   type CalendarValue,
+  CalendarTitle,
+  CalendarViewport,
   CalendarDay,
   CalendarGrid,
   CalendarHeading,

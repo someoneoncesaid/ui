@@ -1,3 +1,5 @@
+"use client"
+
 import { useLayoutEffect, useRef, type ReactNode } from "react"
 
 function CalendarViewport({ children }: { children: ReactNode }) {
@@ -7,10 +9,11 @@ function CalendarViewport({ children }: { children: ReactNode }) {
     const host = viewport.current!
     const table = host.querySelector<HTMLTableElement>(
       '[data-slot="calendar-grid"]'
-    )!
-    const body = table.tBodies[0]
+    )
+    const body = table?.tBodies[0]
+    if (!table || !body) return
     const preference = matchMedia("(prefers-reduced-motion: reduce)")
-    const disc = document.createElement("span")
+    const disc = host.ownerDocument.createElement("span")
     disc.dataset.slot = "calendar-disc"
     disc.setAttribute("aria-hidden", "true")
     host.append(disc)
@@ -22,22 +25,29 @@ function CalendarViewport({ children }: { children: ReactNode }) {
     let discMovement: Animation | undefined
     let selected = ""
 
-    function update() {
+    const update = () => {
       const first = body.querySelector<HTMLElement>(
         '[data-slot="calendar-day"]:not([data-outside])'
       )
       const nextMonth = first?.dataset.value?.slice(0, 7) ?? ""
       const selectedDay = body.querySelector<HTMLElement>(
-        "[data-selected]:not([data-range-start], [data-range-middle], [data-range-end])"
+        `[data-slot="calendar-day"][data-selected]:not(
+          [data-range-start], [data-range-middle], [data-range-end],
+          [data-unavailable], [data-disabled], [aria-disabled="true"]
+        )`
       )
       const nextSelected = selectedDay?.dataset.value ?? ""
       const changedMonth = month !== "" && month !== nextMonth
       const reduced = preference.matches
-      if (changedMonth) {
-        const direction = nextMonth > month ? 1 : -1
-        const offset = movement
+      const direction =
+        (nextMonth > month ? 1 : -1) *
+        (getComputedStyle(host).direction === "rtl" ? -1 : 1)
+      const offset =
+        changedMonth && movement
           ? new DOMMatrix(getComputedStyle(body).transform).m41
           : 0
+      const incoming = offset + direction * (table.offsetWidth + 16)
+      if (changedMonth) {
         movement?.cancel()
         departure?.cancel()
         discMovement?.cancel()
@@ -68,7 +78,7 @@ function CalendarViewport({ children }: { children: ReactNode }) {
           movement = body.animate(
             [
               {
-                transform: `translateX(${offset + direction * distance}px)`,
+                transform: `translateX(${incoming}px)`,
                 opacity: 0.4,
               },
               { transform: "translateX(0)", opacity: 1 },
@@ -83,19 +93,24 @@ function CalendarViewport({ children }: { children: ReactNode }) {
             ? "none"
             : "transform 420ms cubic-bezier(.16,1,.3,1), opacity 140ms, scale 260ms cubic-bezier(.16,1,.3,1)"
         if (selectedDay) {
-          const width = selectedDay.offsetWidth
-          const height = selectedDay.offsetHeight
-          const left = table.offsetLeft + selectedDay.offsetLeft
-          const top = table.offsetTop + selectedDay.offsetTop
+          const day = selectedDay.getBoundingClientRect()
+          const viewport = host.getBoundingClientRect()
+          const style = getComputedStyle(selectedDay)
+          const width = parseFloat(style.width) || selectedDay.offsetWidth
+          const height = parseFloat(style.height) || selectedDay.offsetHeight
+          const scaleX = day.width / width || 1
+          const scaleY = day.height / height || 1
+          const slide = new DOMMatrix(getComputedStyle(body).transform).m41
+          const left = (day.left - viewport.left) / scaleX - host.clientLeft - slide
+          const top = (day.top - viewport.top) / scaleY - host.clientTop
           disc.style.width = `${width}px`
           disc.style.height = `${height}px`
           disc.style.transform = `translate(${left}px, ${top}px)`
           if (changedMonth && !reduced) {
-            const direction = nextMonth > month ? 1 : -1
             discMovement = disc.animate(
               [
                 {
-                  transform: `translate(${left + direction * (table.offsetWidth + 16)}px, ${top}px)`,
+                  transform: `translate(${left + incoming}px, ${top}px)`,
                   opacity: 0.4,
                 },
                 { transform: `translate(${left}px, ${top}px)`, opacity: 1 },
@@ -122,7 +137,10 @@ function CalendarViewport({ children }: { children: ReactNode }) {
       childList: true,
       characterData: true,
       attributes: true,
-      attributeFilter: ["data-selected", "data-value", "data-outside"],
+      attributeFilter: [
+        "data-selected", "data-value", "data-outside",
+        "data-unavailable", "data-disabled", "aria-disabled"
+      ],
     })
     const resize = new ResizeObserver(() => {
       month = ""
@@ -149,6 +167,7 @@ function CalendarViewport({ children }: { children: ReactNode }) {
       outgoing?.remove()
       discMovement?.cancel()
       disc.remove()
+      delete host.dataset.disc
     }
   }, [])
 
@@ -173,8 +192,10 @@ function CalendarTitle({ month, label }: { month: string; label: string }) {
     ) {
       return
     }
-    const direction = month > old.month ? 1 : -1
-    const leaving = document.createElement("span")
+    const direction =
+      (month > old.month ? 1 : -1) *
+      (getComputedStyle(span).direction === "rtl" ? -1 : 1)
+    const leaving = span.ownerDocument.createElement("span")
     leaving.textContent = old.label
     span.parentElement!.append(leaving)
     const enter = span.animate(

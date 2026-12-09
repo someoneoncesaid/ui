@@ -141,6 +141,7 @@ export {
 export {
   Collapsible,
   CollapsiblePanel,
+  CollapsibleSummary,
   CollapsibleTrigger,
 } from "./collapsible"
 export { Menu } from "./menu"
@@ -178,7 +179,7 @@ export {
   SegmentedControlItem,
 } from "./segmented-control"
 export { Listbox, ListboxItem, ListboxItemIndicator } from "./listbox"
-export { Command } from "./command"
+export { Command, CommandShortcut } from "./command"
 export {
   CommandEmpty,
   CommandGroup,
@@ -188,7 +189,6 @@ export {
   CommandItemIcon,
   CommandList,
   CommandSeparator,
-  CommandShortcut,
 } from "@ui-sdk/react/command"
 export {
   AlertDialog,
@@ -229,6 +229,7 @@ export {
   ProgressLabel,
   ProgressValue,
 } from "./progress"
+export { CalendarTitle, CalendarViewport } from "./calendar-viewport"
 export {
   Calendar,
   CalendarDay,
@@ -287,6 +288,7 @@ export {
   ColorPicker,
   ColorPickerArea,
   ColorPickerAreaThumb,
+  ColorPickerContrast,
   ColorPickerEyeDropper,
   ColorPickerInput,
   ColorPickerSlider,

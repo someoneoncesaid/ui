@@ -8,3 +8,7 @@ order: 1
 # Accordion
 
 <code src="../../demos/accordion.tsx"></code>
+
+## 大号
+
+<code src="../../demos/accordion-large.tsx"></code>

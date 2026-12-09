@@ -87,6 +87,7 @@
   }
 
   [data-slot="timeline-connector"] {
+    transform-origin: center top;
     position: absolute;
     /* In a grid area, an absolute box's offsets start from that area. */
     grid-column: auto;
@@ -251,5 +252,10 @@
     top: 13.5px;
     inset-inline: 32px 4px;
     height: 1px;
+    transform-origin: left center;
+
+    &:dir(rtl) {
+      transform-origin: right center;
+    }
   }
 }

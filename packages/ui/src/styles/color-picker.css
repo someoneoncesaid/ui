@@ -303,3 +303,106 @@
     width: 256px;
   }
 }
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="color-picker-contrast"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    font-size: var(--text-sm);
+  }
+  [data-slot="color-picker-contrast-sample"] {
+    display: grid;
+    flex: none;
+    width: 36px;
+    height: 28px;
+    place-items: center;
+    border: 1px solid var(--tile-border);
+    border-radius: 9px;
+    font-weight: 500;
+  }
+  [data-slot="color-picker-contrast-ratio"] {
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+  }
+  [data-slot="color-picker-contrast-caption"] {
+    flex: 1;
+    color: var(--muted);
+    font-size: var(--text-xs);
+  }
+  [data-slot="color-picker-contrast-grade"] {
+    padding: 3px 8px;
+    border-radius: 999px;
+    color: var(--grade-color, var(--ink));
+    background: color-mix(in oklab, currentColor 14%, transparent);
+    font-size: var(--text-xs);
+    font-weight: 500;
+
+    &[data-tone="pass"] {
+      --grade-color: var(--tile-success);
+    }
+    &[data-tone="large"] {
+      --grade-color: var(--tile-warning);
+    }
+    &[data-tone="fail"] {
+      --grade-color: var(--danger);
+    }
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  [data-color-picker-trigger] > [data-slot="color-picker-trigger-swatch"] {
+    width: 20px;
+    height: 20px;
+    border: 1px solid var(--tile-border);
+    border-radius: 6px;
+  }
+  [data-slot="popover-content"][data-color-picker-popover] {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    filter: drop-shadow(0 10px 20px rgb(0 0 0 / 14%));
+
+    &:is([data-starting-style], [data-ending-style]) {
+      scale: none;
+      translate: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: opacity 240ms var(--ease-enter);
+
+      &[data-ending-style] {
+        transition: opacity 180ms var(--ease-standard);
+      }
+
+      & > [data-slot="color-picker"] {
+        --clip-inline: max(0px, calc(100% - var(--anchor-width, 160px)));
+        --clip-block: max(0px, calc(100% - var(--anchor-height, 36px)));
+        --clip-top: 0px;
+        --clip-right: var(--clip-inline);
+        --clip-bottom: var(--clip-block);
+        --clip-left: 0px;
+        clip-path: inset(0 round 26px);
+        transition: clip-path 420ms var(--ease-spring);
+      }
+      &:dir(rtl) > [data-slot="color-picker"] {
+        --clip-right: 0px;
+        --clip-left: var(--clip-inline);
+      }
+      &[data-side="top"] > [data-slot="color-picker"] {
+        --clip-top: var(--clip-block);
+        --clip-bottom: 0px;
+      }
+      &:is([data-starting-style], [data-ending-style])
+        > [data-slot="color-picker"] {
+        clip-path: inset(
+          var(--clip-top) var(--clip-right) var(--clip-bottom) var(--clip-left)
+          round 18px
+        );
+      }
+    }
+  }
+}

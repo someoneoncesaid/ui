@@ -8,11 +8,29 @@ import {
   CarouselIndicator,
   CarouselIndicatorGroup,
   CarouselNext,
+  CarouselPlayToggle,
   CarouselPrevious,
   CarouselViewport
 } from "@ui-sdk/react/carousel"
 import { CarouselVisuals } from "./carousel-visuals"
 import { ChevronLeftIcon, ChevronRightIcon } from "./icons"
+
+function CarouselPlayback() {
+  return (
+    <CarouselPlayToggle
+      render={(button, { playing }) => (
+        <button {...button} aria-label={playing ? "Pause slides" : "Play slides"}>
+          <svg data-play-icon="" viewBox="0 0 16 16" aria-hidden="true">
+            <path fill="currentColor" d="M5.5 3.5v9l7-4.5z" />
+          </svg>
+          <svg data-pause-icon="" viewBox="0 0 16 16" aria-hidden="true">
+            <path fill="currentColor" d="M4.5 3.5h2.25v9H4.5zm4.75 0h2.25v9H9.25z" />
+          </svg>
+        </button>
+      )}
+    />
+  )
+}
 
 export type CarouselProps = ComponentProps<typeof CarouselPrimitive> & {
   /** 项目列表 */
@@ -44,6 +62,12 @@ export function Carousel({ items, label, children, ...props }: CarouselProps) {
         </CarouselContent>
       </CarouselViewport>
       <div data-slot="carousel-controls">
+        {items.length > 1 &&
+        (props.interval !== undefined ||
+          props.defaultPlaying !== undefined ||
+          props.playing !== undefined) ? (
+          <CarouselPlayback />
+        ) : null}
         <CarouselIndicatorGroup aria-label="Choose slide">
           {items.map((_, index) => (
             <CarouselIndicator

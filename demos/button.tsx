@@ -1,7 +1,8 @@
+import { useState } from "react"
 import {
   ThemeButton,
 } from "@oncesaid/ui"
-import { ArrowRight, Download, LoaderCircle, Plus, Trash2 } from "lucide-react"
+import { ArrowRight, Check, Download, LoaderCircle, Plus, Trash2 } from "lucide-react"
 const variants = [
   { value: "primary", label: "主要操作" },
   { value: "secondary", label: "次要操作" },
@@ -16,8 +17,20 @@ const sizes = [
 ] as const
 
 export default function Demo() {
+  const [subscribed, setSubscribed] = useState(false)
   return (
     <div data-slot="button-examples">
+      <section>
+        <h3>动态标签</h3>
+        <ThemeButton onClick={() => setSubscribed((value) => !value)}>
+          {subscribed ? (
+            <Check key="subscribed" aria-hidden="true" />
+          ) : (
+            <Plus key="subscribe" aria-hidden="true" />
+          )}
+          {subscribed ? "已订阅更新" : "订阅"}
+        </ThemeButton>
+      </section>
       <section>
         <h3>变体</h3>
         <p>悬停或按住按钮查看反馈；使用 Tab 查看键盘焦点。</p>
@@ -85,9 +98,18 @@ export default function Demo() {
               pendingAnnouncement="正在保存，请稍候"
               onClick={() => new Promise((resolve) => setTimeout(resolve, 1500))}
             >
-              <LoaderCircle data-slot="button-spinner" data-show="pending" aria-hidden="true" />
-              <span data-show="idle">保存更改</span>
-              <span data-show="pending">正在保存</span>
+              {({ pending }) =>
+                pending
+                  ? [
+                      <LoaderCircle
+                        key="spinner"
+                        data-slot="button-spinner"
+                        aria-hidden="true"
+                      />,
+                      "正在保存",
+                    ]
+                  : "保存更改"
+              }
             </ThemeButton>
           ))}
         </div>

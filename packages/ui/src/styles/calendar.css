@@ -1,4 +1,4 @@
-@scope ([data-example]) {
+@scope ([data-example], [data-theme-components]) {
   /* Months with five or six weeks change the height; top alignment keeps the controls still. */
   :scope[data-example^="calendar/"] {
     justify-content: flex-start;
@@ -151,6 +151,7 @@
           [data-outside],
           [data-disabled],
           [data-unavailable],
+          [aria-disabled="true"],
           [data-selected]
         ) {
         &::before {
@@ -179,22 +180,20 @@
       }
     }
 
-    &:is([data-outside], [data-disabled]) {
+    &:is([data-outside], [data-disabled], [data-unavailable], [aria-disabled="true"]) {
       color: var(--line-disabled);
       cursor: default;
     }
 
-    &[data-unavailable] {
-      color: var(--line-disabled);
-      cursor: default;
-    }
-
-    &[data-range-middle] {
+    &[data-range-middle]:not([data-unavailable], [data-disabled], [aria-disabled="true"]) {
       border-radius: 0;
       background: var(--tint);
     }
 
     &[data-selected]:not(
+        [data-unavailable],
+        [data-disabled],
+        [aria-disabled="true"],
         [data-range-start],
         [data-range-middle],
         [data-range-end]
@@ -205,7 +204,11 @@
     }
 
     /* A range reads as one band: tinted between, darker at both ends, rounded on the outside. */
-    &:is([data-range-start], [data-range-end]) {
+    &:is([data-range-start], [data-range-end]):not(
+        [data-unavailable],
+        [data-disabled],
+        [aria-disabled="true"]
+      ) {
       background: color-mix(in oklab, var(--ink) 14%, var(--surface-1));
       font-weight: 600;
     }
@@ -249,7 +252,7 @@
   }
 }
 
-@scope ([data-example]) {
+@scope ([data-example], [data-theme-components]) {
   @media (prefers-reduced-motion: reduce) {
     :is(
       [data-slot="calendar-previous"],
@@ -264,7 +267,7 @@
   }
 }
 
-@scope ([data-example]) {
+@scope ([data-example], [data-theme-components]) {
   [data-slot="calendar-viewport"] {
     position: relative;
     isolation: isolate;
@@ -304,7 +307,7 @@
   }
 }
 
-@scope ([data-example]) {
+@scope ([data-example], [data-theme-components]) {
   [data-slot="calendar-title"] {
     display: grid;
     line-height: var(--leading);
@@ -327,7 +330,7 @@
   }
 }
 
-@scope ([data-example]) {
+@scope ([data-example], [data-theme-components]) {
   [data-slot="calendar-day"]:not(
       [data-range-start],
       [data-range-middle],
@@ -380,7 +383,7 @@
   }
 }
 
-@scope ([data-example]) {
+@scope ([data-example], [data-theme-components]) {
   [data-slot="calendar-today"] {
     border: 0;
     background: transparent;
@@ -399,5 +402,17 @@
   )[aria-disabled="true"] {
     opacity: 0.36;
     cursor: default;
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  @media (forced-colors: active) {
+    [data-slot="calendar-day"]:is(
+      [data-unavailable],
+      [data-disabled],
+      [aria-disabled="true"]
+    ) {
+      color: GrayText;
+    }
   }
 }

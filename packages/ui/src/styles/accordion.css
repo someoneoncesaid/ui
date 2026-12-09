@@ -12,7 +12,7 @@
   }
 
   /* Center the demo's top-level group around an accordion; its text stays start-aligned. */
-  :scope > * > :has([data-slot="accordion"]) {
+  :scope[data-example^="accordion/"] > * > :has([data-slot="accordion"]) {
     align-self: center;
     width: 100%;
     max-width: 448px;
@@ -131,7 +131,8 @@
   }
   [data-slot="accordion-copy"] {
     overflow-wrap: anywhere;
-    padding: 0 var(--space-8) var(--space-5) 0;
+    padding-block-end: var(--space-5);
+    padding-inline-end: var(--space-8);
     translate: 0 0;
     filter: none;
     transition:
@@ -144,6 +145,40 @@
     }
     [data-slot="accordion-panel"][data-ending-style] > & {
       transition-duration: 160ms;
+    }
+  }
+  [data-slot="accordion"][data-size="lg"] > [data-slot="accordion-item"] {
+    & > [data-slot="accordion-header"] > [data-slot="accordion-trigger"] {
+      min-height: 76px;
+      gap: var(--space-8);
+      padding-block: var(--space-5);
+      font-size: var(--text-lg);
+    }
+
+    & > [data-slot="accordion-panel"] {
+      font-size: var(--text-md);
+      line-height: 1.65;
+
+      & > [data-slot="accordion-copy"] {
+        max-width: 62ch;
+        padding-block-end: var(--space-6);
+        padding-inline-end: var(--space-12);
+      }
+    }
+
+    @media (max-width: 520px) {
+      & > [data-slot="accordion-header"] > [data-slot="accordion-trigger"] {
+        min-height: 68px;
+        font-size: var(--text-md);
+      }
+
+      & > [data-slot="accordion-panel"] {
+        font-size: var(--text-sm);
+
+        & > [data-slot="accordion-copy"] {
+          padding-inline-end: var(--space-6);
+        }
+      }
     }
   }
   @media (hover: hover) and (pointer: fine) {
@@ -166,6 +201,7 @@
       > [data-slot="accordion-copy"] {
       translate: none;
       filter: none;
+      transition: none;
     }
   }
 

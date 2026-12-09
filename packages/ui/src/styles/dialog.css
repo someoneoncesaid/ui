@@ -236,3 +236,14 @@
     }
   }
 }
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="dialog-copy"] {
+    position: relative;
+    display: block;
+
+    & > [aria-hidden="true"] {
+      display: block;
+    }
+  }
+}

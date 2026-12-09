@@ -372,3 +372,47 @@
     }
   }
 }
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="collapsible-width-track"] {
+    width: 100%;
+    min-width: 0;
+    container-type: inline-size;
+  }
+
+  [data-slot="collapsible-width-track"]
+    > [data-slot="collapsible"][data-variant="card"] {
+    --collapsible-open-width: min(100cqi, var(--collapsible-expanded-width, 384px));
+    box-sizing: border-box;
+    width: min(100cqi, var(--collapsible-closed-width, 320px));
+    margin-inline: auto;
+
+    &[data-open] {
+      width: var(--collapsible-open-width);
+    }
+
+    & > [data-slot="collapsible-panel"] {
+      overflow: clip;
+
+      & > [data-slot="collapsible-copy"] {
+        box-sizing: border-box;
+        width: calc(var(--collapsible-open-width) - 2px);
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: width 400ms var(--ease-spring);
+    }
+  }
+}
+
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="collapsible-summary-text"] {
+    position: relative;
+
+    & > span:not(:empty) {
+      display: inline-block;
+      white-space: pre;
+    }
+  }
+}

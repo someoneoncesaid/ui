@@ -17,7 +17,7 @@ const commands: CommandData = [
     label: "Settings",
     items: [
       { value: "profile", label: "Profile", shortcut: "mod+p" },
-      { value: "billing", label: "Billing", shortcut: "mod+b" },
+      { value: "billing", label: "Billing", shortcut: "mod+shift+b" },
       { value: "settings", label: "Settings", shortcut: "mod+s" },
     ],
   },

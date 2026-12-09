@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import { Link } from "@rspress/core/theme"
 import { ArrowUpRight } from "lucide-react"
-import { ThemeCard, type ThemeAppearance } from "@oncesaid/ui"
+import { Input, ThemeButton, ThemeCard, type ThemeAppearance } from "@oncesaid/ui"
 import { GALLERY_GROUPS } from "./previews"
 import "./gallery.css"
 
@@ -47,15 +47,23 @@ function useDocsAppearance() {
   return appearance
 }
 
-/**
- * A card grid of live component previews. Each preview is inert: the card
- * itself links to the component page, where the demo is interactive.
- *
- * `data-example` puts the previews inside the demo style scope, which is
- * where several component stylesheets live.
- */
 export function ComponentGallery() {
   const appearance = useDocsAppearance()
+  const [query, setQuery] = useState("")
+  const [category, setCategory] = useState("")
+  const search = query.trim().toLowerCase()
+  const groups = GALLERY_GROUPS
+    .filter((group) => !category || group.label === category)
+    .map((group) => ({
+      ...group,
+      items: group.items.filter((item) =>
+        `${item.name} ${item.slug} ${item.description}`
+          .toLowerCase()
+          .includes(search)
+      ),
+    }))
+    .filter((group) => group.items.length > 0)
+  const count = groups.reduce((total, group) => total + group.items.length, 0)
 
   return (
     <ThemeCard
@@ -63,7 +71,52 @@ export function ComponentGallery() {
       data-example="components/gallery"
       appearance={appearance}
     >
-      {GALLERY_GROUPS.map((group) => (
+      <div className="ui-gallery__filters">
+        <div className="ui-gallery__search">
+          <Input
+            aria-label="搜索组件"
+            placeholder="搜索组件名称或说明…"
+            value={query}
+            onValueChange={setQuery}
+            clearable
+          />
+        </div>
+        <div className="ui-gallery__categories" role="group" aria-label="组件分类">
+          {["", ...GALLERY_GROUPS.map((group) => group.label)].map((label) => (
+            <ThemeButton
+              key={label}
+              size="sm"
+              variant={category === label ? "primary" : "ghost"}
+              aria-pressed={category === label}
+              onClick={() => setCategory(label)}
+            >
+              {label || "全部"}
+            </ThemeButton>
+          ))}
+        </div>
+        <div className="ui-gallery__results">
+          <span role="status">共 {count} 个组件</span>
+          {query || category ? (
+            <ThemeButton
+              size="sm"
+              variant="ghost"
+              onClick={() => {
+                setQuery("")
+                setCategory("")
+              }}
+            >
+              重置筛选
+            </ThemeButton>
+          ) : null}
+        </div>
+      </div>
+      {count === 0 ? (
+        <div className="ui-gallery__empty">
+          <p>没有找到匹配的组件</p>
+          <p>试试其他关键词，或重置筛选查看全部组件。</p>
+        </div>
+      ) : null}
+      {groups.map((group) => (
         <section className="ui-gallery__group" key={group.label}>
           <h2 className="ui-gallery__group-title">{group.label}</h2>
           <div className="ui-gallery__grid">

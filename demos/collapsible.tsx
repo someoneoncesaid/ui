@@ -1,4 +1,5 @@
-import { Collapsible } from "@oncesaid/ui"
+import { useState } from "react"
+import { Collapsible, CollapsibleSummary } from "@oncesaid/ui"
 import { ChevronDownIcon } from "lucide-react"
 
 const items = [
@@ -8,26 +9,32 @@ const items = [
 ]
 
 export default function Demo() {
+  const [open, setOpen] = useState(false)
   return (
-    <Collapsible
-      data-variant="card"
-      trigger={
-        <>
-          <span data-slot="stack">
-            <span>Order #4189</span>
-            <span data-slot="hint">3 items, $84.00</span>
-          </span>
-          <ChevronDownIcon />
-        </>
-      }
-    >
-      {items.map((item) => (
-        <div data-slot="row" key={item.name}>
-          <span>{item.name}</span>
-          <span>{item.price}</span>
-        </div>
-      ))}
-      <a href="#receipt">View receipt</a>
-    </Collapsible>
+    <div data-slot="collapsible-width-track">
+      <Collapsible
+        data-variant="card"
+        onOpenChange={setOpen}
+        trigger={
+          <>
+            <span data-slot="stack">
+              <span>Order #4189</span>
+              <CollapsibleSummary>
+                {open ? "3 items, $84.00 total" : "3 items, $84.00"}
+              </CollapsibleSummary>
+            </span>
+            <ChevronDownIcon />
+          </>
+        }
+      >
+        {items.map((item) => (
+          <div data-slot="row" key={item.name}>
+            <span>{item.name}</span>
+            <span>{item.price}</span>
+          </div>
+        ))}
+        <a href="#receipt">View receipt</a>
+      </Collapsible>
+    </div>
   )
 }

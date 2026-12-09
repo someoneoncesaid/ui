@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, type ComponentProps, type ReactNode } from "react"
+import { useState, useSyncExternalStore, type ComponentProps, type ReactNode } from "react"
 import {
   CalendarDay,
   CalendarGrid,
@@ -23,6 +23,15 @@ import {
   FieldLabel,
 } from "@ui-sdk/react/field"
 import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from "./icons"
+import { CalendarTitle, CalendarViewport } from "./calendar-viewport"
+
+const compactQuery = "(max-width: 640px)"
+
+function subscribeToCompactLayout(listener: () => void) {
+  const media = matchMedia(compactQuery)
+  media.addEventListener("change", listener)
+  return () => media.removeEventListener("change", listener)
+}
 
 export type DateRangePickerProps = ComponentProps<
   typeof DatePickerPrimitive
@@ -48,15 +57,23 @@ export function DateRangePicker({
   startPlaceholder = "Start date",
   endPlaceholder = "End date",
   weekdayFormat = "narrow",
+  months,
   children,
   ...props
 }: DateRangePickerProps) {
   const [field, setField] = useState<HTMLElement | null>(null)
 
+  const compact = useSyncExternalStore(
+    subscribeToCompactLayout,
+    () => matchMedia(compactQuery).matches,
+    () => false
+  )
+  const visibleMonths = months ?? (children || !compact ? 2 : 1)
+
   const control = (
     <DatePickerPrimitive
       mode="range"
-      months={2}
+      months={visibleMonths}
       fixedWeeks
       {...props}
       weekdayFormat={weekdayFormat}
@@ -84,7 +101,15 @@ export function DateRangePicker({
           <DatePickerHint />
           <DatePickerContent anchor={field} align="start" data-date-range="">
             <div data-slot="row">
-              <CalendarHeading />
+              <CalendarHeading>
+                {({ month, label }) =>
+                  visibleMonths > 1 ? (
+                    <span data-slot="calendar-announcement">{label}</span>
+                  ) : (
+                    <CalendarTitle month={month} label={label} />
+                  )
+                }
+              </CalendarHeading>
               <CalendarPrevious data-variant="ghost">
                 <ChevronLeftIcon />
               </CalendarPrevious>
@@ -92,22 +117,36 @@ export function DateRangePicker({
                 <ChevronRightIcon />
               </CalendarNext>
             </div>
-            <div data-slot="row">
-              {[0, 1].map((offset) => (
-                <CalendarGrid key={offset} offset={offset}>
-                  <CalendarWeekdays>
-                    {(index) => <CalendarWeekday index={index} />}
-                  </CalendarWeekdays>
-                  <CalendarWeeks>
-                    {(cell) => (
-                      <CalendarDay value={cell.date}>
-                        <span data-slot="calendar-number">
-                          {Number(cell.date.slice(-2))}
-                        </span>
-                      </CalendarDay>
+            <div data-slot="row" data-date-range-months="">
+              {Array.from({ length: visibleMonths }, (_, offset) => (
+                <CalendarViewport key={offset}>
+                  <CalendarGrid offset={offset}>
+                    {({ month, label }) => (
+                      <>
+                        {visibleMonths > 1 ? (
+                          <caption
+                            data-slot="date-range-month-title"
+                            aria-hidden="true"
+                          >
+                            <CalendarTitle month={month} label={label} />
+                          </caption>
+                        ) : null}
+                        <CalendarWeekdays>
+                          {(index) => <CalendarWeekday index={index} />}
+                        </CalendarWeekdays>
+                        <CalendarWeeks>
+                          {(cell) => (
+                            <CalendarDay value={cell.date}>
+                              <span data-slot="calendar-number">
+                                {Number(cell.date.slice(-2))}
+                              </span>
+                            </CalendarDay>
+                          )}
+                        </CalendarWeeks>
+                      </>
                     )}
-                  </CalendarWeeks>
-                </CalendarGrid>
+                  </CalendarGrid>
+                </CalendarViewport>
               ))}
             </div>
           </DatePickerContent>
