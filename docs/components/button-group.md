@@ -11,4 +11,4 @@ order: 1.5
 
 从 `@oncesaid/ui` 导入 `ButtonGroup` 和 `ThemeButton`。同一组内使用一致的按钮尺寸。需要方向键导航的工具条使用 Toolbar，需要选中状态的切换使用 Toggle 或 Segmented Control。
 
-<code src="../../demos/button-group.tsx"></code>
+<code src="../../demos/button-group/index.tsx"></code>

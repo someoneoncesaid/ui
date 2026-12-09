@@ -7,4 +7,4 @@ order: 2
 
 # Input
 
-<code src="../../demos/input.tsx"></code>
+<code src="../../demos/input/index.tsx"></code>

@@ -7,4 +7,4 @@ order: 5
 
 # Hover Card
 
-<code src="../../demos/hover-card.tsx"></code>
+<code src="../../demos/hover-card/index.tsx"></code>

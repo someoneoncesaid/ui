@@ -7,4 +7,4 @@ order: 9
 
 # Meter
 
-<code src="../../demos/meter.tsx"></code>
+<code src="../../demos/meter/index.tsx"></code>

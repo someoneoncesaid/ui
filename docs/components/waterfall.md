@@ -7,4 +7,4 @@ order: 5
 
 # Waterfall
 
-<code src="../../demos/waterfall.tsx"></code>
+<code src="../../demos/waterfall/index.tsx"></code>

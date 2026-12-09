@@ -7,4 +7,4 @@ order: 6
 
 # Tooltip
 
-<code src="../../demos/tooltip.tsx"></code>
+<code src="../../demos/tooltip/index.tsx"></code>

@@ -7,4 +7,4 @@ order: 2
 
 # Tree
 
-<code src="../../demos/tree.tsx"></code>
+<code src="../../demos/tree/index.tsx"></code>

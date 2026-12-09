@@ -7,4 +7,4 @@ order: 1
 
 # Checkbox
 
-<code src="../../demos/checkbox.tsx"></code>
+<code src="../../demos/checkbox/index.tsx"></code>

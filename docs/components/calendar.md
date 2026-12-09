@@ -7,4 +7,4 @@ order: 4
 
 # Calendar
 
-<code src="../../demos/calendar.tsx"></code>
+<code src="../../demos/calendar/index.tsx"></code>

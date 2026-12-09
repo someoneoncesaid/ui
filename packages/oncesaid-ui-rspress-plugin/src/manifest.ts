@@ -38,6 +38,29 @@ function routeFor(docsDir: string, file: string) {
   return relative ? `/${relative}` : "/"
 }
 
+/**
+ * Index every demo file by the name docs use in `<Demo name="..." />`.
+ * `demos/button/index.tsx` is `button`; `demos/button/form.tsx` is
+ * `button-form`.
+ */
+function collectDemoFiles(demosDir: string) {
+  const files = new Map<string, string>()
+
+  for (const file of walk(demosDir)) {
+    if (!DEMO_EXTENSIONS.includes(path.extname(file))) continue
+    const relative = toPosix(path.relative(demosDir, file)).replace(
+      /\.(tsx|ts)$/,
+      ""
+    )
+    const key = relative.endsWith("/index")
+      ? relative.slice(0, -"/index".length)
+      : relative.replaceAll("/", "-")
+    if (key) files.set(key, file)
+  }
+
+  return files
+}
+
 function collectDocsByDemo(docsDir: string) {
   const docsByDemo = new Map<string, string>()
 
@@ -139,6 +162,7 @@ export function generateDemoManifest(options: GenerateDemoManifestOptions) {
   }
 
   const docsByDemo = collectDocsByDemo(docsDir)
+  const demoFiles = collectDemoFiles(demosDir)
   const entries: {
     key: string
     file: string
@@ -146,9 +170,11 @@ export function generateDemoManifest(options: GenerateDemoManifestOptions) {
   }[] = []
 
   for (const key of [...docsByDemo.keys()].sort()) {
-    const file = DEMO_EXTENSIONS.map((extension) =>
-      path.join(demosDir, `${key}${extension}`)
-    ).find((candidate) => fs.existsSync(candidate))
+    const file =
+      demoFiles.get(key) ??
+      DEMO_EXTENSIONS.map((extension) =>
+        path.join(demosDir, `${key}${extension}`)
+      ).find((candidate) => fs.existsSync(candidate))
 
     if (!file) {
       console.warn(

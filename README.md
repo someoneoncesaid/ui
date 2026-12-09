@@ -70,7 +70,7 @@ export function Example() {
 - 状态：hover、active、focus-visible、selected、invalid、disabled 全套语义 token。
 - 动效：共享 CSS 时长为 120/160/240/480/580ms；减少动态效果时关闭位移，部分浮层保留短淡入淡出。
 
-组件源码位于 `packages/ui/src/`，示例位于 `demos/`，对应 dumi 文档在 `docs/components/*.md`，Rspress 文档在 `docs-site/docs/components/*.mdx`。组件样式集中在 `packages/ui/src/styles/`，透明预览容器样式位于 `demos/demo.css`。完整规范见 `docs/theme.md`；主题页内嵌可交互的 Token 面板，支持切换色调与外观、查看计算值并复制变量。
+组件源码位于 `packages/ui/src/`，示例位于 `demos/<组件>/`（基础示例为 `index.tsx`，变体按场景命名，如 `button/form.tsx`），对应 dumi 文档在 `docs/components/*.md`，Rspress 文档在 `docs-site/docs/components/*.mdx`。组件样式集中在 `packages/ui/src/styles/`，透明预览容器样式位于 `demos/demo.css`。完整规范见 `docs/theme.md`；主题页内嵌可交互的 Token 面板，支持切换色调与外观、查看计算值并复制变量。
 
 ## ButtonGroup
 

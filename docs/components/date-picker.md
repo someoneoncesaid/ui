@@ -7,4 +7,4 @@ order: 3
 
 # Date Picker
 
-<code src="../../demos/date-picker.tsx"></code>
+<code src="../../demos/date-picker/index.tsx"></code>

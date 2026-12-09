@@ -96,6 +96,9 @@ export {
   FieldLabel,
   FieldDescription,
   FieldError,
+  FieldGroup,
+  FieldLegend,
+  FieldSet,
 } from "./field"
 export { Label } from "./label"
 export { Checkbox, CheckboxIndicator } from "./checkbox"
@@ -110,6 +113,18 @@ export {
   SelectValue,
   SelectLabel,
 } from "./select"
+export {
+  SelectClear,
+  SelectEmpty,
+  SelectGroup,
+  SelectGroupLabel,
+  SelectInput,
+  SelectItemText,
+  SelectList,
+  SelectSeparator,
+  SelectStatus,
+} from "@ui-sdk/react/select"
+export { useAsyncOptions } from "@ui-sdk/react/async-options"
 export { Combobox } from "./combobox"
 export {
   ComboboxContent,
@@ -120,6 +135,14 @@ export {
   ComboboxLabel,
   ComboboxList,
   ComboboxTrigger,
+  ComboboxChip,
+  ComboboxChipRemove,
+  ComboboxChips,
+  ComboboxGroup,
+  ComboboxGroupLabel,
+  ComboboxSeparator,
+  ComboboxStatus,
+  ComboboxValue,
 } from "@ui-sdk/react/combobox"
 export { Autocomplete } from "./autocomplete"
 export {
@@ -129,6 +152,10 @@ export {
   AutocompleteItem,
   AutocompleteLabel,
   AutocompleteList,
+  AutocompleteGroup,
+  AutocompleteGroupLabel,
+  AutocompleteSeparator,
+  AutocompleteStatus,
 } from "@ui-sdk/react/autocomplete"
 export { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from "./tabs"
 export {
@@ -371,6 +398,12 @@ export {
   TokenInputToken,
   TokenInputTokenRemove,
 } from "./token-input"
+export {
+  toLabel,
+  toText,
+  type TokenDeletion,
+  type TokenInputValue,
+} from "@ui-sdk/react/token-input"
 export { Tree, TreeGroup, TreeItem, TreeItemIndicator, TreeItemLabel } from "./tree"
 export {
   TriggerMenu,

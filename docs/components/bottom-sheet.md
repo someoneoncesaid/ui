@@ -9,4 +9,4 @@ order: 4
 
 从底部弹出的面板，保留原 Drawer 的活动目标示例。
 
-<code src="../../demos/bottom-sheet.tsx"></code>
+<code src="../../demos/bottom-sheet/index.tsx"></code>

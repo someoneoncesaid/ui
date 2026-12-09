@@ -46,14 +46,14 @@ export default defineConfig({
 <Demo name="button" />
 ```
 
-`demos/button.tsx` 必须默认导出一个 React 组件。
+`demos/button/index.tsx` 必须默认导出一个 React 组件。demo 名称按目录扁平化：`demos/button/index.tsx` 对应 `button`，`demos/button/form.tsx` 对应 `button-form`。
 
 ## 选项
 
 | 选项 | 类型 | 说明 |
 | --- | --- | --- |
 | `docsDir` | `string` | 必填。Rspress 文档目录，用于扫描 `<Demo name="..." />`。 |
-| `demosDir` | `string` | 必填。demo 源码目录，按 demo 名称查找 `<name>.tsx` / `<name>.ts`。 |
+| `demosDir` | `string` | 必填。demo 源码目录，按 demo 名称查找：`<name>.tsx` / `<name>.ts`，或按组件目录归类后的 `<component>/index.tsx`（组件基础示例）与 `<component>/<scenario>.tsx`（对应 `<component>-<scenario>`）。 |
 | `outFile` | `string` | 生成的 manifest 路径，默认 `<cwd>/.rspress-plugin/demo-manifest.generated.ts`。 |
 | `sourceRoot` | `string` | 源码面板展示路径的根，默认 `demosDir` 的父目录。 |
 | `labelOverrides` | `Record<string, string>` | 覆盖预览页和源码面板里的 demo 名称。 |

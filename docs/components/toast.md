@@ -7,4 +7,4 @@ order: 7
 
 # Toast
 
-<code src="../../demos/toast.tsx"></code>
+<code src="../../demos/toast/index.tsx"></code>

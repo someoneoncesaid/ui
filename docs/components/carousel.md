@@ -7,4 +7,4 @@ order: 4
 
 # Carousel
 
-<code src="../../demos/carousel.tsx"></code>
+<code src="../../demos/carousel/index.tsx"></code>

@@ -7,4 +7,4 @@ order: 3
 
 # Avatar
 
-<code src="../../demos/avatar.tsx"></code>
+<code src="../../demos/avatar/index.tsx"></code>

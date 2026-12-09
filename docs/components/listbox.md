@@ -7,4 +7,4 @@ order: 1
 
 # Listbox
 
-<code src="../../demos/listbox.tsx"></code>
+<code src="../../demos/listbox/index.tsx"></code>

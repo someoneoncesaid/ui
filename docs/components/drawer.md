@@ -9,4 +9,4 @@ order: 3
 
 从右侧展开的抽屉，适合编辑资料、设置等需要保留当前页面上下文的操作。
 
-<code src="../../demos/drawer.tsx"></code>
+<code src="../../demos/drawer/index.tsx"></code>

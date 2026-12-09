@@ -323,11 +323,18 @@ test("the admin demo only composes the public theme components and stylesheet", 
 
 test("the demos import their components from the package entry", () => {
   const demoDir = new URL("../demos/", import.meta.url)
-  const files = readdirSync(demoDir).filter(
-    (name) => name.endsWith(".tsx") || name.endsWith(".ts")
-  )
-  for (const name of files) {
-    const source = readFileSync(new URL(name, demoDir), "utf8")
+  const walk = (directory) =>
+    readdirSync(directory, { withFileTypes: true }).flatMap((entry) =>
+      entry.isDirectory()
+        ? walk(new URL(`${entry.name}/`, directory))
+        : /\.(tsx|ts)$/.test(entry.name)
+          ? [new URL(entry.name, directory)]
+          : []
+    )
+  const files = walk(demoDir)
+  for (const file of files) {
+    const name = path.relative(demoDir.pathname, file.pathname)
+    const source = readFileSync(file, "utf8")
     const ast = ts.createSourceFile(
       name,
       source,
