@@ -9,6 +9,7 @@
     "build": "pnpm -r --filter \"./packages/*\" run build",
     "publish:packages": "pnpm build && node scripts/publish-yunxiao.mjs",
     "test": "node --test tests/theme.test.mjs",
+    "test:publish": "node --test scripts/lib/release-version.test.mjs",
     "test:browser": "node tests/browser-check.mjs",
     "docs:build": "dumi build",
     "docs:rspress:dev": "pnpm --filter oncesaid-ui-docs run dev",

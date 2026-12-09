@@ -1,7 +1,8 @@
 # 发布 npm 包到阿里云效 Packages
 
 仓库通过 GitHub Actions 流水线 `.github/workflows/publish-npm.yml` 构建并发布
-`@oncesaid/ui`、`@oncesaid/filter-bar` 与 `@oncesaid/rspress-plugin` 到阿里云效制品仓库 Packages 的 npm 仓库。
+`packages/*` 下所有非 private 的包（当前为 `@oncesaid/ui`、`@oncesaid/filter-bar` 与
+`@oncesaid/rspress-plugin`）到阿里云效制品仓库 Packages 的 npm 仓库。
 
 ## 一次性准备
 
@@ -39,27 +40,85 @@
 中对应 registry 的 `_authToken`，或者按仓库指南执行一次 `npm login` 后复制生成的
 `.npmrc`。没有令牌时才会退回使用仓库账号 + 密码。流水线不会把密码或令牌输出到日志。
 
+## 发布通道与版本规则
+
+流水线根据触发来源选择发布通道（npm dist-tag），并按下面的规则自动计算版本：
+
+| 触发来源 | dist-tag | 版本规则 |
+| --- | --- | --- |
+| `main` 手动运行（`auto`） | `latest` | 已发布的最新正式版 patch + 1 |
+| tag `v1.2.3` | `latest` | 固定发布 `1.2.3`；已存在则跳过 |
+| 其他分支手动运行（`auto`） | `beta` | `<package.json 核心版本>-beta.N`，N 从 1 自增 |
+| 手动选 `latest` | `latest` | 同 `main` 手动运行 |
+| 手动选 `beta` | `beta` | 同其他分支 |
+| 手动选 `next` | `next` | `package.json` 原版本 |
+
+### 正式版
+
+- `main` 上手动运行：从云效查询已发布的最新正式版，自动把 patch 加 1。
+  例如最新是 `0.1.0`，下一次发布 `0.1.1`，再下一次 `0.1.2`。
+- 如果 `package.json` 里的版本比最新正式版更高（例如手动升到了 `0.2.0`），
+  则使用 `package.json` 的版本，方便发布 minor / major。
+- 通过 tag 发布时以 tag 为准：`git tag v0.1.3 && git push origin v0.1.3`
+  会发布 `0.1.3`。tag 版本必须高于最新正式版；重复推送同一个 tag 会跳过已发布版本。
+
+### Beta 版
+
+- 其他分支默认发布 beta，版本基于 `package.json` 的核心版本，
+  例如 `0.1.0` 依次发布 `0.1.0-beta.1`、`0.1.0-beta.2`……
+- 如果 `package.json` 里手写了更大的 beta 号（如 `0.1.0-beta.5`），使用手写值。
+- 想把 beta 基线提到下一个版本，把 `package.json` 的版本改成 `0.1.1`，
+  下一次 beta 就是 `0.1.1-beta.1`。
+- beta 发布只会临时改写 `package.json`，发布后恢复；不会占用正式版本号。
+
+手动触发时可以同时选择分支和发布通道；`auto` 表示按上面的规则判断。
+每次手动运行都会生成一个新版本；tag 重复运行只会在版本尚未发布时发布。
+
 ## 发布流程
 
-1. 修改需要发布的包的 `version`（`packages/ui/package.json` 或
-   `packages/oncesaid-ui-rspress-plugin/package.json`）。版本没变的包会自动跳过。
-2. 提交并推送到 `main`。
-3. 打 tag 并推送：
+### 正式版：main 手动运行（自动 patch）
+
+1. 打开 **Actions → Publish npm packages to Yunxiao → Run workflow**。
+2. 选择 `main` 分支，发布通道保持 `auto`。
+3. 流水线会发布下一个 patch 版本，例如 `0.1.0` → `0.1.1`。
+
+需要发 minor / major 时，先在 `main` 上把 `package.json` 的版本改成目标版本
+（例如 `0.2.0`），再手动运行。
+
+### 正式版：tag 指定版本
+
+1. 在 `main` 上确认要发布的版本，打 tag 并推送：
 
    ```bash
    git tag v0.1.1
    git push origin v0.1.1
    ```
 
-4. GitHub Actions 会依次执行：安装依赖 → `pnpm test` → `pnpm build` →
-   写入 npm 认证 → 发布版本尚未存在的包。
+2. tag 版本必须高于云效上的最新正式版；否则流水线会报错。
+3. 同一个 tag 重复运行会跳过已发布版本。
 
-也可以在 **Actions → Publish npm packages to Yunxiao → Run workflow** 手动触发。
-重复运行是安全的：脚本先用 `npm view` 检查版本，已存在的版本会跳过。
+### Beta 版（其他分支）
+
+1. 把功能分支推到远端。
+2. 打开 **Actions → Publish npm packages to Yunxiao → Run workflow**，
+   选择该分支，发布通道保持 `auto`。
+3. 流水线会以 `beta` 发布，版本自动变成 `<core>-beta.N`，安装时使用：
+
+   ```bash
+   pnpm add @oncesaid/ui@beta
+   ```
+
+当前流水线不会在普通分支 push 时自动触发；如果希望每次 push 都发 beta，可以在
+[`publish-npm.yml`](.github/workflows/publish-npm.yml) 的 `on.push` 下增加对应的
+`branches` 配置。
 
 ## 流水线做了什么
 
 - 只有 `v*` tag 或手动触发才会发布，普通 push 不会发布。
+- `main` 分支和 tag 走 `latest`；其他分支默认走 `beta`。
+- 正式版自动 patch 自增；tag 使用 tag 版本；beta 的 `-beta.N` 自动自增。
+- 版本计算在 [release-version.mjs](scripts/lib/release-version.mjs)，对应测试为
+  `pnpm test:publish`。
 - `scripts/ci/setup-npmrc.sh` 根据 `NPM_REGISTRY` 和环境变量生成 `~/.npmrc`：
   - 有 `NPMRC_CONTENT` 时直接使用云效生成的 `.npmrc`；
   - 否则有 `NPM_TOKEN` 时写 `_authToken`；
@@ -73,6 +132,7 @@
 ```bash
 pnpm install
 pnpm build
+pnpm test:publish
 # 如果本机默认 registry 指向云效且缺少公共依赖，安装时临时指定：
 # pnpm install --registry=https://registry.npmjs.org/
 
@@ -81,15 +141,35 @@ export NPM_USERNAME="<仓库账号>"
 export NPM_PASSWORD="<仓库密码>"
 # 或者 export NPM_TOKEN="<令牌>"
 
+# 本地验证时写到临时文件，避免覆盖自己的 ~/.npmrc
+export NPM_CONFIG_USERCONFIG="${TMPDIR:-/tmp}/yunxiao-npmrc"
 bash scripts/ci/setup-npmrc.sh
+
+# 正式版：自动 patch 自增
+DRY_RUN=1 NPM_DIST_TAG=latest node scripts/publish-yunxiao.mjs
+
+# 模拟 tag 指定版本
+DRY_RUN=1 NPM_DIST_TAG=latest NPM_TAG_VERSION=0.1.1 \
+  node scripts/publish-yunxiao.mjs
+
+# beta：-beta.N 自增
+DRY_RUN=1 NPM_DIST_TAG=beta NPM_BETA=1 node scripts/publish-yunxiao.mjs
+
+# 确认版本号无误后，去掉 DRY_RUN=1 真正发布
 node scripts/publish-yunxiao.mjs
+
+rm -f "$NPM_CONFIG_USERCONFIG"
 ```
 
-只想确认打包内容而不真正发布时，可以在任一包目录运行：
+环境准备好后，也可以直接用 `pnpm publish:packages`（会先执行 `pnpm build` 再发布）。
+
+只想确认打包和版本检查而不真正发布时：
 
 ```bash
-pnpm pack --dry-run
+DRY_RUN=1 node scripts/publish-yunxiao.mjs
 ```
+
+也可以进入任一包目录运行 `pnpm pack --dry-run` 查看打包内容。
 
 ## 在其他项目中使用
 

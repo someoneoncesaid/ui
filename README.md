@@ -139,4 +139,4 @@ import "@oncesaid/ui/components.css"
 
 ## 发布
 
-推送到 `v*` tag 会触发 GitHub Actions，把 `@oncesaid/ui`、`@oncesaid/filter-bar` 和 `@oncesaid/rspress-plugin` 发布到阿里云效 Packages。配置方式、版本流程和本地发布命令见 [PUBLISHING.md](PUBLISHING.md)。
+推送到 `v*` tag 会触发 GitHub Actions，把 `@oncesaid/ui`、`@oncesaid/filter-bar` 和 `@oncesaid/rspress-plugin` 发布到阿里云效 Packages。`main` 分支和 tag 发布正式版本（`latest`），其他分支手动运行默认发布 `beta` 版本；版本号自动自增（正式版 patch +1，beta 的 `-beta.N` +1）。配置方式、版本流程和本地发布命令见 [PUBLISHING.md](PUBLISHING.md)。

@@ -16,7 +16,8 @@
 #   NPM_CONFIG_USERCONFIG  写入的 npmrc 路径，默认 ~/.npmrc
 #
 # 云效「仓库指南」里可以直接查看仓库账号和密码，也可以下载现成的 .npmrc。
-# 本脚本不会打印密码或令牌。
+# 本脚本不会打印密码或令牌；默认会覆盖 ~/.npmrc，本地验证请用
+# NPM_CONFIG_USERCONFIG 指向临时文件。
 set -euo pipefail
 
 if [ -z "${NPM_REGISTRY:-}" ]; then
@@ -41,7 +42,7 @@ umask 077
 
 # 最省事也最不容易出错的方式：直接使用云效仓库指南生成的 .npmrc。
 if [ -n "${NPMRC_CONTENT:-}" ]; then
-  printf '%s\n' "$NPMRC_CONTENT" > "$npmrc"
+  printf '%s\n' "$NPMRC_CONTENT" | tr -d '\r' > "$npmrc"
   chmod 600 "$npmrc"
   echo "npmrc 已从 NPMRC_CONTENT 写入 ${npmrc}"
   exit 0
