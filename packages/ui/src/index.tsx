@@ -11,6 +11,7 @@ import {
 import { useId, useState, type ComponentProps, type ReactNode } from "react"
 import { ButtonGroupHighlight } from "./button-group-highlight"
 import { Button, ThemeButton } from "./button"
+import { MenuIcon } from "./icons"
 import "./theme.css"
 
 export type ThemeTone = "white" | "paper" | "ink" | "klein"
@@ -89,6 +90,7 @@ export {
   BottomSheetHandle,
 } from "./drawer"
 export { Input, InputClear, InputGroup } from "./input"
+export { Search, SearchField } from "./search"
 export { Textarea } from "./textarea"
 export {
   Field,
@@ -398,6 +400,7 @@ export {
   ScrollAreaThumb,
   ScrollAreaViewport,
 } from "./scroll-area"
+export { SortableDataTable } from "./sortable-data-table"
 export { Separator } from "./separator"
 export {
   Timeline,
@@ -460,6 +463,7 @@ export { createAgent } from "@ui-sdk/react/agent"
 export { createLocalStorage, createPreference } from "@ui-sdk/core"
 
 export type { InputProps } from "./input"
+export type { SearchProps } from "./search"
 export type { TextareaProps } from "./textarea"
 export type { CheckboxProps } from "./checkbox"
 export type { RadioGroupProps, RadioOption } from "./radio"
@@ -493,6 +497,12 @@ export type { LabelProps } from "./label"
 export type { SeparatorProps } from "./separator"
 export type { ToggleGroupProps, ToggleGroupItem, ToggleProps } from "./toggle"
 export type { ScrollAreaProps } from "./scroll-area"
+export type {
+  DataColumn,
+  SortDirection,
+  SortState,
+  SortableDataTableProps,
+} from "./sortable-data-table"
 export type { TimelineEntry, TimelineProps } from "./timeline"
 export type { FileInputProps } from "./file-input"
 export type { AutocompleteProps } from "./autocomplete"
@@ -548,14 +558,10 @@ function AppShell({
       <aside
         id={sidebarId}
         data-theme-part="app-sidebar"
-        inert={sidebar?.collapsed}
         data-collapsed={sidebar?.collapsed || undefined}
       >
-        {navigation}
-      </aside>
-      <div data-theme-part="app-workspace">
-        <header data-theme-part="app-header">
-          {sidebar && (
+        {sidebar && (
+          <div data-theme-part="app-sidebar-bar">
             <ThemeButton
               variant="ghost"
               size="sm"
@@ -568,10 +574,18 @@ function AppShell({
             >
               {sidebar.icon}
             </ThemeButton>
-          )}
+          </div>
+        )}
+        {navigation}
+      </aside>
+      <div data-theme-part="app-workspace">
+        <header data-theme-part="app-header">
           <PrimitiveDrawer side="left" open={open} onOpenChange={setOpen}>
-            <PrimitiveDrawerTrigger data-theme-part="navigation-trigger">
-              菜单
+            <PrimitiveDrawerTrigger
+              data-theme-part="navigation-trigger"
+              aria-label="菜单"
+            >
+              <MenuIcon />
             </PrimitiveDrawerTrigger>
             <PrimitiveDrawerBackdrop />
             <PrimitiveDrawerContent

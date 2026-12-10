@@ -78,8 +78,10 @@ import {
   ResizableHandle,
   ResizablePanel,
   ScrollArea,
+  Search,
   SegmentedControl,
   Select,
+  SortableDataTable,
   Separator,
   Slider,
   Switch,
@@ -216,6 +218,16 @@ function InputPreview() {
       prefix="https://"
       placeholder="example.com"
       defaultValue="hollisgrant.com"
+    />
+  )
+}
+
+function SearchPreview() {
+  return (
+    <Search
+      label="Search projects"
+      placeholder="Search projects and docs…"
+      defaultValue="design tokens"
     />
   )
 }
@@ -909,6 +921,32 @@ function TimelinePreview() {
   return <Timeline aria-label="Activity" items={events} />
 }
 
+const tableProjects = [
+  { id: "p1", name: "Website redesign", owner: "Ada", progress: 72 },
+  { id: "p2", name: "Mobile app launch", owner: "Lin", progress: 45 },
+  { id: "p3", name: "Billing migration", owner: "Grace", progress: 100 },
+]
+
+function SortableDataTablePreview() {
+  return (
+    <SortableDataTable
+      caption="Projects"
+      rows={tableProjects}
+      columns={[
+        { key: "name", label: "Project" },
+        { key: "owner", label: "Owner" },
+        {
+          key: "progress",
+          label: "Progress",
+          render: (value) => `${String(value)}%`,
+        },
+      ]}
+      rowKey="id"
+      defaultSort={{ key: "progress", direction: "desc" }}
+    />
+  )
+}
+
 function CarouselPreview() {
   return <Carousel label="Featured" items={[1, 2, 3]} />
 }
@@ -1103,6 +1141,12 @@ export const GALLERY_GROUPS: GalleryGroup[] = [
         name: "Input",
         description: "单行文本与前后缀",
         Preview: InputPreview,
+      },
+      {
+        slug: "search",
+        name: "Search",
+        description: "带图标与清除按钮的搜索框",
+        Preview: SearchPreview,
       },
       {
         slug: "textarea",
@@ -1393,6 +1437,13 @@ export const GALLERY_GROUPS: GalleryGroup[] = [
         description: "可展开的层级结构",
         Preview: TreePreview,
         tall: true,
+      },
+      {
+        slug: "sortable-data-table",
+        name: "Sortable Data Table",
+        description: "可排序与多选的数据表",
+        Preview: SortableDataTablePreview,
+        wide: true,
       },
       {
         slug: "timeline",

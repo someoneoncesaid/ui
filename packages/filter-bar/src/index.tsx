@@ -60,13 +60,13 @@ export function FilterMenu({
       >
         {icon}
         {value}
-        <ChevronDown aria-hidden="true" />
+        <ChevronDown aria-hidden="true" strokeWidth={3} />
       </MenuTrigger>
       <MenuContent>
         {options.map((option) => (
           <MenuItem key={option} value={option}>
             {option}
-            {option === value ? <Check aria-hidden="true" /> : null}
+            {option === value ? <Check aria-hidden="true" strokeWidth={2.25} /> : null}
           </MenuItem>
         ))}
       </MenuContent>
@@ -145,9 +145,9 @@ export function ScreenShell({
         icon:
           toggleIcon ??
           (collapsed ? (
-            <PanelLeftOpen aria-hidden="true" />
+            <PanelLeftOpen aria-hidden="true" data-mirror="" strokeWidth={3} />
           ) : (
-            <PanelLeftClose aria-hidden="true" />
+            <PanelLeftClose aria-hidden="true" data-mirror="" strokeWidth={3} />
           )),
       }}
       navigation={navigation}

@@ -1,4 +1,4 @@
-@scope ([data-example]) {
+@scope ([data-example], [data-theme-components]) {
   /* The field sits near the top, centered, with room below for the open calendar inside the preview. */
   :scope:is(
     [data-example^="date-picker/"],
@@ -191,7 +191,7 @@
   }
 }
 
-@scope ([data-example]) {
+@scope ([data-example], [data-theme-components]) {
   :scope[data-example^="date-range-picker/"] [data-slot="field"] {
     width: min(352px, 100%);
   }

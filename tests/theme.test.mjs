@@ -236,6 +236,8 @@ test("ButtonGroup defaults to a horizontal group", () => {
 test("the package exposes reusable application components", () => {
   for (const name of [
     "Input",
+    "Search",
+    "SearchField",
     "Textarea",
     "Field",
     "FieldLabel",
@@ -261,6 +263,37 @@ test("the package exposes reusable application components", () => {
     React.createElement(ThemeCard, null, "Workspace")
   )
   assert.match(markup, /data-theme-components=""/)
+})
+
+test("Search renders a native search field with icon and clear button", () => {
+  assert.equal(moduleExports.SearchField, moduleExports.Search)
+  const html = renderToStaticMarkup(
+    React.createElement(moduleExports.Search, {
+      label: "Search projects",
+      placeholder: "Search projects and docs…",
+      defaultValue: "design tokens",
+    })
+  )
+  assert.match(html, /data-search=""/)
+  assert.match(html, /data-slot="search-icon"/)
+  assert.match(html, /type="search"/)
+  assert.match(html, /placeholder="Search projects and docs…"/)
+  assert.match(html, /value="design tokens"/)
+  /* The ui-sdk clear part only mounts once the group syncs a filled
+     value after hydration, so SSR shows the reserved slot instead. */
+  assert.match(html, /data-slot="search-clear-slot"/)
+  assert.match(html, />Search projects</)
+
+  const hidden = renderToStaticMarkup(
+    React.createElement(moduleExports.Search, {
+      "aria-label": "Search",
+      clearable: false,
+      defaultValue: "design tokens",
+    })
+  )
+  assert.match(hidden, /type="search"/)
+  assert.doesNotMatch(hidden, /search-clear-slot/)
+  assert.doesNotMatch(hidden, /data-slot="input-clear"/)
 })
 
 test("the theme drawer and bottom sheet keep their default directions", () => {
@@ -306,16 +339,27 @@ test("the admin demo only composes the public theme components and stylesheet", 
     imports.some((name) => name.startsWith("@ui-sdk/")),
     false
   )
+  // The notifications panel is a demo-local composite with its own
+  // stylesheet; everything else must stay on library components and styles.
   assert.deepEqual(
     imports.filter((name) => name.endsWith(".css")),
-    ["@oncesaid/ui/components.css"]
+    ["@oncesaid/ui/components.css", "./admin-notifications.css"]
   )
   function visit(node) {
-    if (ts.isJsxAttribute(node))
-      assert.ok(
-        !["className", "style"].includes(node.name.text),
+    if (ts.isJsxAttribute(node)) {
+      assert.notEqual(
+        node.name.text,
+        "style",
         "The demo must use library defaults without style overrides"
       )
+      if (node.name.text === "className") {
+        const text = node.initializer?.getText() ?? ""
+        assert.ok(
+          text.includes("admin-notifications") || text.includes("is-active"),
+          "className is only allowed in the notifications panel"
+        )
+      }
+    }
     ts.forEachChild(node, visit)
   }
   visit(ast)
@@ -464,4 +508,70 @@ test("Slider keeps formatted text and native input semantics with rolling readou
   )
   assert.match(localized, /data-slot="rolling-static">٤٤ ديسيبل/)
   assert.doesNotMatch(localized, /data-slot="rolling-column"/)
+})
+
+test("SortableDataTable renders sorted rows, sort semantics and the empty state", () => {
+  const columns = [
+    { key: "name", label: "Project" },
+    { key: "progress", label: "Progress", align: "end", render: (value) => `${value}%` },
+    { key: "due", label: "Due", sortable: false, fixed: "end" },
+  ]
+  const html = renderToStaticMarkup(
+    React.createElement(moduleExports.SortableDataTable, {
+      caption: "Projects",
+      rows: [
+        { id: "p2", name: "Beta", progress: 45, due: "Jan 09" },
+        { id: "p1", name: "Alpha", progress: 72, due: "Dec 18" },
+        { id: "p3", name: "Gamma", progress: 100, due: "Nov 28" },
+      ],
+      columns,
+      rowKey: "id",
+      defaultSort: { key: "progress", direction: "desc" },
+    })
+  )
+  assert.match(html, /data-slot="sortable-data-table"/)
+  assert.match(html, /aria-sort="descending"/)
+  assert.equal([...html.matchAll(/aria-sort=/g)].length, 2)
+  assert.ok(html.indexOf("Gamma") < html.indexOf("Alpha"))
+  assert.ok(html.indexOf("Alpha") < html.indexOf("Beta"))
+  assert.match(html, /100%/)
+  assert.match(html, /data-numeric="true"/)
+  assert.equal([...html.matchAll(/data-align="end"/g)].length, 4)
+  assert.equal([...html.matchAll(/data-fixed="end"/g)].length, 4)
+
+  const empty = renderToStaticMarkup(
+    React.createElement(moduleExports.SortableDataTable, {
+      rows: [],
+      columns,
+      rowKey: "id",
+      emptyMessage: "No projects yet",
+    })
+  )
+  assert.match(empty, /No projects yet/)
+  assert.doesNotMatch(empty, /data-table-footer/)
+})
+
+test("SortableDataTable selection keeps footer count and clear action", () => {
+  const html = renderToStaticMarkup(
+    React.createElement(moduleExports.SortableDataTable, {
+      rows: [
+        { id: "p1", name: "Alpha", progress: 72 },
+        { id: "p2", name: "Beta", progress: 45 },
+      ],
+      columns: [{ key: "name", label: "Project" }],
+      rowKey: "id",
+      selectable: true,
+      defaultSelectedKeys: ["p2"],
+      disabledKeys: ["p2"],
+      itemName: { one: "project", other: "projects" },
+    })
+  )
+  assert.match(html, /aria-label="Select all rows"/)
+  assert.match(html, /aria-label="Select Beta"/)
+  assert.match(html, /data-selected="true"/)
+  assert.match(html, /data-disabled="true"/)
+  assert.match(html, /disabled=""/)
+  assert.match(html, /data-slot="data-table-clear"/)
+  assert.match(html, />Clear selection<\/button>/)
+  assert.match(html, /1<!-- --> <!-- -->selected|>1 selected</)
 })

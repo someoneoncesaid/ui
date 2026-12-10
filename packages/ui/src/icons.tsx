@@ -15,6 +15,20 @@ export function CheckIcon() {
   )
 }
 
+export function ArrowUpIcon() {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+      <path
+        d="M8 13.5 V2.5 M4.5 6 L8 2.5 L11.5 6"
+        stroke="currentColor"
+        strokeWidth={1.75}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
 export function ChevronDownIcon() {
   return (
     <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
@@ -120,6 +134,19 @@ export function ChevronRightIcon() {
         strokeWidth={1.5}
         strokeLinecap="round"
         strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
+export function MenuIcon() {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+      <path
+        d="M3 5 H13 M3 8 H13 M3 11 H13"
+        stroke="currentColor"
+        strokeWidth={1.5}
+        strokeLinecap="round"
       />
     </svg>
   )

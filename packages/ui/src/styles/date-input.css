@@ -1,4 +1,4 @@
-@scope ([data-example]) {
+@scope ([data-example], [data-theme-components]) {
   :is([data-slot="date-input"], [data-slot="time-input"]) {
     display: inline-flex;
     align-items: center;

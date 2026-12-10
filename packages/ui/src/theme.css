@@ -280,6 +280,7 @@
   letter-spacing: -0.01em;
   white-space: nowrap;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   --press-scale: var(--measured-press-scale, 0.97);
   transition:
     background-color var(--tile-duration-fast) var(--tile-ease),

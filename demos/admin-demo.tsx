@@ -6,8 +6,11 @@ import {
   Textarea,
   Field,
   FieldLabel,
-  Checkbox,
-  CheckboxIndicator,
+  Search,
+  SortableDataTable,
+  type DataColumn,
+  type SortState,
+  DatePicker,
   Select,
   SelectContent,
   SelectItem,
@@ -37,6 +40,7 @@ import {
   AlertDialogDescription,
   AlertDialogTitle,
   Popover,
+  PopoverClose,
   PopoverContent,
   PopoverTitle,
   PopoverTrigger,
@@ -59,17 +63,16 @@ import {
   Stat,
   Badge,
   Text,
-  Table,
   EmptyState,
   Avatar,
   AvatarFallback,
 } from "@oncesaid/ui"
-import { ScreenShell, SearchFilterBar } from "@oncesaid/filter-bar"
+import { FilterMenu, ScreenShell } from "@oncesaid/filter-bar"
 import {
   ArrowDownToLine,
-  ArrowUpDown,
   Bell,
   Check,
+  CheckCheck,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -78,11 +81,12 @@ import {
   FolderKanban,
   LayoutDashboard,
   Layers3,
+  MessageCircle,
   MoreHorizontal,
   Plus,
-  Search,
   Settings2,
   Trash2,
+  TriangleAlert,
   Users,
   X,
 } from "lucide-react"
@@ -96,8 +100,26 @@ import {
   type ProjectStatus,
 } from "./admin-data"
 import "@oncesaid/ui/components.css"
+import "./admin-notifications.css"
 
 type Page = "projects" | "overview" | "members" | "settings"
+type Notice = {
+  id: string
+  kind: "member" | "warning" | "chat"
+  member?: string
+  title: string
+  detail: string
+  time: string
+  read?: boolean
+}
+const noticeGradients: Record<string, string> = {
+  blue: "linear-gradient(135deg, #60a5fa, #7c3aed)",
+  purple: "linear-gradient(135deg, #a78bfa, #6366f1)",
+  orange: "linear-gradient(135deg, #f59e0b, #ef4444)",
+  green: "linear-gradient(135deg, #34d399, #0ea5a4 60%, #a78bfa)",
+  pink: "linear-gradient(135deg, #f472b6, #a78bfa)",
+  slate: "linear-gradient(135deg, #94a3b8, #64748b)",
+}
 type Draft = Omit<Project, "id" | "progress" | "budget"> & {
   progress: string
   budget: string
@@ -140,24 +162,11 @@ function Choice({
 }) {
   return (
     <Select
+      aria-label={label}
       value={value}
       onValueChange={(next) => next !== null && onChange(next)}
-    >
-      <SelectTrigger aria-label={label}>
-        <SelectValue />
-        <ChevronDown aria-hidden="true" />
-      </SelectTrigger>
-      <SelectContent>
-        {options.map((option) => (
-          <SelectItem key={option} value={option}>
-            {option}
-            <SelectItemIndicator>
-              <Check aria-hidden="true" />
-            </SelectItemIndicator>
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
+      options={options.map((option) => ({ value: option, label: option }))}
+    />
   )
 }
 
@@ -166,6 +175,21 @@ function MemberAvatar({ name }: { name: string }) {
     teamMembers.find((member) => member.name === name) ?? teamMembers[0]
   return (
     <Avatar aria-label={name} role="img">
+      <AvatarFallback>{member.initials}</AvatarFallback>
+    </Avatar>
+  )
+}
+
+function NoticeAvatar({ name }: { name: string }) {
+  const member =
+    teamMembers.find((member) => member.name === name) ?? teamMembers[0]
+  return (
+    <Avatar
+      aria-label={name}
+      role="img"
+      data-size="lg"
+      className={`admin-notifications__avatar admin-notifications__avatar--${member.tone in noticeGradients ? member.tone : "blue"}`}
+    >
       <AvatarFallback>{member.initials}</AvatarFallback>
     </Avatar>
   )
@@ -208,16 +232,16 @@ function Navigation({
     <Stack gap="lg">
       <Select value={workspace.id} onValueChange={(id) => id && onSwitch(id)}>
         <SelectTrigger aria-label="切换工作区">
-          <Layers3 aria-hidden="true" />
+          <Layers3 aria-hidden="true" strokeWidth={2.25} />
           {names[workspace.id]}
-          <ChevronDown aria-hidden="true" />
+          <ChevronDown aria-hidden="true" strokeWidth={2.25} />
         </SelectTrigger>
         <SelectContent>
           {workspaces.map((item) => (
             <SelectItem key={item.id} value={item.id}>
               {names[item.id]}
               <SelectItemIndicator>
-                <Check aria-hidden="true" />
+                <Check aria-hidden="true" strokeWidth={2.25} />
               </SelectItemIndicator>
             </SelectItem>
           ))}
@@ -236,7 +260,7 @@ function Navigation({
             <NavigationItem
               key={item.key}
               active={page === item.key}
-              icon={<item.icon aria-hidden="true" />}
+              icon={<item.icon aria-hidden="true" strokeWidth={3} />}
               onClick={() => onNavigate(item.key)}
             >
               {item.label}
@@ -252,7 +276,7 @@ function Navigation({
           {activeProjects.slice(0, 4).map((project) => (
             <NavigationItem
               key={project.id}
-              icon={<FolderKanban aria-hidden="true" />}
+              icon={<FolderKanban aria-hidden="true" strokeWidth={3} />}
               onClick={() => onProject(project)}
             >
               {project.name}
@@ -363,14 +387,24 @@ function WorkspaceDemo({
   const [status, setStatus] = React.useState("全部项目")
   const [team, setTeam] = React.useState("全部团队")
   const [view, setView] = React.useState<"list" | "board">("list")
-  const [sort, setSort] = React.useState(false)
+  const [tableSort, setTableSort] = React.useState<SortState | null>(null)
   const [pageNumber, setPageNumber] = React.useState(1)
   const [selected, setSelected] = React.useState<string[]>([])
   const [editing, setEditing] = React.useState<string | null>(null)
   const [drawerOpen, setDrawerOpen] = React.useState(false)
   const [draft, setDraft] = React.useState<Draft>(emptyDraft)
   const [removing, setRemoving] = React.useState<string[]>([])
-  const [notificationsRead, setNotificationsRead] = React.useState(false)
+  const [noticeFilter, setNoticeFilter] = React.useState<"all" | "unread">(
+    "all",
+  )
+  const [readNoticeIds, setReadNoticeIds] = React.useState<string[]>([])
+  const [dismissedNoticeIds, setDismissedNoticeIds] = React.useState<string[]>(
+    [],
+  )
+  const [clearedReadNotices, setClearedReadNotices] = React.useState(false)
+  const [expandedNoticeId, setExpandedNoticeId] = React.useState<string | null>(
+    null,
+  )
   const [weeklyDigest, setWeeklyDigest] = React.useState(true)
   const [deliveryNotice, setDeliveryNotice] = React.useState(true)
   const [workspaceName, setWorkspaceName] = React.useState(workspace.name)
@@ -434,13 +468,86 @@ function WorkspaceDemo({
           .toLowerCase()
           .includes(search.toLowerCase()),
     )
-    .sort((a, b) => (sort ? a.due.localeCompare(b.due) : 0))
+    .sort((a, b) =>
+      tableSort?.direction === "asc"
+        ? a.due.localeCompare(b.due)
+        : tableSort?.direction === "desc"
+          ? b.due.localeCompare(a.due)
+          : 0,
+    )
+  const soonestActive = [...active].sort((a, b) => a.due.localeCompare(b.due))[0]
+  const reviewActive =
+    active.find(
+      (project) =>
+        project.id !== soonestActive?.id &&
+        project.owner !== completed[0]?.owner,
+    ) ??
+    active.find((project) => project.id !== soonestActive?.id) ??
+    active[0]
+  const notices: Notice[] = [
+    ...(completed[0]
+      ? [
+          {
+            id: `done-${completed[0].id}`,
+            kind: "member" as const,
+            member: completed[0].owner,
+            title: `${completed[0].name}已完成`,
+            detail: `${completed[0].owner}完成了本阶段交付。`,
+            time: "12分钟前",
+          },
+        ]
+      : []),
+    ...(deliveryNotice && soonestActive
+      ? [
+          {
+            id: `due-${soonestActive.id}`,
+            kind: "warning" as const,
+            title: `${soonestActive.name}交付提醒`,
+            detail: `截止日期 ${soonestActive.due}，请确认交付范围。`,
+            time: "2小时前",
+          },
+        ]
+      : []),
+    ...(reviewActive
+      ? [
+          {
+            id: `review-${reviewActive.id}`,
+            kind: "member" as const,
+            member: reviewActive.owner,
+            title: `${reviewActive.name}需要你确认`,
+            detail: `${reviewActive.owner}更新了项目进度至 ${reviewActive.progress}%。`,
+            time: "3小时前",
+          },
+        ]
+      : []),
+    ...(completed[1]
+      ? [
+          {
+            id: `done-${completed[1].id}`,
+            kind: "chat" as const,
+            title: `${completed[1].name}已完成`,
+            detail: `${completed[1].owner}完成了本阶段交付。`,
+            time: "昨天",
+            read: true,
+          },
+        ]
+      : []),
+  ]
+  const isNoticeRead = (notice: Notice) =>
+    Boolean(notice.read || readNoticeIds.includes(notice.id))
+  const availableNotices = notices.filter(
+    (notice) => !dismissedNoticeIds.includes(notice.id),
+  )
+  const unreadNotices = availableNotices.filter((notice) => !isNoticeRead(notice))
+  const readNotices = availableNotices.filter((notice) => isNoticeRead(notice))
+  const visibleNotices = availableNotices.filter(
+    (notice) =>
+      (noticeFilter === "all" || !isNoticeRead(notice)) &&
+      (!clearedReadNotices || !isNoticeRead(notice)),
+  )
   const pageCount = Math.max(1, Math.ceil(filtered.length / 6))
   const currentPage = Math.min(pageNumber, pageCount)
   const visible = filtered.slice((currentPage - 1) * 6, currentPage * 6)
-  const allSelected =
-    visible.length > 0 &&
-    visible.every((project) => selected.includes(project.id))
   const totalBudget = projects.reduce((sum, project) => sum + project.budget, 0)
 
   function navigate(next: Page) {
@@ -551,6 +658,104 @@ function WorkspaceDemo({
     },
   ]
 
+  const columns: DataColumn<Project>[] = [
+    {
+      key: "name",
+      label: "项目名称",
+      sortable: false,
+      render: (_value, project) => (
+        <Stack gap="sm">
+          <ThemeButton
+            variant="ghost"
+            size="sm"
+            onClick={() => edit(project)}
+            aria-label={`编辑 ${project.name}`}
+          >
+            {project.name}
+          </ThemeButton>
+          <Text tone="muted" size="sm" title={project.description}>
+            {project.description}
+          </Text>
+        </Stack>
+      ),
+    },
+    {
+      key: "owner",
+      label: "负责人",
+      sortable: false,
+      render: (_value, project) => (
+        <Inline>
+          <Text>{project.owner}</Text>
+        </Inline>
+      ),
+    },
+    {
+      key: "status",
+      label: "状态",
+      sortable: false,
+      render: (_value, project) => (
+        <StatusBadge status={project.status} />
+      ),
+    },
+    {
+      key: "progress",
+      label: "进度",
+      sortable: false,
+      render: (_value, project) => (
+        <Progress
+          value={project.progress}
+          aria-label={`${project.name}进度`}
+        >
+          <ProgressTrack>
+            <ProgressIndicator />
+          </ProgressTrack>
+          <Text size="sm" tone="muted">
+            {project.progress}%
+          </Text>
+        </Progress>
+      ),
+    },
+    { key: "due", label: "截止日期" },
+    {
+      key: "actions",
+      label: "操作",
+      sortable: false,
+      render: (_value, project) => (
+        <Menu
+          onAction={(value) => {
+            if (value === "edit") edit(project)
+            if (value === "delete") setRemoving([project.id])
+            if (value === "complete") {
+              setProjects((previous) =>
+                previous.map((item) =>
+                  item.id === project.id
+                    ? { ...item, status: "已完成", progress: 100 }
+                    : item,
+                ),
+              )
+              toast("项目已标记为完成")
+            }
+          }}
+        >
+          <MenuTrigger aria-label={`${project.name}的操作`}>
+            <MoreHorizontal aria-hidden="true" strokeWidth={3} />
+          </MenuTrigger>
+          <MenuContent>
+            <MenuItem value="edit">编辑项目</MenuItem>
+            <MenuItem
+              value="complete"
+              disabled={project.status === "已完成"}
+            >
+              标记为完成
+            </MenuItem>
+            <MenuSeparator />
+            <MenuItem value="delete">删除项目</MenuItem>
+          </MenuContent>
+        </Menu>
+      ),
+    },
+  ]
+
   return (
     <ThemeRoot>
       <ScreenShell
@@ -577,8 +782,8 @@ function WorkspaceDemo({
         actions={
           <>
             {page === "projects" && (
-                <ThemeButton onClick={() => edit()}>
-                  <Plus />
+                <ThemeButton onClick={() => edit()} size="sm">
+                  <Plus aria-hidden="true" strokeWidth={3} />
                   新建项目
                 </ThemeButton>
               )}
@@ -597,54 +802,241 @@ function WorkspaceDemo({
                       "noopener,noreferrer",
                     )
                   }}
+                  size="sm"
                 >
-                  <ExternalLink aria-hidden="true" />
+                  <ExternalLink aria-hidden="true" strokeWidth={3} />
                   新窗口
                 </ThemeButton>
               ) : null}
               <Popover>
-                <PopoverTrigger aria-label="查看通知">
-                  <Bell aria-hidden="true" />
-                </PopoverTrigger>
-                <PopoverContent>
-                  <Stack>
-                    <Inline justify="between">
-                      <PopoverTitle>通知中心</PopoverTitle>
-                      <ThemeButton
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => setNotificationsRead(true)}
+                <span className="admin-notifications__bell">
+                  <PopoverTrigger
+                    aria-label="查看通知"
+                    render={
+                      <ThemeButton variant="secondary" size="sm" />
+                    }
+                  >
+                    <Bell aria-hidden="true" strokeWidth={2.5} />
+                  </PopoverTrigger>
+                  {unreadNotices.length > 0 && (
+                    <span
+                      className="admin-notifications__badge"
+                      aria-hidden="true"
+                    >
+                      {unreadNotices.length}
+                    </span>
+                  )}
+                </span>
+                <PopoverContent
+                  className="admin-notifications"
+                  align="end"
+                  sideOffset={10}
+                >
+                  <div className="admin-notifications__head">
+                    <div className="admin-notifications__title-row">
+                      <span className="admin-notifications__title">
+                        <PopoverTitle>通知中心</PopoverTitle>
+                        {unreadNotices.length > 0 && (
+                          <span className="admin-notifications__count">
+                            {unreadNotices.length}
+                          </span>
+                        )}
+                      </span>
+                      <PopoverClose
+                        render={
+                          <ThemeButton
+                            variant="ghost"
+                            size="sm"
+                            aria-label="关闭通知"
+                          />
+                        }
                       >
-                        全部已读
-                      </ThemeButton>
-                    </Inline>
-                    {notificationsRead ? (
-                      <Text tone="muted">通知已全部处理。</Text>
-                    ) : (
-                      <>
-                        {completed[0] && (
-                          <Stack gap="sm">
-                            <strong>{completed[0].name}已完成</strong>
-                            <Text tone="muted" size="sm">
-                              {completed[0].owner}完成了本阶段交付。
-                            </Text>
-                          </Stack>
-                        )}
-                        {deliveryNotice && active[0] && (
-                          <Stack gap="sm">
-                            <strong>{active[0].name}交付提醒</strong>
-                            <Text tone="muted" size="sm">
-                              截止日期 {active[0].due}
-                            </Text>
-                          </Stack>
-                        )}
-                        {!completed.length &&
-                          !(deliveryNotice && active.length) && (
-                            <Text tone="muted">暂无通知。</Text>
-                          )}
-                      </>
-                    )}
-                  </Stack>
+                        <X aria-hidden="true" strokeWidth={2.5} />
+                      </PopoverClose>
+                    </div>
+                    <p className="admin-notifications__subtitle">
+                      {unreadNotices.length > 0
+                        ? `${unreadNotices.length} 条待处理更新`
+                        : "通知已全部处理。"}
+                    </p>
+                  </div>
+                  <div className="admin-notifications__tabs">
+                    <div
+                      className="admin-notifications__filters"
+                      role="group"
+                      aria-label="通知筛选"
+                    >
+                      <button
+                        type="button"
+                        data-slot="admin-notifications-filter"
+                        className={
+                          noticeFilter === "all" ? "is-active" : undefined
+                        }
+                        aria-pressed={noticeFilter === "all"}
+                        onClick={() => setNoticeFilter("all")}
+                      >
+                        全部
+                      </button>
+                      <button
+                        type="button"
+                        data-slot="admin-notifications-filter"
+                        className={
+                          noticeFilter === "unread" ? "is-active" : undefined
+                        }
+                        aria-pressed={noticeFilter === "unread"}
+                        onClick={() => setNoticeFilter("unread")}
+                      >
+                        未读
+                      </button>
+                    </div>
+                    <ThemeButton
+                      variant="ghost"
+                      size="sm"
+                      disabled={unreadNotices.length === 0}
+                      onClick={() => {
+                        setReadNoticeIds(
+                          availableNotices.map((notice) => notice.id),
+                        )
+                        setClearedReadNotices(false)
+                      }}
+                    >
+                      <CheckCheck aria-hidden="true" strokeWidth={2.5} />
+                      全部已读
+                    </ThemeButton>
+                  </div>
+                  {visibleNotices.length > 0 ? (
+                    <div className="admin-notifications__list">
+                      {visibleNotices.map((notice) => {
+                        const read = isNoticeRead(notice)
+                        const expanded = expandedNoticeId === notice.id
+                        return (
+                          <div
+                            key={notice.id}
+                            className={
+                              "admin-notifications__item" +
+                              (read ? " is-read" : "") +
+                              (expanded ? " is-expanded" : "")
+                            }
+                          >
+                            <button
+                              type="button"
+                              data-slot="admin-notifications-row"
+                              className="admin-notifications__item-row"
+                              aria-expanded={expanded}
+                              onClick={() =>
+                                setExpandedNoticeId(
+                                  expanded ? null : notice.id,
+                                )
+                              }
+                            >
+                              <span className="admin-notifications__leading">
+                                {notice.kind === "member" && notice.member ? (
+                                  <NoticeAvatar name={notice.member} />
+                                ) : notice.kind === "warning" ? (
+                                  <TriangleAlert
+                                    className="admin-notifications__icon is-warning"
+                                    aria-hidden="true"
+                                    strokeWidth={2.25}
+                                  />
+                                ) : (
+                                  <MessageCircle
+                                    className="admin-notifications__icon is-chat"
+                                    aria-hidden="true"
+                                    strokeWidth={2.25}
+                                  />
+                                )}
+                              </span>
+                              <span className="admin-notifications__body">
+                                <span className="admin-notifications__item-head">
+                                  <span className="admin-notifications__item-title">
+                                    {notice.title}
+                                  </span>
+                                  {!read && (
+                                    <span
+                                      className="admin-notifications__dot"
+                                      aria-hidden="true"
+                                    />
+                                  )}
+                                  <span className="admin-notifications__time">
+                                    {notice.time}
+                                  </span>
+                                </span>
+                                <span className="admin-notifications__detail">
+                                  {notice.detail}
+                                </span>
+                              </span>
+                            </button>
+                            {expanded && (
+                              <div className="admin-notifications__panel">
+                                <p>
+                                  {notice.detail}
+                                  {read
+                                    ? " 如需继续处理，可以标记为未读或忽略这条通知。"
+                                    : " 如需处理，可以标记为已读或忽略这条通知。"}
+                                </p>
+                                <div className="admin-notifications__actions">
+                                  <ThemeButton
+                                    variant="secondary"
+                                    size="sm"
+                                    onClick={() => {
+                                      setReadNoticeIds((previous) =>
+                                        read
+                                          ? previous.filter(
+                                              (id) => id !== notice.id,
+                                            )
+                                          : [...previous, notice.id],
+                                      )
+                                      setExpandedNoticeId(null)
+                                    }}
+                                  >
+                                    <Check
+                                      aria-hidden="true"
+                                      strokeWidth={3}
+                                    />
+                                    {read ? "标记未读" : "标记已读"}
+                                  </ThemeButton>
+                                  <ThemeButton
+                                    variant="secondary"
+                                    size="sm"
+                                    onClick={() => {
+                                      setDismissedNoticeIds((previous) => [
+                                        ...previous,
+                                        notice.id,
+                                      ])
+                                      setExpandedNoticeId(null)
+                                    }}
+                                  >
+                                    <X aria-hidden="true" strokeWidth={3} />
+                                    忽略
+                                  </ThemeButton>
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        )
+                      })}
+                    </div>
+                  ) : (
+                    <p className="admin-notifications__empty">
+                      {noticeFilter === "unread" && unreadNotices.length === 0
+                        ? "暂无未读通知。"
+                        : "通知已全部处理。"}
+                    </p>
+                  )}
+                  <div className="admin-notifications__foot">
+                    <span>{readNotices.length} 条已读</span>
+                    <ThemeButton
+                      variant="ghost"
+                      size="sm"
+                      disabled={readNotices.length === 0}
+                      onClick={() => {
+                        setClearedReadNotices(true)
+                        setExpandedNoticeId(null)
+                      }}
+                    >
+                      清除已读
+                    </ThemeButton>
+                  </div>
                 </PopoverContent>
               </Popover>
           </>
@@ -665,42 +1057,37 @@ function WorkspaceDemo({
         {page === "projects" && (
           <Stack gap="lg">
             <Inline justify="between">
-              <SearchFilterBar
-                search={{
-                  value: search,
-                  label: "搜索项目",
-                  placeholder: "搜索项目、编号或负责人",
-                  icon: <Search aria-hidden="true" />,
-                  onChange: (value) => {
+              <Inline toolbar>
+                <Search
+                  aria-label="搜索项目"
+                  placeholder="搜索项目、编号或负责人"
+                  value={search}
+                  onValueChange={(value) => {
                     setSearch(value)
                     setPageNumber(1)
-                  },
-                }}
-                filters={[
-                  {
-                    key: "team",
-                    label: "所属团队筛选",
-                    icon: <Users aria-hidden="true" />,
-                    value: team,
-                    options: ["全部团队", ...projectTeams],
-                    onChange: (value) => {
-                      setTeam(value)
-                      setPageNumber(1)
-                    },
-                  },
-                  {
-                    key: "status",
-                    label: "项目状态",
-                    icon: <CircleDashed aria-hidden="true" />,
-                    value: status,
-                    options: ["全部项目", ...projectStatuses],
-                    onChange: (value) => {
-                      setStatus(value)
-                      setPageNumber(1)
-                    },
-                  },
-                ]}
-              />
+                  }}
+                />
+                <FilterMenu
+                  label="所属团队筛选"
+                  icon={<Users aria-hidden="true" strokeWidth={2.25} />}
+                  value={team}
+                  options={["全部团队", ...projectTeams]}
+                  onChange={(value) => {
+                    setTeam(value)
+                    setPageNumber(1)
+                  }}
+                />
+                <FilterMenu
+                  label="项目状态"
+                  icon={<CircleDashed aria-hidden="true" strokeWidth={2.25} />}
+                  value={status}
+                  options={["全部项目", ...projectStatuses]}
+                  onChange={(value) => {
+                    setStatus(value)
+                    setPageNumber(1)
+                  }}
+                />
+              </Inline>
               <Inline>
                 <ButtonGroup aria-label="项目视图">
                   <ThemeButton
@@ -723,190 +1110,38 @@ function WorkspaceDemo({
                 <ThemeButton
                   aria-label="导出列表"
                   variant="ghost"
-                  onClick={exportProjects}
-                >
-                  <ArrowDownToLine />
+                  onClick={exportProjects} size="sm">
+                  <ArrowDownToLine aria-hidden="true" strokeWidth={3} />
                 </ThemeButton>
               </Inline>
             </Inline>
             {selected.length > 0 && (
-              <Inline>
-                <Text>已选择 {selected.length} 个项目</Text>
-                <ThemeButton
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => setSelected([])}
-                >
-                  取消选择
-                </ThemeButton>
+              <Inline justify="end">
                 <ThemeButton
                   variant="danger"
                   size="sm"
                   onClick={() => setRemoving(selected)}
                 >
-                  <Trash2 />
+                  <Trash2 aria-hidden="true" strokeWidth={3} />
                   删除选中
                 </ThemeButton>
               </Inline>
             )}
             {view === "list" ? (
-              <Table aria-label="项目列表">
-                <thead>
-                  <tr>
-                    <th>
-                      <Checkbox
-                        aria-label="选择当前页全部项目"
-                        checked={
-                          allSelected
-                            ? true
-                            : visible.some((project) =>
-                                  selected.includes(project.id),
-                                )
-                              ? "indeterminate"
-                              : false
-                        }
-                        onCheckedChange={(checked) =>
-                          setSelected((previous) =>
-                            checked === true
-                              ? [
-                                  ...new Set([
-                                    ...previous,
-                                    ...visible.map((project) => project.id),
-                                  ]),
-                                ]
-                              : previous.filter(
-                                  (id) =>
-                                    !visible.some(
-                                      (project) => project.id === id,
-                                    ),
-                                ),
-                          )
-                        }
-                      >
-                        <CheckboxIndicator>
-                          {(state) => (state.indeterminate ? "−" : <Check />)}
-                        </CheckboxIndicator>
-                      </Checkbox>
-                    </th>
-                    <th>项目名称</th>
-                    <th>负责人</th>
-                    <th>状态</th>
-                    <th>进度</th>
-                    <th aria-sort={sort ? "ascending" : "none"}>
-                      <ThemeButton
-                        variant="ghost"
-                        size="sm"
-                        aria-label="按截止日期排序"
-                        onClick={() => setSort(!sort)}
-                      >
-                        截止日期 <ArrowUpDown />
-                      </ThemeButton>
-                    </th>
-                    <th>操作</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {visible.map((project) => (
-                    <tr key={project.id}>
-                      <td>
-                        <Checkbox
-                          aria-label={`选择 ${project.name}`}
-                          checked={selected.includes(project.id)}
-                          onCheckedChange={(checked) =>
-                            setSelected((previous) =>
-                              checked === true
-                                ? [...previous, project.id]
-                                : previous.filter((id) => id !== project.id),
-                            )
-                          }
-                        >
-                          <CheckboxIndicator>
-                            <Check />
-                          </CheckboxIndicator>
-                        </Checkbox>
-                      </td>
-                      <td>
-                        <Stack gap="sm">
-                          <ThemeButton
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => edit(project)}
-                            aria-label={`编辑 ${project.name}`}
-                          >
-                            {project.name}
-                          </ThemeButton>
-                          <Text
-                            tone="muted"
-                            size="sm"
-                            title={project.description}
-                          >
-                            {project.description}
-                          </Text>
-                        </Stack>
-                      </td>
-                      <td>
-                        <Inline>
-                          <Text>{project.owner}</Text>
-                        </Inline>
-                      </td>
-                      <td>
-                        <StatusBadge status={project.status} />
-                      </td>
-                      <td>
-                        <Progress
-                          value={project.progress}
-                          aria-label={`${project.name}进度`}
-                        >
-                          <ProgressTrack>
-                            <ProgressIndicator />
-                          </ProgressTrack>
-                          <Text size="sm" tone="muted">
-                            {project.progress}%
-                          </Text>
-                        </Progress>
-                      </td>
-                      <td>{project.due}</td>
-                      <td>
-                        <Menu
-                          onAction={(value) => {
-                            if (value === "edit") edit(project)
-                            if (value === "delete") setRemoving([project.id])
-                            if (value === "complete") {
-                              setProjects((previous) =>
-                                previous.map((item) =>
-                                  item.id === project.id
-                                    ? {
-                                        ...item,
-                                        status: "已完成",
-                                        progress: 100,
-                                      }
-                                    : item,
-                                ),
-                              )
-                              toast("项目已标记为完成")
-                            }
-                          }}
-                        >
-                          <MenuTrigger aria-label={`${project.name}的操作`}>
-                            <MoreHorizontal aria-hidden="true" />
-                          </MenuTrigger>
-                          <MenuContent>
-                            <MenuItem value="edit">编辑项目</MenuItem>
-                            <MenuItem
-                              value="complete"
-                              disabled={project.status === "已完成"}
-                            >
-                              标记为完成
-                            </MenuItem>
-                            <MenuSeparator />
-                            <MenuItem value="delete">删除项目</MenuItem>
-                          </MenuContent>
-                        </Menu>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </Table>
+              filtered.length > 0 ? (
+                <SortableDataTable<Project>
+                  caption="项目列表"
+                  rows={visible}
+                  columns={columns}
+                  rowKey="id"
+                  sort={tableSort}
+                  onSortChange={setTableSort}
+                  selectable
+                  selectedKeys={selected}
+                  onSelectionChange={setSelected}
+                  itemName={{ one: "个项目", other: "个项目" }}
+                />
+              ) : null
             ) : (
               filtered.length > 0 && (
                 <Grid columns={4}>
@@ -926,8 +1161,7 @@ function WorkspaceDemo({
                               <ThemeButton
                                 variant="ghost"
                                 aria-label={`编辑 ${project.name}`}
-                                onClick={() => edit(project)}
-                              >
+                                onClick={() => edit(project)} size="sm">
                                 {project.name}
                               </ThemeButton>
                               <Text tone="muted" size="sm">
@@ -954,6 +1188,7 @@ function WorkspaceDemo({
                       setTeam("全部团队")
                       setStatus("全部项目")
                     }}
+                    size="sm"
                   >
                     清除筛选
                   </ThemeButton>
@@ -972,9 +1207,8 @@ function WorkspaceDemo({
                     variant="ghost"
                     aria-label="上一页项目"
                     disabled={currentPage === 1}
-                    onClick={() => setPageNumber(currentPage - 1)}
-                  >
-                    <ChevronLeft />
+                    onClick={() => setPageNumber(currentPage - 1)} size="sm">
+                    <ChevronLeft aria-hidden="true" data-mirror="" strokeWidth={3} />
                   </ThemeButton>
                   <Text>
                     {currentPage} / {pageCount}
@@ -983,9 +1217,8 @@ function WorkspaceDemo({
                     variant="ghost"
                     aria-label="下一页项目"
                     disabled={currentPage === pageCount}
-                    onClick={() => setPageNumber(currentPage + 1)}
-                  >
-                    <ChevronRight />
+                    onClick={() => setPageNumber(currentPage + 1)} size="sm">
+                    <ChevronRight aria-hidden="true" data-mirror="" strokeWidth={3} />
                   </ThemeButton>
                 </Inline>
               </Inline>
@@ -1062,8 +1295,9 @@ function WorkspaceDemo({
                   variant="ghost"
                   onClick={() => {
                     setPage("projects")
-                    setSort(true)
+                    setTableSort({ key: "due", direction: "asc" })
                   }}
+                  size="sm"
                 >
                   查看全部项目
                 </ThemeButton>
@@ -1084,8 +1318,7 @@ function WorkspaceDemo({
                       </Stack>
                       <ThemeButton
                         variant="secondary"
-                        onClick={() => edit(project)}
-                      >
+                        onClick={() => edit(project)} size="sm">
                         查看项目
                       </ThemeButton>
                     </Inline>
@@ -1111,6 +1344,7 @@ function WorkspaceDemo({
                       setStatus("全部项目")
                       setPageNumber(1)
                     }}
+                    size="sm"
                   >
                     查看负责项目
                   </ThemeButton>
@@ -1184,6 +1418,7 @@ function WorkspaceDemo({
                     setSelected([])
                     toast("已恢复初始演示项目")
                   }}
+                  size="sm"
                 >
                   重置演示数据
                 </ThemeButton>
@@ -1202,6 +1437,7 @@ function WorkspaceDemo({
                       toast("浏览器存储空间不足，设置暂未保存")
                     }
                   }}
+                  size="sm"
                 >
                   保存设置
                 </ThemeButton>
@@ -1231,7 +1467,7 @@ function WorkspaceDemo({
               </DrawerDescription>
             </Stack>
             <DrawerClose aria-label="关闭项目编辑">
-              <X />
+              <X aria-hidden="true" strokeWidth={3} />
             </DrawerClose>
           </DrawerHeader>
           <DrawerForm onSubmit={save}>
@@ -1312,13 +1548,15 @@ function WorkspaceDemo({
                   </Field>
                   <Field>
                     <FieldLabel>截止日期</FieldLabel>
-                    <Input
-                      type="date"
-                      value={draft.due}
+                    <DatePicker
+                      value={draft.due || undefined}
                       onValueChange={(due) =>
-                        setDraft((previous) => ({ ...previous, due }))
+                        setDraft((previous) => ({
+                          ...previous,
+                          due: typeof due === "string" ? due : "",
+                        }))
                       }
-                      required
+                      fixedWeeks
                     />
                   </Field>
                   <Field>
@@ -1353,8 +1591,12 @@ function WorkspaceDemo({
               </Stack>
             </DrawerBody>
             <DrawerFooter>
-              <DrawerClose>取消</DrawerClose>
-              <ThemeButton type="submit">
+              <DrawerClose
+                render={<ThemeButton variant="secondary" size="sm" />}
+              >
+                取消
+              </DrawerClose>
+              <ThemeButton type="submit" size="sm">
                 {editing ? "保存修改" : "创建项目"}
               </ThemeButton>
             </DrawerFooter>
@@ -1378,10 +1620,15 @@ function WorkspaceDemo({
             项目将从当前浏览器中移除，此操作无法撤销。
           </AlertDialogDescription>
           <Inline justify="end">
-            <AlertDialogClose>保留项目</AlertDialogClose>
+            <AlertDialogClose
+              render={<ThemeButton variant="secondary" size="sm" />}
+            >
+              保留项目
+            </AlertDialogClose>
             <ThemeButton
               data-agent-confirm="删除选中的本地演示项目"
               onClick={remove}
+              size="sm"
             >
               确认删除
             </ThemeButton>
@@ -1393,7 +1640,7 @@ function WorkspaceDemo({
           <Toast>
             <ToastTitle />
             <ToastClose aria-label="关闭提示">
-              <X />
+              <X aria-hidden="true" strokeWidth={3} />
             </ToastClose>
           </Toast>
         )}

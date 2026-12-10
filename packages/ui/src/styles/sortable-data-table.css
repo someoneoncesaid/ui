@@ -1,0 +1,697 @@
+/* Cells are opaque so rows passing each other during a sort cover one another cleanly instead of blending text. */
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="sortable-data-table"] {
+    --column-tint: var(--tint);
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--line-faint);
+    border-radius: var(--radius-control);
+    background: var(--surface-1);
+    color: var(--ink);
+  }
+
+  [data-slot="data-table-scroller"] {
+    position: relative;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+
+  [data-slot="data-table-band"] {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background: var(--column-tint);
+    pointer-events: none;
+  }
+
+  [data-slot="data-table"] {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    min-width: 560px;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: var(--text-sm);
+    line-height: var(--leading);
+    text-align: left;
+  }
+
+  [data-slot="data-table"][data-fixed] {
+    table-layout: fixed;
+  }
+
+  [data-slot="data-table-caption"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  [data-slot="data-table-select-col"] {
+    width: 52px;
+  }
+
+  [data-slot="data-table"] :is(th, td) {
+    --cell-base: var(--surface-1);
+    --cell-fill: var(--cell-base);
+    box-sizing: border-box;
+    height: auto;
+    padding: 0 var(--space-4);
+    background-color: var(--cell-fill);
+    transition:
+      background-color var(--duration-standard) var(--ease-standard),
+      color var(--duration-standard) var(--ease-standard);
+  }
+
+  [data-slot="data-table"] :is(th[data-sorted], td[data-sorted]) {
+    --cell-base: var(--column-tint);
+  }
+
+  [data-slot="data-table"] th {
+    height: 44px;
+    /* Inset shadow instead of a border-bottom: a cell's height is a minimum, so a border would push the header to 45px. */
+    border-bottom: 0;
+    box-shadow: inset 0 -1px 0 var(--line-faint);
+    color: var(--muted);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  [data-slot="data-table"] th[data-sortable] {
+    padding: 0;
+  }
+
+  [data-slot="data-table"] th[data-sorted] {
+    color: var(--ink);
+  }
+
+  [data-slot="data-table"] td {
+    height: 52px;
+    border-bottom: 1px solid var(--line-faint);
+    color: var(--ink);
+    font-weight: 400;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+  }
+
+  [data-slot="data-table"] tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  [data-slot="data-table"] [data-numeric] {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  [data-slot="data-table"] [data-align="end"] {
+    text-align: right;
+  }
+
+  /* Fixed columns stay put while the middle scrolls; cells are opaque, so they cover rows passing underneath. */
+  [data-slot="data-table"] [data-fixed] {
+    position: sticky;
+    z-index: 1;
+  }
+
+  [data-slot="data-table"] th[data-fixed] {
+    z-index: 2;
+  }
+
+  [data-slot="data-table"] [data-fixed="start"] {
+    box-shadow: inset -1px 0 0 var(--line-faint);
+  }
+
+  [data-slot="data-table"] th[data-fixed="start"] {
+    box-shadow:
+      inset -1px 0 0 var(--line-faint),
+      inset 0 -1px 0 var(--line-faint);
+  }
+
+  [data-slot="data-table"] [data-fixed="end"] {
+    box-shadow: inset 1px 0 0 var(--line-faint);
+  }
+
+  [data-slot="data-table"] th[data-fixed="end"] {
+    box-shadow:
+      inset 1px 0 0 var(--line-faint),
+      inset 0 -1px 0 var(--line-faint);
+  }
+
+  [data-slot="data-table"][data-selectable] tbody tr {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  [data-slot="data-table"][data-selectable] tbody tr[data-selected] td {
+    --cell-fill: color-mix(
+      in oklab,
+      var(--selection-fill) 8%,
+      var(--cell-base)
+    );
+  }
+
+  /* Disabled rows stay readable but grayed out, and never take the pointer cursor. */
+  [data-slot="data-table"] tbody tr[data-disabled] {
+    cursor: not-allowed;
+  }
+
+  [data-slot="data-table"] tbody tr[data-disabled] td {
+    color: var(--muted);
+  }
+
+  [data-slot="data-table"][data-selectable]
+    [data-primary]:not([data-sortable]),
+  [data-slot="data-table"][data-selectable] th[data-primary] [data-slot="data-table-sort-button"] {
+    padding-left: var(--space-2);
+  }
+
+  [data-slot="data-table-sort-button"] {
+    display: flex;
+    width: 100%;
+    height: 44px;
+    align-items: center;
+    justify-content: flex-start;
+    border: 0;
+    padding: 0 var(--space-4);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  [data-slot="data-table"] th[data-numeric] [data-slot="data-table-sort-button"],
+  [data-slot="data-table"] th[data-align="end"] [data-slot="data-table-sort-button"] {
+    justify-content: flex-end;
+  }
+
+  [data-slot="data-table-sort-inner"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: var(--radius-control);
+    transition: color var(--duration-fast) var(--ease-standard);
+  }
+
+  /* Right-aligned columns lead with the arrow so the label lines up with the digits below it. */
+  [data-slot="data-table"] th[data-numeric] [data-slot="data-table-sort-inner"],
+  [data-slot="data-table"] th[data-align="end"] [data-slot="data-table-sort-inner"] {
+    flex-direction: row-reverse;
+  }
+
+  [data-slot="data-table-sort-icon"] {
+    position: relative;
+    display: grid;
+    width: 16px;
+    height: 16px;
+    flex: none;
+    place-items: center;
+  }
+
+  [data-slot="data-table-sort-hint"],
+  [data-slot="data-table-sort-arrow"] {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+  }
+
+  [data-slot="data-table-sort-hint"] {
+    color: var(--muted);
+    opacity: 0;
+    transition: opacity var(--duration-fast) var(--ease-standard);
+  }
+
+  [data-slot="data-table-sort-arrow"] {
+    color: var(--ink);
+  }
+
+  [data-slot="data-table-sort-button"]:focus-visible [data-slot="data-table-sort-hint"] {
+    opacity: 0.6;
+  }
+
+  [data-slot="data-table"] th[data-sorted] [data-slot="data-table-sort-hint"] {
+    opacity: 0;
+  }
+
+  [data-slot="data-table-select-cell"] {
+    width: 52px;
+  }
+
+  [data-slot="data-table"] [data-slot="data-table-select-cell"] {
+    padding: 0 0 0 var(--space-2);
+  }
+
+  [data-slot="data-table-select-hit"] {
+    position: relative;
+    display: flex;
+    width: 100%;
+    height: 44px;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  [data-slot="data-table-footer"] {
+    display: flex;
+    height: 44px;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: 0 var(--space-2) 0 var(--space-4);
+    border-top: 1px solid var(--line-faint);
+    color: var(--muted);
+    font-size: var(--text-sm);
+    line-height: var(--leading);
+  }
+
+  [data-slot="data-table-count"] {
+    display: inline-flex;
+    min-width: 0;
+    align-items: baseline;
+    gap: 0.28em;
+    white-space: nowrap;
+    transition: color var(--duration-standard) var(--ease-standard);
+  }
+
+  [data-slot="data-table-count"][data-active] {
+    color: var(--ink);
+  }
+
+  [data-slot="data-table-swap"] {
+    display: inline-block;
+  }
+
+  [data-slot="data-table-swap-inner"] {
+    position: relative;
+    display: inline-flex;
+    width: max-content;
+  }
+
+  [data-slot="data-table-swap-text"] {
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .data-table-number {
+    font-variant-numeric: tabular-nums;
+  }
+
+  [data-slot="data-table-clear"] {
+    height: 30px;
+    flex: none;
+    border: 0;
+    border-radius: var(--radius-control);
+    padding: 0 var(--space-3);
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-weight: 500;
+    letter-spacing: inherit;
+    cursor: pointer;
+    transition: background-color var(--duration-fast) var(--ease-standard);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  [data-slot="data-table-empty"] {
+    height: 120px !important;
+    color: var(--muted) !important;
+    text-align: center !important;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    [data-slot="data-table"] tbody tr:hover td {
+      --cell-fill: color-mix(
+        in oklab,
+        var(--ink) 3%,
+        var(--cell-base)
+      );
+    }
+
+    [data-slot="data-table"][data-selectable]
+      tbody
+      tr[data-selected]:hover
+      td {
+      --cell-fill: color-mix(
+        in oklab,
+        var(--selection-fill) 11%,
+        var(--cell-base)
+      );
+    }
+
+    [data-slot="data-table"] tbody tr:has([data-slot="data-table-empty"]):hover td {
+      --cell-fill: var(--cell-base);
+    }
+
+    [data-slot="data-table"] tbody tr[data-disabled]:hover td {
+      --cell-fill: var(--cell-base);
+    }
+
+    [data-slot="data-table-sort-button"]:hover [data-slot="data-table-sort-inner"] {
+      color: var(--ink);
+    }
+
+    [data-slot="data-table-sort-button"]:hover [data-slot="data-table-sort-hint"] {
+      opacity: 0.6;
+    }
+
+    [data-slot="data-table"] th[data-sorted] [data-slot="data-table-sort-button"]:hover [data-slot="data-table-sort-hint"] {
+      opacity: 0;
+    }
+
+    [data-slot="data-table-clear"]:hover {
+      background: var(--tint);
+    }
+  }
+
+  @media (max-width: 620px) {
+    [data-slot="data-table-scroller"] {
+      overflow: visible;
+    }
+
+    [data-slot="data-table-band"] {
+      display: none;
+    }
+
+    [data-slot="data-table"] {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    [data-slot="data-table"] thead {
+      display: block;
+    }
+
+    /* The header becomes a strip of sort controls, so sorting stays one tap away on a phone. */
+    [data-slot="data-table"] thead tr {
+      display: flex;
+      align-items: center;
+      gap: var(--space-1);
+      padding: var(--space-1) var(--space-2);
+      overflow-x: auto;
+      border-bottom: 1px solid var(--line-faint);
+      scrollbar-width: none;
+    }
+
+    [data-slot="data-table"] thead tr::-webkit-scrollbar {
+      display: none;
+    }
+
+    [data-slot="data-table"] th {
+      display: block;
+      flex: none;
+      height: auto;
+      border: 0;
+      box-shadow: none;
+      padding: 0;
+      background: transparent;
+    }
+
+    /* Select all stays pinned while the sort controls scroll beneath it. */
+    [data-slot="data-table"] th[data-slot="data-table-select-cell"] {
+      position: sticky;
+      left: calc(-1 * var(--space-2));
+      z-index: 1;
+      width: 52px;
+      margin-left: calc(-1 * var(--space-2));
+      padding: 0 0 0 var(--space-3);
+      background: var(--surface-1);
+    }
+
+    [data-slot="data-table"] [data-slot="data-table-select-hit"] {
+      height: 32px;
+    }
+
+    [data-slot="data-table"] th[data-slot="data-table-select-cell"] [data-slot="checkbox"] {
+      width: 32px;
+      height: 32px;
+    }
+
+    /* Once the strip scrolls, a fade off the pinned cell hides the word sliding under it. */
+    [data-slot="data-table"] th[data-slot="data-table-select-cell"]::after {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 100%;
+      width: 36px;
+      background: linear-gradient(to right, var(--surface-1) 45%, transparent);
+      content: "";
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @supports (animation-timeline: scroll()) {
+      [data-slot="data-table"] th[data-slot="data-table-select-cell"]::after {
+        animation: data-table-strip-fade linear both;
+        animation-timeline: scroll(nearest inline);
+        animation-range: 0 24px;
+      }
+    }
+
+    [data-slot="data-table"] th [data-slot="data-table-sort-button"],
+    [data-slot="data-table"][data-selectable]
+      th[data-primary]
+      [data-slot="data-table-sort-button"] {
+      width: auto;
+      height: 32px;
+      border-radius: var(--radius-control);
+      padding: 0 10px;
+      transition:
+        background-color var(--duration-standard) var(--ease-standard),
+        color var(--duration-standard) var(--ease-standard);
+    }
+
+    [data-slot="data-table"] th[data-sorted] [data-slot="data-table-sort-button"] {
+      background: var(--tint);
+    }
+
+    [data-slot="data-table"] th[data-numeric] [data-slot="data-table-sort-inner"],
+    [data-slot="data-table"] th[data-align="end"] [data-slot="data-table-sort-inner"] {
+      flex-direction: row;
+    }
+
+    [data-slot="data-table-sort-button"]:focus-visible {
+      outline-offset: 1px;
+    }
+
+    [data-slot="data-table"] tbody {
+      display: block;
+      width: 100%;
+    }
+
+    /* Rows fold into two lines: the first column with its number, then the remaining details. */
+    [data-slot="data-table"] tbody tr {
+      --row-fill: var(--surface-1);
+      position: relative;
+      display: flex;
+      width: 100%;
+      min-height: 64px;
+      box-sizing: border-box;
+      flex-wrap: wrap;
+      align-items: baseline;
+      align-content: center;
+      gap: 2px var(--space-2);
+      padding: 10px var(--space-4);
+      border-bottom: 1px solid var(--line-faint);
+      background-color: var(--row-fill);
+      transition: background-color var(--duration-standard) var(--ease-standard);
+    }
+
+    [data-slot="data-table"] tbody tr::after {
+      order: 1;
+      flex-basis: 100%;
+      content: "";
+    }
+
+    [data-slot="data-table"][data-selectable] tbody tr {
+      padding-left: 52px;
+    }
+
+    [data-slot="data-table"][data-selectable] tbody tr[data-selected] {
+      --row-fill: color-mix(
+        in oklab,
+        var(--selection-fill) 8%,
+        var(--surface-1)
+      );
+    }
+
+    [data-slot="data-table"] tbody tr:last-child {
+      border-bottom: 0;
+    }
+
+    [data-slot="data-table"] td {
+      order: 2;
+      display: block;
+      min-width: 0;
+      height: auto;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: var(--text-xs);
+      text-align: left;
+    }
+
+    [data-slot="data-table"][data-selectable]
+      td[data-primary]:not([data-sortable]) {
+      padding-left: 0;
+    }
+
+    [data-slot="data-table"] td[data-primary] {
+      order: 0;
+      flex: 1 1 0;
+      color: var(--ink);
+      font-size: var(--text-sm);
+      font-weight: 500;
+    }
+
+    [data-slot="data-table"] td[data-numeric]:not([data-primary]) {
+      order: 0;
+      flex: none;
+      margin-left: auto;
+      padding-left: var(--space-2);
+      color: var(--ink);
+      font-size: var(--text-sm);
+    }
+
+    [data-slot="data-table"] td[data-numeric] ~ td[data-numeric] {
+      order: 2;
+      margin-left: 0;
+      padding-left: 0;
+      color: var(--muted);
+      font-size: var(--text-xs);
+    }
+
+    /* The sorted value lifts to full contrast, echoing the tinted column on wider screens. */
+    [data-slot="data-table"] td[data-sorted]:not([data-primary]) {
+      color: var(--ink);
+    }
+
+    /* Disabled rows stay grayed out even where the folded layout lifts primary, numeric and sorted cells. */
+    [data-slot="data-table"] tbody tr[data-disabled] td,
+    [data-slot="data-table"] tbody tr[data-disabled] td[data-primary],
+    [data-slot="data-table"]
+      tbody
+      tr[data-disabled]
+      td[data-numeric]:not([data-primary]),
+    [data-slot="data-table"]
+      tbody
+      tr[data-disabled]
+      td[data-sorted]:not([data-primary]) {
+      color: var(--muted);
+    }
+
+    /* Fixed columns do not apply to the folded layout; the select cell keeps its own pinned-header behavior on mobile. */
+    [data-slot="data-table"]
+      :is(th, td)[data-fixed]:not([data-slot="data-table-select-cell"]) {
+      position: static;
+      box-shadow: none;
+    }
+
+    /* Cells holding an inline group (avatar + name, icon + label) wrap as a unit instead of squeezing the group apart. */
+    [data-slot="data-table"] td:has(> [data-theme-part="inline"]) {
+      flex-shrink: 0;
+    }
+
+    [data-slot="data-table"] td [data-theme-part="inline"] {
+      flex-wrap: nowrap;
+    }
+
+    /* Action cells get their own full-width line below the details instead of squeezing onto the details line. */
+    [data-slot="data-table"] td[data-align="end"]:has(button) {
+      order: 3;
+      flex: 1 1 100%;
+      margin-top: var(--space-2);
+    }
+
+    [data-slot="data-table"] td[data-align="end"]:has(button) > [data-theme-part="inline"] {
+      justify-content: flex-end;
+      gap: var(--space-2);
+    }
+
+    /* Multiple inline actions share the row evenly, so touch targets stay consistent. */
+    [data-slot="data-table"]
+      td[data-align="end"]:has(button)
+      > [data-theme-part="inline"]
+      > button {
+      flex: 1 1 0;
+    }
+
+    [data-slot="data-table"] td[data-slot="data-table-select-cell"] {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--space-1);
+      display: flex;
+      width: 44px;
+      align-items: center;
+      padding: 0;
+    }
+
+    [data-slot="data-table"] td[data-slot="data-table-select-cell"] [data-slot="data-table-select-hit"] {
+      justify-content: center;
+    }
+
+    [data-slot="data-table"] [data-slot="data-table-empty"] {
+      flex: 1 0 100%;
+      height: auto !important;
+      padding: var(--space-6) 0;
+    }
+
+    [data-slot="data-table"][data-selectable] tbody tr:has([data-slot="data-table-empty"]) {
+      padding-left: var(--space-4);
+    }
+  }
+
+  @media (max-width: 620px) and (hover: hover) and (pointer: fine) {
+    [data-slot="data-table"] tbody tr:hover {
+      --row-fill: color-mix(in oklab, var(--ink) 3%, var(--surface-1));
+    }
+
+    [data-slot="data-table"][data-selectable] tbody tr[data-selected]:hover {
+      --row-fill: color-mix(
+        in oklab,
+        var(--selection-fill) 11%,
+        var(--surface-1)
+      );
+    }
+
+    [data-slot="data-table"] tbody tr:hover td {
+      background: transparent;
+    }
+
+    [data-slot="data-table"] tbody tr[data-disabled]:hover {
+      --row-fill: var(--surface-1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="data-table"] :is(th, td),
+    [data-slot="data-table"] tbody tr,
+    [data-slot="data-table-sort-inner"],
+    [data-slot="data-table-sort-hint"],
+    [data-slot="data-table-count"],
+    [data-slot="data-table-clear"],
+    [data-slot="data-table"] [data-slot="data-table-sort-button"] {
+      transition: none !important;
+    }
+  }
+}
+
+@keyframes data-table-strip-fade {
+  to {
+    opacity: 1;
+  }
+}

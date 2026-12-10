@@ -34,6 +34,7 @@ export default function Demo() {
       items={items}
       checkable
       mode="none"
+      defaultChecked={["react"]}
       defaultExpanded={["frontend", "backend"]}
     />
   )

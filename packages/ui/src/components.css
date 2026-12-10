@@ -8,6 +8,7 @@
 @import "./styles/drawer.css";
 @import "./styles/field.css";
 @import "./styles/input.css";
+@import "./styles/search.css";
 @import "./styles/menu.css";
 @import "./styles/popover.css";
 @import "./styles/progress.css";
@@ -53,6 +54,7 @@
 @import "./styles/preferences.css";
 @import "./styles/resizable.css";
 @import "./styles/scroll-area.css";
+@import "./styles/sortable-data-table.css";
 @import "./styles/time-picker.css";
 @import "./styles/timeline.css";
 @import "./styles/token-input.css";

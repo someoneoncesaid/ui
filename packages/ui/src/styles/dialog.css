@@ -30,6 +30,7 @@
     width: min(440px, calc(100% - 32px));
     height: fit-content;
     overflow: auto;
+    overscroll-behavior: contain;
     max-height: calc(100dvh - 32px);
     margin: auto;
     padding: var(--space-6);

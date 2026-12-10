@@ -149,7 +149,7 @@ CSS 曲线近似与部分展示层弹簧并存。精确速度连续性、拖拽�
 
 | 新组件类型 | 优先参考 | 重点复用 |
 | --- | --- | --- |
-| 输入、复合字段 | Input、PasswordInput、NumberInput | 高度、内距、边框焦点、说明与错误 |
+| 输入、复合字段 | Input、Search、PasswordInput、NumberInput | 高度、内距、边框焦点、说明与错误 |
 | 选择、搜索结果 | Select、Combobox、Listbox | 触发器、选项、勾选留白、滚动与空态 |
 | 操作菜单 | Menu、TriggerMenu | 26px 外框、选项几何、移动高亮 |
 | 内容浮层 | Popover、HoverCard | 抬升表面、16px 内距、方向与视口约束 |

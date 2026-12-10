@@ -84,7 +84,14 @@ async function press(label) {
   await waitFor(
     () =>
       evaluate(`(() => {
-    const element = [...document.querySelectorAll('button,[role="menuitem"],[role="tab"]')].find(element => element.checkVisibility() && (element.getAttribute('aria-label') === ${JSON.stringify(label)} || element.textContent.trim() === ${JSON.stringify(label)}))
+    // ThemeButton keeps both phases of its label animation in the DOM (one
+    // aria-hidden), so match against the visible text only.
+    const visibleText = (element) => {
+      const clone = element.cloneNode(true)
+      clone.querySelectorAll('[aria-hidden="true"]').forEach((node) => node.remove())
+      return clone.textContent.trim()
+    }
+    const element = [...document.querySelectorAll('button,[role="menuitem"],[role="tab"]')].find(element => element.checkVisibility() && (element.getAttribute('aria-label') === ${JSON.stringify(label)} || visibleText(element) === ${JSON.stringify(label)}))
     if (!element) return false
     element.click()
     return true
@@ -224,13 +231,19 @@ try {
   await waitFor(visibleDialog, "board project editor")
   await press("取消")
   await press("列表")
-  await act("项目状态", "setValue", ["进行中"])
+  // The filter menus register as both a button and a menu in the agent
+  // snapshot, so drive them like a user: open the menu, press the option.
+  await press("项目状态")
+  await press("进行中")
   assert.equal(await rows(), 5)
-  await act("项目状态", "setValue", ["全部项目"])
-  await act("所属团队筛选", "setValue", ["研发团队"])
+  await press("项目状态")
+  await press("全部项目")
+  await press("所属团队筛选")
+  await press("研发团队")
   assert.equal(await rows(), 4)
-  await act("所属团队筛选", "setValue", ["全部团队"])
-  await press("按截止日期排序")
+  await press("所属团队筛选")
+  await press("全部团队")
+  await press("截止日期")
   const dates = await evaluate(
     "[...document.querySelectorAll('tbody tr')].map(row => row.cells[5].textContent)",
   )
@@ -280,8 +293,8 @@ try {
     "project deletion",
   )
   await act("搜索项目", "setValue", [""])
-  await press("选择 官网体验升级")
-  await press("选择 客户服务工作台")
+  await press("Select 官网体验升级")
+  await press("Select 客户服务工作台")
   await press("删除选中")
   await press("确认删除")
   await waitFor(async () => (await projects()).length === 10, "bulk deletion")
@@ -323,7 +336,29 @@ try {
   assert.equal(settings.name, "验收工作区")
   assert.equal(settings.weeklyDigest, false)
   await press("查看通知")
+  await waitFor(
+    () =>
+      evaluate(
+        "document.querySelectorAll('.admin-notifications__item-row').length === 4 && document.body.textContent.includes('3 条待处理更新')",
+      ),
+    "notification panel",
+  )
+  await screenshot("admin-notifications.png")
+  // Expand the first notice and mark it read from its detail panel.
+  await evaluate("document.querySelector('.admin-notifications__item-row').click()")
+  await press("标记已读")
+  assert.equal(
+    await evaluate("document.body.textContent.includes('2 条待处理更新')"),
+    true,
+  )
   await press("全部已读")
+  assert.equal(
+    await evaluate(
+      "document.body.textContent.includes('4 条已读') && !document.querySelector('.admin-notifications__badge')",
+    ),
+    true,
+  )
+  await press("清除已读")
   assert.equal(
     await evaluate("document.body.textContent.includes('通知已全部处理。')"),
     true,
@@ -339,10 +374,16 @@ try {
   await press("折叠侧栏")
   await navigate()
   const aside = "document.querySelector('aside')"
-  await waitFor(() => evaluate(aside + ".inert"), "collapsed sidebar restored")
+  await waitFor(
+    () => evaluate(aside + ".getBoundingClientRect().width <= 80"),
+    "collapsed icon rail restored",
+  )
   assert.equal(await rows(), growthCount)
   await press("展开侧栏")
-  await waitFor(() => evaluate("!" + aside + ".inert"), "sidebar expanded")
+  await waitFor(
+    () => evaluate(aside + ".getBoundingClientRect().width >= 200"),
+    "sidebar expanded",
+  )
   assert.ok(await evaluate(aside + ".innerText.includes('增长实验室')"))
   await act("切换工作区", "setValue", ["studio"])
   assert.equal(await rows(), 6)
@@ -392,6 +433,7 @@ try {
         ok: true,
         checks: completed,
         screenshots: [
+          "shots/admin-notifications.png",
           "shots/admin-1440.png",
           "shots/admin-1024.png",
           "shots/admin-768.png",

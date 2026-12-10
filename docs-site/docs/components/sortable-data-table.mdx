@@ -1,0 +1,44 @@
+
+# Sortable Data Table
+
+## 基础
+
+<Demo name="sortable-data-table" />
+
+## 行选择
+
+<Demo name="sortable-data-table-selectable" />
+
+## 操作列
+
+<Demo name="sortable-data-table-actions" />
+
+通过 `sortable: false` 的列配合 `render` 渲染行操作，如菜单触发器。操作列不参与排序，点击操作也不会触发行选择。
+
+### 单个操作按钮
+
+<Demo name="sortable-data-table-action-single" />
+
+只有一个主要动作时，直接放一个文字按钮，并用 `align: "end"` 靠右对齐。
+
+### 多个操作按钮
+
+<Demo name="sortable-data-table-action-multiple" />
+
+多个动作可直接内联排列为多个轻量按钮，整组同样靠右对齐。窄屏折叠时，包含按钮的操作列会独占一行排列在详情下方，多个内联按钮等宽平分整行。
+
+### 固定列
+
+<Demo name="sortable-data-table-fixed-columns" />
+
+列定义中的 `fixed: "start"` 把列固定在左侧，`fixed: "end"` 固定在右侧，同侧可固定多列；横向滚动时中间列从固定列下方滚过，固定边缘有分隔线。固定列在窄屏折叠布局下自动取消。
+
+## 空态
+
+<Demo name="sortable-data-table-empty" />
+
+点击表头可切换升序与降序；数字列自动右对齐。开启 `selectable` 后，点击行或复选框选择多行，按住 Shift 点击可范围选择，底部计数行可清除选择；通过 `disabledKeys` 可将行置灰并禁止选择，这类行不参与行点击、Shift 范围选择和全选，方向键导航也会跳过。窄屏下行会自动折叠为两行，表头变为可横向滚动的排序条。
+
+## API
+
+<API moduleName="sortable-data-table" />

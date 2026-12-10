@@ -226,9 +226,105 @@ try {
     ),
     "1",
   );
+  await open("search", '[data-slot="input-group"][data-search]');
+  await check('[data-slot="input-group"][data-search]', {
+    fontSize: "14px",
+    lineHeight: "19.6px",
+    height: "44px",
+    borderWidth: "1px",
+    borderRadius: "18px",
+    boxShadow: "none",
+  });
+  assert.equal(
+    await evaluate(
+      'document.querySelector("[data-search] input").type',
+    ),
+    "search",
+  );
+  const tokenColor = (token) =>
+    evaluate(
+      `(() => { const probe = document.createElement("span"); probe.style.color = "var(${token})"; document.querySelector("[data-search]").append(probe); const color = getComputedStyle(probe).color; probe.remove(); return color; })()`,
+    );
+  const iconColor = () =>
+    evaluate(
+      'getComputedStyle(document.querySelector("[data-search] [data-slot=search-icon]")).color',
+    );
+  assert.equal(await iconColor(), await tokenColor("--muted"));
+  await evaluate('document.querySelector("[data-search] input").focus()');
+  await pause(250);
+  assert.equal(await iconColor(), await tokenColor("--ink"));
+  const typeSearch = (value) =>
+    evaluate(
+      `(() => { const input = document.querySelector("[data-search] input"); input.focus(); const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set; setter.call(input, ${JSON.stringify(value)}); input.dispatchEvent(new Event("input", { bubbles: true })); })()`,
+    );
+  const searchMetrics = () =>
+    evaluate(
+      `(() => { const group = document.querySelector("[data-search]"); const slot = group.querySelector('[data-slot="search-clear-slot"]'); const clear = group.querySelector('[data-slot="input-clear"]'); return { inputWidth: group.querySelector("input").offsetWidth, slotWidth: slot.offsetWidth, clearPresent: !!clear, clearOpacity: clear ? getComputedStyle(clear).opacity : null }; })()`,
+    );
+  const empty = await searchMetrics();
+  assert.equal(empty.slotWidth, 24);
+  assert.equal(empty.clearPresent, false);
+  await typeSearch("design tokens");
+  await pause(400);
+  const filled = await searchMetrics();
+  assert.equal(filled.slotWidth, 24);
+  assert.equal(filled.clearPresent, true);
+  assert.equal(filled.clearOpacity, "1");
+  assert.equal(
+    filled.inputWidth,
+    empty.inputWidth,
+    "clear button slot is reserved, so typing must not resize the input",
+  );
+  await evaluate('document.querySelector("[data-search] [data-slot=input-clear]").click()');
+  await pause(250);
+  assert.equal(
+    await evaluate('document.querySelector("[data-search] input").value'),
+    "",
+  );
+  assert.equal(
+    await evaluate("document.activeElement === document.querySelector('[data-search] input')"),
+    true,
+    "clearing returns focus to the field",
+  );
+  const cleared = await searchMetrics();
+  assert.equal(cleared.clearPresent, false);
+  assert.equal(cleared.inputWidth, empty.inputWidth);
+  await typeSearch("again");
+  await pause(400);
+  await evaluate(
+    'document.querySelector("[data-search] input").dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }))',
+  );
+  await pause(250);
+  assert.equal(
+    await evaluate('document.querySelector("[data-search] input").value'),
+    "",
+    "Escape clears a filled search field",
+  );
+  /* The error demo fails its pattern, so native validation can reveal
+     the message the same way it does for Input. */
+  await evaluate(
+    'document.querySelectorAll("[data-search]")[1].querySelector("input").checkValidity()',
+  );
+  await pause(400);
+  assert.equal(
+    await evaluate(
+      'document.querySelectorAll("[data-search]")[1].querySelector("input").getAttribute("aria-invalid")',
+    ),
+    "true",
+  );
+  const errorBorder = await evaluate(
+    'getComputedStyle(document.querySelectorAll("[data-search]")[1]).borderTopColor',
+  );
+  assert.equal(errorBorder, await tokenColor("--danger"));
+  assert.equal(
+    await evaluate(
+      'document.querySelectorAll("[data-search]")[1].closest("[data-slot=field]").textContent.includes("at least 4 characters")',
+    ),
+    true,
+  );
   assert.deepEqual(browserErrors, []);
   console.log(
-    "Text fields: textarea reference metrics/focus/disabled, password visibility, number input metrics/increment/minimum passed.",
+    "Text fields: textarea reference metrics/focus/disabled, password visibility, number input metrics/increment/minimum, search clear/focus/Escape/error passed.",
   );
 } finally {
   const stopped = new Promise((resolve) => {

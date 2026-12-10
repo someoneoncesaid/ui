@@ -407,6 +407,8 @@
 
   [data-slot="visually-hidden"] {
     position: absolute;
+    inset-inline-start: 0;
+    top: 0;
     width: 1px;
     height: 1px;
     overflow: hidden;

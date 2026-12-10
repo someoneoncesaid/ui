@@ -109,7 +109,9 @@ import "@oncesaid/ui/components.css"
 ```
 
 - Input/Textarea 支持 `label`、`description`、`error`；Input 还支持 `prefix` 和 `clearable`。
+- Search 是带搜索图标与清除按钮的搜索框（原生 `type="search"`，清除槽位常驻），支持 `label`、`description`、`error`，`clearable={false}` 可隐藏清除按钮。
 - Select、Listbox、RadioGroup、SegmentedControl 使用 `options`；Tabs、Accordion、Carousel、Timeline、Tree、Waterfall、Menu、Menubar、Command 使用 `items`。
+- SortableDataTable 使用 `rows`/`columns`/`rowKey`，支持表头排序与可选的行选择（`selectable`）。
 - Checkbox/Switch 使用 `label`；NumberInput、PasswordInput、OTPInput、Rating、Slider、Meter、Progress 支持 `label`。
 - Dialog、AlertDialog、Drawer、BottomSheet、Popover 支持 `trigger`、`title`、`description`、`footer`；Drawer 默认右侧，BottomSheet 默认底部并带拖拽手柄。
 - Calendar 直接传日期即可渲染完整日历；DatePicker、DateRangePicker、TimePicker 支持 `label` 与默认值。

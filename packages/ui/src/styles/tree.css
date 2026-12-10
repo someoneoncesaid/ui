@@ -210,37 +210,63 @@
   }
 
   [data-slot="tree-checkbox"] {
+    /* A rounded square, sized against the 36px row like the reference;
+       the 6px corner keeps it square rather than the pill --radius-control
+       gave a 16px box. Partial selection fills gray, below the checked
+       selection fill, so a branch with some descendants checked reads
+       apart from a fully checked one. */
+    --tree-checkbox-partial: color-mix(
+      in oklab,
+      var(--ink) 42%,
+      var(--surface-1)
+    );
     display: inline-grid;
     flex-shrink: 0;
     place-items: center;
     box-sizing: border-box;
-    width: var(--size-icon);
-    height: var(--size-icon);
-    border-radius: var(--radius-control);
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
     background: var(--surface-1);
     box-shadow: inset 0 0 0 1px var(--line);
-    color: var(--paper);
+    color: var(--selection-glyph);
+    transition:
+      background-color var(--duration-fast) var(--ease-standard),
+      box-shadow var(--duration-fast) var(--ease-standard),
+      opacity var(--duration-fast) var(--ease-standard);
 
-    &:is([data-checked], [data-indeterminate]) {
-      background: var(--ink);
-      box-shadow: inset 0 0 0 1px var(--ink);
+    &:is([data-checked], [data-indeterminate])::after {
+      width: 16px;
+      height: 16px;
+      background: currentColor;
+      content: "";
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
+        center / contain no-repeat;
+    }
+
+    &[data-checked] {
+      background: var(--selection-fill);
+      box-shadow: inset 0 0 0 1px var(--selection-fill);
+    }
+
+    &[data-indeterminate] {
+      background: var(--tree-checkbox-partial);
+      box-shadow: inset 0 0 0 1px var(--tree-checkbox-partial);
+      color: var(--paper);
 
       &::after {
-        width: 12px;
-        height: 12px;
-        background: currentColor;
-        content: "";
-        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
-          center / contain no-repeat;
+        mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
       }
     }
 
-    &[data-indeterminate]::after {
-      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
-    }
-
     &[data-disabled] {
-      box-shadow: inset 0 0 0 1px var(--line-faint);
+      opacity: 0.55;
+
+      /* The unchecked border needs the stronger line to survive the
+         opacity fade; checked and partial fills carry their own color. */
+      &:not([data-checked], [data-indeterminate]) {
+        box-shadow: inset 0 0 0 1px var(--tile-border-strong);
+      }
     }
   }
 }

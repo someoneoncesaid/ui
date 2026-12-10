@@ -1,0 +1,97 @@
+/* Search 专用规则：外壳、边框与焦点沿用 Input（input.css），这里只补
+   Arc search-field 的图标唤醒、占位清除槽与原生搜索框细节。 */
+@scope ([data-example], [data-theme-components]) {
+  [data-slot="input-group"][data-search] {
+    /* 图标与输入框保持 --space-2 间距（input.css 对前缀文本的负边距不适用）。 */
+    & > [data-slot="search-icon"] {
+      display: flex;
+      flex-shrink: 0;
+      margin-inline-end: 0;
+      color: var(--muted);
+      transition: color var(--duration-fast) var(--ease-standard);
+    }
+
+    /* 图标随搜索状态唤醒：聚焦或已有内容时由 muted 变为前景色。 */
+    &:focus-within > [data-slot="search-icon"],
+    &[data-filled] > [data-slot="search-icon"] {
+      color: var(--ink);
+    }
+
+    &:has(> input[aria-invalid="true"]) {
+      border-color: var(--danger);
+    }
+
+    & > input::placeholder {
+      color: var(--muted);
+    }
+
+    /* 原生取消按钮与自绘清除按钮二选一，只留自绘。 */
+    & > input::-webkit-search-cancel-button {
+      display: none;
+    }
+
+    /* ui-sdk 的清除按钮只在有值时挂载，所以用常驻槽位占住 24px，
+       输入框宽度不随清除按钮出现而变化。 */
+    & > [data-slot="search-clear-slot"] {
+      display: grid;
+      flex: 0 0 auto;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      margin-inline-start: 0;
+
+      & > [data-slot="input-clear"] {
+        margin-inline-end: 0;
+        animation:
+          search-clear-fade var(--duration-fast) var(--ease-standard),
+          search-clear-pop 260ms var(--ease-spring);
+        transition:
+          scale 100ms var(--ease-standard),
+          background-color var(--duration-instant) var(--ease-standard),
+          color var(--duration-instant) var(--ease-standard);
+
+        &:active:not(:disabled, [data-disabled]) {
+          scale: 0.96;
+        }
+
+        &:focus-visible {
+          outline-offset: 0;
+        }
+      }
+    }
+  }
+}
+
+@keyframes search-clear-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes search-clear-pop {
+  from {
+    scale: 0.8;
+    filter: blur(2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @scope ([data-example], [data-theme-components]) {
+    [data-slot="input-group"][data-search] {
+      & > [data-slot="search-icon"] {
+        transition: none;
+      }
+
+      & > [data-slot="search-clear-slot"] > [data-slot="input-clear"] {
+        animation: none;
+        transition:
+          background-color var(--duration-instant) linear,
+          color var(--duration-instant) linear;
+
+        &:active:not(:disabled, [data-disabled]) {
+          scale: none;
+        }
+      }
+    }
+  }
+}
