@@ -17,6 +17,18 @@
   box-shadow: none !important;
 }
 
+/* The segmented frame behind the control owns the visible track
+   background/border, and ThemeRoot paints its own page background;
+   both must go transparent in the nav or a dark slab shows through. */
+.rp-nav [data-slot="segmented-frame"],
+.rp-nav-screen [data-slot="segmented-frame"],
+.rp-nav [data-theme-root],
+.rp-nav-screen [data-theme-root] {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
 .rp-nav [data-theme-switch] [data-slot="segmented-control-indicator"],
 .rp-nav-screen [data-theme-switch] [data-slot="segmented-control-indicator"] {
   background: color-mix(in srgb, var(--rp-c-text-1) 12%, transparent) !important;
