@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Theme Switch 动画实现说明 · Oncesaid UI</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f5f7fa;
+    --surface-2: #eceff4;
+    --ink: #171a21;
+    --ink-2: #4b5563;
+    --ink-3: #7c8798;
+    --border: #dfe4ec;
+    --accent-tint: rgba(23, 26, 33, 0.08);
+    --radius-control: 18px;
+    --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+    --duration-fast: 160ms;
+    --duration: 240ms;
+    --duration-slow: 480ms;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+
+  html[data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-2: #1f2937;
+    --ink: #f8fafc;
+    --ink-2: #a8b3c4;
+    --ink-3: #7c8798;
+    --border: rgba(148, 163, 184, 0.24);
+    --accent-tint: rgba(248, 250, 252, 0.12);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+    transition: background-color var(--duration) var(--ease-standard),
+      color var(--duration) var(--ease-standard);
+  }
+
+  .page { max-width: 860px; margin: 0 auto; padding: 56px 24px 96px; }
+
+  h1 { font-size: 34px; line-height: 1.25; margin: 0 0 12px; letter-spacing: -0.01em; }
+  h2 { font-size: 22px; margin: 56px 0 14px; }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  p { margin: 0 0 14px; color: var(--ink-2); }
+  code {
+    font-family: "SF Mono", "JetBrains Mono", Menlo, monospace;
+    font-size: 0.88em;
+    background: var(--surface-2);
+    border-radius: 6px;
+    padding: 1px 6px;
+    color: var(--ink);
+  }
+  pre {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 20px;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  pre code { background: transparent; padding: 0; }
+
+  .lede { font-size: 17px; color: var(--ink-2); max-width: 680px; }
+
+  /* ---------- demo ---------- */
+
+  .demo {
+    margin-top: 28px;
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 26px;
+    background: var(--surface);
+  }
+
+  .demo__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 18px;
+  }
+
+  .demo__label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-3);
+    min-width: 52px;
+  }
+
+  .seg {
+    position: relative;
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
+    background: var(--surface-2);
+  }
+
+  .seg__indicator {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    height: calc(100% - 6px);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius-control) - 4px);
+    background: var(--bg);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+    transition:
+      left var(--duration-slow) var(--ease-spring),
+      width var(--duration-slow) var(--ease-spring);
+    pointer-events: none;
+  }
+
+  .seg button {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: calc(var(--radius-control) - 4px);
+    background: transparent;
+    color: var(--ink-3);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color var(--duration-fast) var(--ease-standard);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .seg button svg {
+    width: 16px;
+    height: 16px;
+    opacity: 0.72;
+    transition:
+      transform var(--duration) var(--ease-spring),
+      opacity var(--duration-fast) var(--ease-standard);
+  }
+
+  .seg button[aria-checked="true"] { color: var(--ink); }
+  .seg button[aria-checked="true"] svg { opacity: 1; transform: scale(1.18); }
+  .seg button:active svg { transform: scale(0.92); }
+
+  .seg button:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  /* Directional icon nudge in dark mode, matching the variant. */
+  html[data-theme="dark"][data-variant="eclipse"]
+    .seg--theme button[data-value="dark"] svg { transform: translateX(-2px) scale(1.18); }
+  html[data-theme="dark"][data-variant="split"]
+    .seg--theme button[data-value="dark"] svg { transform: translateX(1px) scale(1.18); }
+  html[data-theme="dark"][data-variant="rise"]
+    .seg--theme button[data-value="dark"] svg { transform: translateY(-2px) scale(1.18); }
+
+  .demo__hint { margin: 16px 0 0; font-size: 13.5px; color: var(--ink-3); }
+
+  .preview {
+    margin-top: 22px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 34px;
+    background: var(--bg);
+  }
+  .preview h3 { margin-bottom: 4px; }
+  .preview p { margin-bottom: 16px; font-size: 14px; }
+  .preview button {
+    height: 44px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: var(--ink);
+    color: var(--bg);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  /* ---------- effect cards ---------- */
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 18px;
+  }
+  .card {
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--surface);
+  }
+  .card h3 { font-size: 15px; }
+  .card p { font-size: 13.5px; margin-bottom: 0; }
+  .card ._no {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--accent-tint);
+    color: var(--ink);
+    font: 600 11px/1.6 ui-monospace, Menlo, monospace;
+  }
+
+  /* ---------- table ---------- */
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 14px;
+    font-size: 14px;
+  }
+  th, td {
+    text-align: left;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th { color: var(--ink-3); font-weight: 600; font-size: 13px; }
+  td { color: var(--ink-2); }
+  td:first-child { color: var(--ink); font-weight: 600; white-space: nowrap; }
+
+  @media (max-width: 720px) {
+    .cards { grid-template-columns: 1fr; }
+    .demo { padding: 20px; }
+    h1 { font-size: 27px; }
+  }
+
+  /* ---------- view transition page reveals ---------- */
+
+  html[data-switching]::view-transition-old(root),
+  html[data-switching]::view-transition-new(root) {
+    animation: none;
+  }
+
+  /* New snapshot stays above the old one in BOTH directions. Without
+     this, dark-mode rules raise the old snapshot and the clipped
+     reveal on the new snapshot is hidden (light-to-dark looks
+     instant). */
+  html[data-switching]::view-transition-old(root) { z-index: 1; }
+  html[data-switching]::view-transition-new(root) { z-index: 9999; }
+
+  html[data-switching][data-variant="reveal"]::view-transition-new(root) {
+    animation: ts-reveal 650ms cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+  html[data-switching][data-variant="eclipse"]::view-transition-new(root) {
+    animation: ts-eclipse 700ms cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+  html[data-switching][data-variant="split"]::view-transition-new(root) {
+    animation: ts-split 550ms cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+  html[data-switching][data-variant="rise"]::view-transition-new(root) {
+    animation: ts-rise 550ms cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+
+  @keyframes ts-reveal {
+    from { clip-path: circle(0px at var(--ts-x, 50%) var(--ts-y, 50%)); transform: scale(1.015); }
+    to { clip-path: circle(var(--ts-r, 150%) at var(--ts-x, 50%) var(--ts-y, 50%)); transform: scale(1); }
+  }
+  @keyframes ts-eclipse {
+    from { clip-path: circle(38% at -12% var(--ts-y, 50%)); transform: scale(1.015); }
+    to { clip-path: circle(165% at 112% var(--ts-y, 50%)); transform: scale(1); }
+  }
+  @keyframes ts-split {
+    from { clip-path: inset(0 50% 0 50%); transform: scale(1.015); }
+    to { clip-path: inset(0 0 0 0); transform: scale(1); }
+  }
+  @keyframes ts-rise {
+    from { clip-path: inset(100% 0 0 0); transform: translateY(12px); }
+    to { clip-path: inset(0 0 0 0); transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .seg__indicator, .seg button, .seg button svg { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1>Theme Switch 动画实现说明</h1>
+  <p class="lede">
+    主题切换的动画由三层组成：分段指示器的弹簧滑动、图标的选中弹大与按压回弹，
+    以及整页快照的 View Transition 过渡。第四种过渡样式（reveal / eclipse /
+    split / rise）决定整页如何从旧外观换到新外观。本页所有控件都可实际操作。
+  </p>
+
+  <section class="demo" aria-label="交互演示">
+    <div class="demo__row">
+      <span class="demo__label" id="variant-label">过渡</span>
+      <div class="seg seg--variant" role="radiogroup" aria-labelledby="variant-label">
+        <span class="seg__indicator" aria-hidden="true"></span>
+        <button type="button" role="radio" data-variant="reveal" aria-checked="true">Reveal</button>
+        <button type="button" role="radio" data-variant="eclipse" aria-checked="false">Eclipse</button>
+        <button type="button" role="radio" data-variant="split" aria-checked="false">Split</button>
+        <button type="button" role="radio" data-variant="rise" aria-checked="false">Rise</button>
+      </div>
+    </div>
+    <div class="demo__row" style="margin-top: 14px">
+      <span class="demo__label" id="theme-label">外观</span>
+      <div class="seg seg--theme" role="radiogroup" aria-labelledby="theme-label">
+        <span class="seg__indicator" aria-hidden="true"></span>
+        <button type="button" role="radio" data-value="light" aria-checked="false">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="2.75" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75 V3.35 M8 12.65 V14.25 M1.75 8 H3.35 M12.65 8 H14.25 M3.6 3.6 L4.75 4.75 M11.25 11.25 L12.4 12.4 M12.4 3.6 L11.25 4.75 M4.75 11.25 L3.6 12.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          浅色
+        </button>
+        <button type="button" role="radio" data-value="dark" aria-checked="false">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.5 9.25A5.75 5.75 0 1 1 6.75 2.5a4.9 4.9 0 0 0 6.75 6.75Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          深色
+        </button>
+        <button type="button" role="radio" data-value="system" aria-checked="true">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="3" width="12" height="8.5" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 13.75 H9.5 M8 11.5 V13.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          系统
+        </button>
+      </div>
+    </div>
+    <p class="demo__hint" id="demo-hint">Reveal — 从按钮中心圆形扩散；切换档位后整个页面按该变体过渡</p>
+    <div class="preview">
+      <h3>项目设置</h3>
+      <p>切换上方开关，整个页面按所选变体过渡。</p>
+      <button type="button">保存更改</button>
+    </div>
+  </section>
+
+  <h2>三种动画效果</h2>
+  <div class="cards">
+    <div class="card">
+      <span class="no">01</span>
+      <h3>指示器弹簧滑动</h3>
+      <p>选中底板用绝对定位的指示器呈现，档位变化时其 <code>left</code> / <code>width</code> 按 480ms 无过冲弹簧曲线过渡，滑动到新档位后停稳。</p>
+    </div>
+    <div class="card">
+      <span class="no">02</span>
+      <h3>图标弹大与按压回弹</h3>
+      <p>选中档的图标放大到 1.18 倍，未选中为 0.72 透明度；按下时图标先缩到 0.92 再回弹。变体还会给深色档图标一个 1–2px 的方向微移。</p>
+    </div>
+    <div class="card">
+      <span class="no">03</span>
+      <h3>整页过渡</h3>
+      <p>点击档位后由 View Transitions 捕获新旧整页快照，新快照按所选变体的 clip-path 动画揭示（扩散 / 横扫 / 中缝 / 上升），克隆层级保证新快照始终在上。</p>
+    </div>
+  </div>
+
+  <h2>四种整页过渡</h2>
+  <table>
+    <thead>
+      <tr><th>变体</th><th>效果</th><th>clip-path 关键帧</th><th>时长</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Reveal</td><td>从按钮中心圆形扩散</td><td><code>circle(0px at x y)</code> → <code>circle(r at x y)</code></td><td>650ms</td></tr>
+      <tr><td>Eclipse</td><td>大圆盘横扫过页，新外观随圆盘推进</td><td><code>circle(38% at -12% y)</code> → <code>circle(165% at 112% y)</code></td><td>700ms</td></tr>
+      <tr><td>Split</td><td>从中央细缝向两侧展开</td><td><code>inset(0 50% 0 50%)</code> → <code>inset(0 0 0 0)</code></td><td>550ms</td></tr>
+      <tr><td>Rise</td><td>自底部升起就位</td><td><code>inset(100% 0 0 0)</code> → <code>inset(0 0 0 0)</code></td><td>550ms</td></tr>
+    </tbody>
+  </table>
+
+  <h2>实现要点</h2>
+  <p>
+    <strong>触发顺序。</strong>点击档位后先记录点击坐标（圆心），把坐标与半径写入根元素的
+    CSS 变量，并在 <code>&lt;html&gt;</code> 上打标记；随后调用
+    <code>document.startViewTransition</code>，在回调里同步应用新主题——浏览器会截取变化前后的
+    整页快照，再按变体关键帧动画新快照。动画结束（<code>finished</code>）后清理标记与变量。
+  </p>
+  <p>
+    <strong>层级修复。</strong>部分站点全局样式在深色模式下把旧快照置于上层，若新快照的裁剪动画
+    发生在下层，浅色→深色切换会被旧画面完全盖住、看起来像瞬间翻转。显示规则因此显式声明
+    新快照 <code>z-index: 9999</code>、旧快照 <code>z-index: 1</code>，两个方向都可见。
+  </p>
+  <p>
+    <strong>回退与无障碍。</strong>浏览器不支持 View Transitions 时，先应用主题，再用 WAAPI 对根元素
+    做同样的 clip-path 关键帧动画（内容在圆内逐步揭示，效果近似）。系统开启
+    <code>prefers-reduced-motion</code> 时跳过全部过渡，直接切换；指示器与图标过渡也随之关闭。
+  </p>
+
+  <h2>关键代码</h2>
+  <pre><code>/* 整页过渡：新快照按变体揭示（节选） */
+html[data-switching]::view-transition-old(root) { z-index: 1; }
+html[data-switching]::view-transition-new(root) {
+  z-index: 9999;
+  animation: ts-reveal 650ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@keyframes ts-reveal {
+  from { clip-path: circle(0px at var(--ts-x) var(--ts-y)); }
+  to   { clip-path: circle(var(--ts-r) at var(--ts-x) var(--ts-y)); }
+}
+
+/* 触发：点击坐标 -> 变量 -> View Transition 回调里应用新主题 */
+document.startViewTransition(() =&gt; applyTheme(next));</code></pre>
+  <pre><code>/* 指示器弹簧滑动 */
+.seg__indicator {
+  transition:
+    left var(--duration-slow) var(--ease-spring),
+    width var(--duration-slow) var(--ease-spring);
+}
+
+/* 图标弹大 / 按压回弹 */
+.seg button[aria-checked="true"] svg { transform: scale(1.18); }
+.seg button:active svg { transform: scale(0.92); }</code></pre>
+</main>
+
+<script>
+  const root = document.documentElement;
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
+  let mode = "system";
+  let variant = "reveal";
+  let transitioning = false;
+  let lastOrigin = null;
+
+  const hints = {
+    reveal: "Reveal — 从按钮中心圆形扩散；切换档位后整个页面按该变体过渡",
+    eclipse: "Eclipse — 新外观如日食般横扫过页；切换档位后整个页面按该变体过渡",
+    split: "Split — 从中央细缝向两侧展开；切换档位后整个页面按该变体过渡",
+    rise: "Rise — 自底部升起就位；切换档位后整个页面按该变体过渡",
+  };
+
+  function resolvedTheme() {
+    if (mode === "system") return media.matches ? "dark" : "light";
+    return mode;
+  }
+
+  function applyTheme() {
+    root.dataset.theme = resolvedTheme();
+  }
+
+  function placeIndicator(seg) {
+    const checked = seg.querySelector('[aria-checked="true"]');
+    const indicator = seg.querySelector(".seg__indicator");
+    if (!checked || !indicator) return;
+    indicator.style.left = checked.offsetLeft + "px";
+    indicator.style.width = checked.offsetWidth + "px";
+  }
+
+  function syncSeg(seg) {
+    placeIndicator(seg);
+  }
+
+  function fallbackAnimate(origin) {
+    const radius = Math.hypot(
+      Math.max(origin.x, innerWidth - origin.x + 200),
+      Math.max(origin.y, innerHeight - origin.y + 200),
+    );
+    const frames =
+      variant === "eclipse"
+        ? [
+            { clipPath: `circle(38% at -12% ${origin.y}px)` },
+            { clipPath: `circle(165% at 112% ${origin.y}px)` },
+          ]
+        : variant === "split"
+          ? [{ clipPath: "inset(0 50% 0 50%)" }, { clipPath: "inset(0 0 0 0)" }]
+          : variant === "rise"
+            ? [{ clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0 0 0 0)" }]
+            : [
+                { clipPath: `circle(0px at ${origin.x}px ${origin.y}px)` },
+                { clipPath: `circle(${radius}px at ${origin.x}px ${origin.y}px)` },
+              ];
+    const anim = root.animate(frames, {
+      duration: variant === "eclipse" ? 700 : 600,
+      easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+    });
+    return anim.finished;
+  }
+
+  function setMode(next, origin) {
+    if (next === mode || transitioning) return;
+    mode = next;
+    document
+      .querySelectorAll(".seg--theme button")
+      .forEach((b) => b.setAttribute("aria-checked", String(b.dataset.value === next)));
+    document.querySelectorAll(".seg").forEach(syncSeg);
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || !origin) {
+      applyTheme();
+      return;
+    }
+    if (!document.startViewTransition) {
+      transitioning = true;
+      applyTheme();
+      fallbackAnimate(origin).then(
+        () => { transitioning = false; },
+        () => { transitioning = false; },
+      );
+      return;
+    }
+    transitioning = true;
+    const radius = Math.hypot(
+      Math.max(origin.x, innerWidth - origin.x + 200),
+      Math.max(origin.y, innerHeight - origin.y + 200),
+    );
+    root.style.setProperty("--ts-x", origin.x + "px");
+    root.style.setProperty("--ts-y", origin.y + "px");
+    root.style.setProperty("--ts-r", radius + "px");
+    root.dataset.switching = "";
+    root.dataset.variant = variant;
+    const cleanup = () => {
+      transitioning = false;
+      delete root.dataset.switching;
+      delete root.dataset.variant;
+    };
+    const transition = document.startViewTransition(applyTheme);
+    transition.finished.then(cleanup, cleanup);
+  }
+
+  document.querySelectorAll(".seg--variant button").forEach((button) => {
+    button.addEventListener("click", () => {
+      variant = button.dataset.variant;
+      document
+        .querySelectorAll(".seg--variant button")
+        .forEach((b) => b.setAttribute("aria-checked", String(b === button)));
+      document.querySelectorAll(".seg").forEach(syncSeg);
+      document.getElementById("demo-hint").textContent = hints[variant];
+    });
+  });
+
+  document.querySelectorAll(".seg--theme button").forEach((button) => {
+    button.addEventListener("pointerdown", (event) => {
+      lastOrigin = { x: event.clientX, y: event.clientY };
+    });
+    button.addEventListener("click", () => {
+      const rect = button.getBoundingClientRect();
+      const origin = lastOrigin ?? {
+        x: rect.left + rect.width / 2,
+        y: rect.top + rect.height / 2,
+      };
+      setMode(button.dataset.value, origin);
+    });
+  });
+
+  media.addEventListener("change", () => {
+    if (mode === "system") applyTheme();
+  });
+
+  window.addEventListener("resize", () => {
+    document.querySelectorAll(".seg").forEach(syncSeg);
+  });
+
+  applyTheme();
+  document.querySelectorAll(".seg").forEach(syncSeg);
+</script>
+</body>
+</html>
