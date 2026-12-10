@@ -14,7 +14,7 @@
     width: 304px;
     padding: 14px;
     border: 1px solid var(--tile-border);
-    border-radius: 26px;
+    border-radius: var(--radius-popup);
     background: var(--tile-surface-raised);
     max-width: 100%;
 
@@ -140,7 +140,7 @@
     align-items: center;
     gap: 6px;
     min-height: 38px;
-    padding: 4px;
+    padding: var(--space-1);
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -290,7 +290,7 @@
 
   [data-slot="popover-trigger"]:has(> [data-slot="color-picker-swatch"]) {
     width: var(--size-lg);
-    padding: 4px;
+    padding: var(--space-1);
 
     & > [data-slot="color-picker-swatch"] {
       width: 100%;
@@ -332,7 +332,7 @@
     font-size: var(--text-xs);
   }
   [data-slot="color-picker-contrast-grade"] {
-    padding: 3px 8px;
+    padding: 3px var(--space-2);
     border-radius: 999px;
     color: var(--grade-color, var(--ink));
     background: color-mix(in oklab, currentColor 14%, transparent);

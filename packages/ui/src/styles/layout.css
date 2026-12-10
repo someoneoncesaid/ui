@@ -222,7 +222,7 @@
     flex: none;
     align-items: center;
     min-height: 24px;
-    padding: 2px 8px;
+    padding: 2px var(--space-2);
     border-radius: var(--radius-row);
     background: var(--tint);
     color: var(--muted);

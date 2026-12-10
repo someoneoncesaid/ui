@@ -54,12 +54,12 @@
   }
 
   /* Plan details: each label at the start of its row, its value at the end. */
-  :scope[data-example="separator/list"] dd {
+  :scope[data-example^="separator/list"] dd {
     text-align: end;
   }
 
   /* Profile stats: equal columns, each number over its label. */
-  :scope[data-example="separator/menu"] [data-slot="row"] {
+  :scope[data-example^="separator/stats"] [data-slot="row"] {
     width: 320px;
     max-width: 100%;
 

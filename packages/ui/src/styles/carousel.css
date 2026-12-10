@@ -99,7 +99,7 @@
 
     &:has(> button) {
       flex-basis: calc((100% - 3 * var(--space-2)) / 4);
-      padding-block: 4px;
+      padding-block: var(--space-1);
     }
 
     & > button {
@@ -181,11 +181,11 @@
   }
 
   /* Pages: three slides to a page, with the content's gaps taken out of each basis. */
-  :scope[data-example="carousel/pages"] [data-slot="carousel"] {
+  :scope[data-example^="carousel/pages"] [data-slot="carousel"] {
     width: 512px;
   }
 
-  :scope[data-example="carousel/pages"] [data-slot="carousel-item"] {
+  :scope[data-example^="carousel/pages"] [data-slot="carousel-item"] {
     flex-basis: calc((100% - 2 * var(--space-4)) / 3);
   }
 
@@ -200,16 +200,16 @@
     --carousel-slide: min(80cqw, 340px);
     width: 448px;
     min-width: 0;
-    gap: 16px;
+    gap: var(--space-4);
     container-type: inline-size;
     & > [data-slot="carousel-viewport"] {
-      border-radius: 26px;
+      border-radius: var(--radius-popup);
       cursor: grab;
       -webkit-tap-highlight-color: transparent;
       scrollbar-width: none;
     }
     & [data-slot="carousel-content"] {
-      gap: 16px;
+      gap: var(--space-4);
       padding-inline: calc((100cqw - var(--carousel-slide)) / 2);
       user-select: none;
     }
@@ -228,7 +228,7 @@
     & [data-slot="tile"] {
       scale: calc(1 - var(--carousel-distance, 1) * 0.1);
       transform-origin: 50% 50%;
-      border-radius: 26px;
+      border-radius: var(--radius-popup);
     }
     & img {
       -webkit-user-drag: none;
@@ -252,13 +252,13 @@
     display: flex;
     min-width: 0;
     align-items: center;
-    gap: 8px;
+    gap: var(--space-2);
     padding-inline: calc((100cqw - var(--carousel-slide)) / 2);
   }
   [data-slot="carousel-arrows"] {
     display: flex;
     flex: none;
-    gap: 8px;
+    gap: var(--space-2);
     margin-inline-start: auto;
   }
   [data-carousel-items] [data-slot="carousel-indicator-group"] {
@@ -352,17 +352,17 @@
   }
   @container (max-width: 340px) {
     [data-slot="carousel-controls"] {
-      gap: 4px;
+      gap: var(--space-1);
       padding-inline: max(
         0px,
         calc((100cqw - var(--carousel-slide)) / 2 - 8px)
       );
     }
     [data-slot="carousel-arrows"] {
-      gap: 4px;
+      gap: var(--space-1);
     }
     [data-carousel-items] [data-slot="carousel-indicator"] {
-      padding: 0 4px;
+      padding: 0 var(--space-1);
     }
   }
   @media (prefers-reduced-motion: reduce) {

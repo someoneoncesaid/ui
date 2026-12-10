@@ -1,4 +1,4 @@
-@scope ([data-example]) {
+@scope ([data-example], [data-theme-components]) {
   :scope[data-example^="time-picker/"] {
     justify-content: flex-start;
     min-height: 416px;
@@ -40,6 +40,72 @@
       height: var(--size-sm);
       padding: 0;
       color: var(--muted);
+    }
+  }
+
+  [data-slot="time-picker-control"][data-disabled] {
+    background: var(--tint);
+    box-shadow: inset 0 0 0 1px var(--line-faint);
+    color: var(--quiet);
+    cursor: not-allowed;
+
+    & :is([data-slot="time-input"], [data-slot="popover-trigger"]) {
+      background: transparent;
+      box-shadow: none;
+      color: inherit;
+      opacity: 1;
+      cursor: inherit;
+    }
+
+    & [data-slot="time-input-segment"] {
+      color: inherit;
+      -webkit-text-fill-color: currentColor;
+      cursor: inherit;
+    }
+
+    @media (forced-colors: active) {
+      color: GrayText;
+    }
+  }
+
+  [data-slot="time-picker"] [data-slot="time-input-segment"][data-type="dayPeriod"] {
+    flex: none;
+    inline-size: auto;
+    min-inline-size: 2.75em;
+    field-sizing: content;
+
+    &:has(+ [data-type="hour"]) {
+      margin-inline-end: 4px;
+    }
+  }
+
+  [data-slot="time-picker"]:is([data-hour-cycle="12"], [data-granularity="second"])
+    > [data-slot="time-picker-control"] {
+    width: 224px;
+    max-width: 100%;
+  }
+
+  [data-slot="time-picker"][data-hour-cycle="12"][data-granularity="second"]
+    > [data-slot="time-picker-control"] {
+    width: 248px;
+  }
+
+  [data-slot="time-picker-period"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    flex: none;
+    gap: 4px;
+
+    & > button {
+      min-width: 0;
+      height: var(--size-sm);
+      border-radius: var(--radius-row);
+      color: var(--muted);
+    }
+
+    & > button[aria-pressed="true"] {
+      background: var(--accent-tint);
+      color: var(--accent-hover);
     }
   }
 
@@ -85,7 +151,11 @@
 
   [data-slot="time-picker-columns"] {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    &[data-seconds] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
     grid-template-rows: minmax(0, 1fr);
     height: 224px;
     min-height: 0;

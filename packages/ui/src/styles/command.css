@@ -216,7 +216,7 @@
     box-sizing: border-box;
     min-height: 54px;
     gap: 10px;
-    padding: 8px 14px;
+    padding: var(--space-2) 14px;
     border-bottom: 1px solid var(--tile-rule);
     box-shadow: none;
     color: var(--quiet);
@@ -242,11 +242,11 @@
   [data-slot="command-list"] {
     flex: 0 1 auto;
     max-height: 342px;
-    padding: 6px 8px;
+    padding: 6px var(--space-2);
     scroll-padding-block: 6px;
   }
   [data-slot="command-group-label"] {
-    padding: 8px 10px 4px;
+    padding: var(--space-2) 10px var(--space-1);
     color: var(--quiet);
     font-size: var(--text-xs);
     font-weight: 500;
@@ -324,7 +324,7 @@
     line-height: 1;
   }
   [data-slot="command-empty"] {
-    padding: 26px 12px 28px;
+    padding: 26px var(--space-3) 28px;
     font-size: var(--text-sm);
     text-align: center;
   }
@@ -336,7 +336,7 @@
   [data-slot="command-empty-copy"] {
     display: grid;
     justify-items: center;
-    gap: 4px;
+    gap: var(--space-1);
     min-width: 0;
 
     & > strong {
@@ -379,14 +379,14 @@
   }
   @media (max-width: 480px) {
     [data-slot="command"] > [data-slot="row"]:has([data-slot="command-input"]) {
-      gap: 8px;
-      padding: 8px 11px;
+      gap: var(--space-2);
+      padding: var(--space-2) 11px;
     }
     [data-slot="command-list"] {
       padding: 6px;
     }
     [data-slot="command-item"] {
-      gap: 8px;
+      gap: var(--space-2);
     }
     [data-slot="command"] [data-slot="command-shortcut"] {
       display: none;

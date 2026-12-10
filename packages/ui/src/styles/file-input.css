@@ -100,7 +100,7 @@
   }
 
   /* Page-wide drop: the hint and the upload button share a row above the list. */
-  :scope[data-example="file-input/page"]
+  :scope[data-example^="file-input/page"]
     [data-slot="file-input"]
     > [data-slot="row"] {
     flex-wrap: nowrap;
@@ -130,7 +130,7 @@
     gap: var(--space-2);
     min-width: 0;
     min-height: 32px;
-    padding-inline: 10px 4px;
+    padding-inline: 10px var(--space-1);
     border-radius: var(--radius-row);
 
     &:focus-visible {
@@ -194,8 +194,8 @@
     box-sizing: border-box;
     flex-direction: row;
     min-height: 92px;
-    gap: 12px;
-    padding: 16px;
+    gap: var(--space-3);
+    padding: var(--space-4);
     border: 1px dashed var(--tile-border-strong);
     border-radius: var(--radius-popup);
     background: var(--surface-1);
@@ -300,7 +300,7 @@
   }
   [data-slot="file-input-status"] {
     margin: 0;
-    padding-block-start: 8px;
+    padding-block-start: var(--space-2);
     color: var(--quiet);
     font-size: var(--text-xs);
     line-height: 1.4;
@@ -320,10 +320,10 @@
   }
   [data-slot="file-input-item"] {
     box-sizing: border-box;
-    gap: 12px;
+    gap: var(--space-3);
     min-height: 0;
     margin-top: 6px;
-    padding: 10px 10px 10px 12px;
+    padding: 10px 10px 10px var(--space-3);
     border: 1px solid var(--tile-rule);
     border-radius: var(--radius-control);
     background: var(--tint);

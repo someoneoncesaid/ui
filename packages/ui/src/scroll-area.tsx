@@ -44,7 +44,8 @@ export function ScrollArea({
 
 export {
   ScrollAreaContent,
+  ScrollAreaCorner,
   ScrollAreaScrollbar,
   ScrollAreaThumb,
   ScrollAreaViewport
-}
+} from "@ui-sdk/react/scroll-area"

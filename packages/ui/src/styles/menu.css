@@ -1,20 +1,20 @@
 @scope ([data-example], [data-theme-components]) {
   /* The trigger sits near the top, centered, with room below for the open menu inside the preview. */
   :scope:is(
-    [data-example="menu/basic"],
-    [data-example="menu/submenu"],
-    [data-example="menu/shortcuts"],
-    [data-example="menu/icons"],
-    [data-example="menu/checkboxes"],
-    [data-example="menu/radio-group"],
-    [data-example="menu/disabled"],
-    [data-example="menu/animation"]
+    [data-example^="menu/basic"],
+    [data-example^="menu/submenu"],
+    [data-example^="menu/shortcuts"],
+    [data-example^="menu/icons"],
+    [data-example^="menu/checkboxes"],
+    [data-example^="menu/radio-group"],
+    [data-example^="menu/disabled"],
+    [data-example^="menu/animation"]
   ) {
     justify-content: flex-start;
     min-height: 320px;
   }
 
-  :scope[data-example="menu/disabled"] {
+  :scope[data-example^="menu/disabled"] {
     min-height: 384px;
   }
 
@@ -314,6 +314,7 @@
   }
   [data-slot="menu-content"] {
     min-width: min(192px, var(--available-width));
+    overflow-x: hidden;
     padding: 5px;
     border: 1px solid var(--tile-border);
     border-radius: var(--radius-popup);
@@ -401,7 +402,7 @@
       position: absolute;
       top: 0;
       z-index: -1;
-      border-radius: var(--radius-row);
+      border-radius: calc(var(--radius-popup) - 6px);
       background: var(--tint);
       opacity: 0;
       pointer-events: none;

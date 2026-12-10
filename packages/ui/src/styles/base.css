@@ -732,7 +732,7 @@
     min-width: 0;
     max-width: 100%;
     height: var(--size);
-    padding-inline: 12px;
+    padding-inline: var(--space-3);
     border: 0;
     border-radius: var(--radius-control);
     background-color: var(--surface-1);
@@ -885,7 +885,7 @@
 
     & > input {
       max-width: none;
-      padding-inline-start: 32px;
+      padding-inline-start: var(--space-8);
     }
   }
 
@@ -1483,6 +1483,9 @@
     [data-slot="command-list"],
     [data-slot="trigger-menu-list"]
   ) {
+    /* Separators bleed 4px past the list on each side; keep that bleed from
+       turning into a horizontal scrollbar in the vertical scrollport. */
+    overflow-x: hidden;
     transition: opacity var(--duration-fast) var(--ease-standard);
 
     &[aria-busy="true"] {
@@ -1645,7 +1648,7 @@
     [data-slot="trigger-menu-separator"]
   ) {
     height: 1px;
-    margin: var(--space-1) -4px;
+    margin: var(--space-1) calc(var(--space-1) * -1);
     border: 0;
     background: var(--line-faint);
   }
@@ -1723,7 +1726,7 @@
     box-sizing: border-box;
     min-width: 20px;
     height: 20px;
-    padding-inline: 4px;
+    padding-inline: var(--space-1);
     border-radius: 999px;
     background: light-dark(#171717, #dedcd7);
     color: light-dark(#fff, #141413);

@@ -1,6 +1,6 @@
 @scope ([data-example], [data-theme-components]) {
   /* A table footer: the summary and page size on one line, the pages centered below. */
-  :scope[data-example="pagination/total"] {
+  :scope[data-example^="pagination/total"] {
     & [data-slot="stack"] {
       align-self: center;
       align-items: stretch;
@@ -44,7 +44,7 @@
   }
 
   /* A pill track: the current page widens to name itself, and the steps show the page they go to. */
-  :scope[data-example="pagination/render"] {
+  :scope[data-example^="pagination/render"] {
     & [data-slot="pagination-list"] {
       gap: 2px;
       padding: 3px;
@@ -58,7 +58,7 @@
         [data-slot="pagination-previous"],
         [data-slot="pagination-next"]
       ) {
-      gap: 4px;
+      gap: var(--space-1);
       height: 28px;
       min-width: 28px;
       padding-inline: 10px;
@@ -157,14 +157,14 @@
       [data-slot="pagination-previous"]
     ) {
       min-width: 30px;
-      padding-inline: 4px;
+      padding-inline: var(--space-1);
     }
 
     [data-slot="pagination-ellipsis"] {
       width: 24px;
     }
 
-    :scope[data-example="pagination/render"] {
+    :scope[data-example^="pagination/render"] {
       &
         :is(
           [data-slot="pagination-link"],

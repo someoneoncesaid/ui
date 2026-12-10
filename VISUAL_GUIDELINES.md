@@ -85,7 +85,7 @@
 | --- | --- | --- | --- |
 | Row | `--radius-row` | 0.9375rem / 15px | 小行、Tabs、局部底板 |
 | Control | `--radius-control` | 1.125rem / 18px | 按钮、输入框、Tooltip |
-| Popup | `--radius-popup` | 1.625rem / 26px | Menu、Select、Popover、Toast |
+| Popup | `--radius-popup` | 1.625rem / 26px | Menu、Combobox、Popover、Toast；Select 内容用 `calc(--radius-control + 2px)` = 20px |
 | Surface | `--radius-surface` | 2.125rem / 34px | ThemeCard、Dialog、大容器 |
 
 嵌套部件优先保持同心：`内圆角 = max(0px, 外圆角 − 两边缘之间的距离)`。距离包含实际内距、边框等几何因素，应按部件结构确定。
@@ -175,7 +175,7 @@ CSS 曲线近似与部分展示层弹簧并存。精确速度连续性、拖拽�
 
 本次只整理规范，没有调整现有组件外观，也没有新增浏览器验收结论。
 
-`docs/theme.md` 仍列出 blueprint、signal、sage、sky、butter 等历史色调，与当前公开 `ThemeTone` 不符；新增组件以当前类型与 `theme.css` 为准。部分说明还使用 npm，仓库当前 packageManager 为 pnpm 11.28.11。
+新增组件以当前公开的 `ThemeTone` 类型与 `theme.css` 为准。部分说明还使用 npm，仓库当前 packageManager 为 pnpm 11.28.11。
 
 四级圆角是选型基础，不能代替每个部件的几何规则；基础字号、主题阴影和禁用表现也存在分层与局部覆盖。改动时沿 CSS 导入顺序确认最终覆盖，必要时读取浏览器计算值。
 

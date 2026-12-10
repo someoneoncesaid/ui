@@ -41,7 +41,7 @@ jobs:
       - name: Build Rspress docs
         env:
           DOCS_BASE: /ui/
-        run: pnpm docs:rspress:build
+        run: pnpm docs:build
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

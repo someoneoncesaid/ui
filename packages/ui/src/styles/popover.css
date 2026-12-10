@@ -2,12 +2,12 @@
   /* The trigger sits near the top, centered, with room below for the open popover inside the preview. */
   :scope:is(
     [data-example="popover/basic"],
-    [data-example="popover/form"],
+    [data-example^="popover/form"],
     [data-example="popover/draft"],
-    [data-example="popover/modal"],
+    [data-example^="popover/modal"],
     [data-example="popover/focus"],
     [data-example="popover/hover"],
-    [data-example="popover/controlled"],
+    [data-example^="popover/controlled"],
     [data-example="popover/shortcut"],
     [data-example="popover/payload"],
     [data-example="popover/animation"],
@@ -22,16 +22,16 @@
 
   :scope:is(
     [data-example="popover/basic"],
-    [data-example="popover/form"],
+    [data-example^="popover/form"],
     [data-example="popover/focus"],
-    [data-example="popover/controlled"],
+    [data-example^="popover/controlled"],
     [data-example="popover/shortcut"],
     [data-example="popover/anchor"]
   ) {
     min-height: 320px;
   }
 
-  :scope:is([data-example="popover/draft"], [data-example="popover/modal"]) {
+  :scope:is([data-example="popover/draft"], [data-example^="popover/modal"]) {
     min-height: 368px;
   }
 
@@ -158,14 +158,14 @@
     margin-block: 96px;
   }
 
-  :scope[data-example="popover/placement"] [data-slot="popover-trigger"] {
+  :scope[data-example^="popover/placement"] [data-slot="popover-trigger"] {
     margin-block: 96px;
   }
 
   /* Each select beside its label, one per line, so the controls fit a phone. */
   :scope:is(
-      [data-example="popover/placement"],
-      [data-example="popover/modal"],
+      [data-example^="popover/placement"],
+      [data-example^="popover/modal"],
       [data-example="popover/offsets"]
     )
     [data-slot="controls"] {
@@ -183,7 +183,7 @@
   }
 
   :scope:is(
-      [data-example="popover/placement"],
+      [data-example^="popover/placement"],
       [data-example="popover/offsets"]
     )
     [data-slot="stack"]:has(> [data-slot="controls"]) {

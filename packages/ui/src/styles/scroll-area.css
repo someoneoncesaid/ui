@@ -222,7 +222,7 @@
   }
 
   /* Four equal swatches fill the row at rest, with gaps as wide as the padding and room for the scrollbar. */
-  :scope[data-example="scroll-area/horizontal"] [data-slot="scroll-area"] {
+  :scope[data-example^="scroll-area/horizontal"] [data-slot="scroll-area"] {
     container-type: inline-size;
     height: auto;
 
@@ -257,8 +257,8 @@
 
   /* Labeled scroll areas side by side, two to a row. */
   :scope:is(
-    [data-example="scroll-area/type"],
-    [data-example="scroll-area/hide-delay"]
+    [data-example^="scroll-area/type"],
+    [data-example^="scroll-area/hide-delay"]
   ) {
     & [data-slot="grid"] {
       align-items: end;

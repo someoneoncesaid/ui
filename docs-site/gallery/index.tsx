@@ -9,19 +9,16 @@ import "./gallery.css"
 
 function readAppearance(): ThemeAppearance {
   const root = document.documentElement
-  const explicit =
-    root.dataset.theme ||
-    root.dataset.prefersColor ||
-    (root.classList.contains("dark")
-      ? "dark"
-      : root.classList.contains("light")
-        ? "light"
-        : "")
+  const explicit = root.classList.contains("dark")
+    ? "dark"
+    : root.classList.contains("light")
+      ? "light"
+      : ""
   if (explicit === "dark" || explicit === "light") return explicit
   return matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
 }
 
-/** Follows the docs color mode, whether it comes from dumi or Rspress. */
+/** Follows the docs color mode. */
 function useDocsAppearance() {
   const [appearance, setAppearance] = useState<ThemeAppearance | undefined>(
     undefined
@@ -34,7 +31,7 @@ function useDocsAppearance() {
     const observer = new MutationObserver(update)
     observer.observe(root, {
       attributes: true,
-      attributeFilter: ["class", "data-theme", "data-prefers-color"],
+      attributeFilter: ["class"],
     })
     const media = matchMedia("(prefers-color-scheme: dark)")
     media.addEventListener("change", update)

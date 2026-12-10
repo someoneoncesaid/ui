@@ -190,7 +190,7 @@
   }
 
   /* A row with only a label stays compact, so the switch sits close to it; forms keep the full column. */
-  :scope[data-example^="switch/"]:not([data-example="switch/form"])
+  :scope[data-example^="switch/"]:not([data-example^="switch/form"])
     :is([data-slot="label"], [data-slot="field"], [data-slot="row"]):has(
       > [data-slot="switch"]
     ):not(:has(> [data-slot="stack"], > [data-slot="field-description"])) {
@@ -225,7 +225,7 @@
   }
 
   /* A settings form: its switches, then the actions a step further down. */
-  :scope[data-example="switch/form"] form {
+  :scope[data-example^="switch/form"] form {
     gap: var(--space-6);
   }
 

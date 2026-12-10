@@ -94,8 +94,11 @@ export function Carousel({ items, label, children, ...props }: CarouselProps) {
 
 export {
   CarouselContent,
+  CarouselIndicator,
+  CarouselIndicatorGroup,
   CarouselItem,
   CarouselNext,
+  CarouselPlayToggle,
   CarouselPrevious,
   CarouselViewport
 }

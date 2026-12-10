@@ -105,7 +105,7 @@
     gap: var(--space-1);
     box-sizing: border-box;
     height: 22px;
-    padding-inline: 8px;
+    padding-inline: var(--space-2);
     border-radius: calc(var(--radius-control) - 2px);
     background: var(--surface-1);
     box-shadow: inset 0 0 0 1px var(--line);
@@ -222,7 +222,7 @@
     min-height: 28px;
     height: auto;
     gap: 3px;
-    padding: 0 4px 0 9px;
+    padding: 0 var(--space-1) 0 9px;
     border: 1px solid var(--tile-border);
     border-radius: 999px;
     background: var(--tint);
@@ -258,7 +258,11 @@
 @scope ([data-example], [data-theme-components]) {
   [data-slot="token-input-editor"] {
     min-height: 44px;
-    padding: 7px 12px;
+    /* A 28px line fills the 44px shell exactly (7px padding + 28px line +
+       7px padding + borders), so plain text and 28px tokens share the
+       shell's center line instead of sitting 2px high. */
+    line-height: 28px;
+    padding: 7px var(--space-3);
     box-shadow: 0 0 0 6px transparent;
     transition:
       border-color var(--duration-fast) var(--ease-standard),
@@ -349,7 +353,7 @@
     display: flex;
     align-items: center;
     box-sizing: border-box;
-    padding-inline: 9px 4px;
+    padding-inline: 9px var(--space-1);
     overflow: hidden;
     border: 1px solid var(--tile-border);
     border-radius: 999px;

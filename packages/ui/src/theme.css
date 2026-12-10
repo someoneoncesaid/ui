@@ -124,9 +124,18 @@
   --radius-surface: 2.125rem;
   --radius-popup: 1.625rem;
 
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+
   box-sizing: border-box;
   min-width: 0;
-  padding: 24px;
+  padding: var(--space-6);
   border: 1px solid var(--tile-rule);
   border-radius: var(--radius-surface);
   background: var(--tile-bg);
@@ -255,10 +264,10 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-2);
   box-sizing: border-box;
   height: var(--control-height);
-  padding: 0 16px;
+  padding: 0 var(--space-4);
   border: 1px solid transparent;
   border-radius: var(--radius-control);
   background: var(--tile-surface);
@@ -289,12 +298,12 @@
 
 [data-sink-theme] [data-sink-button][data-size="sm"] {
   height: var(--control-height-sm);
-  padding-inline: 12px;
+  padding-inline: var(--space-3);
 }
 
 [data-sink-theme] [data-sink-button][data-size="lg"] {
   height: var(--control-height-lg);
-  padding-inline: 20px;
+  padding-inline: var(--space-5);
 }
 
 [data-sink-theme] [data-sink-button][data-variant="solid"] {
@@ -537,7 +546,7 @@
     &[data-size="sm"] {
       min-width: calc(var(--control-height-sm) - 2px);
       height: calc(var(--control-height-sm) - 2px);
-      padding-inline: 12px;
+      padding-inline: var(--space-3);
     }
 
     &[data-size="lg"] {

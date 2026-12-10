@@ -11,7 +11,6 @@
     gap: 2px;
     width: fit-content;
     padding: 3px;
-    border-radius: var(--radius-surface);
     background: var(--surface-1);
     box-shadow: var(--shadow-1);
 
@@ -28,8 +27,6 @@
     & [data-slot="menu-trigger"]:not([data-slot="menu-content"] *) {
       justify-content: flex-start;
       height: var(--size-sm);
-      padding-inline: 10px;
-      border-radius: var(--radius-row);
       background: transparent;
       box-shadow: none;
       font-weight: 500;
@@ -71,7 +68,7 @@
     box-shadow: none;
     & [data-slot="menu-trigger"]:not([data-slot="menu-content"] *) {
       height: var(--size-sm);
-      padding-inline: 12px;
+      padding-inline: var(--space-3);
       border: 1px solid transparent;
       border-radius: calc(var(--radius-control) - 4px);
       box-shadow: none;

@@ -28,7 +28,7 @@
     align-self: flex-start;
     max-width: calc(100% + 8px);
     margin: 0;
-    padding: 4px;
+    padding: var(--space-1);
     overflow-x: auto;
     border-radius: var(--radius-control);
     background: var(--surface-3);
@@ -40,6 +40,8 @@
       flex: none;
       flex-direction: column;
       gap: 2px;
+      width: max-content;
+      max-width: 100%;
     }
   }
 
@@ -53,7 +55,7 @@
     height: var(--size-sm);
     min-width: 88px;
     justify-content: center;
-    padding: 0 12px;
+    padding: 0 var(--space-3);
     border: 0;
     border-radius: var(--radius-row);
     background: transparent;
@@ -301,6 +303,10 @@
     align-self: flex-start;
     min-width: 0;
     max-width: 100%;
+
+    [data-slot="tabs"][data-orientation="vertical"] > & {
+      flex: none;
+    }
 
     & > [data-slot="tabs-list"] {
       box-sizing: border-box;

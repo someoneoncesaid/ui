@@ -201,7 +201,7 @@
   }
 
   /* The side buttons sit around an empty middle, wide enough for a tooltip that flips into it on a phone. */
-  :scope[data-example="tooltip/side"] [data-slot="grid"] {
+  :scope[data-example^="tooltip/side"] [data-slot="grid"] {
     grid-template-columns: auto 112px auto;
     justify-items: center;
     gap: var(--space-2);

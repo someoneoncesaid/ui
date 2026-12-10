@@ -3,14 +3,11 @@
 @oncesaid/ui 是一个基于 ui-sdk React 的组件包，每个组件都可以直接使用。需要 React 19。
 
 - `pnpm install` 安装 workspace 依赖。
-- `pnpm dev` 启动 dumi 文档站，首页可切换色调、明暗外观并体验核心组件。
+- `pnpm dev` 启动 Rspress 文档站，首页可切换色调、明暗外观并体验核心组件。
 - `pnpm test` 运行主题 API、设计 token 与对比度检查。
-- `pnpm run test:browser` 在本地文档站上检查四种视口、交互与截图；默认访问 `http://127.0.0.1:4173/`，可用 `THEME_TEST_URL` 覆盖。
-- `pnpm run test:popups` 检查选择器、菜单等组件的字号、字重、行高、内边距与间距。
-- `pnpm run test:palette` 在浏览器中验证默认明暗主题角色色。
-- `pnpm run test:dialog` 验证 Dialog/Drawer 尺寸、关闭、焦点和手机布局。
+- `pnpm run test:browser` 运行全部浏览器检查；`pnpm run test:browser popups palette` 只运行指定套件，`pnpm run test:browser --list` 查看全部套件。各套件通过 `THEME_TEST_URL` 指定目标文档站地址（例如 `popups` 检查字号与间距，`dialog` 检查尺寸与焦点）。
 - `pnpm build` 递归构建 `packages/*`，生成组件模块、CSS 和 TypeScript 声明。
-- `pnpm docs:build` 生成静态 dumi 文档站到 `docs-dist`。
+- `pnpm docs:build` 生成静态 Rspress 文档站到 `docs-site/doc_build`。
 
 ## 仓库结构
 
@@ -19,15 +16,15 @@
 - `packages/ui`：基础包 `@oncesaid/ui`，组件源码在 `packages/ui/src/`。
 - `packages/filter-bar`：搜索筛选栏与页面框架 `@oncesaid/filter-bar`，中后台 demo 复用。
 - `packages/oncesaid-ui-rspress-plugin`：Rspress demo 预览插件。
-- `docs/`、`demos/`、`docs-site/`、`tests/`：dumi 与 Rspress 共用文档、示例和测试。
+- `demos/`、`docs-site/`、`tests/`：示例、Rspress 文档和测试。
 
 ## Rspress 文档站
 
 `docs-site/` 是 Rspress 文档站，demo 预览由 `@oncesaid/rspress-plugin` 提供：
 
-- `pnpm docs:rspress:dev` 启动开发服务器。
-- `pnpm docs:rspress:build` 生成静态站点到 `docs-site/doc_build`。
-- `pnpm docs:rspress:preview` 预览构建产物。
+- `pnpm docs:dev` 启动开发服务器。
+- `pnpm docs:build` 生成静态站点到 `docs-site/doc_build`。
+- `pnpm docs:preview` 预览构建产物。
 - 组件文档直接写 `<Demo name="button" />`，无需 import；预览卡片支持「预览 / 源码」切换，工具栏可切换桌面 / 移动端，并可通过「新窗口」打开 `/preview?demo=button` 独立预览。
 - 组件页的 API 表格由 `@rspress/plugin-api-docgen` 根据 `packages/ui/src` 的 Props 类型和 JSDoc 自动生成；需要 API 表格的组件在 `docs-site/api/` 有一个只引用真实 Props 类型的入口文件。
 - 新增公开 props 时补上 JSDoc，API 表格会自动出现对应行。Props 完全继承自 ui-sdk 的组件（如 Label、Separator）暂不生成表格，需要时可补一个 API 入口。
@@ -70,7 +67,7 @@ export function Example() {
 - 状态：hover、active、focus-visible、selected、invalid、disabled 全套语义 token。
 - 动效：共享 CSS 时长为 120/160/240/480/580ms；减少动态效果时关闭位移，部分浮层保留短淡入淡出。
 
-组件源码位于 `packages/ui/src/`，示例位于 `demos/<组件>/`（基础示例为 `index.tsx`，变体按场景命名，如 `button/form.tsx`），对应 dumi 文档在 `docs/components/*.md`，Rspress 文档在 `docs-site/docs/components/*.mdx`。组件样式集中在 `packages/ui/src/styles/`，透明预览容器样式位于 `demos/demo.css`。完整规范见 `docs/theme.md`；主题页内嵌可交互的 Token 面板，支持切换色调与外观、查看计算值并复制变量。
+组件源码位于 `packages/ui/src/`，示例位于 `demos/<组件>/`（基础示例为 `index.tsx`，变体按场景命名，如 `button/form.tsx`），对应文档在 `docs-site/docs/components/*.mdx`。组件样式集中在 `packages/ui/src/styles/`，透明预览容器样式位于 `demos/demo.css`。完整规范见 `docs-site/docs/theme.mdx`；主题页内嵌可交互的 Token 面板，支持切换色调与外观、查看计算值并复制变量。
 
 ## ButtonGroup
 
@@ -121,7 +118,7 @@ import "@oncesaid/ui/components.css"
 
 ## 中后台 Demo
 
-`docs/admin.md` 提供项目管理工作台，布局和交互组件统一从 `@oncesaid/ui` 导入，样式使用 `@oncesaid/ui/components.css`。`ThemeCard` 自动提供组件的样式作用域，不需要额外设置 demo 属性。
+`docs-site/docs/admin.mdx` 提供项目管理工作台，布局和交互组件统一从 `@oncesaid/ui` 导入，样式使用 `@oncesaid/ui/components.css`。`ThemeCard` 自动提供组件的样式作用域，不需要额外设置 demo 属性。
 
 包入口导出文档中的全部组件及其子部件，Accordion、Calendar、DatePicker、Select、Combobox、Menu、Dialog、Drawer、BottomSheet 等都可以直接从 `@oncesaid/ui` 导入。示例统一使用包入口，样式通过 `@oncesaid/ui/components.css` 加载。Drawer 默认从右侧打开，BottomSheet 默认从底部打开；交互和无障碍行为由底层 ui-sdk 提供。
 

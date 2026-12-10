@@ -22,7 +22,7 @@
   }
 
   /* Letters display in uppercase without changing the stored value. */
-  :scope[data-example="otp-input/pattern"] [data-slot="otp-input-slot"] {
+  :scope[data-example^="otp-input/pattern"] [data-slot="otp-input-slot"] {
     text-transform: uppercase;
   }
 
@@ -128,7 +128,7 @@
   }
   [data-slot="otp-input-group"] {
     min-width: 0;
-    gap: 8px;
+    gap: var(--space-2);
   }
   [data-slot="field"]:has(> [data-slot="otp-input"]) {
     width: fit-content;

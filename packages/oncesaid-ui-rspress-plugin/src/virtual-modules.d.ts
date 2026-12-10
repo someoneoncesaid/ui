@@ -20,6 +20,7 @@ declare module "@rspress-plugin/oncesaid-ui-demo-manifest" {
     () => Promise<{ default: ComponentType }>
   >
   export const demoSourceFiles: Record<string, DemoSourceFile[]>
+  export const demoScopes: Record<string, string>
   export const demoLabels: Record<string, string>
   export const demoDocs: Record<string, string>
   export const previewOptions: DemoPreviewOptions

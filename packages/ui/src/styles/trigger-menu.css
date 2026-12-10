@@ -133,7 +133,7 @@
     width: 272px;
     padding: 6px;
     border: 1px solid var(--tile-border);
-    border-radius: 18px;
+    border-radius: var(--radius-control);
     background: var(--tile-surface-raised);
     box-shadow: var(--tile-shadow-floating);
     font-size: 14px;
@@ -171,7 +171,7 @@
     --trigger-menu-index: 4;
     min-height: 36px;
     gap: 10px;
-    padding: 7px 10px 7px 8px;
+    padding: 7px 10px 7px var(--space-2);
     border-radius: 12px;
     color: var(--muted);
     font-size: 14px;

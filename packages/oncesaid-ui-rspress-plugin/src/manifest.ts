@@ -166,6 +166,7 @@ export function generateDemoManifest(options: GenerateDemoManifestOptions) {
   const entries: {
     key: string
     file: string
+    scope: string
     sources: string[]
   }[] = []
 
@@ -185,9 +186,15 @@ export function generateDemoManifest(options: GenerateDemoManifestOptions) {
       continue
     }
 
+    const relative = toPosix(path.relative(demosDir, file)).replace(
+      /\.(tsx|ts)$/,
+      ""
+    )
+
     entries.push({
       key,
       file,
+      scope: relative.replace(/\/index$/, "") || key,
       sources: collectDemoSourceFiles(file, demosDir),
     })
   }
@@ -216,6 +223,10 @@ export function generateDemoManifest(options: GenerateDemoManifestOptions) {
         .join("\n")
       return `  ${quote(key)}: [\n${files}\n  ],`
     })
+    .join("\n")
+
+  const scopeEntries = entries
+    .map(({ key, scope }) => `  ${quote(key)}: ${quote(scope)},`)
     .join("\n")
 
   const labelEntries = entries
@@ -256,6 +267,10 @@ ${demoComponentEntries}
 
 export const demoSourceFiles: Record<string, DemoSourceFile[]> = {
 ${sourceFileEntries}
+}
+
+export const demoScopes: Record<string, string> = {
+${scopeEntries}
 }
 
 export const demoLabels: Record<string, string> = {

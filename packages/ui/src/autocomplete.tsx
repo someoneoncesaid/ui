@@ -40,7 +40,7 @@ export function Autocomplete({
         {label ? <AutocompleteLabel>{label}</AutocompleteLabel> : null}
         <AutocompleteInput placeholder={placeholder} />
       </div>
-      <AutocompleteContent>
+      <AutocompleteContent sideOffset={8}>
         <SuggestionHeight>
           <AutocompleteEmpty>{emptyMessage}</AutocompleteEmpty>
           <AutocompleteList />

@@ -43,7 +43,7 @@
   }
 
   /* Two short selects in one row, and room around the link for a card on any side. */
-  :scope[data-example="hover-card/side"] {
+  :scope[data-example^="hover-card/side"] {
     & [data-slot="stack"] {
       width: auto;
     }

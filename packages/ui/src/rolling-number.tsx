@@ -176,6 +176,8 @@ function RollingNumber({ value, text }: { value: number; text: string }) {
       >
         {digit ? (
           <Wheel digit={Number(character)} direction={direction} />
+        ) : character === " " ? (
+          " "
         ) : (
           character
         )}

@@ -279,12 +279,12 @@ try {
   await send("Emulation.setEmulatedMedia", { features: [] })
   await open("token-input", '[data-slot="token-input-editor"]')
   await check('[data-slot="token-input-editor"]', {
-    paddingTop: "11px",
-    paddingLeft: "14px",
+    paddingTop: "7px",
+    paddingLeft: "12px",
     fontSize: "16px",
-    lineHeight: "24px",
+    lineHeight: "28px",
     borderWidth: "1px",
-    boxShadow: "none"
+    boxShadow: "rgba(0, 0, 0, 0) 0px 0px 0px 6px"
   })
   await evaluate(
     'document.querySelector("[data-slot=token-input-editor]").focus()'

@@ -32,7 +32,7 @@
     overflow: auto;
     max-height: calc(100dvh - 32px);
     margin: auto;
-    padding: 24px;
+    padding: var(--space-6);
     border: 1px solid var(--tile-border);
     border-radius: var(--radius-surface);
     background: var(--tile-surface-raised, var(--surface-1));
@@ -54,7 +54,7 @@
       margin: 0 auto;
       border-radius: var(--radius-popup) var(--radius-popup) 0 0;
       --sheet-backdrop: var(--backdrop);
-      padding-bottom: max(24px, env(safe-area-inset-bottom));
+      padding-bottom: max(var(--space-6), env(safe-area-inset-bottom));
     }
 
     & > :is([data-slot="stack"], form) {
@@ -64,8 +64,8 @@
     /* The title and description sit close together; a form spaces its fields. */
     & > [data-slot="stack"]:has(> [data-slot="dialog-title"]) {
       gap: var(--space-2);
-      margin: -24px -24px 0;
-      padding: 24px;
+      margin: calc(var(--space-6) * -1) calc(var(--space-6) * -1) 0;
+      padding: var(--space-6);
       padding-inline-end: 76px;
       border-bottom: 1px solid var(--tile-border);
     }
@@ -81,8 +81,8 @@
       gap: var(--space-3);
       min-height: 0;
       max-height: 240px;
-      margin-inline: -24px;
-      padding: var(--space-3) 24px;
+      margin-inline: calc(var(--space-6) * -1);
+      padding: var(--space-3) var(--space-6);
       overflow-y: auto;
       border-block: 1px solid var(--line-faint);
       color: var(--muted);

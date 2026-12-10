@@ -24,6 +24,7 @@ function CalendarViewport({ children }: { children: ReactNode }) {
     let departure: Animation | undefined
     let discMovement: Animation | undefined
     let selected = ""
+    let primed = false
 
     const update = () => {
       const first = body.querySelector<HTMLElement>(
@@ -88,6 +89,10 @@ function CalendarViewport({ children }: { children: ReactNode }) {
         }
       }
       if (month !== nextMonth || selected !== nextSelected) {
+        // A selection appearing after the first layout (not on mount or a
+        // resize reposition) grows in, as Arc's disc does, instead of jumping.
+        const appearing =
+          primed && !selected && !!selectedDay && !reduced && !changedMonth
         disc.style.transition =
           reduced || changedMonth || !selected
             ? "none"
@@ -119,12 +124,23 @@ function CalendarViewport({ children }: { children: ReactNode }) {
             )
           }
           disc.style.opacity = "1"
+          if (appearing) {
+            discMovement?.cancel()
+            discMovement = disc.animate(
+              [
+                { opacity: 0, scale: "0.6" },
+                { opacity: 1, scale: "1" },
+              ],
+              { duration: 260, easing: "cubic-bezier(.16,1,.3,1)" }
+            )
+          }
           host.dataset.disc = ""
         } else {
           disc.style.opacity = "0"
           delete host.dataset.disc
         }
         selected = nextSelected
+        primed = true
       }
       month = nextMonth
       snapshot = table.cloneNode(true) as HTMLTableElement
@@ -143,6 +159,7 @@ function CalendarViewport({ children }: { children: ReactNode }) {
       ],
     })
     const resize = new ResizeObserver(() => {
+      primed = false
       month = ""
       selected = ""
       update()

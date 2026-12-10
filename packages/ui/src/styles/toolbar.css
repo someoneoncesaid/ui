@@ -22,7 +22,7 @@
     max-width: 100%;
     padding: 3px;
     border: 1px solid var(--tile-border);
-    border-radius: 18px;
+    border-radius: var(--radius-control);
     background: var(--surface-1);
     box-shadow: none;
 

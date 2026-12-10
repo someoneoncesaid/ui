@@ -102,6 +102,7 @@ export {
 } from "./field"
 export { Label } from "./label"
 export { Checkbox, CheckboxIndicator } from "./checkbox"
+export { CheckboxGroup } from "@ui-sdk/react/checkbox"
 export { Radio, RadioGroup, RadioIndicator } from "./radio"
 export { Switch, SwitchThumb } from "./switch"
 export {
@@ -175,9 +176,11 @@ export { Menu } from "./menu"
 export {
   MenuCheckboxItem,
   MenuContent,
+  MenuContextTrigger,
   MenuGroup,
   MenuGroupLabel,
   MenuItem,
+  MenuItemIcon,
   MenuItemIndicator,
   MenuRadioGroup,
   MenuRadioItem,
@@ -198,7 +201,14 @@ export {
   NavigationMenuTrigger,
   NavigationMenuViewport,
 } from "./navigation-menu"
-export { Toolbar, ToolbarButton, ToolbarSeparator } from "./toolbar"
+export {
+  Toolbar,
+  ToolbarButton,
+  ToolbarGroup,
+  ToolbarInput,
+  ToolbarLink,
+  ToolbarSeparator,
+} from "./toolbar"
 export { Toggle, ToggleGroup, ToggleIcon } from "./toggle"
 export {
   SegmentedControl,
@@ -206,6 +216,12 @@ export {
   SegmentedControlItem,
 } from "./segmented-control"
 export { Listbox, ListboxItem, ListboxItemIndicator } from "./listbox"
+export {
+  ListboxGroup,
+  ListboxGroupLabel,
+  ListboxItemIcon,
+  ListboxSeparator,
+} from "@ui-sdk/react/listbox"
 export { Command, CommandShortcut } from "./command"
 export {
   CommandEmpty,
@@ -215,7 +231,9 @@ export {
   CommandItem,
   CommandItemIcon,
   CommandList,
+  CommandPage,
   CommandSeparator,
+  CommandStatus,
 } from "@ui-sdk/react/command"
 export {
   AlertDialog,
@@ -248,7 +266,7 @@ export {
   HoverCardContent,
   HoverCardTrigger,
 } from "./hover-card"
-export { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip"
+export { Tooltip, TooltipContent, TooltipShortcut, TooltipTrigger } from "./tooltip"
 export {
   Progress,
   ProgressIndicator,
@@ -271,8 +289,11 @@ export {
 } from "./calendar"
 export {
   DatePicker,
+  DatePickerClear,
   DatePickerContent,
+  DatePickerHint,
   DatePickerInput,
+  DatePickerPreset,
   DatePickerTrigger,
 } from "./date-picker"
 export { TimeInput } from "@ui-sdk/react/time-input"
@@ -306,8 +327,11 @@ export {
 export {
   Carousel,
   CarouselContent,
+  CarouselIndicator,
+  CarouselIndicatorGroup,
   CarouselItem,
   CarouselNext,
+  CarouselPlayToggle,
   CarouselPrevious,
   CarouselViewport,
 } from "./carousel"
@@ -369,6 +393,7 @@ export { Resizable, ResizableHandle, ResizablePanel } from "./resizable"
 export {
   ScrollArea,
   ScrollAreaContent,
+  ScrollAreaCorner,
   ScrollAreaScrollbar,
   ScrollAreaThumb,
   ScrollAreaViewport,
@@ -415,6 +440,10 @@ export {
   TriggerMenuStatus,
   type TriggerMenuDataItem,
 } from "./trigger-menu"
+export {
+  TriggerMenuHint,
+  TriggerMenuItemIcon,
+} from "@ui-sdk/react/trigger-menu"
 export {
   Waterfall,
   WaterfallAxis,

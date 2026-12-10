@@ -5,7 +5,7 @@ import os from "node:os"
 import path from "node:path"
 
 const url = process.env.THEME_TEST_URL
-if (!url) throw new Error("Set THEME_TEST_URL to the running Dumi site")
+if (!url) throw new Error("Set THEME_TEST_URL to the running docs site")
 const chromePath =
   process.env.CHROME_PATH ??
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"

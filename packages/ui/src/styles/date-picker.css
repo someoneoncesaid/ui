@@ -9,7 +9,7 @@
   }
 
   :scope:is(
-    [data-example="date-picker/presets"],
+    [data-example^="date-picker/presets"],
     [data-example="date-picker/dismissible"],
     [data-example="date-picker/controller"]
   ) {
@@ -207,7 +207,7 @@
   }
 
   :scope[data-example^="date-range-picker/"] [data-slot="date-picker-input"] {
-    padding-inline-start: 8px;
+    padding-inline-start: var(--space-2);
   }
 
   [data-slot="date-picker-content"][data-date-range] {
@@ -453,7 +453,7 @@
   [data-date-range-months] {
     flex-wrap: nowrap;
     max-width: 100%;
-    gap: 24px;
+    gap: var(--space-6);
     overflow-x: auto;
 
     & > [data-slot="calendar-viewport"] {

@@ -12,6 +12,7 @@ import {
 } from "react"
 import Frame from "@rspress-plugin/oncesaid-ui-demo-frame"
 import {
+  demoScopes,
   demoSourceFiles,
   previewOptions,
 } from "@rspress-plugin/oncesaid-ui-demo-manifest"
@@ -272,7 +273,11 @@ export function DemoFrame({
     })
   }
 
-  const desktopPreview = <div data-example={name + "/basic"}>{children}</div>
+  const desktopPreview = (
+    <div data-example={(demoScopes[name] ?? name) + "/basic"}>
+      {children}
+    </div>
+  )
   const showsMobile =
     viewport === "mobile" && view === "preview" && Boolean(mobileSrc)
   const preview = showsMobile ? (

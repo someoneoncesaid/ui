@@ -177,7 +177,7 @@
     box-sizing: content-box;
     width: 18px;
     height: 40px;
-    margin-top: -20px;
+    margin-top: calc(var(--space-5) * -1);
     place-items: center;
     border: 1px solid var(--tile-border);
     border-radius: 999px;
@@ -265,7 +265,7 @@
     right: auto;
     width: 40px;
     height: 18px;
-    margin-left: -20px;
+    margin-left: calc(var(--space-5) * -1);
     margin-top: 0;
     &[data-side="before"] {
       top: 5px;

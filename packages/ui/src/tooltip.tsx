@@ -11,6 +11,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import {
   Tooltip as TooltipPrimitive,
   TooltipContent,
+  TooltipShortcut,
   TooltipTrigger
 } from "@ui-sdk/react/tooltip"
 
@@ -104,4 +105,4 @@ export function Tooltip({
   )
 }
 
-export { TooltipContent, TooltipTrigger }
+export { TooltipContent, TooltipShortcut, TooltipTrigger }

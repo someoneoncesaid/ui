@@ -4,19 +4,16 @@ import "./styles"
 
 function readAppearance(): ThemeAppearance {
   const root = document.documentElement
-  const explicit =
-    root.dataset.theme ||
-    root.dataset.prefersColor ||
-    (root.classList.contains("dark")
-      ? "dark"
-      : root.classList.contains("light")
-        ? "light"
-        : "")
+  const explicit = root.classList.contains("dark")
+    ? "dark"
+    : root.classList.contains("light")
+      ? "light"
+      : ""
   if (explicit === "dark" || explicit === "light") return explicit
   return matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
 }
 
-/** Follows the docs color mode, whether it comes from dumi or Rspress. */
+/** Follows the docs color mode. */
 export function useDocsAppearance() {
   const [appearance, setAppearance] = useState<ThemeAppearance | undefined>(
     undefined
@@ -29,7 +26,7 @@ export function useDocsAppearance() {
     const observer = new MutationObserver(update)
     observer.observe(root, {
       attributes: true,
-      attributeFilter: ["class", "data-theme", "data-prefers-color"],
+      attributeFilter: ["class"],
     })
     const media = matchMedia("(prefers-color-scheme: dark)")
     media.addEventListener("change", update)
@@ -44,8 +41,8 @@ export function useDocsAppearance() {
 
 /**
  * App-owned preview shell. Rspress injects it through the plugin's `frame`
- * option; dumi uses it directly. The toolbar and the `data-example` scope are
- * rendered by the caller, so only the preview content gets the demo scope.
+ * option. The toolbar and the `data-example` scope are rendered by the
+ * caller, so only the preview content gets the demo scope.
  */
 export default function DemoShell({ children }: { children: ReactNode }) {
   const appearance = useDocsAppearance()

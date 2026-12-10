@@ -254,7 +254,7 @@
 @scope ([data-example], [data-theme-components]) {
   [data-slot="tree"] {
     gap: 0;
-    padding: 6px 8px 8px;
+    padding: 6px var(--space-2) var(--space-2);
     border: 1px solid var(--tile-border);
     border-radius: 16px;
     background: var(--surface-1);
@@ -268,7 +268,7 @@
     --tree-indent: calc((var(--tree-level, 1) - 1) * 18px);
     height: 36px;
     margin-top: 2px;
-    gap: 8px;
+    gap: var(--space-2);
     padding-inline: calc(10px + var(--tree-indent)) 10px;
     border-radius: 10px;
     color: var(--muted);
