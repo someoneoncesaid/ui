@@ -225,16 +225,26 @@ html[data-theme-switching]::view-transition-new(root) {
   animation: none;
 }
 
+/* Keep the new snapshot above the old one in both directions;
+   otherwise dark-mode rules that raise the old snapshot hide the
+   clipped reveal entirely (light -> dark would look instant). */
+html[data-theme-switching]::view-transition-old(root) {
+  z-index: 1;
+}
+
 html[data-theme-switching]::view-transition-new(root) {
-  animation: ts-theme-reveal 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  z-index: 9999;
+  animation: ts-theme-reveal 650ms cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 
 @keyframes ts-theme-reveal {
   from {
     clip-path: circle(0px at var(--ts-vt-x, 50%) var(--ts-vt-y, 50%));
+    transform: scale(1.015);
   }
   to {
     clip-path: circle(var(--ts-vt-r, 150%) at var(--ts-vt-x, 50%) var(--ts-vt-y, 50%));
+    transform: scale(1);
   }
 }
 
@@ -242,43 +252,49 @@ html[data-theme-switching]::view-transition-new(root) {
    new appearance inside it; the disc also grows so it ends covering
    the whole viewport before cleanup. */
 html[data-theme-switching][data-ts-variant="eclipse"]::view-transition-new(root) {
-  animation: ts-theme-eclipse 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: ts-theme-eclipse 700ms cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 
 @keyframes ts-theme-eclipse {
   from {
     clip-path: circle(38% at -12% var(--ts-vt-y, 50%));
+    transform: scale(1.015);
   }
   to {
     clip-path: circle(165% at 112% var(--ts-vt-y, 50%));
+    transform: scale(1);
   }
 }
 
 /* Split: the new appearance opens from a slim vertical seam at the
    page center, regardless of where the switch sits. */
 html[data-theme-switching][data-ts-variant="split"]::view-transition-new(root) {
-  animation: ts-theme-split 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: ts-theme-split 550ms cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 
 @keyframes ts-theme-split {
   from {
     clip-path: inset(0 50% 0 50%);
+    transform: scale(1.015);
   }
   to {
     clip-path: inset(0 0 0 0);
+    transform: scale(1);
   }
 }
 
 /* Rise: the new appearance rises into place from the bottom edge. */
 html[data-theme-switching][data-ts-variant="rise"]::view-transition-new(root) {
-  animation: ts-theme-rise 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: ts-theme-rise 550ms cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 
 @keyframes ts-theme-rise {
   from {
     clip-path: inset(100% 0 0 0);
+    transform: translateY(12px);
   }
   to {
     clip-path: inset(0 0 0 0);
+    transform: translateY(0);
   }
 }

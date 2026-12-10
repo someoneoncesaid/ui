@@ -91,14 +91,54 @@ export function ThemeSwitch({
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches
-    if (
-      !revealOnChange ||
-      !doc.startViewTransition ||
-      reduced ||
-      !origin ||
-      transitioning.current
-    ) {
+    if (!revealOnChange || reduced || !origin || transitioning.current) {
       applyChange()
+      return
+    }
+    if (!doc.startViewTransition) {
+      // Fallback for browsers without the View Transitions API: flip
+      // first, then reveal the already-flipped page through an
+      // expanding clip on the root element.
+      const radius = Math.hypot(
+        Math.max(origin.x, window.innerWidth - origin.x + 200),
+        Math.max(origin.y, window.innerHeight - origin.y + 200)
+      )
+      const keyframes =
+        variant === "eclipse"
+          ? [
+              { clipPath: `circle(38% at -12% ${origin.y}px)` },
+              { clipPath: `circle(165% at 112% ${origin.y}px)` },
+            ]
+          : variant === "split"
+            ? [
+                { clipPath: "inset(0 50% 0 50%)" },
+                { clipPath: "inset(0 0 0 0)" },
+              ]
+            : variant === "rise"
+              ? [
+                  { clipPath: "inset(100% 0 0 0)" },
+                  { clipPath: "inset(0 0 0 0)" },
+                ]
+              : [
+                  { clipPath: `circle(0px at ${origin.x}px ${origin.y}px)` },
+                  {
+                    clipPath: `circle(${radius}px at ${origin.x}px ${origin.y}px)`,
+                  },
+                ]
+      transitioning.current = true
+      applyChange()
+      const animation = document.documentElement.animate(keyframes, {
+        duration: variant === "eclipse" ? 700 : 600,
+        easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+      })
+      animation.finished.then(
+        () => {
+          transitioning.current = false
+        },
+        () => {
+          transitioning.current = false
+        }
+      )
       return
     }
     transitioning.current = true
