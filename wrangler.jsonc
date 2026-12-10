@@ -2,7 +2,7 @@
   // Cloudflare Workers 静态资源部署：Rspress 产物在 docs-site/doc_build，
   // 纯静态站不需要 Worker 脚本（无 main / binding），由平台直出文件。
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "oncesaid-ui-docs",
+  "name": "ui",
   // 兼容性日期决定运行时旗标集合，与构建日期无关；随 wrangler 大版本升级时可上调。
   "compatibility_date": "2026-12-10",
   "assets": {
