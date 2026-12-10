@@ -4,8 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "pnpm --filter @oncesaid/ui run build && pnpm --filter @oncesaid/rspress-plugin run build && pnpm --filter @oncesaid/filter-bar run build && rspress build",
-    "dev": "pnpm --filter @oncesaid/ui run build && pnpm --filter @oncesaid/rspress-plugin run build && pnpm --filter @oncesaid/filter-bar run build && rspress dev",
+    "build": "node scripts/copy-design-md.mjs && pnpm --filter @oncesaid/ui run build && pnpm --filter @oncesaid/rspress-plugin run build && pnpm --filter @oncesaid/filter-bar run build && rspress build",
+    "dev": "node scripts/copy-design-md.mjs && pnpm --filter @oncesaid/ui run build && pnpm --filter @oncesaid/rspress-plugin run build && pnpm --filter @oncesaid/filter-bar run build && rspress dev",
+    "copy:design": "node scripts/copy-design-md.mjs",
     "preview": "rspress preview"
   },
   "dependencies": {
