@@ -1,0 +1,63 @@
+/* 51.LA 页脚访问统计条：渲染在页面最底部，跟随 Rspress 的语义变量。 */
+.rp-site-metrics {
+  border-top: 1px solid var(--rp-c-divider-light);
+  width: 100%;
+  margin-top: 3rem;
+  padding: 1.25rem 1.5rem 2rem;
+}
+
+.rp-site-metrics__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  margin: 0;
+}
+
+.rp-site-metrics__item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding-inline: 0.7rem;
+  box-shadow: inset 1px 0 var(--rp-c-divider-light);
+  white-space: nowrap;
+}
+
+.rp-site-metrics__item:first-child {
+  padding-inline-start: 0;
+  box-shadow: none;
+}
+
+.rp-site-metrics__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--rp-c-text-3);
+  font-size: 0.75rem;
+}
+
+.rp-site-metrics__value {
+  margin: 0;
+  color: var(--rp-c-text-1);
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.rp-site-metrics__item:first-child .rp-site-metrics__value {
+  color: var(--rp-c-brand);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.rp-site-metrics__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--rp-c-brand);
+  opacity: 0.3;
+}
+
+.rp-site-metrics__item--active .rp-site-metrics__dot {
+  opacity: 1;
+}

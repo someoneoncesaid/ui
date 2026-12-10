@@ -2,8 +2,16 @@ import * as path from "node:path";
 import { defineConfig } from "@rspress/core";
 import { pluginApiDocgen } from "@rspress/plugin-api-docgen";
 import { pluginLlms } from "@rspress/plugin-llms";
-import { demoPlugin } from "@oncesaid/rspress-plugin";
+import { analyticsPlugin, demoPlugin } from "@oncesaid/rspress-plugin";
 import { apiComponents } from "./api/components";
+
+// 51.LA 访问统计（埋点 + 页脚展示）：在 51.la 后台为本站新建统计站点后，
+// 把统计 ID 配到环境变量 LA_METRICS_ID（ck 与 ID 不同时再配 LA_METRICS_CK）。
+// 本地：LA_METRICS_ID=xxx pnpm docs:dev；GitHub Pages：仓库 Settings →
+// Secrets and variables → Actions → Variables。未配置时插件自动跳过：
+// 不加载 SDK，页脚也不展示。数据挂件要在后台「配置 → 参数设置 → 数据挂件」开启。
+const laMetricsId = process.env.LA_METRICS_ID?.trim() || undefined;
+const laMetricsCk = process.env.LA_METRICS_CK?.trim() || undefined;
 
 const docgenTsconfig = path.join(
   __dirname,
@@ -50,6 +58,12 @@ export default defineConfig({
         "otp-input": "OTP Input",
         "select-multiple": "Select · 多选",
       },
+    }),
+    analyticsPlugin({
+      id: laMetricsId,
+      ck: laMetricsCk,
+      // 独立预览等内部页面不采集、不在页脚展示统计条。
+      excludeRoutes: ["/preview", "/admin-preview"],
     }),
     pluginApiDocgen({
       appDir: path.join(__dirname, ".."),

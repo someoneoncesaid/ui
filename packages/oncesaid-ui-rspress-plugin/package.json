@@ -1,7 +1,7 @@
 {
   "name": "@oncesaid/rspress-plugin",
   "version": "0.1.0",
-  "description": "Rspress 插件：为 oncesaid-ui 提供 demo 预览与独立预览页。",
+  "description": "Rspress 插件：为 oncesaid-ui 提供 demo 预览、独立预览页与 51.LA 访问统计。",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -28,6 +28,7 @@
       "import": "./dist/runtime/PreviewPage.js"
     },
     "./styles.css": "./dist/runtime/styles.css",
+    "./metrics.css": "./dist/runtime/site-metrics.css",
     "./package.json": "./package.json"
   },
   "sideEffects": [

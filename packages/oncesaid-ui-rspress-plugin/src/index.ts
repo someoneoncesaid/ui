@@ -15,6 +15,11 @@ const normalizeRoute = (route: string) => {
 }
 
 export type { DemoPluginOptions } from "./types.js"
+export { analyticsPlugin } from "./analytics.js"
+export type {
+  AnalyticsPluginOptions,
+  SiteMetricStat,
+} from "./types.js"
 
 export function demoPlugin(options: DemoPluginOptions): RspressPlugin {
   const cwd = process.cwd()

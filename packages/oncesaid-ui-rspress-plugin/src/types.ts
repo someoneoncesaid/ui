@@ -43,6 +43,40 @@ export type DemoPluginOptions = {
   docsFallback?: string
 }
 
+/** One metric shown in the footer, by its index in the 51.LA data widget (quote.js, 0-6). */
+export type SiteMetricStat = {
+  /** Index in quote.js data: 0 最近活跃 / 1 今日人数 / 2 今日访问 / 3 昨日人数 / 4 昨日访问 / 5 本月访问 / 6 总访问量. */
+  index: number
+  label: string
+  /** Render the status dot and light it up while the value is positive. */
+  live?: boolean
+}
+
+export type AnalyticsPluginOptions = {
+  /** Master switch. Defaults to true; the plugin stays off until `id` is set. */
+  enable?: boolean
+  /** 51.LA site id, from 后台「统计设置 → 参数」. */
+  id?: string
+  /** 51.LA ck; defaults to `id` (they are equal for most sites). */
+  ck?: string
+  /** SDK script URL. Defaults to https://sdk.51.la/js-sdk-pro.min.js. */
+  sdk?: string
+  /**
+   * Data widget URL used for the footer display. Defaults to
+   * https://v6-widget.51.la/v6/<id>/quote.js; enable it in the 51.LA console
+   * under「配置 → 参数设置 → 数据挂件」first (takes ~10 minutes to generate).
+   */
+  widget?: string
+  /** Track SPA route changes automatically. Defaults to true. */
+  autoTrack?: boolean
+  /** Also track URL hash changes. Defaults to true. */
+  hashMode?: boolean
+  /** Routes that skip the SDK script, e.g. internal preview pages (/preview). */
+  excludeRoutes?: string[]
+  /** Footer metrics to display. Defaults to 累计浏览 / 今日浏览 / 最近活跃. */
+  stats?: SiteMetricStat[]
+}
+
 export type GenerateDemoManifestOptions = {
   docsDir: string
   demosDir: string
