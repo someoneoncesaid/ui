@@ -1,4 +1,4 @@
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="avatar"] {
     position: relative;
     display: inline-grid;
@@ -84,7 +84,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="avatar"]:is(
       [data-status="online"],
       [data-status="offline"]

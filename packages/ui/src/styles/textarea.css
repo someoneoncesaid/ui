@@ -1,15 +1,10 @@
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="textarea"] + [data-slot="field-description"] {
     font-variant-numeric: tabular-nums;
   }
-
-  /* A field that holds the growing textarea's maximum height, so its label stays put as it grows. */
-  :scope[data-example^="textarea/auto-resize"] [data-slot="field"] {
-    min-height: calc(192px + 40px + 2 * var(--space-2));
-  }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="textarea"] {
     min-height: 110px;
     max-height: none;
@@ -55,7 +50,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="field"]:has(> [data-slot="text-control-messages"]) {
     gap: 0;
 

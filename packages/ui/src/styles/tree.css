@@ -1,4 +1,4 @@
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   /* Trees grow downward as branches open, so the rows above stay put. */
   :scope:has([data-slot="tree"]) {
     justify-content: flex-start;
@@ -277,7 +277,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="tree"] {
     gap: 0;
     padding: 6px var(--space-2) var(--space-2);
@@ -342,7 +342,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="tree-label"] > [data-slot="tree-file-icon"] {
     width: 16px;
     height: 16px;
@@ -400,7 +400,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="tree"] {
     position: relative;
     isolation: isolate;
@@ -512,7 +512,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="tree-group"][data-closed]
     [data-slot="tree-label"]:is([data-selected], [data-current]) {
     background: transparent;

@@ -1,21 +1,4 @@
-@scope ([data-example], [data-theme-components]) {
-  /* Room below the field for the open list, above the console. */
-  :scope:is(
-    [data-example="trigger-menu/controlled"],
-    [data-example="trigger-menu/controller"]
-  ) {
-    min-height: 384px;
-  }
-
-  /* Room below the field for the grouped list. */
-  :scope[data-example="trigger-menu/custom-items"] {
-    min-height: 512px;
-  }
-
-  /* A comment box at the bottom, like a chat composer, with room above it for the list. */
-  :scope[data-example="trigger-menu/positioning"] {
-    justify-content: flex-end;
-  }
+@scope ([data-theme-components]) {
 
   [data-slot="trigger-menu-input"] {
     box-sizing: border-box;
@@ -112,7 +95,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="trigger-menu-input"] {
     padding: 11px 14px;
     border: 1px solid var(--tile-border);

@@ -1,4 +1,4 @@
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="input-group"] {
     color: var(--muted);
 
@@ -17,7 +17,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="input"]:where(:not([data-slot="input-group"] *)),
   [data-slot="input-group"],
   [data-slot="password-input"],

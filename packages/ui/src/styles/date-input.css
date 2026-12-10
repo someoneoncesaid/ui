@@ -1,4 +1,4 @@
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   :is([data-slot="date-input"], [data-slot="time-input"]) {
     display: inline-flex;
     align-items: center;
@@ -17,11 +17,6 @@
     & > [data-slot="field-description"] {
       contain: inline-size;
     }
-  }
-
-  /* Stacks of date and time fields shrink to their fields, so they stay centered. */
-  :scope[data-example^="date-input/"] [data-slot="stack"] {
-    width: auto;
   }
 
   :is([data-slot="date-input-segment"], [data-slot="time-input-segment"]) {

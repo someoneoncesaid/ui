@@ -1,21 +1,9 @@
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="accordion"] {
     width: 100%;
     max-width: 100%;
     margin-inline: auto;
     border-top: 1px solid var(--tile-border);
-  }
-
-  /* Opening and closing only grows the demo downward. */
-  :scope[data-example^="accordion/"] {
-    justify-content: flex-start;
-  }
-
-  /* Center the demo's top-level group around an accordion; its text stays start-aligned. */
-  :scope[data-example^="accordion/"] > * > :has([data-slot="accordion"]) {
-    align-self: center;
-    width: 100%;
-    max-width: 448px;
   }
 
   [data-slot="accordion-item"] {
@@ -202,30 +190,6 @@
       translate: none;
       filter: none;
       transition: none;
-    }
-  }
-
-  :scope[data-example="accordion/search"] mark {
-    border-radius: var(--radius-control);
-    background: color-mix(in oklab, var(--ink) 14%, var(--surface-1));
-    color: inherit;
-  }
-
-  /* Only this demo animates; the height transition is what it shows. */
-  :scope[data-example="accordion/animation"] {
-    & [data-slot="accordion-trigger"] > svg {
-      transition: rotate var(--duration) var(--ease-spring);
-    }
-
-    & [data-slot="accordion-panel"] {
-      box-sizing: border-box;
-      height: var(--accordion-panel-height);
-      overflow: hidden;
-      transition: height var(--duration-spring) var(--ease-spring);
-
-      &:is([data-starting-style], [data-ending-style]) {
-        height: 0;
-      }
     }
   }
 }

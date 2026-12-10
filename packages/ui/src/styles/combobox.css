@@ -1,4 +1,4 @@
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="combobox-label"] {
     font-weight: 500;
 
@@ -433,19 +433,9 @@
   [data-slot="combobox-status"]:empty {
     padding: 0;
   }
-
-  :scope[data-example="combobox/animation"] {
-    & [data-slot="combobox-item-indicator"] {
-      transition: opacity var(--duration-fast) var(--ease-standard);
-
-      &:is([data-starting-style], [data-ending-style]) {
-        opacity: 0;
-      }
-    }
-  }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="row"]:has(> [data-slot="combobox-input"]) {
     min-height: var(--size);
     box-sizing: border-box;
@@ -511,7 +501,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="combobox-content"] {
     --popup-enter-x: 0px;
     --popup-enter-y: -6px;
@@ -556,20 +546,20 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="row"]:has(> [data-slot="combobox-input"])
     [data-slot="combobox-trigger"] {
     inset-inline-end: 8px;
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="combobox-item"] + [data-slot="combobox-item"] {
     margin-block-start: 0;
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="combobox-results-frame"] {
     min-width: 0;
 

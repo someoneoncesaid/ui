@@ -1,4 +1,4 @@
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="checkbox"] {
     position: relative;
     isolation: isolate;
@@ -119,17 +119,6 @@
     }
   }
 
-  :scope[data-example="checkbox/indicator"] [data-slot="checkbox-indicator"] {
-    transition:
-      opacity 0.15s,
-      scale 0.15s;
-
-    &:is([data-starting-style], [data-ending-style]) {
-      opacity: 0;
-      scale: 0.5;
-    }
-  }
-
   /* A checkbox with its own content is a choice card. */
   [data-slot="checkbox"]:not(:empty, :has(> [data-slot="checkbox-indicator"])) {
     display: inline-flex;
@@ -209,7 +198,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="checkbox-indicator"] path[pathLength="1"] {
     stroke-dasharray: 1;
     transition:

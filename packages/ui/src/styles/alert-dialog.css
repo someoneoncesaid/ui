@@ -1,4 +1,4 @@
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="alert-dialog-content"] {
     position: fixed;
     inset: 0;
@@ -87,41 +87,9 @@
     font-size: var(--text-sm);
     line-height: 1.4;
   }
-
-  :scope[data-example="alert-dialog/confirm"]
-    :is([data-slot="list"], [data-slot="controls"]) {
-    width: 320px;
-  }
-
-  :scope[data-example="alert-dialog/confirm"] [data-slot="list"] {
-    & > [data-slot="row"] {
-      justify-content: space-between;
-      padding-inline-end: var(--space-1);
-    }
-  }
-
-  /* Only this demo animates; the slide, fade and scale are what it shows. */
-  :scope[data-example="alert-dialog/animation"]
-    [data-slot="alert-dialog-content"] {
-    transition:
-      opacity var(--duration-fast) var(--ease-enter),
-      translate var(--duration) var(--ease-spring),
-      scale var(--duration) var(--ease-spring);
-
-    &:is([data-starting-style], [data-ending-style]) {
-      opacity: 0;
-      translate: 0 16px;
-      scale: 0.96;
-    }
-
-    &[data-ending-style] {
-      transition-duration: var(--duration-instant);
-      transition-timing-function: var(--ease-exit);
-    }
-  }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="alert-dialog-backdrop"] {
     transition: opacity 240ms var(--ease-enter);
     &[data-ending-style] {

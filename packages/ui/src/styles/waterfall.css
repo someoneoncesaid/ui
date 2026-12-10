@@ -1,8 +1,4 @@
-@scope ([data-example], [data-theme-components]) {
-  /* Waterfalls grow downward as spans open, so the rows above stay put. */
-  :scope[data-example]:has([data-slot="waterfall"]) {
-    justify-content: flex-start;
-  }
+@scope ([data-theme-components]) {
 
   [data-slot="waterfall"] {
     display: flex;
@@ -260,7 +256,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   @media (prefers-reduced-motion: no-preference) {
     [data-slot="waterfall"]:not([data-slot="scroll"] > *)
       [data-slot="waterfall-row"]:not([data-level="1"], [hidden]) {
@@ -277,7 +273,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="waterfall-frame"] {
     width: 576px;
     max-width: 100%;

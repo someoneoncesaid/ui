@@ -1,4 +1,4 @@
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="file-input"] {
     display: flex;
     flex-direction: column;
@@ -99,15 +99,6 @@
     }
   }
 
-  /* Page-wide drop: the hint and the upload button share a row above the list. */
-  :scope[data-example^="file-input/page"]
-    [data-slot="file-input"]
-    > [data-slot="row"] {
-    flex-wrap: nowrap;
-    justify-content: center;
-    gap: var(--space-3);
-  }
-
   [data-slot="file-input-list"] {
     display: flex;
     flex-direction: column;
@@ -186,7 +177,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="file-input"] {
     gap: 0;
   }
@@ -403,7 +394,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="file-input-dropzone"]:has(> [data-dropzone-trigger]) {
     position: relative;
   }
@@ -437,7 +428,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="file-input-dropzone"]:not(
       [data-variant="overlay"]
     )[data-drag-reject]
@@ -446,7 +437,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="file-input-frame"] {
     position: relative;
     width: 100%;

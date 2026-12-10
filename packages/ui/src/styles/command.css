@@ -1,4 +1,4 @@
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="command"] {
     display: flex;
     flex-direction: column;
@@ -201,7 +201,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="command"] {
     padding: 0;
     max-height: none;
@@ -399,7 +399,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="command-results-frame"] {
     flex: none;
     min-height: 0;
@@ -410,7 +410,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="command-results"] {
     position: relative;
     isolation: isolate;

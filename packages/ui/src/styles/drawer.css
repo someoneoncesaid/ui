@@ -1,4 +1,4 @@
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="drawer-backdrop"][data-hidden] {
     display: none;
   }
@@ -157,38 +157,6 @@
     }
   }
 
-  :scope[data-example="drawer/basic"] [data-slot="drawer-backdrop"] {
-    background: oklch(10% 0 0 / 0.38);
-    -webkit-backdrop-filter: blur(4px);
-    backdrop-filter: blur(4px);
-  }
-
-  :scope[data-example="bottom-sheet/basic"] {
-    & [data-slot="drawer-body"] {
-      padding: var(--space-1) var(--space-5) var(--space-6);
-
-      & > [data-slot="row"] {
-        flex-wrap: nowrap;
-        justify-content: space-between;
-
-        & > [data-slot="stack"] {
-          flex: 1;
-          align-items: center;
-          gap: 0;
-          width: auto;
-          text-align: center;
-
-          & > :first-child {
-            font-size: 40px;
-            font-weight: 600;
-            line-height: 1.1;
-            font-variant-numeric: tabular-nums;
-          }
-        }
-      }
-    }
-  }
-
   @media (max-width: 640px) {
     [data-slot="drawer-content"][data-side="right"] {
       width: calc(100vw - 12px);
@@ -199,26 +167,10 @@
     [data-slot="drawer-footer"] {
       padding: var(--space-5);
     }
-
-    :scope[data-example="bottom-sheet/basic"] {
-      & [data-slot="drawer-header"],
-      & [data-slot="drawer-body"],
-      & [data-slot="drawer-footer"] {
-        padding-inline: var(--space-4);
-      }
-    }
-  }
-
-  @media (prefers-reduced-transparency: reduce) {
-    :scope[data-example="drawer/basic"] [data-slot="drawer-backdrop"] {
-      background: rgb(0 0 0 / 64%);
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
-    }
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   @media (max-width: 640px) {
     [data-slot="drawer-content"]:is([data-side="right"], [data-side="left"]) {
       width: calc(100vw - 12px);
@@ -236,7 +188,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="drawer-backdrop"][data-bottom-sheet] {
     background: light-dark(oklch(16% 0 0 / 0.34), oklch(0% 0 0 / 0.52));
     backdrop-filter: none;

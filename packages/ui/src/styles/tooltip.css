@@ -1,4 +1,4 @@
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   /* The tooltip grows out of its trigger and fades in, and one that opens at once, in a group, doesn't animate. */
   [data-slot="tooltip-content"] {
     display: flex;
@@ -194,34 +194,9 @@
     font-family: var(--mono);
     font-size: var(--text-sm);
   }
-
-  /* The controls leave room for the tooltip that opens above Export. */
-  :scope[data-example="tooltip/controlled"] [data-slot="controls"] {
-    margin-bottom: var(--space-8);
-  }
-
-  /* The side buttons sit around an empty middle, wide enough for a tooltip that flips into it on a phone. */
-  :scope[data-example^="tooltip/side"] [data-slot="grid"] {
-    grid-template-columns: auto 112px auto;
-    justify-items: center;
-    gap: var(--space-2);
-
-    & > :nth-child(1 of :not([data-slot="tooltip-content"])),
-    & > :nth-child(4 of :not([data-slot="tooltip-content"])) {
-      grid-column: 2;
-    }
-
-    & > :nth-child(2 of :not([data-slot="tooltip-content"])) {
-      grid-column: 1;
-    }
-
-    & > :nth-child(3 of :not([data-slot="tooltip-content"])) {
-      grid-column: 3;
-    }
-  }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="tooltip-text-frame"] {
     position: relative;
     display: block;

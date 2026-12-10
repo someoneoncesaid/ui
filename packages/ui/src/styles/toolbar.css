@@ -1,16 +1,4 @@
-@scope ([data-example], [data-theme-components]) {
-  /* The formatting toolbar spans the notes field below it, like an editor's. */
-  :scope[data-example="toolbar/controller"]
-    [data-slot="stack"]
-    > [data-slot="toolbar"] {
-    width: 100%;
-  }
-
-  /* The zoom toolbar sits near the top, with room below for its open list. */
-  :scope[data-example="toolbar/select"] {
-    justify-content: flex-start;
-    min-height: 256px;
-  }
+@scope ([data-theme-components]) {
 
   [data-slot="toolbar"] {
     display: flex;
@@ -188,7 +176,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="toolbar"][data-disabled] {
     opacity: 0.52;
   }

@@ -1,9 +1,4 @@
-@scope ([data-example], [data-theme-components]) {
-  /* The bar sits near the top, centered, with room below for its open menus inside the preview. */
-  :scope[data-example="menubar/demo"] {
-    justify-content: flex-start;
-    min-height: 352px;
-  }
+@scope ([data-theme-components]) {
 
   [data-slot="menubar"] {
     display: flex;
@@ -59,7 +54,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="menubar"] {
     box-sizing: border-box;
     max-width: 100%;
@@ -88,7 +83,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="menubar"]
     [data-slot="menu-trigger"]:not([data-slot="menu-content"] *):focus-visible {
     outline-offset: -2px;

@@ -5,6 +5,7 @@ import { Link } from "@rspress/core/theme"
 import { ArrowUpRight } from "lucide-react"
 import { Input, ThemeButton, ThemeCard, type ThemeAppearance } from "@oncesaid/ui"
 import { GALLERY_GROUPS } from "./previews"
+import "../../demos/demo.css"
 import "./gallery.css"
 
 function readAppearance(): ThemeAppearance {

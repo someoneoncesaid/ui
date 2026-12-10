@@ -1,4 +1,4 @@
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="slider"] {
     display: flex;
     flex-direction: column;
@@ -196,7 +196,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="slider"] {
     gap: 0;
     color: var(--ink);
@@ -281,7 +281,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="slider-track"] {
     container-type: inline-size;
   }
@@ -382,7 +382,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="slider-thumb"][data-slider-default] {
     scale: 1;
     background: transparent;
@@ -408,7 +408,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="rolling-number"] {
     direction: ltr;
     unicode-bidi: isolate;

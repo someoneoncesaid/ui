@@ -1,4 +1,4 @@
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="tabs"] {
     display: flex;
     flex-direction: column;
@@ -12,12 +12,6 @@
       align-items: flex-start;
       gap: var(--space-2);
     }
-  }
-
-  /* A demo with controls above its tabs keeps the tabs' width and still fits a phone. */
-  :scope[data-example^="tabs/"] > * > :has(> [data-slot="tabs"]) {
-    width: 384px;
-    max-width: 100%;
   }
 
   /* A list wider than the demo scrolls sideways; the padding keeps focus rings inside it. */
@@ -198,49 +192,9 @@
       background: none;
     }
   }
-
-  /* The indicator glides in the demos that show it. */
-  :scope:is([data-example="tabs/indicator"], [data-example="tabs/animation"]) {
-    & [data-slot="tabs-indicator"] {
-      transition-property: top, left, width, height;
-      transition-duration: var(--duration-slow);
-      transition-timing-function: var(--ease-spring);
-
-      &[data-activation-direction="none"] {
-        transition: none;
-      }
-    }
-  }
-
-  /* The reply form is the tallest panel, so both panels take its height. */
-  :scope[data-example="tabs/keep-mounted"] [data-slot="tabs-panel"] {
-    min-height: 152px;
-  }
-
-  :scope[data-example="tabs/animation"] {
-    & [data-slot="stack"] > [data-slot="tabs-panel"] {
-      transition:
-        opacity var(--duration-fast) var(--ease-enter),
-        translate var(--duration) var(--ease-spring);
-
-      &:is([data-starting-style], [data-ending-style]) {
-        opacity: 0;
-      }
-
-      &[data-activation-direction="right"][data-starting-style],
-      &[data-activation-direction="left"][data-ending-style] {
-        translate: 32px 0;
-      }
-
-      &[data-activation-direction="left"][data-starting-style],
-      &[data-activation-direction="right"][data-ending-style] {
-        translate: -32px 0;
-      }
-    }
-  }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="tabs-panels"] {
     display: grid;
     position: relative;
@@ -284,7 +238,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="tabs-panel-frame"] {
     align-self: stretch;
     min-width: 0;
@@ -297,7 +251,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="tabs-viewport"] {
     position: relative;
     align-self: flex-start;

@@ -1,8 +1,4 @@
-@scope ([data-example], [data-theme-components]) {
-  /* Months with five or six weeks change the height; top alignment keeps the controls still. */
-  :scope[data-example^="calendar/"] {
-    justify-content: flex-start;
-  }
+@scope ([data-theme-components]) {
 
   [data-slot="calendar"] {
     display: flex;
@@ -252,7 +248,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   @media (prefers-reduced-motion: reduce) {
     :is(
       [data-slot="calendar-previous"],
@@ -267,7 +263,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="calendar-viewport"] {
     position: relative;
     isolation: isolate;
@@ -307,7 +303,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="calendar-title"] {
     display: grid;
     line-height: var(--leading);
@@ -330,7 +326,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="calendar-day"]:not(
       [data-range-start],
       [data-range-middle],
@@ -383,7 +379,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="calendar-today"] {
     border: 0;
     background: transparent;
@@ -405,7 +401,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   @media (forced-colors: active) {
     [data-slot="calendar-day"]:is(
       [data-unavailable],

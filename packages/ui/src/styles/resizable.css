@@ -1,4 +1,4 @@
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="resizable"] {
     box-sizing: border-box;
     width: 448px;
@@ -67,7 +67,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="resizable"] {
     &[data-dragging] > [data-slot="resizable-panel"] {
       pointer-events: none;

@@ -1,4 +1,4 @@
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="hover-card-trigger"] {
     border-radius: var(--radius-control);
     color: var(--ink);
@@ -41,28 +41,9 @@
       margin-top: var(--space-1);
     }
   }
-
-  /* Two short selects in one row, and room around the link for a card on any side. */
-  :scope[data-example^="hover-card/side"] {
-    & [data-slot="stack"] {
-      width: auto;
-    }
-
-    & [data-slot="hover-card-trigger"] {
-      margin-block: 104px;
-    }
-
-    & [data-slot="select-trigger"] {
-      min-width: 128px;
-    }
-
-    & [data-slot="hover-card-content"] {
-      width: 240px;
-    }
-  }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="hover-card-content"] {
     z-index: 60;
     max-width: min(18.5rem, var(--available-width, calc(100vw - 24px)));
@@ -151,7 +132,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="hover-card-profile"] {
     display: grid;
     gap: var(--space-3);

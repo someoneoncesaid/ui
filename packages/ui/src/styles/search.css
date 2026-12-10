@@ -1,6 +1,6 @@
 /* Search 专用规则：外壳、边框与焦点沿用 Input（input.css），这里只补
    Arc search-field 的图标唤醒、占位清除槽与原生搜索框细节。 */
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="input-group"][data-search] {
     /* 图标与输入框保持 --space-2 间距（input.css 对前缀文本的负边距不适用）。 */
     & > [data-slot="search-icon"] {
@@ -76,7 +76,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  @scope ([data-example], [data-theme-components]) {
+  @scope ([data-theme-components]) {
     [data-slot="input-group"][data-search] {
       & > [data-slot="search-icon"] {
         transition: none;

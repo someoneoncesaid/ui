@@ -1,35 +1,4 @@
-@scope ([data-example], [data-theme-components]) {
-  /* A table footer: the summary and page size on one line, the pages centered below. */
-  :scope[data-example^="pagination/total"] {
-    & [data-slot="stack"] {
-      align-self: center;
-      align-items: stretch;
-      gap: var(--space-4);
-      width: 448px;
-      max-width: 100%;
-    }
-
-    & [data-slot="row"] {
-      justify-content: space-between;
-    }
-
-    & p {
-      margin: 0;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-    }
-
-    & [data-slot="label"] {
-      font-weight: 400;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
-    & select {
-      width: 72px;
-      color: var(--ink);
-    }
-  }
+@scope ([data-theme-components]) {
 
   [data-slot="pagination-list"] {
     display: flex;
@@ -41,63 +10,6 @@
     margin: 0;
     padding: 0;
     list-style: none;
-  }
-
-  /* A pill track: the current page widens to name itself, and the steps show the page they go to. */
-  :scope[data-example^="pagination/render"] {
-    & [data-slot="pagination-list"] {
-      gap: 2px;
-      padding: 3px;
-      border-radius: 999px;
-      background: var(--tint);
-    }
-
-    &
-      :is(
-        [data-slot="pagination-link"],
-        [data-slot="pagination-previous"],
-        [data-slot="pagination-next"]
-      ) {
-      gap: var(--space-1);
-      height: 28px;
-      min-width: 28px;
-      padding-inline: 10px;
-      border-radius: 999px;
-      background: transparent;
-      box-shadow: none;
-      color: var(--muted);
-      transition:
-        background-color var(--duration-fast) var(--ease-standard),
-        box-shadow var(--duration-fast) var(--ease-standard),
-        color var(--duration-fast) var(--ease-standard);
-
-      @media (hover: hover) and (pointer: fine) {
-        &:hover:not([aria-disabled="true"]) {
-          color: var(--ink);
-        }
-      }
-
-      &[aria-current="page"] {
-        background: var(--surface-1);
-        box-shadow: var(--shadow-drop);
-        color: var(--ink);
-        font-weight: 500;
-      }
-
-      &[aria-disabled="true"] {
-        color: var(--line-disabled);
-      }
-
-      & > span {
-        font-size: var(--text-sm);
-        font-variant-numeric: tabular-nums;
-      }
-    }
-
-    & [data-slot="pagination-ellipsis"] {
-      width: 20px;
-      height: 28px;
-    }
   }
 
   [data-slot="pagination-item"]:not(:has(*)) {
@@ -163,26 +75,10 @@
     [data-slot="pagination-ellipsis"] {
       width: 24px;
     }
-
-    :scope[data-example^="pagination/render"] {
-      &
-        :is(
-          [data-slot="pagination-link"],
-          [data-slot="pagination-previous"],
-          [data-slot="pagination-next"]
-        ) {
-        min-width: 26px;
-        padding-inline: 7px;
-
-        & > span {
-          display: none;
-        }
-      }
-    }
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="pagination-list"] {
     position: relative;
     isolation: isolate;
@@ -304,7 +200,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-pagination-window-item] {
     position: relative;
 

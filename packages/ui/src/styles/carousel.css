@@ -1,4 +1,4 @@
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="carousel"] {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -179,23 +179,9 @@
     flex: 1;
     min-width: 0;
   }
-
-  /* Pages: three slides to a page, with the content's gaps taken out of each basis. */
-  :scope[data-example^="carousel/pages"] [data-slot="carousel"] {
-    width: 512px;
-  }
-
-  :scope[data-example^="carousel/pages"] [data-slot="carousel-item"] {
-    flex-basis: calc((100% - 2 * var(--space-4)) / 3);
-  }
-
-  /* Align: slides narrower than the viewport, so start, center and end look different. */
-  :scope[data-example="carousel/align"] [data-slot="carousel-item"] {
-    flex-basis: 70%;
-  }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="carousel"][data-carousel-items] {
     --carousel-slide: min(80cqw, 340px);
     width: 448px;
@@ -384,7 +370,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-carousel-items] [data-slot="carousel-play-toggle"] {
     display: grid;
     flex: none;
@@ -428,7 +414,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   @media (prefers-reduced-motion: no-preference) {
     [data-carousel-items][data-playing]
       [data-slot="carousel-indicator"][data-selected]

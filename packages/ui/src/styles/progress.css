@@ -1,4 +1,4 @@
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="progress"] {
     display: flex;
     flex-wrap: wrap;
@@ -81,7 +81,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="progress"][data-complete] [data-slot="progress-indicator"] {
     background: var(--tile-success);
     transition-delay: 0ms, 200ms;
@@ -94,7 +94,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="progress-value"] {
     display: inline-flex;
     align-items: center;
@@ -118,7 +118,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="progress-indicator"][data-progress-motion]:not(
       [data-indeterminate]
     ) {
@@ -163,7 +163,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="progress-label-text"] {
     position: relative;
     display: block;

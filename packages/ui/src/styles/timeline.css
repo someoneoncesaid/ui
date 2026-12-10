@@ -1,4 +1,4 @@
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="timeline"] {
     display: flex;
     flex-direction: column;
@@ -144,7 +144,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="timeline"] {
     min-width: 0;
     color: var(--ink);
@@ -246,7 +246,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="timeline"][data-orientation="horizontal"]
     [data-slot="timeline-connector"] {
     top: 13.5px;

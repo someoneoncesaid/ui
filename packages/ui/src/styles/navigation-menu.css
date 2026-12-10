@@ -1,18 +1,4 @@
-@scope ([data-example], [data-theme-components]) {
-  /* The menu sits near the top, centered, with room below for its open panels inside the preview. */
-  :scope:is(
-    [data-example="navigation-menu/basic"],
-    [data-example="navigation-menu/link-component"],
-    [data-example="navigation-menu/rtl"],
-    [data-example^="navigation-menu/vertical"],
-    [data-example^="navigation-menu/click-only"],
-    [data-example="navigation-menu/nested"],
-    [data-example="navigation-menu/animation"],
-    [data-example="navigation-menu/custom-rendering"]
-  ) {
-    justify-content: flex-start;
-    min-height: 352px;
-  }
+@scope ([data-theme-components]) {
 
   [data-slot="navigation-menu"] {
     position: relative;
@@ -293,42 +279,9 @@
       height: 14px;
     }
   }
-
-  /* Only this demo animates; the slide between panels is what it shows. */
-  :scope[data-example="navigation-menu/animation"] {
-    & [data-slot="navigation-menu-trigger"] > svg {
-      transition: rotate var(--duration) var(--ease-spring);
-    }
-
-    &
-      :is(
-        [data-slot="navigation-menu-viewport"],
-        [data-slot="navigation-menu-content"]
-      ) {
-      transition: opacity var(--duration-fast) var(--ease-enter);
-
-      &:is([data-starting-style], [data-ending-style]) {
-        opacity: 0;
-      }
-    }
-
-    & [data-slot="navigation-menu-viewport"][data-variant="slide"] {
-      transition-property: opacity, width, height;
-      transition-duration: var(--duration-spring);
-      transition-timing-function: var(--ease-spring);
-
-      & [data-slot="navigation-menu-content"] {
-        transition-property: opacity, translate;
-        transition-duration: var(--duration-spring);
-        transition-timing-function: var(--ease-spring);
-
-        --navigation-panel-distance: 64px;
-      }
-    }
-  }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="navigation-menu"]:not([data-nested]) {
     box-sizing: border-box;
     max-width: 100%;
@@ -485,7 +438,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="navigation-menu-list"]:not([data-orientation="vertical"]) {
     min-width: 0;
     max-width: 100%;
@@ -499,7 +452,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="navigation-menu-list"]:has(> [data-slot="navigation-menu-indicator"]) {
     position: relative;
     isolation: isolate;
@@ -554,7 +507,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="navigation-menu-viewport"]
     [data-slot="navigation-menu-content"]:not([popover]) {
     --navigation-panel-x: var(--navigation-panel-distance, 5px);

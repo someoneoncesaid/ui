@@ -1,4 +1,4 @@
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="scroll-area"] {
     position: relative;
     box-sizing: border-box;
@@ -220,73 +220,9 @@
       display: none;
     }
   }
-
-  /* Four equal swatches fill the row at rest, with gaps as wide as the padding and room for the scrollbar. */
-  :scope[data-example^="scroll-area/horizontal"] [data-slot="scroll-area"] {
-    container-type: inline-size;
-    height: auto;
-
-    & [data-slot="scroll-area-content"] {
-      padding: var(--space-3) var(--space-3) 22px;
-    }
-
-    & ul {
-      flex-direction: row;
-      gap: var(--space-3);
-      width: max-content;
-    }
-
-    & li {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      width: calc((100cqi - 5 * var(--space-3)) / 4);
-      padding: 0;
-      border-top: 0;
-      color: var(--muted);
-      font-size: var(--text-xs);
-    }
-
-    & [data-slot="swatch"] {
-      width: 100%;
-      height: auto;
-      aspect-ratio: 1;
-      border-radius: var(--radius-control);
-    }
-  }
-
-  /* Labeled scroll areas side by side, two to a row. */
-  :scope:is(
-    [data-example^="scroll-area/type"],
-    [data-example^="scroll-area/hide-delay"]
-  ) {
-    & [data-slot="grid"] {
-      align-items: end;
-      gap: var(--space-3);
-      width: 416px;
-      max-width: 100%;
-    }
-
-    & [data-slot="stack"] {
-      align-items: stretch;
-      gap: var(--space-2);
-      min-width: 0;
-    }
-
-    & [data-slot="scroll-area"] {
-      width: 100%;
-      height: 160px;
-    }
-
-    & code {
-      color: var(--muted);
-      font-family: var(--mono);
-      font-size: var(--text-xs);
-    }
-  }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="scroll-area"] {
     min-width: 0;
     min-height: 0;
@@ -395,7 +331,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="scroll-area"][data-overflow-x]
     > [data-slot="scroll-area-viewport"] {
     --scroll-area-overflow-x-start: inherit;

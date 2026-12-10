@@ -1,4 +1,4 @@
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="meter"] {
     display: flex;
     flex-wrap: wrap;
@@ -47,7 +47,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="meter"] {
     line-height: 1.4;
   }
@@ -82,7 +82,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="meter-value"][data-meter-readout] {
     display: inline-flex;
     flex: none;
@@ -103,7 +103,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="meter-total"] {
     flex-basis: 100%;
     font-size: 24px;
@@ -169,7 +169,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="meter-segment"] {
     box-sizing: border-box;
     transition:
@@ -221,7 +221,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="meter-value"][data-over-limit] {
     background: color-mix(in oklab, var(--danger) 12%, var(--surface-1));
     color: var(--danger);

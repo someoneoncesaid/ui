@@ -1,5 +1,5 @@
 /* Cells are opaque so rows passing each other during a sort cover one another cleanly instead of blending text. */
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="sortable-data-table"] {
     --column-tint: var(--tint);
     position: relative;

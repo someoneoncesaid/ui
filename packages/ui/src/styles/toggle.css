@@ -1,4 +1,4 @@
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="toggle"] {
     display: inline-flex;
     flex-shrink: 0;
@@ -148,21 +148,9 @@
       }
     }
   }
-
-  /* Basic: a document's title and details, with its star toggle at the end. */
-  :scope[data-example="toggle/basic"] [data-slot="card"] {
-    align-items: center;
-    width: 320px;
-    max-width: 100%;
-
-    & [data-slot="stack"] {
-      flex: 1;
-      min-width: 0;
-    }
-  }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="toggle-group"]:not([data-slot="toolbar"] *) {
     --toggle-fill: light-dark(
       color-mix(in oklab, var(--selection-fill) 11%, var(--surface-1)),
@@ -257,7 +245,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="toggle"]:not(
     [data-variant="ghost"],
     [data-slot="toggle-group"] *
@@ -283,7 +271,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="toggle-group"]:not([data-slot="toolbar"] *):has(
       > [data-slot="toggle-highlight"]
     ) {

@@ -1,4 +1,4 @@
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="autocomplete-label"] {
     font-weight: 500;
 
@@ -194,27 +194,9 @@
   [data-slot="autocomplete-empty"][data-empty]:empty {
     display: none;
   }
-
-  /* Only this demo animates; the slide and fade are what it shows. */
-  :scope[data-example="autocomplete/animation"]
-    [data-slot="autocomplete-content"] {
-    transition:
-      opacity var(--duration-fast) var(--ease-enter),
-      translate var(--duration) var(--ease-spring);
-
-    &:is([data-starting-style], [data-ending-style]) {
-      opacity: 0;
-      translate: 0 -6px;
-    }
-  }
-
-  :scope[data-example="autocomplete/positioning"] [data-slot="card"] {
-    width: 352px;
-    max-width: 100%;
-  }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="autocomplete-label"] {
     font-size: 14px;
     font-weight: 500;
@@ -324,7 +306,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="autocomplete-frame"][data-height-moving] {
     overflow: hidden;
   }

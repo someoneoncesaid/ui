@@ -1,4 +1,4 @@
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="token-input"] {
     width: 320px;
     max-width: 100%;
@@ -190,7 +190,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="token-input-editor"] {
     padding: 11px 14px;
     border: 1px solid var(--tile-border);
@@ -255,7 +255,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="token-input-editor"] {
     min-height: 44px;
     /* A 28px line fills the 44px shell exactly (7px padding + 28px line +
@@ -326,7 +326,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="token-input-frame"][data-height-moving] {
     overflow: clip;
     overflow-clip-margin: 3px;
@@ -337,7 +337,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="token-input-frame"] > div {
     position: relative;
   }

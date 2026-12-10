@@ -1,4 +1,4 @@
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="separator"] {
     box-sizing: border-box;
     flex-shrink: 0;
@@ -50,23 +50,6 @@
 
     & > [data-slot="stack"] {
       gap: var(--space-1);
-    }
-  }
-
-  /* Plan details: each label at the start of its row, its value at the end. */
-  :scope[data-example^="separator/list"] dd {
-    text-align: end;
-  }
-
-  /* Profile stats: equal columns, each number over its label. */
-  :scope[data-example^="separator/stats"] [data-slot="row"] {
-    width: 320px;
-    max-width: 100%;
-
-    & > [data-slot="stack"] > :first-child {
-      font-size: var(--text-lg);
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
     }
   }
 }

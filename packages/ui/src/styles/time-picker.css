@@ -1,8 +1,4 @@
-@scope ([data-example], [data-theme-components]) {
-  :scope[data-example^="time-picker/"] {
-    justify-content: flex-start;
-    min-height: 416px;
-  }
+@scope ([data-theme-components]) {
 
   [data-slot="time-picker"] {
     display: flex;

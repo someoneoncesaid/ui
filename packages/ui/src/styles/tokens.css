@@ -1,4 +1,4 @@
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   :scope,
   [data-color-scheme] {
     --ink: var(--tile-ink);

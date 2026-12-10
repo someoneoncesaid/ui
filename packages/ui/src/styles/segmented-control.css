@@ -1,4 +1,4 @@
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="segmented-control"] {
     position: relative;
     display: inline-flex;
@@ -95,7 +95,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="segmented-control"] {
     min-width: 0;
     flex-shrink: 1;
@@ -113,7 +113,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="segmented-frame"] {
     align-self: flex-start;
     display: inline-flex;

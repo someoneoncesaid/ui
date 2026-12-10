@@ -1,4 +1,4 @@
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="button-examples"] {
     display: flex;
     flex-direction: column;
@@ -55,7 +55,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="button-label-slot"] {
     display: inline-block;
     min-width: 0;

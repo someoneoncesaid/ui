@@ -1,23 +1,4 @@
-@scope ([data-example], [data-theme-components]) {
-  /* Each demo sits centered; a group of plain radios shrinks to its options, while cards keep their width. */
-  :scope[data-example^="radio/"] > * > * {
-    align-self: center;
-  }
-
-  :scope[data-example^="radio/"]
-    :is([data-slot="field"], fieldset, [data-slot="stack"]):has(
-      [data-slot="radio-group"]
-    ):not(:has([data-slot="card"], [data-slot="radio-group"] > button)) {
-    width: max-content;
-    max-width: 100%;
-  }
-
-  /* The check keeps its space on every card, so moving it never rewraps the text. */
-  :scope[data-example="radio/render"]
-    [data-slot="radio"]
-    > svg:not([data-checked]) {
-    visibility: hidden;
-  }
+@scope ([data-theme-components]) {
 
   [data-slot="radio-group"] {
     display: flex;
@@ -39,11 +20,6 @@
 
   [data-slot="field-description"] + [data-slot="radio-group"] {
     margin-top: var(--space-1);
-  }
-
-  /* Two groups, one under the other. */
-  :scope[data-example="radio/disabled"] > * > [data-slot="stack"] {
-    gap: var(--space-6);
   }
 
   /* A choice card keeps its radio at the top end, in line with the title. */
@@ -162,35 +138,6 @@
     }
   }
 
-  /* The indicator scales in and out, and a hovered option previews its dot. */
-  :scope[data-example="radio/indicator"] [data-slot="radio-indicator"] {
-    transition:
-      opacity 0.15s,
-      scale 0.15s;
-
-    &[data-unchecked] {
-      visibility: visible;
-      opacity: 0;
-      scale: 0.5;
-    }
-
-    &:is([data-starting-style], [data-ending-style]) {
-      opacity: 0;
-      scale: 0.5;
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      [data-slot="label"]:hover &[data-unchecked] {
-        opacity: 0.3;
-        scale: 1;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      transition: none;
-    }
-  }
-
   [data-slot="label"]:has(> [data-slot="radio"][data-disabled]) {
     color: var(--line-disabled);
   }
@@ -253,7 +200,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="radio-group"] > [data-slot="label"]:has(> [data-slot="radio"]) {
     box-sizing: border-box;
     width: 100%;
@@ -304,7 +251,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="radio-group"]:has(> [data-slot="radio-highlight"]) {
     position: relative;
     isolation: isolate;

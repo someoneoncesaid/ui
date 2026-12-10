@@ -1,20 +1,4 @@
-@scope ([data-example], [data-theme-components]) {
-  /* The field sits near the top, centered, with room below for the open calendar inside the preview. */
-  :scope:is(
-    [data-example^="date-picker/"],
-    [data-example^="date-range-picker/"]
-  ) {
-    justify-content: flex-start;
-    min-height: 416px;
-  }
-
-  :scope:is(
-    [data-example^="date-picker/presets"],
-    [data-example="date-picker/dismissible"],
-    [data-example="date-picker/controller"]
-  ) {
-    min-height: 464px;
-  }
+@scope ([data-theme-components]) {
 
   /* In a field, the picker takes the field's width. */
   [data-slot="field"] > [data-slot="date-picker"] {
@@ -191,24 +175,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
-  :scope[data-example^="date-range-picker/"] [data-slot="field"] {
-    width: min(352px, 100%);
-  }
-
-  /* Two dates share one field: let each input use its share and keep the text from clipping. */
-  :scope[data-example^="date-range-picker/"]
-    [data-slot="date-picker"]
-    > [data-slot="row"]:has(
-      > [data-slot="date-picker-input"] ~ [data-slot="date-picker-input"]
-    ) {
-    gap: 0;
-    padding-inline-end: 2px;
-  }
-
-  :scope[data-example^="date-range-picker/"] [data-slot="date-picker-input"] {
-    padding-inline-start: var(--space-2);
-  }
+@scope ([data-theme-components]) {
 
   [data-slot="date-picker-content"][data-date-range] {
     & [data-slot="calendar-day"][data-range-middle] {
@@ -252,19 +219,9 @@
       }
     }
   }
-
-  @media (max-width: 640px) {
-    :scope[data-example^="date-range-picker/"]
-      [data-slot="date-picker"]
-      > [data-slot="row"]:has(
-        > [data-slot="date-picker-input"] ~ [data-slot="date-picker-input"]
-      ) {
-      font-size: var(--text-sm);
-    }
-  }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-date-range]
     [data-slot="calendar-day"]:not(
       [data-unavailable],
@@ -393,7 +350,7 @@
   }
 }
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="date-picker"]
     > [data-slot="row"]:has(> [data-slot="date-picker-input"]) {
     &:has(> [data-slot="date-picker-trigger"][aria-expanded="true"]) {
@@ -437,7 +394,7 @@
 }
 
 
-@scope ([data-example], [data-theme-components]) {
+@scope ([data-theme-components]) {
   [data-slot="date-range-month-title"] {
     height: 32px;
     color: var(--ink);
