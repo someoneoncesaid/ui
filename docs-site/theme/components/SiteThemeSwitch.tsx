@@ -20,20 +20,39 @@ function readMode(): ThemeSwitchValue {
   return "system";
 }
 
-function systemTheme(): "light" | "dark" {
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
+/**
+ * Persist an explicit mode and notify Rspress's external store.
+ * Deliberately bypasses context `setTheme`, which rewrites a choice
+ * equal to the system value to `auto` — here explicit choices must
+ * stay selected even when they match the OS preference.
+ */
+function writeAppearance(mode: ThemeSwitchValue) {
+  try {
+    window.localStorage.setItem(
+      APPEARANCE_KEY,
+      mode === "system" ? "auto" : mode,
+    );
+  } catch {
+    // Storage unavailable; the DOM class below still applies.
+  }
+  window.dispatchEvent(
+    new CustomEvent("RSPRESS_SYNC_STORAGE_EVENT_NAME", {
+      detail: { key: APPEARANCE_KEY },
+    }),
+  );
+  window.dispatchEvent(
+    new StorageEvent("storage", { key: APPEARANCE_KEY }),
+  );
 }
 
 /**
  * Header appearance switch for the docs site: the library ThemeSwitch
- * (icon-only) driving Rspress's own theme state. Rspress stores `auto`
- * when the chosen value matches the system preference, so the mode is
- * always read back from storage after a change.
+ * (icon-only) driving Rspress's own theme state via its storage sync
+ * event, so explicit light/dark choices stay selected even when they
+ * match the OS preference (Rspress's setTheme would store `auto`).
  */
 export function SiteThemeSwitch() {
-  const { theme, setTheme } = useContext(ThemeContext);
+  const { theme } = useContext(ThemeContext);
   const [mode, setMode] = useState<ThemeSwitchValue>("system");
 
   useEffect(() => {
@@ -53,8 +72,8 @@ export function SiteThemeSwitch() {
   const transitioning = useRef(false);
 
   const applyTheme = useCallback(
-    (next: "light" | "dark") => {
-      const apply = () => flushSync(() => setTheme?.(next));
+    (mode: ThemeSwitchValue) => {
+      const apply = () => flushSync(() => writeAppearance(mode));
       const doc = document as Document & {
         startViewTransition?: (callback: () => void) => {
           finished: Promise<void>;
@@ -97,30 +116,16 @@ export function SiteThemeSwitch() {
       const transition = doc.startViewTransition(apply);
       transition.finished.then(cleanup, cleanup);
     },
-    [setTheme],
+    [],
   );
 
   const handleChange = useCallback(
     (next: ThemeSwitchValue) => {
-      // Optimistic update so the indicator slides immediately; Rspress
-      // may then store `auto` when the choice equals the system value,
-      // which the delayed read-back below reflects as `system`.
+      // Optimistic update so the indicator slides immediately, then a
+      // delayed read-back reconciles with storage (writeAppearance
+      // already dispatched the sync events listeners need).
       setMode(next);
-      if (next === "system") {
-        try {
-          window.localStorage.setItem(APPEARANCE_KEY, "auto");
-        } catch {
-          // Ignore storage failures; applying the theme still works.
-        }
-        applyTheme(systemTheme());
-      } else {
-        applyTheme(next);
-      }
-      // Same-tab listeners (e.g. demos using useDocsThemeMode) do not
-      // receive native storage events; dispatch one so they resync.
-      window.dispatchEvent(
-        new StorageEvent("storage", { key: APPEARANCE_KEY }),
-      );
+      applyTheme(next);
       window.requestAnimationFrame(() =>
         window.requestAnimationFrame(() => setMode(readMode())),
       );

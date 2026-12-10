@@ -1,4 +1,5 @@
 import { useCallback, useContext, useEffect, useState } from "react"
+import { flushSync } from "react-dom"
 import { ThemeContext } from "@rspress/core/runtime"
 import type { ThemeSwitchValue } from "@oncesaid/ui"
 
@@ -15,20 +16,35 @@ function readMode(): ThemeSwitchValue {
   return "system"
 }
 
-function systemTheme(): "light" | "dark" {
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light"
+/**
+ * Persist an explicit mode and notify Rspress's external store.
+ * Bypasses context `setTheme`, which rewrites a choice equal to the
+ * system value to `auto` — explicit choices must stay selected.
+ */
+function writeAppearance(mode: ThemeSwitchValue) {
+  try {
+    window.localStorage.setItem(
+      APPEARANCE_KEY,
+      mode === "system" ? "auto" : mode
+    )
+  } catch {
+    // Storage unavailable; the store sync below still applies it.
+  }
+  window.dispatchEvent(
+    new CustomEvent("RSPRESS_SYNC_STORAGE_EVENT_NAME", {
+      detail: { key: APPEARANCE_KEY },
+    })
+  )
+  window.dispatchEvent(new StorageEvent("storage", { key: APPEARANCE_KEY }))
 }
 
 /**
- * Bridges a demo's ThemeSwitch to the docs site's own theme state
- * (Rspress ThemeContext + its `auto` storage convention), so the demo
- * drives the whole page — and the header switch stays in sync via a
- * dispatched storage event.
+ * Bridges a demo's ThemeSwitch to the docs site's own theme state, so
+ * the demo drives the whole page — and the header switch stays in sync
+ * via the dispatched storage events.
  */
 export function useDocsThemeMode() {
-  const { theme, setTheme } = useContext(ThemeContext)
+  const { theme } = useContext(ThemeContext)
   const [mode, setMode] = useState<ThemeSwitchValue>("system")
 
   // Stay in sync when the header switch (or another tab) changes theme.
@@ -48,28 +64,13 @@ export function useDocsThemeMode() {
     }
   }, [])
 
-  const handleChange = useCallback(
-    (next: ThemeSwitchValue) => {
-      setMode(next)
-      if (next === "system") {
-        try {
-          window.localStorage.setItem(APPEARANCE_KEY, "auto")
-        } catch {
-          // Ignore; applying the theme below still works.
-        }
-        setTheme?.(systemTheme())
-      } else {
-        setTheme?.(next)
-      }
-      window.dispatchEvent(
-        new StorageEvent("storage", { key: APPEARANCE_KEY })
-      )
-      window.requestAnimationFrame(() =>
-        window.requestAnimationFrame(() => setMode(readMode()))
-      )
-    },
-    [setTheme]
-  )
+  const handleChange = useCallback((next: ThemeSwitchValue) => {
+    setMode(next)
+    flushSync(() => writeAppearance(next))
+    window.requestAnimationFrame(() =>
+      window.requestAnimationFrame(() => setMode(readMode()))
+    )
+  }, [])
 
   return { mode, handleChange, theme }
 }
