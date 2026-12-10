@@ -151,4 +151,35 @@
       flex: 0 0 auto;
     }
   }
+
+  /* ThemeSwitch icon-only mode: icon segments stay compact squares. */
+  [data-slot="segmented-control"][data-theme-switch][data-icon-only] {
+    & > [data-slot="segmented-control-item"] {
+      padding-inline: var(--space-2);
+    }
+  }
+
+  /* ThemeSwitch motion: the indicator slides on the spring curve
+     (above); icons add a small scale pop on select and press. */
+  [data-slot="segmented-control"][data-theme-switch] {
+    & > [data-slot="segmented-control-item"] {
+      transition:
+        color var(--duration-fast) var(--ease-standard),
+        transform var(--duration) var(--ease-spring);
+
+      & > svg {
+        transition:
+          transform var(--duration) var(--ease-spring),
+          opacity var(--duration-fast) var(--ease-standard);
+      }
+
+      &:is([data-checked], [aria-checked="true"]) > svg {
+        transform: scale(1.14);
+      }
+
+      &:active > svg {
+        transform: scale(0.92);
+      }
+    }
+  }
 }

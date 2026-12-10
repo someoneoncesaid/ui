@@ -170,6 +170,7 @@ export {
   SegmentedControlIndicator,
   SegmentedControlItem,
 } from "./segmented-control"
+export { ThemeSwitch } from "./theme-switch"
 export { Listbox, ListboxItem, ListboxItemIndicator } from "./listbox"
 export {
   ListboxGroup,
@@ -437,6 +438,7 @@ export type {
   SegmentedControlProps,
   SegmentedControlOption,
 } from "./segmented-control"
+export type { ThemeSwitchProps, ThemeSwitchValue } from "./theme-switch"
 export type { SliderProps } from "./slider"
 export type { ProgressProps } from "./progress"
 export type { MeterProps } from "./meter"

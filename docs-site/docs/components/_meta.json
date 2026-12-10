@@ -41,6 +41,7 @@
   "switch",
   "toggle",
   "segmented-control",
+  "theme-switch",
   "preferences",
   {
     "type": "section-header",

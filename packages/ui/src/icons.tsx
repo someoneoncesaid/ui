@@ -203,6 +203,56 @@ export function ClockIcon() {
   )
 }
 
+export function SunIcon() {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+      <circle cx="8" cy="8" r="2.75" stroke="currentColor" strokeWidth={1.5} />
+      <path
+        d="M8 1.75 V3.35 M8 12.65 V14.25 M1.75 8 H3.35 M12.65 8 H14.25 M3.6 3.6 L4.75 4.75 M11.25 11.25 L12.4 12.4 M12.4 3.6 L11.25 4.75 M4.75 11.25 L3.6 12.4"
+        stroke="currentColor"
+        strokeWidth={1.5}
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
+
+export function MoonIcon() {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+      <path
+        d="M13.5 9.25A5.75 5.75 0 1 1 6.75 2.5a4.9 4.9 0 0 0 6.75 6.75Z"
+        stroke="currentColor"
+        strokeWidth={1.5}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
+export function MonitorIcon() {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+      <rect
+        x="2"
+        y="3"
+        width="12"
+        height="8.5"
+        rx="1.5"
+        stroke="currentColor"
+        strokeWidth={1.5}
+      />
+      <path
+        d="M6.5 13.75 H9.5 M8 11.5 V13.75"
+        stroke="currentColor"
+        strokeWidth={1.5}
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
+
 function FileIcon({ children, ...props }: ComponentProps<"svg">) {
   return (
     <svg

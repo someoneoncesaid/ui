@@ -38,6 +38,7 @@ export const apiComponents = [
   "switch",
   "tabs",
   "textarea",
+  "theme-switch",
   "time-picker",
   "timeline",
   "toggle",

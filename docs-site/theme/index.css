@@ -1,0 +1,8 @@
+/* The built-in appearance button is replaced by the ThemeSwitch
+   component in the nav's afterRightNavItems slot (see index.tsx).
+   The slot also renders inside the mobile menu screen, so the native
+   toggle (button and its menu row) is hidden everywhere. */
+.rp-switch-appearance,
+.rp-nav-screen-appearance {
+  display: none !important;
+}
