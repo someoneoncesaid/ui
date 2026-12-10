@@ -37,6 +37,19 @@
 - 如果 Pages 尚未启用，在仓库 **Settings → Pages → Build and deployment** 将 **Source** 设为 **GitHub Actions**。
 - 工作流用 `DOCS_BASE=/ui/` 设置 Rspress 的 `base`；本地开发和构建默认仍使用站点根路径。
 
+### 部署到 Cloudflare Workers
+
+同一文档站也可以部署到 Cloudflare：根目录的 `wrangler.jsonc` 把 Workers 的静态资源目录指向 `docs-site/doc_build`（纯静态站不需要 Worker 脚本），`not_found_handling: "404-page"` 让未知路径返回 Rspress 的 `404.html`，干净 URL 由 `html_handling: "auto-trailing-slash"` 默认行为处理。
+
+`.github/workflows/deploy-cloudflare.yml` 会在推送到 `main` 或手动触发时构建并发布：
+
+- Cloudflare 挂站点根路径，工作流用 `DOCS_BASE=/` 建一份产物（与 GitHub Pages 的 `/ui/` 产物各建一次，互不共用）；两个渠道的 51.LA 统计 ID（`LA_METRICS_ID` / `LA_METRICS_CK` 仓库 Variables）共用同一套。埋点是构建时写入 `<head>` 的静态脚本、页脚挂件接口返回 `Access-Control-Allow-Origin: *`，在 Cloudflare 上照常工作；但绑自定义域名后不要开 Rocket Loader / Auto Minify 改写脚本（`*.workers.dev` 子域不受区级优化影响）。
+- 首次部署前在仓库 **Settings → Secrets and variables → Actions → Secrets** 配置：
+  - `CLOUDFLARE_API_TOKEN`：Cloudflare **My Profile → API Tokens** 创建，权限用 Workers Scripts: Edit（限定到你的账号）。
+  - `CLOUDFLARE_ACCOUNT_ID`：Cloudflare 账号 ID（Workers & Pages 页右侧可见）。
+- 部署成功后项目默认在 `https://oncesaid-ui-docs.<你的子域>.workers.dev`；绑自定义域名在 Cloudflare **Workers & Pages → 项目 → Settings → Domains & Routes → Add custom domain**（域名 DNS 在同账号时自动配好证书与解析）。
+- 本地预览产物：`pnpm docs:build && pnpm exec wrangler dev`。
+
 ## 使用
 
 ```tsx

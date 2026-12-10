@@ -7,8 +7,9 @@ import { apiComponents } from "./api/components";
 
 // 51.LA 访问统计（埋点 + 页脚展示）：在 51.la 后台为本站新建统计站点后，
 // 把统计 ID 配到环境变量 LA_METRICS_ID（ck 与 ID 不同时再配 LA_METRICS_CK）。
-// 本地：LA_METRICS_ID=xxx pnpm docs:dev；GitHub Pages：仓库 Settings →
-// Secrets and variables → Actions → Variables。未配置时插件自动跳过：
+// 本地：LA_METRICS_ID=xxx pnpm docs:dev；CI：仓库 Settings → Secrets and
+// variables → Actions 的 Variables 或同名 Secrets（workflow 两者都认）。
+// 未配置时插件自动跳过：
 // 不加载 SDK，页脚也不展示。数据挂件要在后台「配置 → 参数设置 → 数据挂件」开启。
 const laMetricsId = process.env.LA_METRICS_ID?.trim() || undefined;
 const laMetricsCk = process.env.LA_METRICS_CK?.trim() || undefined;

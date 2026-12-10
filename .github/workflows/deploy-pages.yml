@@ -41,9 +41,9 @@ jobs:
       - name: Build Rspress docs
         env:
           DOCS_BASE: /ui/
-          # 51.LA 统计 ID（仓库 Variables，未配置时统计保持关闭）
-          LA_METRICS_ID: ${{ vars.LA_METRICS_ID }}
-          LA_METRICS_CK: ${{ vars.LA_METRICS_CK }}
+          # 51.LA 统计 ID（仓库 Variables 或同名 Secrets，未配置时统计保持关闭）
+          LA_METRICS_ID: ${{ vars.LA_METRICS_ID || secrets.LA_METRICS_ID }}
+          LA_METRICS_CK: ${{ vars.LA_METRICS_CK || secrets.LA_METRICS_CK }}
         run: pnpm docs:build
 
       - name: Upload Pages artifact

@@ -1,0 +1,15 @@
+{
+  // Cloudflare Workers 静态资源部署：Rspress 产物在 docs-site/doc_build，
+  // 纯静态站不需要 Worker 脚本（无 main / binding），由平台直出文件。
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "oncesaid-ui-docs",
+  // 兼容性日期决定运行时旗标集合，与构建日期无关；随 wrangler 大版本升级时可上调。
+  "compatibility_date": "2026-12-10",
+  "assets": {
+    "directory": "./docs-site/doc_build",
+    // 未命中文件时返回最近的 404.html（Rspress 生成），而非平台默认 404。
+    "not_found_handling": "404-page",
+    // 干净 URL：foo.html 无尾斜杠直出、foo/index.html 带尾斜杠（默认值，显式声明）。
+    "html_handling": "auto-trailing-slash"
+  }
+}

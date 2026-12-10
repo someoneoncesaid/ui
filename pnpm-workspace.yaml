@@ -7,5 +7,6 @@ allowBuilds:
   core-js: true
   core-js-pure: true
   esbuild: true
+  workerd: true
 patchedDependencies:
   '@rspress/plugin-api-docgen@2.1.6': patches/@rspress__plugin-api-docgen@2.1.6.patch
