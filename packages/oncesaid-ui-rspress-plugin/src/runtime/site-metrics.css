@@ -1,9 +1,24 @@
-/* 51.LA 页脚访问统计条：渲染在页面最底部，跟随 Rspress 的语义变量。 */
+/* 51.LA 页脚访问统计条：全站页脚通栏，渲染在页面最底部（Layout 之后）。
+   与 Rspress 的 HomeFooter 同一语言：顶部分隔线 + 居中内容；用 bg-soft
+   背景把整条读成页脚带（文档页亦然），容器对齐版心宽度而非正文列，
+   避免在宽屏上与正文错位。跟随 Rspress 语义变量，不写死颜色。 */
 .rp-site-metrics {
   border-top: 1px solid var(--rp-c-divider-light);
+  background: var(--rp-c-bg-soft);
   width: 100%;
   margin-top: 3rem;
-  padding: 1.25rem 1.5rem 2rem;
+}
+
+.rp-site-metrics__container {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+@media (width >= 640px) {
+  .rp-site-metrics__container {
+    padding: 1.25rem 2rem 1.5rem;
+  }
 }
 
 .rp-site-metrics__list {

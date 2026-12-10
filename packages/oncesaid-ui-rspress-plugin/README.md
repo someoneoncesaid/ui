@@ -100,6 +100,8 @@ export default defineConfig({
 
 - SDK 只在生产构建注入（51.LA 会拒绝 localhost 等 Referer）；页脚数字在开发环境也会拉取真实挂件数据，未开启挂件或拉取失败时整条不展示，不留空壳。
 - `excludeRoutes` 命中的路由（按 `routePath` / `pureRoutePath` 匹配）不注入 SDK；页脚统计条则在 Rspress `blank` 页面（如独立预览页）不渲染。
+- 页脚统计条是全站页脚通栏（浅色背景带 + 版心宽容器居中三项指标），不进文档正文列、也不挤页眉，与 Rspress 首页页脚同一视觉语言。
+- 本地改 `id` 后重新构建需清 Rspress 持久化缓存（删应用 `node_modules/.cache`，或构建时设 `RSPRESS_PERSISTENT_CACHE=false`），否则缓存的全局组件可能还用旧 widget URL（`<head>` 里的 SDK 初始化不受影响，两处会不一致）。CI 全新构建无此问题。
 - 插件通过 `globalUIComponents` 注册展示组件并加载 `metrics.css`，样式使用 `--rp-c-*` 变量，跟随站点主题。
 
 ## frame 外壳

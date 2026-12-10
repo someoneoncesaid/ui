@@ -69,8 +69,13 @@ export default function SiteMetrics({
   if (pageType === "blank" || !widget || !values) return null
 
   return (
-    <section className="rp-site-metrics" aria-label="访问统计">
-      <dl className="rp-site-metrics__list">
+    <section
+      className="rp-site-metrics"
+      data-page-type={pageType}
+      aria-label="访问统计"
+    >
+      <div className="rp-site-metrics__container">
+        <dl className="rp-site-metrics__list">
         {stats.map((stat) => {
           const raw = values.get(stat.index) ?? ""
           const isActive =
@@ -94,7 +99,8 @@ export default function SiteMetrics({
             </div>
           )
         })}
-      </dl>
+        </dl>
+      </div>
     </section>
   )
 }
