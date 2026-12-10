@@ -1,10 +1,24 @@
+import { Download } from "lucide-react";
+
 # 设计规范
 
 `@oncesaid/ui` 的全部组件共享一套以 `--tile-*` 为源的语义 token。规范按专题拆分在左侧导航：色彩、字体、圆角、阴影、间距与布局定义视觉基础；光标、悬停与焦点、动效、图标与无障碍定义交互行为。每篇都以可操作的可视化面板呈现当前 token 的真实计算值。
 
 ## 下载本规范
 
-仓库根目录的 `DESIGN.md` 是同一套规范的单文件契约版（面向设计师与编码智能体），可直接下载后放入项目上下文使用：<a href="../../DESIGN.md" download="DESIGN.md">下载 DESIGN.md（Markdown）</a> · <a href="https://github.com/someoneoncesaid/ui/blob/main/DESIGN.md" target="_blank" rel="noreferrer">在 GitHub 查看源文件</a>。本站副本由构建脚本从仓库根目录同步生成，更新规范时只需改根目录的 `DESIGN.md`。
+仓库根目录的 `DESIGN.md` 是同一套规范的单文件契约版（面向设计师与编码智能体），可直接下载后放入项目上下文使用：
+
+<div style={{ display: "flex", flexWrap: "wrap", gap: "10px", margin: "16px 0" }}>
+  <a href="../../DESIGN.md" download="DESIGN.md" style={{ display: "inline-flex", alignItems: "center", gap: "8px", height: "36px", paddingInline: "16px", borderRadius: "15px", background: "var(--rp-c-brand)", color: "var(--rp-c-bg)", fontSize: "14px", fontWeight: 500, textDecoration: "none" }}>
+    <Download size={16} aria-hidden="true" />
+    下载 DESIGN.md
+  </a>
+  <a href="https://github.com/someoneoncesaid/ui/blob/main/DESIGN.md" target="_blank" rel="noreferrer" style={{ display: "inline-flex", alignItems: "center", height: "36px", paddingInline: "16px", border: "1px solid var(--rp-c-divider)", borderRadius: "15px", color: "var(--rp-c-text-1)", fontSize: "14px", fontWeight: 500, textDecoration: "none" }}>
+    在 GitHub 查看源文件
+  </a>
+</div>
+
+本站副本由构建脚本从仓库根目录同步生成，更新规范时只需改根目录的 `DESIGN.md`。
 
 ## 作用域
 
