@@ -116,6 +116,11 @@ export function SiteThemeSwitch() {
       } else {
         applyTheme(next);
       }
+      // Same-tab listeners (e.g. demos using useDocsThemeMode) do not
+      // receive native storage events; dispatch one so they resync.
+      window.dispatchEvent(
+        new StorageEvent("storage", { key: APPEARANCE_KEY }),
+      );
       window.requestAnimationFrame(() =>
         window.requestAnimationFrame(() => setMode(readMode())),
       );

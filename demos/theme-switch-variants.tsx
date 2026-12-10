@@ -1,11 +1,6 @@
-import { useEffect, useState } from "react"
-import {
-  ThemeButton,
-  ThemeSwitch,
-  type ThemeSwitchValue,
-  type ThemeSwitchVariant,
-} from "@oncesaid/ui"
+import { ThemeButton, ThemeSwitch, type ThemeSwitchVariant } from "@oncesaid/ui"
 import { ThemeCard } from "../docs-site/components/theme-card"
+import { useDocsThemeMode } from "./docs-theme"
 
 const variants: { value: ThemeSwitchVariant; label: string; hint: string }[] = [
   { value: "reveal", label: "Reveal 扩散", hint: "从按钮中心圆形扩散" },
@@ -14,27 +9,8 @@ const variants: { value: ThemeSwitchVariant; label: string; hint: string }[] = [
   { value: "rise", label: "Rise 上升", hint: "自底部升起就位" },
 ]
 
-function useSystemDark() {
-  const [dark, setDark] = useState(
-    () =>
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-color-scheme: dark)").matches
-  )
-  useEffect(() => {
-    const query = window.matchMedia("(prefers-color-scheme: dark)")
-    const update = () => setDark(query.matches)
-    update()
-    query.addEventListener("change", update)
-    return () => query.removeEventListener("change", update)
-  }, [])
-  return dark
-}
-
 export default function Demo() {
-  const [mode, setMode] = useState<ThemeSwitchValue>("light")
-  const systemDark = useSystemDark()
-  const resolved =
-    mode === "system" ? (systemDark ? "dark" : "light") : mode
+  const { mode, handleChange, theme } = useDocsThemeMode()
 
   return (
     <div data-slot="stack">
@@ -47,14 +23,14 @@ export default function Demo() {
             variant={variant.value}
             revealOnChange
             value={mode}
-            onValueChange={setMode}
+            onValueChange={handleChange}
             aria-label={variant.label}
           />
         </div>
       ))}
-      <ThemeCard appearance={resolved}>
+      <ThemeCard appearance={theme}>
         <h3>项目设置</h3>
-        <p>点击任意一行的档位，下方预览按该行变体过渡。</p>
+        <p>点击任意一行的档位，整个页面按该行变体过渡。</p>
         <ThemeButton>保存更改</ThemeButton>
       </ThemeCard>
     </div>

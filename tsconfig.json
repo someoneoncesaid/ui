@@ -4,7 +4,10 @@
     "noEmit": true,
     "paths": {
       "@oncesaid/ui": ["./packages/ui/src/index.tsx"],
-      "@oncesaid/ui/*": ["./packages/ui/src/*"]
+      "@oncesaid/ui/*": ["./packages/ui/src/*"],
+      "@rspress/core/runtime": [
+        "./docs-site/node_modules/@rspress/core/dist/runtime/index.d.ts"
+      ]
     }
   },
   "include": ["demos"]
