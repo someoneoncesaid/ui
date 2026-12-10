@@ -47,7 +47,8 @@
       > [data-slot="row"]:has(
         > [data-slot="date-picker-input"] ~ [data-slot="date-picker-input"]
       ) {
-      width: 256px;
+      width: 280px;
+      max-width: 100%;
     }
 
     &:has([aria-invalid="true"]) > [data-slot="row"] {
@@ -141,7 +142,15 @@
       padding-bottom: var(--space-1);
     }
 
+    /* The presets row takes the grid's width (width: 0 + min-width: 100%
+       keeps it out of the popup's shrink-to-fit sizing) and scrolls
+       horizontally when the buttons exceed it. */
     & > [data-slot="row"]:has(> [data-slot="date-picker-preset"]) {
+      width: 0;
+      min-width: 100%;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
       gap: var(--space-1);
       padding-top: 6px;
       border-top: 1px solid var(--line-faint);
@@ -161,9 +170,12 @@
       background: none;
       box-shadow: none;
     }
+
+
   }
 
   [data-slot="date-picker-preset"] {
+    flex: none;
     height: var(--size-sm);
     padding-inline: 10px;
     border-radius: var(--radius-row);
@@ -171,6 +183,7 @@
 
     &[data-selected] {
       background: var(--tint);
+      color: var(--ink);
     }
   }
 }
@@ -274,6 +287,10 @@
         content: "";
         position: absolute;
         inset: 3px;
+        /* The today dot shares ::after at 4px; the endpoint disc resets it. */
+        width: auto;
+        height: auto;
+        margin: 0;
         z-index: -1;
         border-radius: 50%;
         background: var(--accent);
