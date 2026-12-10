@@ -1,5 +1,5 @@
-/* The gallery uses ThemeCard only as a token scope. Its own surface is the
-   page, not another card. */
+/* The gallery uses the local demo theme scope only as a token scope. Its
+   own surface is the page, not another card. */
 .ui-gallery[data-sink-theme] {
   padding: 0;
   border: 0;

@@ -10,7 +10,7 @@
 
 ## 2. 主题与颜色
 
-`ThemeCard` / `ThemeRoot` 建立主题作用域；应用引入 `@oncesaid/ui/components.css`。颜色从语义 token 读取，不在组件内固定亮色或暗色值。
+`ThemeRoot` 建立主题作用域；应用引入 `@oncesaid/ui/components.css`。颜色从语义 token 读取，不在组件内固定亮色或暗色值。
 
 | 角色 | 主题 token | 组件内部别名 |
 | --- | --- | --- |
@@ -86,7 +86,7 @@
 | Row | `--radius-row` | 0.9375rem / 15px | 小行、Tabs、局部底板 |
 | Control | `--radius-control` | 1.125rem / 18px | 按钮、输入框、Tooltip |
 | Popup | `--radius-popup` | 1.625rem / 26px | Menu、Combobox、Popover、Toast；Select 内容用 `calc(--radius-control + 2px)` = 20px |
-| Surface | `--radius-surface` | 2.125rem / 34px | ThemeCard、Dialog、大容器 |
+| Surface | `--radius-surface` | 2.125rem / 34px | ThemeRoot、Dialog、大容器 |
 
 嵌套部件优先保持同心：`内圆角 = max(0px, 外圆角 − 两边缘之间的距离)`。距离包含实际内距、边框等几何因素，应按部件结构确定。
 
@@ -156,7 +156,7 @@ CSS 曲线近似与部分展示层弹簧并存。精确速度连续性、拖拽�
 | 模态与侧面板 | Dialog、Drawer、BottomSheet | 遮罩、边缘圆角、关闭、进退场 |
 | 单选切换、视图导航 | Tabs、SegmentedControl、Toggle | 共享指示器、首帧定位、长标签 |
 | 数据状态 | Progress、Meter、Toast | 语义色、数值变化、文字更新 |
-| 内容与布局 | Panel、Stack、Inline、Tree | 空间层级、内容密度、嵌套边界 |
+| 内容与布局 | Panel（demo 本地）、Stack（demo 本地）、Inline（demo/filter-bar 本地）、Tree | 空间层级、内容密度、嵌套边界 |
 
 样式写入 `packages/ui/src/styles/<component>.css`，通过组件部件的 `data-slot` 定位，在 `[data-theme-components]` 作用域下生效。参考现有 `@scope ([data-example], [data-theme-components])`；不要只在 demo 作用域中完成样式。检查 `components.css` 是否导入了新样式。
 

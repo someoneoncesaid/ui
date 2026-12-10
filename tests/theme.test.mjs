@@ -54,7 +54,7 @@ function loadModule(filePath) {
 
 const moduleExports = loadModule(sourcePath)
 
-const { ThemeCard, ThemeButton, ButtonGroup } = moduleExports
+const { ThemeRoot, ThemeButton, ButtonGroup } = moduleExports
 
 function readTokens(block) {
   return Object.fromEntries(
@@ -101,9 +101,9 @@ const palettes = {
   ),
 }
 
-test("ThemeCard renders its tone, appearance and native props", () => {
+test("ThemeRoot renders its tone, appearance and native props", () => {
   const markup = renderToStaticMarkup(
-    React.createElement(ThemeCard, {
+    React.createElement(ThemeRoot, {
       tone: "paper",
       appearance: "dark",
       className: "custom-card",
@@ -112,14 +112,15 @@ test("ThemeCard renders its tone, appearance and native props", () => {
   )
 
   assert.match(markup, /data-sink-theme=""/)
+  assert.match(markup, /data-theme-root=""/)
   assert.match(markup, /data-tone="paper"/)
   assert.match(markup, /data-appearance="dark"/)
   assert.match(markup, /class="custom-card"/)
   assert.match(markup, /aria-label="Project theme"/)
 })
 
-test("ThemeCard defaults to white without forcing an appearance", () => {
-  const markup = renderToStaticMarkup(React.createElement(ThemeCard))
+test("ThemeRoot defaults to white without forcing an appearance", () => {
+  const markup = renderToStaticMarkup(React.createElement(ThemeRoot))
 
   assert.match(markup, /data-tone="white"/)
   assert.doesNotMatch(markup, /data-appearance/)
@@ -260,7 +261,7 @@ test("the package exposes reusable application components", () => {
     assert.ok(moduleExports[name], `${name} is missing from the package entry`)
   }
   const markup = renderToStaticMarkup(
-    React.createElement(ThemeCard, null, "Workspace")
+    React.createElement(ThemeRoot, null, "Workspace")
   )
   assert.match(markup, /data-theme-components=""/)
 })
@@ -339,11 +340,18 @@ test("the admin demo only composes the public theme components and stylesheet", 
     imports.some((name) => name.startsWith("@ui-sdk/")),
     false
   )
-  // The notifications panel is a demo-local composite with its own
-  // stylesheet; everything else must stay on library components and styles.
+  // The notifications panel and the demo-local layout helpers are
+  // demo-local composites with their own stylesheets, and the shell comes
+  // from @oncesaid/filter-bar; everything else must stay on library
+  // components and styles.
   assert.deepEqual(
     imports.filter((name) => name.endsWith(".css")),
-    ["@oncesaid/ui/components.css", "./admin-notifications.css"]
+    [
+      "@oncesaid/ui/components.css",
+      "@oncesaid/filter-bar/styles.css",
+      "./layout.css",
+      "./admin-notifications.css",
+    ]
   )
   function visit(node) {
     if (ts.isJsxAttribute(node)) {

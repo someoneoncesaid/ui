@@ -1,5 +1,5 @@
 /* Visual radius, state and motion specs for the theme page. All colors and
-   sizes resolve against the surrounding ThemeCard scope. */
+   sizes resolve against the surrounding local demo theme scope. */
 
 .ts-root[data-sink-theme] {
   position: relative;
@@ -423,6 +423,125 @@
   color: var(--tile-ink-3);
   font-size: 10.5px;
   line-height: 1.6;
+}
+
+.rs-nest {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.rs-nest__surface {
+  position: relative;
+  padding: var(--space-6);
+  border: 1px solid var(--tile-border);
+  border-radius: var(--radius-surface);
+  background: var(--tile-surface);
+  box-shadow: var(--shadow-1);
+}
+
+.rs-nest__tag {
+  position: absolute;
+  top: -9px;
+  inset-inline-start: 16px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--tile-accent-tint);
+  color: var(--tile-accent);
+  font: 600 10px/1.4 var(--tile-font-mono);
+  letter-spacing: 0.03em;
+}
+
+.rs-nest__stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.rs-nest__rowhead {
+  color: var(--tile-ink);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.rs-nest__rowhead em {
+  color: var(--tile-ink-3);
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 400;
+}
+
+.rs-nest__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.rs-nest__btn {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--tile-ink);
+  color: var(--tile-bg);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.rs-nest__input {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--tile-control-border);
+  border-radius: var(--radius-control);
+  background: var(--tile-surface);
+  color: var(--tile-ink-3);
+  font-size: 13px;
+}
+
+.rs-nest__badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-row);
+  background: var(--tile-surface-2);
+  color: var(--tile-ink-2);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.rs-nest__note {
+  color: var(--tile-ink-3);
+  font-size: 10.5px;
+  line-height: 1.6;
+}
+
+.rs-nest__rules {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--tile-ink-2);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.rs-nest__rules strong {
+  color: var(--tile-ink);
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .rs-nest {
+    grid-template-columns: 1fr;
+  }
 }
 
 .rs-conc__preview {

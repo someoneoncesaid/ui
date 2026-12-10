@@ -1,6 +1,6 @@
 import { RotateCcw } from "lucide-react"
 import type { ReactNode } from "react"
-import { ThemeCard } from "@oncesaid/ui"
+import { ThemeCard } from "../docs-site/components/theme-card"
 import { useDocsAppearance } from "./demo-shell"
 import "./styles"
 import "./theme-spec.css"

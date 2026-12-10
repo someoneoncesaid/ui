@@ -869,3 +869,17 @@
     }
   }
 }
+
+[data-sink-theme][data-theme-root] {
+  width: 100%;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+[data-sink-theme] [data-sink-button-group]:has(> [aria-pressed]) > [aria-pressed="true"] {
+  background: var(--group-pressed);
+}

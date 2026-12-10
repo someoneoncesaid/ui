@@ -1,13 +1,11 @@
 import { useState } from "react"
 import {
   Avatar,
-  Inline,
   SortableDataTable,
-  Stack,
-  Text,
   ThemeButton,
   type DataColumn,
 } from "@oncesaid/ui"
+import { Inline, Stack, Text } from "../layout"
 import { apiKeys, type ApiKeyRow } from "./_api-keys"
 
 export default function Demo() {

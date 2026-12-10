@@ -6,7 +6,7 @@ import MotionSpec from "../../demos/motion-spec";
 
 # 主题系统
 
-`@oncesaid/ui` 的全部组件共享一套以 `--tile-*` 为源的语义 token。下面的面板直接读取当前主题的计算值：切换色调与外观时，色板与状态会同步更新；字号、间距、圆角、阴影与动效展示真实 token 值。点击任意色板即可复制对应的 CSS 变量。圆角、状态与动效章节同样以可操作的可视化面板呈现。
+`@oncesaid/ui` 的全部组件共享一套以 `--tile-*` 为源的语义 token。面板顶部先并排展示默认 `white` 色调浅色与深色的主要配色；其后可切换色调与外观，色板与状态同步更新，下方分组展示当前主题的计算值。字号、间距、圆角、阴影与动效同样展示真实 token 值，点击任意色板即可复制 CSS 变量。圆角、状态与动效章节以可操作的可视化面板呈现。
 
 ## 设计 Token
 
@@ -16,17 +16,17 @@ import MotionSpec from "../../demos/motion-spec";
 
 ## 作用域
 
-`ThemeCard` 与 `ThemeRoot` 通过 `tone` 和 `appearance` 建立主题作用域，作用域内的所有组件共享同一套 token，并映射到 ui-sdk 的 `--ui-*` 变量。
+`ThemeRoot` 通过 `tone` 和 `appearance` 建立主题作用域，作用域内的所有组件共享同一套 token，并映射到 ui-sdk 的 `--ui-*` 变量。
 
 ```tsx
-import { ThemeCard, ThemeButton } from "@oncesaid/ui"
+import { ThemeRoot, ThemeButton } from "@oncesaid/ui"
 import "@oncesaid/ui/components.css"
 
 export function Example() {
   return (
-    <ThemeCard tone="white" appearance="dark">
+    <ThemeRoot tone="white" appearance="dark">
       <ThemeButton>保存更改</ThemeButton>
-    </ThemeCard>
+    </ThemeRoot>
   )
 }
 ```
@@ -56,6 +56,33 @@ export function Example() {
 <BrowserOnly fallback={<p>此示例在浏览器中渲染。</p>}>
   {() => <RadiusSpec />}
 </BrowserOnly>
+
+## 模块嵌套
+
+多个模块套在一起时，间距与圆角按「谁负责哪一层」划分，避免累积错位：
+
+**间距：同一方向只由一层负责**
+
+- 边缘留白二选一：要么容器 padding，要么子项 margin，不要父子同方向叠加（例如 Panel body 已给 24px 内距，首个子元素不要再加 margin-top）。
+- 兄弟间距归 Stack 的 gap 或控件组 gap，容器 padding 只管边缘；顶栏与主区共用同一内距基准（24px），标题、工具栏与内容左缘对齐。
+- 常用的嵌套链：页面（主区内距 24）→ Panel（体部内距 24、组间距 16）→ 控件（内距 12）。每层只做自己的事，不越层借用。
+
+**圆角：分贴边与浮动两类**
+
+- 贴边内层（紧贴外壳内壁、与外壳共用边缘弧线，如菜单选项、分段指示器、高亮底板）：按同心递减，内层圆角 = 外层圆角 − 内距 − 边框，多数实现以 `calc()` 表达（见下表）。
+- 浮动控件（在容器内距之内自由排布的按钮、输入框等）：保留自身圆角 token（Control 18px），不随外层递减。容器内距达到 16–24px 时，两层视为独立表面。
+- 微型控件（边长 < 24px，如 Checkbox 5px、kbd 5px、Command 行 8px）独立收敛，不套用上位公式。
+
+| 嵌套组合 | 外层 | 内距 + 边框 | 内层圆角 |
+| --- | --- | --- | --- |
+| 菜单 Menu | Popup 26px | 5px + 1px | 20px（`calc(--radius-popup - 6px)`） |
+| Combobox | Popup 26px | 5px + 1px | 21px（`calc(--radius-popup - 5px)`） |
+| Select | 20px（`calc(--radius-control + 2px)`） | 6px + 1px | 14px（`calc(--radius-control - 4px)`） |
+| ToggleGroup | Control 18px | 3px + 1px | 15px（`calc(--radius-control - 3px)`） |
+| SegmentedControl | Control 18px | 3px + 1px | 14px（`calc(--radius-control - 4px)`） |
+| Panel / Dialog 内的按钮与字段 | Surface 34px | 24px | 18px（Control token，浮动控件） |
+
+**层级深度**：表面按画布 → 基础表面 → 抬升表面 → 次级填充逐级变化，嵌套不要出现同层同色又无边框的套娃；超过两层表面时用分隔线或层级色区分。Drawer 等贴边容器沿用专用边缘圆角（桌面 22px、窄屏 18px、底部面板顶部 34px），不按上式递减。
 
 ## 状态约定
 
@@ -88,6 +115,6 @@ export function Example() {
 
 浏览器检查连接已运行的文档站，地址可通过 `THEME_TEST_URL` 指定。
 
-## ThemeCard API
+## ThemeRoot API
 
-<API moduleName="theme-card" />
+<API moduleName="theme-root" />

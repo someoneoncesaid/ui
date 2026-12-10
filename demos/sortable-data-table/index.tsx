@@ -1,4 +1,5 @@
-import { Badge, SortableDataTable, type DataColumn } from "@oncesaid/ui"
+import { SortableDataTable, type DataColumn } from "@oncesaid/ui"
+import { Badge } from "../layout"
 import { projects, type Project } from "./_data"
 
 const columns: DataColumn<Project>[] = [

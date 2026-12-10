@@ -40,20 +40,20 @@
 ## 使用
 
 ```tsx
-import { ThemeCard, ThemeButton } from "@oncesaid/ui"
+import { ThemeRoot, ThemeButton } from "@oncesaid/ui"
 import "@oncesaid/ui/components.css"
 
 export function Example() {
   return (
-    <ThemeCard tone="white" appearance="dark">
+    <ThemeRoot tone="white" appearance="dark">
       <ThemeButton variant="primary">保存更改</ThemeButton>
       <ThemeButton variant="ghost">取消</ThemeButton>
-    </ThemeCard>
+    </ThemeRoot>
   )
 }
 ```
 
-`ThemeCard` 是主题作用域，提供 `--tile-*` 与 ui-sdk 的 `--ui-*` token。支持 white、paper、ink、klein 四种色调，以及 light / dark 外观。
+`ThemeRoot` 是整页主题作用域，提供 `--tile-*` 与 ui-sdk 的 `--ui-*` token。支持 white、paper、ink、klein 四种色调，以及 light / dark 外观。
 
 `ThemeButton` 支持 primary、secondary、ghost、danger 四种变体和 sm、md、lg 三档尺寸，其他属性透传给 ui-sdk Button。
 
@@ -120,23 +120,23 @@ import "@oncesaid/ui/components.css"
 
 ## 中后台 Demo
 
-`docs-site/docs/admin.mdx` 提供项目管理工作台，布局和交互组件统一从 `@oncesaid/ui` 导入，样式使用 `@oncesaid/ui/components.css`。`ThemeCard` 自动提供组件的样式作用域，不需要额外设置 demo 属性。
+`docs-site/docs/admin.mdx` 提供项目管理工作台，布局和交互组件统一从 `@oncesaid/ui` 导入，样式使用 `@oncesaid/ui/components.css`。`ThemeRoot` 自动提供组件的样式作用域，不需要额外设置 demo 属性。
 
 包入口导出文档中的全部组件及其子部件，Accordion、Calendar、DatePicker、Select、Combobox、Menu、Dialog、Drawer、BottomSheet 等都可以直接从 `@oncesaid/ui` 导入。示例统一使用包入口，样式通过 `@oncesaid/ui/components.css` 加载。Drawer 默认从右侧打开，BottomSheet 默认从底部打开；交互和无障碍行为由底层 ui-sdk 提供。
 
 ```tsx
-import { ThemeCard, Input, Field, FieldLabel } from "@oncesaid/ui"
+import { ThemeRoot, Input, Field, FieldLabel } from "@oncesaid/ui"
 import "@oncesaid/ui/components.css"
 
-;<ThemeCard>
+;<ThemeRoot>
   <Field>
     <FieldLabel>项目名称</FieldLabel>
     <Input placeholder="输入项目名称" />
   </Field>
-</ThemeCard>
+</ThemeRoot>
 ```
 
-中后台组合使用 `ThemeRoot`、`AppShell`、`PageHeader`、`Panel`、`Grid`、`Stack`、`Inline`、`NavigationItem`、`Table`、`Stat`、`Badge`、`Text` 和 `EmptyState` 等库组件。示例没有单独的 CSS，也不覆盖交互组件的默认样式。
+中后台组合使用 `ThemeRoot`（`@oncesaid/ui`）与 `@oncesaid/filter-bar` 的 `ScreenShell`、`FilterMenu` 等页面框架组件，再加 demo 本地的布局辅助（`demos/layout.tsx`/`layout.css`，不属于包的公开导出）；页面框架样式需引入 `@oncesaid/filter-bar/styles.css`。示例不覆盖交互组件的默认样式。
 
 ## 发布
 

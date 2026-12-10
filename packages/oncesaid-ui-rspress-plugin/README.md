@@ -58,7 +58,7 @@ export default defineConfig({
 | `outFile` | `string` | 生成的 manifest 路径，默认 `<cwd>/.rspress-plugin/demo-manifest.generated.ts`。 |
 | `sourceRoot` | `string` | 源码面板展示路径的根，默认 `demosDir` 的父目录。 |
 | `labelOverrides` | `Record<string, string>` | 覆盖预览页和源码面板里的 demo 名称。 |
-| `frame` | `string` | 默认导出 `{ name, children }` 组件的模块路径；用于注入 ThemeCard 等外壳。 |
+| `frame` | `string` | 默认导出 `{ name, children }` 组件的模块路径；用于注入主题外壳（例如本仓库 `demos/demo-shell.tsx` 中的本地 `ThemeCard`，它位于 `docs-site/components/`，不是包的公开导出）。 |
 | `previewRoute` | `string \| false` | 独立预览路由，默认 `/preview`；传 `false` 关闭。 |
 | `brand` | `string` | 预览页左上角品牌文字，默认取 Rspress `title`。 |
 | `docsFallback` | `string` | 找不到所属文档时的回退链接，默认 `/components/`。 |
@@ -69,10 +69,10 @@ export default defineConfig({
 
 ```tsx
 import type { ReactNode } from "react"
-import { ThemeCard } from "my-design-system"
+import { ThemedShell } from "my-design-system"
 
 export default function DemoShell({ children }: { children: ReactNode }) {
-  return <ThemeCard className="demo-frame">{children}</ThemeCard>
+  return <ThemedShell className="demo-frame">{children}</ThemedShell>
 }
 ```
 

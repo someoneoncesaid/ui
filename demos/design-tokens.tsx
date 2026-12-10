@@ -14,7 +14,6 @@ import {
   Switch,
   SwitchThumb,
   ThemeButton,
-  ThemeCard,
   type ThemeAppearance,
   type ThemeTone,
 } from "@oncesaid/ui"
@@ -27,6 +26,7 @@ import {
   RotateCcw,
   Sun,
 } from "lucide-react"
+import { ThemeCard } from "../docs-site/components/theme-card"
 import "./styles"
 import "./design-tokens.css"
 
@@ -118,6 +118,31 @@ const colorGroups: TokenGroup[] = [
       { name: "--tile-overlay", role: "遮罩", kind: "overlay" },
     ],
   },
+]
+
+/* The white tone's main palette, light (left) against dark (right). Values
+   mirror packages/ui/src/theme.css; the live role swatches below show the
+   computed values for whichever tone is selected. */
+const mainPalette: Array<{
+  role: string
+  token: string
+  light: string
+  dark: string
+}> = [
+  { role: "画布", token: "--tile-bg", light: "oklch(100% 0 0)", dark: "oklch(19% 0 0)" },
+  { role: "基础表面", token: "--tile-surface", light: "oklch(100% 0 0)", dark: "oklch(21.5% 0 0)" },
+  { role: "抬升表面", token: "--tile-surface-raised", light: "oklch(100% 0 0)", dark: "oklch(24% 0 0)" },
+  { role: "次级填充", token: "--tile-surface-2", light: "oklch(97.8% 0 0)", dark: "oklch(26% 0 0)" },
+  { role: "主文字", token: "--tile-ink", light: "oklch(15% 0 0)", dark: "oklch(96% 0 0)" },
+  { role: "次要文字", token: "--tile-ink-2", light: "oklch(46% 0 0)", dark: "oklch(77% 0 0)" },
+  { role: "边框", token: "--tile-border", light: "oklch(93.5% 0 0)", dark: "oklch(29% 0 0)" },
+  { role: "输入描边", token: "--tile-control-border", light: "oklch(82% 0 0)", dark: "oklch(40% 0 0)" },
+  { role: "强调", token: "--tile-accent", light: "oklch(33% 0 0)", dark: "oklch(80% 0 0)" },
+  { role: "选中填充", token: "--tile-selection-fill", light: "oklch(23% 0 0)", dark: "oklch(93% 0 0)" },
+  { role: "危险", token: "--tile-danger", light: "oklch(53% 0.18 10)", dark: "oklch(71% 0.155 8)" },
+  { role: "成功", token: "--tile-success", light: "oklch(50% 0.12 162)", dark: "oklch(79% 0.14 162)" },
+  { role: "警告", token: "--tile-warning", light: "oklch(55% 0.12 68)", dark: "oklch(83% 0.12 78)" },
+  { role: "遮罩", token: "--tile-overlay", light: "rgb(15 23 42 / 32%)", dark: "rgb(15 23 42 / 32%)" },
 ]
 
 const tones: Array<{
@@ -578,6 +603,42 @@ export default function DesignTokens() {
           </button>
         </div>
       </header>
+
+      <section className="dt-section" aria-labelledby="dt-palette">
+        <div className="dt-section__head">
+          <h3 className="dt-section__title" id="dt-palette">
+            <span className="dt-section__index">00</span>
+            主要配色
+          </h3>
+          <p className="dt-section__hint">
+            默认 white 色调的浅色与深色对照；其余色调见下方色调库。
+          </p>
+        </div>
+
+        <div className="dt-palette">
+          {(["light", "dark"] as const).map((mode) => (
+            <div className="dt-palette__column" key={mode}>
+              <div className="dt-palette__mode">
+                {mode === "light" ? "浅色 Light" : "深色 Dark"}
+              </div>
+              {mainPalette.map((entry) => (
+                <div className="dt-palette__row" key={entry.token}>
+                  <span
+                    className="dt-palette__swatch"
+                    style={{ background: entry[mode] }}
+                    aria-hidden="true"
+                  />
+                  <span className="dt-palette__meta">
+                    <span className="dt-palette__role">{entry.role}</span>
+                    <code>{entry.token}</code>
+                  </span>
+                  <span className="dt-palette__value">{entry[mode]}</span>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </section>
 
       <section className="dt-preview" aria-label="实时预览">
         <div className="dt-preview__intro">          <p className="dt-eyebrow">LIVE PREVIEW</p>

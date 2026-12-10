@@ -46,5 +46,5 @@ export const apiComponents = [
   "tree",
   "trigger-menu",
   "waterfall",
-  "theme-card"
+  "theme-root"
 ] as const

@@ -55,18 +55,20 @@ import {
   ToastTitle,
   createToaster,
   createAgent,
-  Stack,
-  Inline,
-  Grid,
-  Panel,
-  NavigationItem,
-  Stat,
-  Badge,
-  Text,
-  EmptyState,
   Avatar,
   AvatarFallback,
 } from "@oncesaid/ui"
+import {
+  Badge,
+  EmptyState,
+  Grid,
+  Inline,
+  NavigationItem,
+  Panel,
+  Stack,
+  Stat,
+  Text,
+} from "./layout"
 import { FilterMenu, ScreenShell } from "@oncesaid/filter-bar"
 import {
   ArrowDownToLine,
@@ -100,6 +102,8 @@ import {
   type ProjectStatus,
 } from "./admin-data"
 import "@oncesaid/ui/components.css"
+import "@oncesaid/filter-bar/styles.css"
+import "./layout.css"
 import "./admin-notifications.css"
 
 type Page = "projects" | "overview" | "members" | "settings"

@@ -1,6 +1,6 @@
 /* Rspress demo toolbar: preview/source tabs and the standalone preview
    action. The plugin's plain shell gets fallback tokens; apps that inject a
-   themed frame (for example a ThemeCard) keep their own tokens. */
+   themed frame (for example a themed card shell) keep their own tokens. */
 
 .demo-frame:not([data-sink-theme]) {
   --tile-ink: var(--rp-c-text-1, #111827);

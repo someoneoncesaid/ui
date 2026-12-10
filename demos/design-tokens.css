@@ -1,5 +1,5 @@
 /* Live design-token reference for the theme page. Every color, size and
-   motion value is read from the surrounding ThemeCard scope. */
+   motion value is read from the surrounding local demo theme scope. */
 
 .dt-root[data-sink-theme] {
   position: relative;
@@ -373,6 +373,75 @@
   color: var(--tile-ink-3);
   font-size: 11px;
   font-weight: 400;
+}
+
+/* Main palette ----------------------------------------------------------- */
+
+.dt-root .dt-palette {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.dt-root .dt-palette__column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.dt-root .dt-palette__mode {
+  margin-bottom: var(--space-1);
+  color: var(--tile-ink);
+  font-family: var(--tile-font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.dt-root .dt-palette__row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.dt-root .dt-palette__swatch {
+  height: 36px;
+  border: 1px solid var(--tile-border);
+  border-radius: 10px;
+}
+
+.dt-root .dt-palette__meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.dt-root .dt-palette__role {
+  color: var(--tile-ink);
+  font-family: var(--tile-font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.dt-root .dt-palette__meta code {
+  color: var(--tile-ink-3);
+  font-size: 11px;
+}
+
+.dt-root .dt-palette__value {
+  color: var(--tile-ink-2);
+  font-family: var(--tile-font-mono);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .dt-root .dt-palette {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Color swatches --------------------------------------------------------- */

@@ -115,6 +115,22 @@ export function BottomSheet(props: Omit<DrawerProps, "side">) {
   return <Drawer {...props} side="bottom" />
 }
 
+export function DrawerHeader(props: ComponentProps<"div">) {
+  return <div {...props} data-slot="drawer-header" />
+}
+
+export function DrawerBody(props: ComponentProps<"div">) {
+  return <div {...props} data-slot="drawer-body" />
+}
+
+export function DrawerFooter(props: ComponentProps<"div">) {
+  return <div {...props} data-slot="drawer-footer" />
+}
+
+export function DrawerForm(props: ComponentProps<"form">) {
+  return <form {...props} data-theme-part="drawer-form" />
+}
+
 export {
   DrawerBackdrop,
   DrawerClose,

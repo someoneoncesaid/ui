@@ -1,6 +1,6 @@
 "use client"
 
-import type { ReactNode } from "react"
+import { useId, useState, type ReactNode } from "react"
 import {
   Check,
   ChevronDown,
@@ -8,15 +8,18 @@ import {
   PanelLeftOpen,
 } from "lucide-react"
 import {
-  AppShell,
-  Inline,
+  Drawer,
+  DrawerBackdrop,
+  DrawerClose,
+  DrawerContent,
+  DrawerTitle,
+  DrawerTrigger,
   Input,
   InputGroup,
   Menu,
   MenuContent,
   MenuItem,
   MenuTrigger,
-  PageHeader,
   ThemeButton,
 } from "@oncesaid/ui"
 
@@ -80,7 +83,7 @@ export function SearchFilterBar({
   className,
 }: SearchFilterBarProps) {
   return (
-    <Inline toolbar className={className}>
+    <div data-theme-part="inline" data-toolbar="" className={className}>
       <InputGroup>
         {search.icon ? <span>{search.icon}</span> : null}
         <Input
@@ -93,7 +96,7 @@ export function SearchFilterBar({
       {filters.map(({ key, ...filter }) => (
         <FilterMenu key={key} {...filter} />
       ))}
-    </Inline>
+    </div>
   )
 }
 
@@ -110,8 +113,15 @@ export function ScreenHeader({
 }: ScreenHeaderProps) {
   return (
     <>
-      <PageHeader title={title} description={description} />
-      {actions !== undefined ? <Inline>{actions}</Inline> : null}
+      <div data-theme-part="page-header">
+        <div>
+          <h1>{title}</h1>
+          {description && <p>{description}</p>}
+        </div>
+      </div>
+      {actions !== undefined ? (
+        <div data-theme-part="inline">{actions}</div>
+      ) : null}
     </>
   )
 }
@@ -127,6 +137,19 @@ export type ScreenShellProps = {
   children: ReactNode
 }
 
+function MenuGlyph() {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+      <path
+        d="M3 5 H13 M3 8 H13 M3 11 H13"
+        stroke="currentColor"
+        strokeWidth={1.5}
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
+
 export function ScreenShell({
   title,
   description,
@@ -137,29 +160,72 @@ export function ScreenShell({
   toggleIcon,
   children,
 }: ScreenShellProps) {
+  const sidebarId = useId()
+  const toggleLabel = collapsed ? "展开侧栏" : "折叠侧栏"
+  const [open, setOpen] = useState(false)
   return (
-    <AppShell
-      sidebar={{
-        collapsed,
-        onToggle,
-        icon:
-          toggleIcon ??
-          (collapsed ? (
-            <PanelLeftOpen aria-hidden="true" data-mirror="" strokeWidth={3} />
-          ) : (
-            <PanelLeftClose aria-hidden="true" data-mirror="" strokeWidth={3} />
-          )),
-      }}
-      navigation={navigation}
-      header={
-        <ScreenHeader
-          title={title}
-          description={description}
-          actions={actions}
-        />
-      }
-    >
-      {children}
-    </AppShell>
+    <div data-theme-part="app-shell">
+      <aside
+        id={sidebarId}
+        data-theme-part="app-sidebar"
+        data-collapsed={collapsed || undefined}
+      >
+        <div data-theme-part="app-sidebar-bar">
+          <ThemeButton
+            variant="ghost"
+            size="sm"
+            data-theme-part="sidebar-toggle"
+            aria-label={toggleLabel}
+            title={toggleLabel}
+            aria-expanded={!collapsed}
+            aria-controls={sidebarId}
+            onClick={onToggle}
+          >
+            {toggleIcon ??
+              (collapsed ? (
+                <PanelLeftOpen aria-hidden="true" data-mirror="" strokeWidth={3} />
+              ) : (
+                <PanelLeftClose aria-hidden="true" data-mirror="" strokeWidth={3} />
+              ))}
+          </ThemeButton>
+        </div>
+        {navigation}
+      </aside>
+      <div data-theme-part="app-workspace">
+        <header data-theme-part="app-header">
+          <Drawer side="left" open={open} onOpenChange={setOpen}>
+            <DrawerTrigger
+              data-theme-part="navigation-trigger"
+              aria-label="菜单"
+            >
+              <MenuGlyph />
+            </DrawerTrigger>
+            <DrawerBackdrop />
+            <DrawerContent
+              data-theme-part="mobile-navigation"
+              onClick={(event) => {
+                if (
+                  event.target instanceof Element &&
+                  event.target.closest('[data-theme-part="navigation-item"]')
+                )
+                  setOpen(false)
+              }}
+            >
+              <div data-theme-part="inline" data-justify="between">
+                <DrawerTitle>工作区导航</DrawerTitle>
+                <DrawerClose>关闭</DrawerClose>
+              </div>
+              {navigation}
+            </DrawerContent>
+          </Drawer>
+          <ScreenHeader
+            title={title}
+            description={description}
+            actions={actions}
+          />
+        </header>
+        <main data-theme-part="app-main">{children}</main>
+      </div>
+    </div>
   )
 }

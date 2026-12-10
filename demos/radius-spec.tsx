@@ -28,7 +28,7 @@ const tiers = [
     token: "--radius-surface",
     name: "Surface",
     px: 34,
-    use: "ThemeCard · Dialog · Card · Tree",
+    use: "ThemeRoot · Dialog · Card · Tree",
     kind: "surface" as const,
   },
 ]
@@ -192,6 +192,45 @@ function Concentric() {
           </div>
         </div>
       </div>
+    </div>
+  )
+}
+
+function Nesting() {
+  return (
+    <div className="rs-nest">
+      <div className="rs-nest__surface">
+        <span className="rs-nest__tag">
+          Surface 34 · 内距 24（--space-6）
+        </span>
+        <div className="rs-nest__stack">
+          <span className="rs-nest__rowhead">
+            标题行 <em>组间距 16（--space-4）</em>
+          </span>
+          <div className="rs-nest__controls">
+            <span className="rs-nest__btn">保存更改</span>
+            <span className="rs-nest__input">项目名称</span>
+            <span className="rs-nest__badge">进行中</span>
+          </div>
+          <span className="rs-nest__note">
+            浮动控件保留各自圆角（Control 18 / 胶囊），不按外层递减
+          </span>
+        </div>
+      </div>
+      <ul className="rs-nest__rules">
+        <li>
+          <strong>间距单层负责</strong>
+          同一方向的边缘留白只由容器 padding 或子项 margin 一层承担，不要父子叠加。
+        </li>
+        <li>
+          <strong>圆角分两类</strong>
+          贴边内层按同心递减；浮在内距之内的控件保留自身 token。
+        </li>
+        <li>
+          <strong>层级逐层变化</strong>
+          表面按画布 → surface → raised → tint 逐级降，不叠同层同色无边界表面。
+        </li>
+      </ul>
     </div>
   )
 }
@@ -377,6 +416,12 @@ export default function RadiusSpec() {
         hint="内层圆角 = 外层圆角 − 内边距"
       />
       <Concentric />
+
+      <SpecSubhead
+        label="模块嵌套"
+        hint="间距一层负责；圆角分贴边与浮动"
+      />
+      <Nesting />
 
       <SpecSubhead
         label="特殊形态"

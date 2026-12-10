@@ -1,7 +1,6 @@
 import React, { useState } from "react"
 import {
   ThemeButton,
-  ThemeCard,
   type ThemeAppearance,
   type ThemeButtonVariant,
   type ThemeTone,
@@ -31,13 +30,7 @@ import {
   TabsPanel,
   TabsTab,
 } from "@oncesaid/ui"
-
-
-
-
-
-
-
+import { ThemeCard } from "../docs-site/components/theme-card"
 import {
   ArrowUpRight,
   Bell,
@@ -89,9 +82,9 @@ const tones: Array<{
   },
 ]
 
-const usageSnippet = `<ThemeCard tone="white" appearance="dark">
+const usageSnippet = `<ThemeRoot tone="white" appearance="dark">
   <ThemeButton variant="primary">保存更改</ThemeButton>
-</ThemeCard>`
+</ThemeRoot>`
 
 function PreviewButton({
   variant = "primary",
@@ -431,7 +424,7 @@ export default function Demo() {
                 <div data-slot="stack">
                   <DialogTitle>主题实现</DialogTitle>
                   <DialogDescription>
-                    使用 ThemeCard 提供主题 token，内部组件继承颜色、圆角与状态样式。
+                    使用 ThemeRoot 提供主题 token，内部组件继承颜色、圆角与状态样式。
                   </DialogDescription>
                 </div>
                 <pre className="usage-code">{usageSnippet}</pre>

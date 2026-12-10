@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react"
-import { ThemeCard, type ThemeAppearance } from "@oncesaid/ui"
+import type { ThemeAppearance } from "@oncesaid/ui"
+import { ThemeCard } from "../docs-site/components/theme-card"
 import "./styles"
 
 function readAppearance(): ThemeAppearance {

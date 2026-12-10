@@ -1,11 +1,10 @@
 import { useState } from "react"
 import {
-  Badge,
-  Inline,
   SortableDataTable,
   ThemeButton,
   type DataColumn,
 } from "@oncesaid/ui"
+import { Badge, Inline } from "../layout"
 import { projects, type Project } from "./_data"
 
 export default function Demo() {

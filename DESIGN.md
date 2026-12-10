@@ -19,7 +19,7 @@ source: "packages/ui/src/theme.css"
 
 ## Setup
 
-安装 `@oncesaid/ui`（需要 React 19），在应用入口引入组件样式，并用 `ThemeRoot`（整页）或 `ThemeCard`（局部区域）建立主题作用域：
+安装 `@oncesaid/ui`（需要 React 19），在应用入口引入组件样式，并用 `ThemeRoot` 建立整页主题作用域：
 
 ```tsx
 import { ThemeRoot } from "@oncesaid/ui"
@@ -106,7 +106,7 @@ import "@oncesaid/ui/components.css"
 | Row | `--radius-row` | 15px | 小行、页签、局部底板 |
 | Control | `--radius-control` | 18px | 按钮、输入框、Tooltip |
 | Popup | `--radius-popup` | 26px | 菜单、Combobox、Popover、Toast |
-| Surface | `--radius-surface` | 34px | ThemeCard、Dialog、大容器 |
+| Surface | `--radius-surface` | 34px | ThemeRoot、Dialog、大容器 |
 | Pill/圆 | `999px` / `50%` | — | 胶囊、圆形标记 |
 
 - 同心规则：`内圆角 = max(0px, 外圆角 − 内距 − 边框)`。例：菜单外框 26px、内距 5px、边框 1px → 选项 20px；Combobox 选项 21px；Select 内容圆角为 `calc(--radius-control + 2px)` = 20px、选项 14px。
@@ -125,7 +125,7 @@ import "@oncesaid/ui/components.css"
 ## Components
 
 - **按钮**：语义变体 `primary`（墨色填充，主操作，每上下文一个）、`secondary`（替代）、`ghost`（低强调）、`danger`（破坏性）；尺寸 sm/md/lg。优先选现有变体，不要逐个重绘按钮。成组按钮用 `ButtonGroup`（共享外框与移动高亮，逐个保留各自禁用/加载状态）。
-- **卡片与表面**：`ThemeCard`/`Panel`/`Stat` 等用表面层级与间距建秩序，先于边框；Panel 内部以分隔线分区。
+- **卡片与表面**：`ThemeRoot`/`Panel`/`Stat` 等用表面层级与间距建秩序，先于边框；Panel 内部以分隔线分区。（`Panel`/`Stat` 为 demo 本地布局组件，不属于 `@oncesaid/ui` 公开导出。）
 - **表单**：用库字段组件（Field 体系），背景/文字/占位/边框/焦点/错误/禁用保持一致。字段获得焦点时靠主文字色边框反馈（去 outline 与阴影），错误时为危险色边框与错误文字；只读不等于禁用，保留可读性。
 - **状态**：成功/警告/危险仅用于对应语义，并配文字或可访问标签，不要只靠颜色传达状态。
 - **浮层**：Dialog、Drawer、BottomSheet、Popover、Menu、Tooltip 等用库组件，保留焦点圈定与返回、Escape、碰撞翻侧等行为，不要用自定义 div 绕过。

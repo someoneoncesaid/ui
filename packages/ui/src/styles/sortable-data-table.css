@@ -329,6 +329,19 @@
     text-align: center !important;
   }
 
+  /* Progress bars rendered inside a cell stay compact. */
+  [data-slot="data-table"] [data-slot="progress"] {
+    width: clamp(96px, 10vw, 160px);
+    flex-wrap: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  [data-slot="data-table"] [data-slot="progress-track"] {
+    height: 4px;
+    padding: 0;
+    background: var(--tint);
+    box-shadow: none;
+  }
+
   @media (hover: hover) and (pointer: fine) {
     [data-slot="data-table"] tbody tr:hover td {
       --cell-fill: color-mix(
@@ -600,33 +613,11 @@
       box-shadow: none;
     }
 
-    /* Cells holding an inline group (avatar + name, icon + label) wrap as a unit instead of squeezing the group apart. */
-    [data-slot="data-table"] td:has(> [data-theme-part="inline"]) {
-      flex-shrink: 0;
-    }
-
-    [data-slot="data-table"] td [data-theme-part="inline"] {
-      flex-wrap: nowrap;
-    }
-
     /* Action cells get their own full-width line below the details instead of squeezing onto the details line. */
     [data-slot="data-table"] td[data-align="end"]:has(button) {
       order: 3;
       flex: 1 1 100%;
       margin-top: var(--space-2);
-    }
-
-    [data-slot="data-table"] td[data-align="end"]:has(button) > [data-theme-part="inline"] {
-      justify-content: flex-end;
-      gap: var(--space-2);
-    }
-
-    /* Multiple inline actions share the row evenly, so touch targets stay consistent. */
-    [data-slot="data-table"]
-      td[data-align="end"]:has(button)
-      > [data-theme-part="inline"]
-      > button {
-      flex: 1 1 0;
     }
 
     [data-slot="data-table"] td[data-slot="data-table-select-cell"] {

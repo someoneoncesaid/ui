@@ -1,7 +1,6 @@
 import { useState } from "react"
 import { MoreHorizontal } from "lucide-react"
 import {
-  Badge,
   Menu,
   MenuContent,
   MenuItem,
@@ -10,6 +9,7 @@ import {
   SortableDataTable,
   type DataColumn,
 } from "@oncesaid/ui"
+import { Badge } from "../layout"
 import { projects, type Project } from "./_data"
 
 export default function Demo() {
