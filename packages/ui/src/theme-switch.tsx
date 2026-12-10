@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, type ReactNode } from "react"
+import { useRef, useState, type ReactNode } from "react"
 import {
   SegmentedControl,
   SegmentedControlIndicator,
@@ -10,6 +10,9 @@ import {
 import { MonitorIcon, MoonIcon, SunIcon } from "./icons"
 
 export type ThemeSwitchValue = "light" | "dark" | "system"
+
+/** Page-transition style used when `revealOnChange` runs a view transition. */
+export type ThemeSwitchVariant = "reveal" | "eclipse" | "split" | "rise"
 
 type SegmentedDetails = Parameters<
   NonNullable<SegmentedControlProps["onValueChange"]>
@@ -25,6 +28,17 @@ export type ThemeSwitchProps = Omit<
   defaultValue?: ThemeSwitchValue
   /** 模式变化回调；`system` 表示跟随系统偏好，由调用方解析为实际外观。 */
   onValueChange?: (value: ThemeSwitchValue, details: SegmentedDetails) => void
+  /**
+   * 是否用圆形扩散过渡包裹变化回调（点击点为圆心）；不支持 View
+   * Transitions 或减少动态效果时直接回调。默认关闭。
+   */
+  revealOnChange?: boolean
+  /**
+   * 页面过渡样式（仅 `revealOnChange` 时生效）：`reveal` 从按钮中心扩散、
+   * `eclipse` 横扫过页、`split` 从中央细缝展开、`rise` 自底部升起。
+   * 同时决定深色档图标的微移方向。默认 `reveal`。
+   */
+  variant?: ThemeSwitchVariant
   /** 是否显示文字标签，默认显示；关闭时仅图标并以 aria-label 命名。 */
   showLabels?: boolean
   /** 三个档位的自定义标签。 */
@@ -51,17 +65,63 @@ export function ThemeSwitch({
   value,
   defaultValue = "system",
   onValueChange,
+  revealOnChange = false,
+  variant = "reveal",
   showLabels = true,
   labels,
   ...props
 }: ThemeSwitchProps) {
   const [uncontrolled, setUncontrolled] = useState<ThemeSwitchValue>(defaultValue)
   const current = value === undefined ? uncontrolled : value
+  const clickOrigin = useRef<{ x: number; y: number } | null>(null)
+  const transitioning = useRef(false)
 
   const handleChange = (next: string | null, details: SegmentedDetails) => {
     if (next !== "light" && next !== "dark" && next !== "system") return
-    if (value === undefined) setUncontrolled(next)
-    onValueChange?.(next, details)
+    const applyChange = () => {
+      if (value === undefined) setUncontrolled(next)
+      onValueChange?.(next, details)
+    }
+    const doc = document as Document & {
+      startViewTransition?: (callback: () => void) => {
+        finished: Promise<void>;
+      };
+    }
+    const origin = clickOrigin.current
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches
+    if (
+      !revealOnChange ||
+      !doc.startViewTransition ||
+      reduced ||
+      !origin ||
+      transitioning.current
+    ) {
+      applyChange()
+      return
+    }
+    transitioning.current = true
+    const rootEl = document.documentElement
+    const radius = Math.hypot(
+      Math.max(origin.x, window.innerWidth - origin.x + 200),
+      Math.max(origin.y, window.innerHeight - origin.y + 200)
+    )
+    rootEl.style.setProperty("--ts-vt-x", `${origin.x}px`)
+    rootEl.style.setProperty("--ts-vt-y", `${origin.y}px`)
+    rootEl.style.setProperty("--ts-vt-r", `${radius}px`)
+    rootEl.dataset.themeSwitching = ""
+    rootEl.dataset.tsVariant = variant
+    const cleanup = () => {
+      transitioning.current = false
+      delete rootEl.dataset.themeSwitching
+      delete rootEl.dataset.tsVariant
+      rootEl.style.removeProperty("--ts-vt-x")
+      rootEl.style.removeProperty("--ts-vt-y")
+      rootEl.style.removeProperty("--ts-vt-r")
+    }
+    const transition = doc.startViewTransition(applyChange)
+    transition.finished.then(cleanup, cleanup)
   }
 
   const shared = {
@@ -70,43 +130,55 @@ export function ThemeSwitch({
     "aria-label": props["aria-label"] ?? "主题切换",
   }
 
+  const captureOrigin = (event: React.MouseEvent) => {
+    clickOrigin.current = { x: event.clientX, y: event.clientY }
+  }
+
   if (showLabels) {
     return (
-      <SegmentedControl
-        {...shared}
-        data-theme-switch=""
-        {...props}
-        options={MODES.map(({ value: mode, label, Icon }) => ({
-          value: mode,
-          label: (
-            <>
-              <Icon />
-              {labels?.[mode] ?? label}
-            </>
-          ),
-        }))}
-      />
+      <div onClickCapture={captureOrigin} style={{ display: "contents" }}>
+        <SegmentedControl
+          {...shared}
+          data-theme-switch=""
+          data-variant={variant}
+          data-current-value={current ?? ""}
+          {...props}
+          options={MODES.map(({ value: mode, label, Icon }) => ({
+            value: mode,
+            label: (
+              <>
+                <Icon />
+                {labels?.[mode] ?? label}
+              </>
+            ),
+          }))}
+        />
+      </div>
     )
   }
 
   return (
-    <SegmentedControl
-      {...shared}
-      data-theme-switch=""
-      data-icon-only=""
-      {...props}
-    >
-      <SegmentedControlIndicator />
-      {MODES.map(({ value: mode, name, Icon }) => (
-        <SegmentedControlItem
-          key={mode}
-          value={mode}
-          aria-label={name}
-          title={name}
-        >
-          <Icon />
-        </SegmentedControlItem>
-      ))}
-    </SegmentedControl>
+    <div onClickCapture={captureOrigin} style={{ display: "contents" }}>
+      <SegmentedControl
+        {...shared}
+        data-theme-switch=""
+        data-icon-only=""
+        data-variant={variant}
+        data-current-value={current ?? ""}
+        {...props}
+      >
+        <SegmentedControlIndicator />
+        {MODES.map(({ value: mode, name, Icon }) => (
+          <SegmentedControlItem
+            key={mode}
+            value={mode}
+            aria-label={name}
+            title={name}
+          >
+            <Icon />
+          </SegmentedControlItem>
+        ))}
+      </SegmentedControl>
+    </div>
   )
 }

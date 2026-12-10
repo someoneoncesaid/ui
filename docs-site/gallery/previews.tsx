@@ -106,6 +106,7 @@ import {
   TriggerMenu,
   Waterfall,
   ThemeButton,
+  ThemeSwitch,
   createLocalStorage,
   createPreference,
   createToaster,
@@ -415,6 +416,10 @@ function SegmentedControlPreview() {
       ]}
     />
   )
+}
+
+function ThemeSwitchPreview() {
+  return <ThemeSwitch aria-label="外观模式" defaultValue="light" />
 }
 
 const galleryView = createPreference({
@@ -1256,6 +1261,12 @@ export const GALLERY_GROUPS: GalleryGroup[] = [
         name: "Segmented Control",
         description: "分段切换视图",
         Preview: SegmentedControlPreview,
+      },
+      {
+        slug: "theme-switch",
+        name: "Theme Switch",
+        description: "浅色、深色或跟随系统",
+        Preview: ThemeSwitchPreview,
       },
       {
         slug: "preferences",

@@ -29,7 +29,7 @@ export default function Demo() {
   return (
     <div data-slot="stack">
       <div data-slot="controls">
-        <ThemeSwitch value={mode} onValueChange={setMode} />
+        <ThemeSwitch revealOnChange value={mode} onValueChange={setMode} />
       </div>
       <p data-slot="log">
         模式：

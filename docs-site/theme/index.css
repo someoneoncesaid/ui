@@ -6,3 +6,40 @@
 .rp-nav-screen-appearance {
   display: none !important;
 }
+
+/* The nav sits on transparent/hero backgrounds, so the library
+   ThemeSwitch's solid tint track reads as a dark slab in dark mode.
+   Blend it into the nav: transparent track, tinted indicator only. */
+.rp-nav [data-theme-switch],
+.rp-nav-screen [data-theme-switch] {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.rp-nav [data-theme-switch] [data-slot="segmented-control-indicator"],
+.rp-nav-screen [data-theme-switch] [data-slot="segmented-control-indicator"] {
+  background: color-mix(in srgb, var(--rp-c-text-1) 12%, transparent) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.rp-nav [data-theme-switch] [data-slot="segmented-control-item"],
+.rp-nav-screen [data-theme-switch] [data-slot="segmented-control-item"] {
+  color: var(--rp-c-text-2) !important;
+}
+
+.rp-nav
+  [data-theme-switch]
+  [data-slot="segmented-control-item"]:is(
+    [data-checked],
+    [aria-checked="true"]
+  ),
+.rp-nav-screen
+  [data-theme-switch]
+  [data-slot="segmented-control-item"]:is(
+    [data-checked],
+    [aria-checked="true"]
+  ) {
+  color: var(--rp-c-text-0) !important;
+}
