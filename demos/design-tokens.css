@@ -1048,6 +1048,206 @@
   text-align: right;
 }
 
+/* Spacing scenes: one card per layer, mock drawn at real token sizes. */
+
+.dt-root .dt-scenes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.dt-root .dt-scene {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--tile-border);
+  border-radius: var(--radius-row);
+  background: var(--tile-surface);
+}
+
+.dt-root .dt-scene__head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dt-root .dt-scene__head strong {
+  color: var(--tile-ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dt-root .dt-scene__head span {
+  color: var(--tile-ink-3);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.dt-root .dt-scene__mock {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-height: 96px;
+  padding: var(--space-6);
+  border-radius: var(--radius-row);
+  background: var(--tile-surface-2);
+  overflow: hidden;
+}
+
+.dt-root .dt-mock__outer {
+  position: absolute;
+  inset: var(--space-3) var(--space-3) var(--space-3) var(--space-3);
+  border: 1px dashed color-mix(in srgb, var(--tile-accent) 55%, transparent);
+  border-radius: 10px;
+}
+
+.dt-root .dt-mock__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.dt-root .dt-mock__bar {
+  display: block;
+  width: 58%;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--tile-surface);
+  box-shadow: 0 0 0 1px var(--tile-border);
+}
+
+.dt-root .dt-mock__bar--wide {
+  width: 82%;
+}
+
+.dt-root .dt-mock__bar--short {
+  width: 34%;
+}
+
+.dt-root .dt-scene__mock--module {
+  padding: 0;
+  gap: 0;
+}
+
+.dt-root .dt-mock__panelhead {
+  display: block;
+  height: 22px;
+  border-bottom: 1px solid var(--tile-border);
+  background:
+    linear-gradient(var(--tile-surface), var(--tile-surface)) 14px 6px / 38% 9px no-repeat,
+    var(--tile-surface-2);
+}
+
+.dt-root .dt-scene__mock--module .dt-mock__inner {
+  padding: var(--space-6);
+}
+
+.dt-root .dt-scene__mock--overlay {
+  gap: var(--space-2);
+  padding: var(--space-4);
+}
+
+.dt-root .dt-mock__trigger {
+  display: block;
+  width: 46%;
+  height: 22px;
+  border: 1px solid var(--tile-control-border);
+  border-radius: var(--radius-row);
+  background: var(--tile-surface);
+}
+
+.dt-root .dt-mock__popup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 72%;
+  padding: var(--space-4);
+  border-radius: var(--radius-row);
+  background: var(--tile-surface);
+  box-shadow:
+    0 0 0 1px var(--tile-border),
+    0 8px 20px rgb(0 0 0 / 8%);
+}
+
+.dt-root .dt-scene__mock--component {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.dt-root .dt-mock__input {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--tile-control-border);
+  border-radius: var(--radius-control);
+  background: var(--tile-surface);
+  color: var(--tile-ink-3);
+  font-size: 12px;
+}
+
+.dt-root .dt-mock__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 34px;
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--tile-ink);
+  color: var(--tile-bg);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.dt-root .dt-mock__icon {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: currentColor;
+  opacity: 0.75;
+}
+
+.dt-root .dt-scene__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dt-root .dt-scene__row {
+  display: grid;
+  grid-template-columns: 86px minmax(0, 1fr) 30px;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.dt-root .dt-scene__row code {
+  overflow: hidden;
+  color: var(--tile-accent);
+  font: 600 10px/1.4 var(--tile-font-mono);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dt-root .dt-scene__use {
+  color: var(--tile-ink-2);
+}
+
+.dt-root .dt-scene__value {
+  color: var(--tile-ink-3);
+  font: 400 10px/1.4 var(--tile-font-mono);
+  text-align: right;
+}
+
 .dt-root .dt-radii {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1389,6 +1589,10 @@
   }
 
   .dt-root .dt-space-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dt-root .dt-scenes {
     grid-template-columns: minmax(0, 1fr);
   }
 

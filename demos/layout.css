@@ -90,7 +90,7 @@
   [data-theme-part="navigation-item"][data-slot="button"] {
     display: flex;
     justify-content: flex-start;
-    gap: var(--space-3);
+    gap: var(--space-2);
     width: 100%;
     padding-inline: var(--space-3);
     background: transparent;
@@ -180,7 +180,7 @@
      muted text, and the muted percentage next to a progress bar. */
   [data-slot="data-table"] td [data-theme-part="stack"] {
     align-items: flex-start;
-    gap: 2px;
+    gap: var(--space-1);
   }
   [data-slot="data-table"] td [data-theme-part="stack"] > [data-variant="ghost"] {
     min-height: 0;
@@ -199,6 +199,21 @@
   [data-slot="data-table"] [data-slot="progress"] [data-theme-part="text"] {
     flex: none;
     white-space: nowrap;
+  }
+
+  [data-slot="data-table"] td[data-label="项目名称"] [data-theme-part="text"][title] {
+    max-inline-size: 100%;
+  }
+
+  @media (width > 620px) {
+    [data-slot="data-table"]:has(td[data-label="项目名称"]) {
+      min-inline-size: 752px;
+    }
+
+    [data-slot="data-table"]:has(td[data-label="项目名称"])
+      td:is([data-label="负责人"], [data-label="状态"], [data-label="截止日期"]) {
+      white-space: nowrap;
+    }
   }
 
   /* Folded (narrow) table layout: cells holding a demo inline group wrap as

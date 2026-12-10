@@ -10,7 +10,10 @@ import { Field, FieldLabel } from "@ui-sdk/react/field"
 import { CloseIcon } from "./icons"
 import { TextControlMessages } from "./text-control-messages"
 
-export type InputProps = ComponentProps<typeof InputPrimitive> & {
+export type InputProps = Omit<
+  ComponentProps<typeof InputPrimitive>,
+  "size"
+> & {
   /** 标签 */
   label?: ReactNode
   /** 辅助说明 */
@@ -21,6 +24,8 @@ export type InputProps = ComponentProps<typeof InputPrimitive> & {
   prefix?: ReactNode
   /** 是否显示清除按钮 */
   clearable?: boolean
+  /** 控件尺寸，默认 md（44px）；sm 为 36px，lg 为 50px。 */
+  size?: "sm" | "md" | "lg"
 }
 
 export function Input({
@@ -29,12 +34,15 @@ export function Input({
   error,
   prefix,
   clearable,
+  size,
   ...props
 }: InputProps) {
-  const input = <InputPrimitive {...props} />
+  const sizeProps =
+    size && size !== "md" ? { "data-size": size } : {}
+  const input = <InputPrimitive {...sizeProps} {...props} />
   const control =
     prefix !== undefined || clearable ? (
-      <InputGroup>
+      <InputGroup {...sizeProps}>
         {prefix !== undefined ? <span>{prefix}</span> : null}
         {input}
         {clearable ? (

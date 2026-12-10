@@ -12,7 +12,7 @@ import { TextControlMessages } from "./text-control-messages"
 
 export type SearchProps = Omit<
   ComponentProps<typeof InputPrimitive>,
-  "type"
+  "type" | "size"
 > & {
   /** 标签 */
   label?: ReactNode
@@ -25,6 +25,8 @@ export type SearchProps = Omit<
    * 隐藏后输入框占满整行。默认显示。
    */
   clearable?: boolean
+  /** 控件尺寸，默认 md（44px）；sm 为 36px，lg 为 50px。 */
+  size?: "sm" | "md" | "lg"
 }
 
 export function Search({
@@ -32,10 +34,14 @@ export function Search({
   description,
   error,
   clearable = true,
+  size,
   ...props
 }: SearchProps) {
   const control = (
-    <InputGroup data-search="">
+    <InputGroup
+      data-search=""
+      {...(size && size !== "md" ? { "data-size": size } : {})}
+    >
       <span data-slot="search-icon">
         <SearchIcon />
       </span>

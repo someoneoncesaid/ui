@@ -1,0 +1,55 @@
+# 设计规范
+
+`@oncesaid/ui` 的全部组件共享一套以 `--tile-*` 为源的语义 token。规范按专题拆分在左侧导航：色彩、字体、圆角、阴影、间距与布局定义视觉基础；光标、悬停与焦点、动效、图标与无障碍定义交互行为。每篇都以可操作的可视化面板呈现当前 token 的真实计算值。
+
+## 作用域
+
+`ThemeRoot` 通过 `tone` 和 `appearance` 建立主题作用域，作用域内的所有组件共享同一套 token，并映射到 ui-sdk 的 `--ui-*` 变量。
+
+```tsx
+import { ThemeRoot, ThemeButton } from "@oncesaid/ui"
+import "@oncesaid/ui/components.css"
+
+export function Example() {
+  return (
+    <ThemeRoot tone="white" appearance="dark">
+      <ThemeButton>保存更改</ThemeButton>
+    </ThemeRoot>
+  )
+}
+```
+
+`white` 是默认色调：未显式传入 `appearance` 时跟随系统明暗偏好，传入 `light` 或 `dark` 可以固定外观。`paper` 是暖白画布，`ink` 使用深色表面，`klein` 以纯白画布搭配克莱因蓝强调。自定义控件可以读取最近一层主题的 `--tile-bg`、`--tile-surface`、`--tile-ink`、`--tile-border`、`--tile-accent`、`--tile-accent-tint` 与 `--tile-accent-ink`。
+
+## 与 ui-sdk 的映射
+
+主题 token 同时提供给 ui-sdk 组件，常用的对应关系如下：
+
+| 主题 token              | ui-sdk token       | 用途     |
+| ----------------------- | ------------------ | -------- |
+| `--tile-bg`             | `--ui-background`  | 画布     |
+| `--tile-ink`            | `--ui-foreground`  | 主要文字 |
+| `--tile-surface-2`      | `--ui-muted`       | 次级填充 |
+| `--tile-control-border` | `--ui-input`       | 输入描边 |
+| `--tile-accent`         | `--ui-primary`     | 主要操作 |
+| `--tile-danger`         | `--ui-destructive` | 危险操作 |
+| `--tile-overlay`        | `--ui-overlay`     | 遮罩     |
+
+`--ui-radius`、`--ui-spacing` 与 `--ui-font-size` 继续沿用控件尺寸：18px 圆角、4px 间距基准和 14px 控件字号。
+
+完整界面示例见 [项目管理工作台](/admin)。各专题的权威细则同时维护在仓库的 `VISUAL_GUIDELINES.md` 与 `DESIGN.md` 中。
+
+## 验证
+
+- `npm test` 检查主题 API、尺寸 token 与保留色调的对比度。
+- `pnpm run test:browser palette` 在浏览器中验证默认明暗主题角色色（页面指向 `/design/color` 或任意组件页）。
+- `pnpm run test:browser popups` 对照参考测量字号、字重、行高、内边距和间距。
+- `pnpm run test:browser controls` 检查基础控件尺寸、按压、键盘、RTL、暗色与减少动态效果。
+- `pnpm run test:browser dialog` 检查 Dialog/Drawer 尺寸、焦点、关闭、重开与窄屏。
+- `pnpm run test:browser calendar` 检查 Calendar 圆盘、翻月、Today 与减少动态效果。
+
+浏览器检查连接已运行的文档站，地址可通过 `THEME_TEST_URL` 指定。
+
+## ThemeRoot API
+
+<API moduleName="theme-root" />

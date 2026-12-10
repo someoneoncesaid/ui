@@ -86,6 +86,7 @@ import {
   MessageCircle,
   MoreHorizontal,
   Plus,
+  Ruler,
   Settings2,
   Trash2,
   TriangleAlert,
@@ -105,6 +106,7 @@ import "@oncesaid/ui/components.css"
 import "@oncesaid/filter-bar/styles.css"
 import "./layout.css"
 import "./admin-notifications.css"
+import "./admin-spec-overlay.css"
 
 type Page = "projects" | "overview" | "members" | "settings"
 type Notice = {
@@ -396,6 +398,7 @@ function WorkspaceDemo({
   const [selected, setSelected] = React.useState<string[]>([])
   const [editing, setEditing] = React.useState<string | null>(null)
   const [drawerOpen, setDrawerOpen] = React.useState(false)
+  const [specOverlay, setSpecOverlay] = React.useState(false)
   const [draft, setDraft] = React.useState<Draft>(emptyDraft)
   const [removing, setRemoving] = React.useState<string[]>([])
   const [noticeFilter, setNoticeFilter] = React.useState<"all" | "unread">(
@@ -685,6 +688,7 @@ function WorkspaceDemo({
     },
     {
       key: "owner",
+      width: 96,
       label: "负责人",
       sortable: false,
       render: (_value, project) => (
@@ -695,6 +699,7 @@ function WorkspaceDemo({
     },
     {
       key: "status",
+      width: 84,
       label: "状态",
       sortable: false,
       render: (_value, project) => (
@@ -703,6 +708,7 @@ function WorkspaceDemo({
     },
     {
       key: "progress",
+      width: 136,
       label: "进度",
       sortable: false,
       render: (_value, project) => (
@@ -719,9 +725,10 @@ function WorkspaceDemo({
         </Progress>
       ),
     },
-    { key: "due", label: "截止日期" },
+    { key: "due", label: "截止日期", width: 112 },
     {
       key: "actions",
+      width: 72,
       label: "操作",
       sortable: false,
       render: (_value, project) => (
@@ -761,7 +768,7 @@ function WorkspaceDemo({
   ]
 
   return (
-    <ThemeRoot>
+    <ThemeRoot data-spec-overlay={specOverlay ? "" : undefined}>
       <ScreenShell
         title={titles[page]}
         collapsed={collapsed}
@@ -812,6 +819,17 @@ function WorkspaceDemo({
                   新窗口
                 </ThemeButton>
               ) : null}
+              <ThemeButton
+                variant="ghost"
+                size="sm"
+                aria-pressed={specOverlay}
+                aria-label="间距圆角规范蒙层"
+                title="间距圆角规范蒙层"
+                onClick={() => setSpecOverlay((value) => !value)}
+              >
+                <Ruler aria-hidden="true" strokeWidth={2.25} />
+                规范
+              </ThemeButton>
               <Popover>
                 <span className="admin-notifications__bell">
                   <PopoverTrigger
@@ -1063,6 +1081,7 @@ function WorkspaceDemo({
             <Inline justify="between">
               <Inline toolbar>
                 <Search
+                  size="sm"
                   aria-label="搜索项目"
                   placeholder="搜索项目、编号或负责人"
                   value={search}

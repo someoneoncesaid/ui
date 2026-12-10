@@ -1,0 +1,27 @@
+import { BrowserOnly } from "@rspress/core/runtime";
+import DesignTokens from "../../../demos/design-tokens";
+
+# 色彩 Color
+
+全部颜色从语义角色 token 读取，不在组件内固定亮色或暗色值。面板顶部先并排展示默认 `white` 色调浅色与深色的主要配色；其后可切换色调与外观，色板实时预览同步更新，点击任意色板即可复制 CSS 变量。
+
+<BrowserOnly fallback={<p>此示例在浏览器中渲染。</p>}>
+  {() => <DesignTokens only="color" />}
+</BrowserOnly>
+
+## 角色层级
+
+| 角色 | 主题 token | 组件别名 |
+| --- | --- | --- |
+| 画布 | `--tile-bg` | `--paper` |
+| 基础表面 | `--tile-surface` | `--surface-1` |
+| 抬升表面 | `--tile-surface-raised` | `--surface-2` |
+| 次级填充 | `--tile-surface-2` | `--tint` / `--surface-3` |
+| 主文字 | `--tile-ink` | `--ink` |
+| 次文字 | `--tile-ink-2` | `--muted` |
+| 弱文字、占位 | `--tile-ink-3` | `--quiet` |
+| 普通边框 / 控件边框 / 分隔线 | `--tile-border` / `--tile-control-border` / `--tile-rule` | `--line-button` 等细边框别名 |
+| 强调与危险 | `--tile-accent(-hover/-tint/-ink)`、`--tile-danger(-tint)` | `--accent`、`--danger` |
+| 模态遮罩 | `--tile-overlay` | `--backdrop` |
+
+注意 `--surface-2` 是抬升表面，不是 `--tile-surface-2`。主要操作在默认 `white` 主题中使用中性色，危险、成功、警告才使用语义色；层级优先通过填充、文字明度与边框表达，不为每个组件新增装饰色。

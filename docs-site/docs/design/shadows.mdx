@@ -1,0 +1,20 @@
+import { BrowserOnly } from "@rspress/core/runtime";
+import DesignTokens from "../../../demos/design-tokens";
+
+# 阴影 Shadows
+
+阴影由主题计算，暗色外观使用更深的扩散，避免浮层与背景粘连。部分阴影 token 内含细描边，组合实边框前先检查是否重复。
+
+<BrowserOnly fallback={<p>此示例在浏览器中渲染。</p>}>
+  {() => <DesignTokens only="shadow" />}
+</BrowserOnly>
+
+## 层级选用
+
+| 层级 | 变量 | 适用场景 |
+| --- | --- | --- |
+| 静态控件 | `--shadow-drop` / `--shadow-1` | 按钮、小卡片、字段 |
+| 抬升表面 | `--shadow-2` | 可操作卡片、悬停浮起的表面 |
+| 浮层 | `--tile-shadow-floating`（回退 `--shadow-float` / `--shadow-3`） | 菜单、Popover、Dialog |
+
+新增浮层沿用现有写法 `var(--tile-shadow-floating, var(--shadow-float))` 保留明暗适配，不要另抄一组阴影数值。输入框以 1px 实边框表达边界（见[悬停与焦点](/design/hover-focus)），不要用加深阴影代替边框状态，也不要通过增加边框粗细表达焦点，以免布局抖动。

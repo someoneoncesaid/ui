@@ -1,0 +1,39 @@
+import { BrowserOnly } from "@rspress/core/runtime";
+import StateSpec from "../../../demos/state-spec";
+
+# 悬停与焦点 Hover & Focus
+
+悬停表达「指针可达」，焦点表达「键盘所在」——两者共用同一套状态颜色与几何稳定原则：只动颜色，不动尺寸与位置。按住按钮、移动指针或按 Tab 键即可在下方体验。
+
+<BrowserOnly fallback={<p>此示例在浏览器中渲染。</p>}>
+  {() => <StateSpec />}
+</BrowserOnly>
+
+## 悬停
+
+- 悬停样式只在 `(hover: hover) and (pointer: fine)` 下生效，避免触摸设备粘滞到按下状态。
+- 悬停只动颜色（表面填充、边框色、文字 alpha），不动宽高、变换与间距，避免锚点与底板跳动。
+- 悬停与按下、展开状态叠加判定：触发器用填充与边框反馈打开状态；键盘高亮（highlighted）与已选（selected）必须能分辨。
+- 已禁用与 pending 状态不响应悬停；只读保留可读性，沿用字段默认外观，不等同禁用。
+
+## 焦点
+
+焦点可见性分两条路径：普通交互元素用描边环，文本输入用边框变色。两者都不得引起布局位移。
+
+### 普通交互元素
+
+- `:focus-visible` 时显示 2px 描边（强调色系，偏移 2px），仅在键盘或等效输入方式下出现，指针点击不显示。
+- 描边使用 `outline` 而不是加粗边框，避免控件尺寸变化与相邻元素挤压。
+- 浮层锚点（带 `aria-haspopup` 或 combobox 触发器）按下与悬停时保持几何稳定，只变色不缩放，确保浮层测量不到位移。
+- 焦点环颜色随主题角色走（`--control-focus-ring` 为强调色的低透明光晕配合描边），深色外观下可辨认。
+
+### 输入类控件
+
+- Input、Textarea、PasswordInput、NumberInput、Search 等在 `focus / focus-within` 时以主文字色（`--ink`）边框反馈，去除 outline 与投影光晕；外壳类控件（InputGroup、DateInput 等）以 `:has(input:focus-visible)` 同步整壳变色。其悬停同样走边框变色，与焦点共用规则。
+- 错误状态下边框与错误文字使用危险色，与焦点组合时以危险色优先。
+- 不要给字段叠加通用焦点光晕，也不要把「去除 outline」推广到按钮等非输入控件；只有输入类按此例外处理。
+
+### 焦点管理
+
+- Dialog / Drawer 打开时焦点进入内容，关闭后回到触发器；退出中的浮层不再可操作、不可聚焦。
+- 键盘导航（方向键、Tab、Escape、Enter/Space）由 ui-sdk 的状态与 ARIA 属性驱动，组件通过真实 ARIA、`data-slot` 与状态属性匹配，不用 div 冒充按钮或选项。

@@ -10,7 +10,7 @@ export function SpecRoot({
   name,
   children,
 }: {
-  name: "radius" | "state" | "motion"
+  name: "radius" | "state" | "motion" | "space" | "layout"
   children: ReactNode
 }) {
   const appearance = useDocsAppearance()

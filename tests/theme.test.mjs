@@ -351,6 +351,7 @@ test("the admin demo only composes the public theme components and stylesheet", 
       "@oncesaid/filter-bar/styles.css",
       "./layout.css",
       "./admin-notifications.css",
+      "./admin-spec-overlay.css",
     ]
   )
   function visit(node) {

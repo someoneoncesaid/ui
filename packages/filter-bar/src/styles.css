@@ -6,6 +6,7 @@
 
 @scope ([data-theme-components]) {
   [data-theme-part="app-shell"] {
+    --app-content-max: 1480px;
     display: flex;
     min-height: 100dvh;
     background: color-mix(in srgb, var(--ink) 3%, var(--surface-1));
@@ -94,14 +95,20 @@
     flex-wrap: wrap;
     gap: var(--space-3);
     min-height: 44px;
-    padding: var(--space-3) var(--space-6);
+    padding-block: var(--space-3);
+    /* Aligns with app-main's centered content column on wide viewports;
+       the bottom border still spans the full workspace width. */
+    padding-inline: max(
+      var(--space-6),
+      calc((100% - var(--app-content-max)) / 2 + var(--space-6))
+    );
     border-bottom: 1px solid var(--line-faint);
   }
   [data-theme-part="app-main"] {
     display: flex;
     flex-direction: column;
     gap: var(--space-6);
-    max-width: 1480px;
+    max-width: var(--app-content-max);
     margin-inline: auto;
     padding: var(--space-6);
   }
@@ -167,7 +174,7 @@
     gap: var(--space-6);
     width: min(280px, calc(100vw - 24px));
     height: 100dvh;
-    padding: var(--space-4);
+    padding: var(--space-5);
     background: var(--surface-1);
   }
   [data-theme-part="mobile-navigation"] [data-slot="drawer-title"] {

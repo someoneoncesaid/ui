@@ -1,0 +1,41 @@
+import { Search, Plus, Check, Bell, ChevronDown, Settings2, X, Download } from "lucide-react";
+
+# 图标 Icons
+
+普通图标为 16px，跟随文字颜色（`currentColor`），不拉伸、不变形。库内图标为手绘 SVG（viewBox 16 或 18，描边 1.5–1.75）；演示与业务代码使用 Lucide 时同样取 16px，描边默认按所在控件选取。
+
+<div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", gap: "28px", padding: "20px 0" }}>
+  <span style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", gap: "8px", fontSize: "12px" }}>
+    <Search size={16} aria-hidden="true" />
+    16px 常规
+  </span>
+  <span style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", gap: "8px", fontSize: "12px" }}>
+    <Plus size={16} strokeWidth={3} aria-hidden="true" />
+    16px 粗描边
+  </span>
+  <span style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", gap: "8px", fontSize: "12px" }}>
+    <Bell size={18} aria-hidden="true" />
+    18px
+  </span>
+  <span style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", gap: "8px", fontSize: "12px" }}>
+    <Settings2 size={20} aria-hidden="true" />
+    20px
+  </span>
+  <span style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", gap: "8px", fontSize: "12px" }}>
+    <Download size={24} aria-hidden="true" />
+    24px
+  </span>
+</div>
+
+## 规则
+
+| 场景 | 尺寸 | 说明 |
+| --- | --- | --- |
+| 行内图标（按钮、输入前缀、菜单、导航） | `--size-icon` 16px | 与 14px 文字同行，图标与文字间隙 `--space-2` 8px |
+| 拇指与勾选类小标记 | 14px | 库内符号沿用同类部件的既有尺寸，不新造中间档 |
+| 独立图标按钮之外的强调图标 | 18–24px | 仅空状态、引导等独立陈列场景，行内不放大 |
+
+- 图标颜色继承文字色：默认跟随 `--muted` / 当前前景，聚焦或选中时转 `--ink` 或强调色，不单独配色（状态图标的语义色除外）。
+- 纯图标按钮必须有 `aria-label`；装饰图标加 `aria-hidden="true"`。
+- 同一控件内的图标描边保持一致：库内图标遵循其手绘描边（1.5–1.75），Lucide 在界面行内用 2.25、细小字形（如加号类小符号）可用 3，不要在同排混用粗细跳变明显的图标。
+- 图标容器 `flex: none`，禁止被布局挤压；长标签场景优先截断文字而不是压缩图标。

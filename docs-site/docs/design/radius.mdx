@@ -1,0 +1,25 @@
+import { BrowserOnly } from "@rspress/core/runtime";
+import RadiusSpec from "../../../demos/radius-spec";
+
+# 圆角 Radius
+
+组件库使用「**四级基础圆角 + 同心嵌套递减**」规则。下面的面板把圆角标尺、嵌套公式与常见场景放在一起：切换外框与内边距，即可看到内层圆角的实时计算结果；卡片、浮层、工具栏与抽屉会同步展示真实弧度。
+
+<BrowserOnly fallback={<p>此示例在浏览器中渲染。</p>}>
+  {() => <RadiusSpec />}
+</BrowserOnly>
+
+## 同心嵌套速查
+
+贴边内层（与外壳共用边缘弧线）按 `内层圆角 = 外层圆角 − 内距 − 边框` 递减，浮动控件保留自身 token（Control 18px）；微型控件（边长 < 24px）独立收敛。
+
+| 嵌套组合 | 外层 | 内距 + 边框 | 内层圆角 |
+| --- | --- | --- | --- |
+| 菜单 Menu | Popup 26px | 5px + 1px | 20px（`calc(--radius-popup - 6px)`） |
+| Combobox | Popup 26px | 5px + 1px | 21px（`calc(--radius-popup - 5px)`） |
+| Select | 20px（`calc(--radius-control + 2px)`） | 6px + 1px | 14px（`calc(--radius-control - 4px)`） |
+| ToggleGroup | Control 18px | 3px + 1px | 15px（`calc(--radius-control - 3px)`） |
+| SegmentedControl | Control 18px | 3px + 1px | 14px（`calc(--radius-control - 4px)`） |
+| Panel / Dialog 内的按钮与字段 | Surface 34px | 24px | 18px（Control token，浮动控件） |
+
+圆形标记使用 50%，胶囊或轨道使用 999px。Drawer 等贴边容器沿用专用边缘圆角（桌面 22px、窄屏 18px、底部面板顶部 34px），不套用上式。

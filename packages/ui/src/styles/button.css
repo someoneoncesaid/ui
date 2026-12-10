@@ -57,7 +57,8 @@
 
 @scope ([data-theme-components]) {
   [data-slot="button-label-slot"] {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
     min-width: 0;
     overflow: clip;
     gap: inherit;
@@ -66,6 +67,7 @@
     position: relative;
     display: inline-flex;
     width: max-content;
+    flex: none;
     align-items: center;
     gap: inherit;
   }

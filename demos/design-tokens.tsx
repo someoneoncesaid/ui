@@ -174,6 +174,57 @@ const spaces = [
   { token: "--space-12", px: 48 },
 ]
 
+type SpaceScene = {
+  id: "page" | "module" | "overlay" | "component"
+  title: string
+  hint: string
+  rows: { token: string; px: number; use: string }[]
+}
+
+const spaceScenes: SpaceScene[] = [
+  {
+    id: "page",
+    title: "页面间距",
+    hint: "工作区外距 12 · 主区内距 24（窄屏 16）",
+    rows: [
+      { token: "--space-3", px: 12, use: "工作区外距" },
+      { token: "--space-6", px: 24, use: "主区内距 · 模块纵向通用间距" },
+      { token: "--space-4", px: 16, use: "窄屏主区内距" },
+    ],
+  },
+  {
+    id: "module",
+    title: "模块间距",
+    hint: "Panel 体部 24 · 组间距 16",
+    rows: [
+      { token: "--space-6", px: 24, use: "Panel 体部 · Stat 内距" },
+      { token: "--space-4", px: 16, use: "Stack 默认组间距 · Panel 头脚纵向" },
+      { token: "--space-2", px: 8, use: "Stack 紧凑档（sm）" },
+    ],
+  },
+  {
+    id: "overlay",
+    title: "浮窗间距",
+    hint: "内容内距与锚点距是两回事",
+    rows: [
+      { token: "--space-4", px: 16, use: "Popover 内容内距" },
+      { token: "--space-6", px: 24, use: "Dialog / Drawer 主体内距" },
+      { token: "sideOffset", px: 8, use: "浮层与锚点距离（Combobox）" },
+    ],
+  },
+  {
+    id: "component",
+    title: "组件内间距",
+    hint: "输入横内距 12 · 图文间隙 8",
+    rows: [
+      { token: "--space-3", px: 12, use: "输入横内距 · Inline 并排" },
+      { token: "--space-4", px: 16, use: "按钮横内距（md；sm 12 / lg 20）" },
+      { token: "--space-2", px: 8, use: "图标与文字间隙" },
+      { token: "--space-1", px: 4, use: "标题与说明的行距" },
+    ],
+  },
+]
+
 const radii = [
   { token: "--radius-row", px: 15 },
   { token: "--radius-control", px: 18 },
@@ -519,7 +570,16 @@ function ToneCard({
   )
 }
 
-export default function DesignTokens() {
+export type DesignTokensSection = "color" | "font" | "scale" | "shadow" | "motion"
+
+export default function DesignTokens({
+  only,
+}: { only?: DesignTokensSection } = {}) {
+  const showColor = !only || only === "color"
+  const showFont = !only || only === "font"
+  const showScale = !only || only === "scale"
+  const showShadow = !only || only === "shadow"
+  const showMotion = !only || only === "motion"
   const [tone, setTone] = useState<ThemeTone>("white")
   const [appearance, setAppearance] = useState<ThemeAppearance>("light")
   const [values, setValues] = useState<Record<string, string>>({})
@@ -604,6 +664,7 @@ export default function DesignTokens() {
         </div>
       </header>
 
+      {showColor && (<>
       <section className="dt-section" aria-labelledby="dt-palette">
         <div className="dt-section__head">
           <h3 className="dt-section__title" id="dt-palette">
@@ -640,6 +701,9 @@ export default function DesignTokens() {
         </div>
       </section>
 
+      </>)}
+
+      {showColor && (<>
       <section className="dt-preview" aria-label="实时预览">
         <div className="dt-preview__intro">          <p className="dt-eyebrow">LIVE PREVIEW</p>
           <h3>项目设置</h3>
@@ -735,6 +799,9 @@ export default function DesignTokens() {
         </div>
       </section>
 
+      </>)}
+
+      {showColor && (<>
       <section className="dt-section" aria-labelledby="dt-tones">
         <div className="dt-section__head">
           <h3 className="dt-section__title" id="dt-tones">
@@ -758,6 +825,9 @@ export default function DesignTokens() {
         </div>
       </section>
 
+      </>)}
+
+      {showColor && (<>
       <section className="dt-section" aria-labelledby="dt-colors">
         <div className="dt-section__head">
           <h3 className="dt-section__title" id="dt-colors">
@@ -804,6 +874,9 @@ export default function DesignTokens() {
         </p>
       </section>
 
+      </>)}
+
+      {showFont && (<>
       <section className="dt-section" aria-labelledby="dt-type">
         <div className="dt-section__head">
           <h3 className="dt-section__title" id="dt-type">
@@ -876,6 +949,9 @@ export default function DesignTokens() {
         </div>
       </section>
 
+      </>)}
+
+      {showScale && (<>
       <section className="dt-section" aria-labelledby="dt-scale">
         <div className="dt-section__head">
           <h3 className="dt-section__title" id="dt-scale">
@@ -913,6 +989,70 @@ export default function DesignTokens() {
 
           <div className="dt-scale__group">
             <div className="dt-subhead">
+              按场景取间距
+              <span>页面 → 模块 → 浮窗 → 组件内，逐层收窄</span>
+            </div>
+            <div className="dt-scenes">
+              {spaceScenes.map((scene) => (
+                <div className="dt-scene" key={scene.id}>
+                  <div className="dt-scene__head">
+                    <strong>{scene.title}</strong>
+                    <span>{scene.hint}</span>
+                  </div>
+                  <div className={`dt-scene__mock dt-scene__mock--${scene.id}`} aria-hidden="true">
+                    {scene.id === "page" && (
+                      <>
+                        <span className="dt-mock__outer" />
+                        <span className="dt-mock__inner">
+                          <span className="dt-mock__bar dt-mock__bar--wide" />
+                          <span className="dt-mock__bar" />
+                        </span>
+                      </>
+                    )}
+                    {scene.id === "module" && (
+                      <>
+                        <span className="dt-mock__panelhead" />
+                        <span className="dt-mock__inner">
+                          <span className="dt-mock__bar" />
+                          <span className="dt-mock__bar dt-mock__bar--short" />
+                        </span>
+                      </>
+                    )}
+                    {scene.id === "overlay" && (
+                      <>
+                        <span className="dt-mock__trigger" />
+                        <span className="dt-mock__popup">
+                          <span className="dt-mock__bar dt-mock__bar--wide" />
+                          <span className="dt-mock__bar" />
+                        </span>
+                      </>
+                    )}
+                    {scene.id === "component" && (
+                      <>
+                        <span className="dt-mock__input">项目名称</span>
+                        <span className="dt-mock__btn">
+                          <span className="dt-mock__icon" />
+                          保存更改
+                        </span>
+                      </>
+                    )}
+                  </div>
+                  <div className="dt-scene__rows">
+                    {scene.rows.map((row) => (
+                      <div className="dt-scene__row" key={row.token + row.use}>
+                        <code>{row.token}</code>
+                        <span className="dt-scene__use">{row.use}</span>
+                        <span className="dt-scene__value">{row.px}px</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="dt-scale__group">
+            <div className="dt-subhead">
               圆角
               <span>控件、弹层与内容容器</span>
             </div>
@@ -938,7 +1078,7 @@ export default function DesignTokens() {
           <div className="dt-scale__group">
             <div className="dt-subhead">
               控件高度
-              <span>sm / md / lg 三档</span>
+              <span>sm 工具栏同排 · md 表单默认 · lg 强调操作</span>
             </div>
             <div className="dt-sizes">
               {controlSizes.map((item) => (
@@ -960,6 +1100,9 @@ export default function DesignTokens() {
         </div>
       </section>
 
+      </>)}
+
+      {showShadow && (<>
       <section className="dt-section" aria-labelledby="dt-elevation">
         <div className="dt-section__head">
           <h3 className="dt-section__title" id="dt-elevation">
@@ -996,6 +1139,9 @@ export default function DesignTokens() {
         </div>
       </section>
 
+      </>)}
+
+      {showMotion && (<>
       <section className="dt-section" aria-labelledby="dt-motion">
         <div className="dt-section__head">
           <h3 className="dt-section__title" id="dt-motion">
@@ -1082,6 +1228,7 @@ export default function DesignTokens() {
           组件可拥有独立时序；当系统启用“减少动态效果”时，位移与缩放会被取消，仅保留必要的淡入淡出。
         </p>
       </section>
+          </>)}
     </ThemeCard>
   )
 }

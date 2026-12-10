@@ -1,0 +1,22 @@
+import { BrowserOnly } from "@rspress/core/runtime";
+import DesignTokens from "../../../demos/design-tokens";
+
+# 字体 Typography
+
+字号使用与控件尺寸同源的刻度：控件文字统一 14px，正文与标题逐级放大。点击任意字号行可复制 token。
+
+<BrowserOnly fallback={<p>此示例在浏览器中渲染。</p>}>
+  {() => <DesignTokens only="font" />}
+</BrowserOnly>
+
+## 使用规则
+
+| 用途 | token / 数值 | 说明 |
+| --- | --- | --- |
+| 小型元信息、快捷键 | `--text-xs`，12px | 辅助信息，不承载唯一关键信息 |
+| 控件、菜单、说明正文 | `--text-sm`，14px | 默认正文 400；按钮与标签通常 500 |
+| 普通正文、小标题 | `--text-md`，16px | Popover 标题为 16px / 500 |
+| 较强标题 | `--text-lg`，18px | Dialog 标题为 18px / 500 |
+| 等宽内容 | `--mono` / `--tile-font-mono` | 代码、编号 |
+
+控件与浮层行高通常为 1.4（14px 对应 19.6px）。基础主题容器为 14px / 1.5、组件作用域基础字号为 16px，新增组件应显式选择文字 token，避免意外继承。字体栈使用 `--tile-font-sans`（white 优先 Inter，其余主题为系统中文回退栈），不在单个组件中引入新字体文件。

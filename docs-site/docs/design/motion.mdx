@@ -1,0 +1,25 @@
+import { BrowserOnly } from "@rspress/core/runtime";
+import MotionSpec from "../../../demos/motion-spec";
+
+# 动效 Motion
+
+组件库以「**无过冲临界阻尼弹簧**」为主基调：浮层慢进快退、可中断；指示器首帧瞬移、切换滑行；列表以 35ms 步长交错入场。下面的面板可以重播时序、对比曲线，并直接操作浮层、滑行指示器与交错演示。
+
+<BrowserOnly fallback={<p>此示例在浏览器中渲染。</p>}>
+  {() => <MotionSpec />}
+</BrowserOnly>
+
+## 选用规则
+
+| 场景 | 时长档 | 曲线 |
+| --- | --- | --- |
+| 状态色切换 | `--duration-instant` 120ms | `--ease-standard` |
+| 悬停与按下 | `--duration-fast` 160ms | `--ease-standard` |
+| 展开与收起 | `--duration` 240ms | `--ease-standard` / `--ease-enter` |
+| 面板进入 | `--duration-slow` 480ms | `--ease-enter` |
+| 按压与指示器落位 | `--duration-spring` 580ms | `--ease-spring`（临界阻尼，无过冲） |
+
+- 浮层：沿实际出现方向轻微位移和缩放，透明度较快完成；退出比进入更短，退出期间不接收操作，也不会重复读屏。
+- 指示器：首次布局直接到位，后续切换才滑行；尺寸变化、滚动与 RTL 时重新校准。
+- 高度与文字切换：沿用展示层工具，连续反向时不跳回起点。
+- 减少动态效果：系统开启 `prefers-reduced-motion` 时取消位移、缩放及装饰性运动，共享动效 token 归零，部分浮层保留约 120ms 淡入淡出（详见[无障碍](/design/accessibility)）。

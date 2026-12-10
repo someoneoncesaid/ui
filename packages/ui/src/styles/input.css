@@ -17,6 +17,20 @@
   }
 }
 
+/* Control sizes shared with buttons (see VISUAL_GUIDELINES section 4.1):
+   md is the default 44px shell from base.css; sm matches the small
+   button height and row radius so toolbars align on one line. */
+@scope ([data-theme-components]) {
+  :is([data-slot="input-group"], [data-slot="input"])[data-size="sm"] {
+    height: var(--size-sm);
+    border-radius: var(--radius-row);
+  }
+
+  :is([data-slot="input-group"], [data-slot="input"])[data-size="lg"] {
+    height: var(--size-lg);
+  }
+}
+
 @scope ([data-theme-components]) {
   [data-slot="input"]:where(:not([data-slot="input-group"] *)),
   [data-slot="input-group"],

@@ -1,0 +1,69 @@
+import { BrowserOnly } from "@rspress/core/runtime";
+import {
+  LayoutChainSpec,
+  LayoutRadiusSpec,
+  LayoutResponsiveSpec,
+  LayoutShellSpec,
+  LayoutSurfaceSpec,
+} from "../../../demos/layout-spec";
+
+# 布局 Layout
+
+多个模块套在一起时，间距与圆角按「谁负责哪一层」划分，避免累积错位。本页每个段落都配有就近的可视化：嵌套链路演示归属与错误模式、圆角分工对照贴边与浮动、表面层级逐级变化、外壳对齐共用基准，响应式尺寸点则在对应段落里点选查看。选档数值见[间距](/design/spacing)，圆角递减见[圆角](/design/radius)，本页只讲嵌套时的分工。
+
+## 响应式尺寸点
+
+断点只在结构变化时设置，数值变化一律取既有 token（完整条款见仓库 `VISUAL_GUIDELINES.md` §4.4）。下方标尺可逐个点选断点，查看两侧的结构变化：
+
+<BrowserOnly fallback={<p>此示例在浏览器中渲染。</p>}>
+  {() => <LayoutResponsiveSpec />}
+</BrowserOnly>
+
+| 尺寸点 | 结构变化 | 数值变化 |
+| --- | --- | --- |
+| 1480（连续上限） | 主区内容列封顶 1480px 居中，顶栏内距同步偏移保持对齐 | 主区内距恒 24px |
+| ≤1050 | 栅格 4 列 → 2 列、3 列 → 2 列 | 间距仍 16px（`--space-4`） |
+| ≤760 | 侧栏隐藏改抽屉导航，工作区贴边 | 抽屉宽 `min(280px, 100vw − 24px)`、内距 20px；主区/Panel/Stat 内距 → 16px，栅格 → 1 列 |
+| ≤640 | Drawer 近全宽，Calendar/DatePicker 双月改单月 | Drawer 宽 `calc(100vw − 12px)`、圆角降 Control 18、内距 → 20px |
+| ≤620 | 表格折叠为堆叠行，表头变排序条 | 排序条内距纵 4、横 8 |
+
+组件级微调点（只收紧局部间距，不改结构）：≤520 Accordion 触发行升高到 68px、≤480 Toast 贴边与 Command 收紧、≤420 Timeline、≤380 SegmentedControl、≤360 OTP 组间隙缩小而槽高不变。浮层宽高、工具栏搜索宽度与表格横滑为连续自适应，不设断点。
+
+## 间距：一层负责
+
+<BrowserOnly fallback={<p>此示例在浏览器中渲染。</p>}>
+  {() => <LayoutChainSpec />}
+</BrowserOnly>
+
+- 边缘留白二选一：要么容器 padding，要么子项 margin，不要父子同方向叠加（例如 Panel body 已给 24px 内距，首个子元素不要再加 margin-top）。
+- 每层只做自己那一级，常用嵌套链：
+
+| 层级 | 负责的间距 | 取值 |
+| --- | --- | --- |
+| 页面（主区） | 内容与画布的边缘留白 | 内距 `--space-6` 24px（窄屏 16px），模块间纵向 gap 24px |
+| 模块（Panel） | 体部边缘留白、组与组之间距 | 体部 24px；头/脚纵 16px、横 24px；组间距 16px（Stack 默认） |
+| 控件 | 内容到自身边框的内距 | 输入横 12px、按钮按尺寸 12/16/20px |
+
+顶栏、主区与内容列共用同一基准：主区内容上限 1480px 居中，顶栏通过同一基准变量计算内距，使标题、工具栏与内容左缘落在同一条线上（超宽屏同样成立）；基准由外壳的 `--app-content-max` 变量统一提供。
+
+<BrowserOnly fallback={<p>此示例在浏览器中渲染。</p>}>
+  {() => <LayoutShellSpec />}
+</BrowserOnly>
+
+## 圆角：贴边与浮动
+
+<BrowserOnly fallback={<p>此示例在浏览器中渲染。</p>}>
+  {() => <LayoutRadiusSpec />}
+</BrowserOnly>
+
+- 贴边内层（紧贴外壳内壁、与外壳共用边缘弧线，如菜单选项、分段指示器、高亮底板）：按同心递减，内层圆角 = 外层圆角 − 内距 − 边框（实例表见[圆角](/design/radius)）。
+- 浮动控件（在容器内距之内自由排布的按钮、输入框等）：保留自身圆角 token（Control 18px），不随外层递减。容器内距达到 16–24px 时，两层视为独立表面。
+- 微型控件（边长 < 24px，如 Checkbox 5px、kbd 5px、Command 行 8px）独立收敛，不套用上位公式。
+
+## 层级深度
+
+<BrowserOnly fallback={<p>此示例在浏览器中渲染。</p>}>
+  {() => <LayoutSurfaceSpec />}
+</BrowserOnly>
+
+表面按画布 → 基础表面（`--surface-1`）→ 抬升表面（`--surface-2`）→ 次级填充逐级变化，嵌套不要出现同层同色又无边框的套娃；超过两层表面时用分隔线或层级色区分。Drawer 等贴边容器沿用专用边缘圆角（桌面 22px、窄屏 18px、底部面板顶部 34px），不按递减式处理。完整的整页装配示例见[项目管理工作台](/admin)，其各级间距可通过后台顶栏的「规范」开关打开蒙层对照。
