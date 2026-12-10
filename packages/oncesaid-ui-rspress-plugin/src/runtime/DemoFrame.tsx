@@ -30,6 +30,7 @@ import {
   ExternalLinkIcon,
   EyeIcon,
   MonitorIcon,
+  QrCodeIcon,
   SmartphoneIcon,
 } from "./icons.js"
 
@@ -103,12 +104,18 @@ export function DemoFrame({
   >({})
   const [copied, setCopied] = useState(false)
   const [copyState, setCopyState] = useState("")
+  const [qrOpen, setQrOpen] = useState(false)
+  const [qrText, setQrText] = useState("")
+  const [qrDataUrl, setQrDataUrl] = useState("")
+  const [qrFailed, setQrFailed] = useState(false)
 
   const previewTabRef = useRef<HTMLButtonElement>(null)
   const codeTabRef = useRef<HTMLButtonElement>(null)
   const codeBodyRef = useRef<HTMLDivElement>(null)
   const mobileFrameRef = useRef<HTMLIFrameElement>(null)
   const copyTimer = useRef<number | undefined>(undefined)
+  const qrWrapRef = useRef<HTMLSpanElement>(null)
+  const qrButtonRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     if (viewport !== "mobile" || !mobileSrc) return
@@ -178,6 +185,58 @@ export function DemoFrame({
   }, [standalone, view, sourceFiles, activeFilePath])
 
   useEffect(() => () => window.clearTimeout(copyTimer.current), [])
+
+  // The QR encodes the standalone embed preview, so a phone opens the same
+  // demo in its mobile layout. `qrcode` is loaded on first open only.
+  useEffect(() => {
+    if (!qrOpen || !qrText || qrDataUrl || qrFailed) return
+    let cancelled = false
+    import("qrcode")
+      .then((module) =>
+        module.default.toDataURL(qrText, {
+          width: 288,
+          margin: 2,
+          errorCorrectionLevel: "M",
+          color: { dark: "#000000", light: "#ffffff" },
+        }),
+      )
+      .then((url) => {
+        if (!cancelled) setQrDataUrl(url)
+      })
+      .catch(() => {
+        if (!cancelled) setQrFailed(true)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [qrOpen, qrText, qrDataUrl, qrFailed])
+
+  useEffect(() => {
+    if (!qrOpen) return
+    const onPointerDown = (event: PointerEvent) => {
+      if (!qrWrapRef.current?.contains(event.target as Node)) setQrOpen(false)
+    }
+    const onKeyDown = (event: globalThis.KeyboardEvent) => {
+      if (event.key !== "Escape") return
+      setQrOpen(false)
+      qrButtonRef.current?.focus()
+    }
+    document.addEventListener("pointerdown", onPointerDown)
+    document.addEventListener("keydown", onKeyDown)
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown)
+      document.removeEventListener("keydown", onKeyDown)
+    }
+  }, [qrOpen])
+
+  const toggleQr = () => {
+    if (!previewHref) return
+    if (!qrText) {
+      setQrText(new URL(mobileSrc ?? previewHref, window.location.origin).href)
+      setQrFailed(false)
+    }
+    setQrOpen((open) => !open)
+  }
 
   const activeFile =
     sourceFiles.find((file) => file.path === activeFilePath) ?? sourceFiles[0]
@@ -374,6 +433,49 @@ export function DemoFrame({
                   <SmartphoneIcon />
                 </button>
               </div>
+            )}
+
+            {previewHref && (
+              <span className="demo-frame__qr" ref={qrWrapRef}>
+                <button
+                  ref={qrButtonRef}
+                  type="button"
+                  className="demo-frame__qr-button"
+                  data-slot="demo-frame-qr"
+                  aria-label="扫码在手机上预览"
+                  aria-haspopup="dialog"
+                  aria-expanded={qrOpen}
+                  title="扫码在手机上预览"
+                  onClick={toggleQr}
+                >
+                  <QrCodeIcon />
+                </button>
+                {qrOpen && (
+                  <div
+                    className="demo-frame__qr-panel"
+                    role="dialog"
+                    aria-label="手机扫码预览"
+                  >
+                    {qrDataUrl ? (
+                      <img
+                        className="demo-frame__qr-image"
+                        src={qrDataUrl}
+                        alt="扫码在手机上打开预览"
+                        width={144}
+                        height={144}
+                      />
+                    ) : (
+                      <span className="demo-frame__qr-status" role="status">
+                        {qrFailed ? "二维码生成失败" : "正在生成二维码…"}
+                      </span>
+                    )}
+                    <p className="demo-frame__qr-label">扫码在手机上预览</p>
+                    <span className="demo-frame__qr-url" title={qrText}>
+                      {qrText}
+                    </span>
+                  </div>
+                )}
+              </span>
             )}
 
             {previewHref && (
