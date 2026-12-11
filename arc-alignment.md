@@ -526,3 +526,15 @@ DatePicker 默认组合此前没有包 `CalendarViewport`（只有独立 Calenda
 ## Token Input 单行居中复核
 
 实测默认编辑区为 44px 壳体、上下内距 7px，但行高仍是 Mention 的 24px：纯文本行中心比壳体中心高 2px，28px 的 token 行则正好居中，周围文本与 token 文本基线也差约 2px。对照 Arc Tag Input 的几何（内容区内距 7px、行高 28px、标签最小高度 28px，单行恰好填满最小高度），将编辑区行高改为 28px。复测纯文本、token 与删除按钮的中心均与壳体中心一致（偏差 0px，token 内文字 -0.5px 为字号 em 盒差异）。多行纯文本的行距同步变为 28px，与含 token 行的 28px 行距一致。code-token 浏览器套件通过；套件中编辑区的过期期望（11px 内距 / 24px 行高）已更新为当前的 7px / 12px / 28px。
+
+## Calendar 封装补齐
+
+Calendar 默认组合此前只是无图标、无 `[data-slot="row"]` 的裸页眉加裸网格：没有 `CalendarViewport` 的选中圆盘与月份滑动、没有动画标题，日期数字也没有按压层，五个演示与 DatePicker 各自手写拼装且互不一致。现在不传 `children` 时默认组合包含完整的页眉行（上月/动画标题，双月时为读屏标题并在每格上方显示月份标题/可选的“今天”按钮/下月，翻月按钮带 ghost 变体与 chevron 图标）与经 `CalendarViewport` 包裹的月份网格，双月并排；新增 `showToday`/`todayLabel`，“今天”按钮经内部 controller 选中今天并切到其月份（传了 `controller` prop 时用调用方的，传了 `today` prop 时以其为准）。子部件补默认渲染：`CalendarPrevious`/`CalendarNext` 默认 ghost 加 chevron 图标，`CalendarHeading` 默认 `CalendarTitle` 动画标题，`CalendarDay` 默认把日期数字包进 `calendar-number`。DatePicker 的浮层网格改用共享的 `CalendarMonthGrid` 拼装，渲染结构与此前一致，其再导出的 Calendar 子部件改走封装层版本。五个 Calendar 演示改为只传值与模式 prop 的一句用法。验证：`@oncesaid/ui` 构建与 21 项 Node 测试通过，calendar 浏览器套件（圆盘滑动、旧月 inert、快速反向、Today、减少动效）通过，DatePicker 与 DateRangePicker 弹窗实测圆盘、数字层与双月标题正常。Rspress 待验收双月范围演示的标题位置与窄屏堆叠。
+
+## Calendar 多选选中日期空白修复
+
+多选模式下已选日期显示为空白：`CalendarViewport` 的透明背景规则把视口内所有 `[data-selected]` 都设为透明（原按单选设计），但圆盘只盖住一个日期，其余选中日期只剩 `--accent-ink` 白字、无背景。现圆盘逻辑只给圆盘所在的那一天标 `[data-disc-day]`（切换选中时标记随圆盘移动，克隆的旧月份表会剥离该标记），CSS 只对 `[data-disc-day]` 设透明，其余选中日期保留 accent 背景。calendar 浏览器套件通过；多选演示实测初始与新点选的已选日期均可见、圆盘标记只在一格上。封装补齐前手写组合的多选示例没有包 `CalendarViewport`，不受影响。
+
+## Calendar 多选关闭选中圆盘
+
+多选时每次点选圆盘都要跨格滑动，视觉杂乱。`CalendarViewport` 新增可选 `disc` prop（默认开启）：关闭时不创建圆盘元素、选中日期直接显示 accent 背景，月份切换滑动不受影响。Calendar 默认组合在 `mode="multiple"` 时自动关闭，单选与范围保持圆盘动画；手动包 `CalendarViewport` 的组合可用 `disc={false}` 自行关闭。calendar 浏览器套件通过；多选演示实测无圆盘元素、已选日期均可见，单选演示圆盘仍在。

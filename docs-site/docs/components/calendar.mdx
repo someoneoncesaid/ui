@@ -21,3 +21,7 @@
 ## 最小/最大日期
 
 <Demo name="calendar-min-max" />
+
+## 自定义组合
+
+不传 `children` 时，Calendar 使用默认组合：页眉（上月/标题/下月）与每个月份的网格（含选中圆盘动画），并可通过 `showToday` 显示“今天”按钮。传入 `children` 后改由子部件（`CalendarPrevious`、`CalendarHeading`、`CalendarGrid` 等，仍从包入口导出）自行组合页眉与网格。

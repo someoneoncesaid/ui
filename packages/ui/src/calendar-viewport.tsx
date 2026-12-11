@@ -2,7 +2,14 @@
 
 import { useLayoutEffect, useRef, type ReactNode } from "react"
 
-function CalendarViewport({ children }: { children: ReactNode }) {
+function CalendarViewport({
+  children,
+  disc = true,
+}: {
+  children: ReactNode
+  /** Show the selection disc that glides between selected days. Turn off in multiple mode, where every pick would send it flying across the grid. */
+  disc?: boolean
+}) {
   const viewport = useRef<HTMLDivElement>(null)
 
   useLayoutEffect(() => {
@@ -13,10 +20,15 @@ function CalendarViewport({ children }: { children: ReactNode }) {
     const body = table?.tBodies[0]
     if (!table || !body) return
     const preference = matchMedia("(prefers-reduced-motion: reduce)")
-    const disc = host.ownerDocument.createElement("span")
-    disc.dataset.slot = "calendar-disc"
-    disc.setAttribute("aria-hidden", "true")
-    host.append(disc)
+    const discEl = disc
+      ? (() => {
+          const el = host.ownerDocument.createElement("span")
+          el.dataset.slot = "calendar-disc"
+          el.setAttribute("aria-hidden", "true")
+          host.append(el)
+          return el
+        })()
+      : undefined
     let month = ""
     let snapshot: HTMLTableElement | undefined
     let outgoing: HTMLTableElement | undefined
@@ -25,6 +37,7 @@ function CalendarViewport({ children }: { children: ReactNode }) {
     let discMovement: Animation | undefined
     let selected = ""
     let primed = false
+    let discDay: HTMLElement | undefined
 
     const update = () => {
       const first = body.querySelector<HTMLElement>(
@@ -63,6 +76,9 @@ function CalendarViewport({ children }: { children: ReactNode }) {
           outgoing
             .querySelectorAll("[id]")
             .forEach((element) => element.removeAttribute("id"))
+          outgoing
+            .querySelectorAll("[data-disc-day]")
+            .forEach((element) => element.removeAttribute("data-disc-day"))
           host.append(outgoing)
           departure = outgoing.tBodies[0].animate(
             [
@@ -88,16 +104,21 @@ function CalendarViewport({ children }: { children: ReactNode }) {
           )
         }
       }
-      if (month !== nextMonth || selected !== nextSelected) {
+      if (discEl && (month !== nextMonth || selected !== nextSelected)) {
         // A selection appearing after the first layout (not on mount or a
         // resize reposition) grows in, as Arc's disc does, instead of jumping.
         const appearing =
           primed && !selected && !!selectedDay && !reduced && !changedMonth
-        disc.style.transition =
+        discEl.style.transition =
           reduced || changedMonth || !selected
             ? "none"
             : "transform 420ms cubic-bezier(.16,1,.3,1), opacity 140ms, scale 260ms cubic-bezier(.16,1,.3,1)"
         if (selectedDay) {
+          // Mark the one day under the disc so CSS lets it go transparent
+          // (see calendar.css); any other selected day keeps its background.
+          if (discDay && discDay !== selectedDay) delete discDay.dataset.discDay
+          discDay = selectedDay
+          selectedDay.dataset.discDay = ""
           const day = selectedDay.getBoundingClientRect()
           const viewport = host.getBoundingClientRect()
           const style = getComputedStyle(selectedDay)
@@ -108,11 +129,11 @@ function CalendarViewport({ children }: { children: ReactNode }) {
           const slide = new DOMMatrix(getComputedStyle(body).transform).m41
           const left = (day.left - viewport.left) / scaleX - host.clientLeft - slide
           const top = (day.top - viewport.top) / scaleY - host.clientTop
-          disc.style.width = `${width}px`
-          disc.style.height = `${height}px`
-          disc.style.transform = `translate(${left}px, ${top}px)`
+          discEl.style.width = `${width}px`
+          discEl.style.height = `${height}px`
+          discEl.style.transform = `translate(${left}px, ${top}px)`
           if (changedMonth && !reduced) {
-            discMovement = disc.animate(
+            discMovement = discEl.animate(
               [
                 {
                   transform: `translate(${left + incoming}px, ${top}px)`,
@@ -123,10 +144,10 @@ function CalendarViewport({ children }: { children: ReactNode }) {
               { duration: 360, easing: "cubic-bezier(.16,1,.3,1)" }
             )
           }
-          disc.style.opacity = "1"
+          discEl.style.opacity = "1"
           if (appearing) {
             discMovement?.cancel()
-            discMovement = disc.animate(
+            discMovement = discEl.animate(
               [
                 { opacity: 0, scale: "0.6" },
                 { opacity: 1, scale: "1" },
@@ -136,8 +157,12 @@ function CalendarViewport({ children }: { children: ReactNode }) {
           }
           host.dataset.disc = ""
         } else {
-          disc.style.opacity = "0"
+          discEl.style.opacity = "0"
           delete host.dataset.disc
+          if (discDay) {
+            delete discDay.dataset.discDay
+            discDay = undefined
+          }
         }
         selected = nextSelected
         primed = true
@@ -170,7 +195,7 @@ function CalendarViewport({ children }: { children: ReactNode }) {
         movement?.cancel()
         departure?.cancel()
         outgoing?.remove()
-        disc.style.transition = "none"
+        if (discEl) discEl.style.transition = "none"
         discMovement?.cancel()
       }
     }
@@ -183,10 +208,10 @@ function CalendarViewport({ children }: { children: ReactNode }) {
       departure?.cancel()
       outgoing?.remove()
       discMovement?.cancel()
-      disc.remove()
+      discEl?.remove()
       delete host.dataset.disc
     }
-  }, [])
+  }, [disc])
 
   return (
     <div data-slot="calendar-viewport" ref={viewport}>

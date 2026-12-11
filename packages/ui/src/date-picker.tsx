@@ -2,14 +2,9 @@
 
 import type { ComponentProps, ReactNode } from "react"
 import {
-  CalendarDay,
-  CalendarGrid,
-  CalendarHeading,
-  CalendarNext,
-  CalendarPrevious,
-  CalendarWeekday,
-  CalendarWeekdays,
-  CalendarWeeks,
+  CalendarHeading as CalendarHeadingPrimitive,
+  CalendarNext as CalendarNextPrimitive,
+  CalendarPrevious as CalendarPreviousPrimitive,
   DatePicker as DatePickerPrimitive,
   DatePickerClear,
   DatePickerContent,
@@ -25,7 +20,8 @@ import {
   FieldLabel,
 } from "@ui-sdk/react/field"
 import { useEffect, useRef, useState } from "react"
-import { CalendarTitle, CalendarViewport } from "./calendar-viewport"
+import { CalendarMonthGrid } from "./calendar"
+import { CalendarTitle } from "./calendar-viewport"
 import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon, CloseIcon } from "./icons"
 
 type DatePreset = {
@@ -111,31 +107,7 @@ export function DatePicker({
     setInternalOpen(next)
   }
   const grids = Array.from({ length: Math.max(1, months) }, (_, offset) => (
-    <CalendarViewport key={offset}>
-      <CalendarGrid offset={offset}>
-        {({ month, label }) => (
-          <>
-            {months > 1 ? (
-              <caption data-slot="date-range-month-title" aria-hidden="true">
-                <CalendarTitle month={month} label={label} />
-              </caption>
-            ) : null}
-            <CalendarWeekdays>
-              {(index) => <CalendarWeekday index={index} />}
-            </CalendarWeekdays>
-            <CalendarWeeks>
-              {(cell) => (
-                <CalendarDay value={cell.date}>
-                  <span data-slot="calendar-number">
-                    {Number(cell.date.slice(-2))}
-                  </span>
-                </CalendarDay>
-              )}
-            </CalendarWeeks>
-          </>
-        )}
-      </CalendarGrid>
-    </CalendarViewport>
+    <CalendarMonthGrid key={offset} offset={offset} title={months > 1} />
   ))
   const control = (
     <DatePickerPrimitive
@@ -195,11 +167,11 @@ export function DatePicker({
           >
             <div data-slot="row">
               {!range ? (
-                <CalendarPrevious data-variant="ghost">
+                <CalendarPreviousPrimitive data-variant="ghost">
                   <ChevronLeftIcon />
-                </CalendarPrevious>
+                </CalendarPreviousPrimitive>
               ) : null}
-              <CalendarHeading>
+              <CalendarHeadingPrimitive>
                 {({ month, label }) =>
                   months > 1 ? (
                     <span data-slot="calendar-announcement">{label}</span>
@@ -207,15 +179,15 @@ export function DatePicker({
                     <CalendarTitle month={month} label={label} />
                   )
                 }
-              </CalendarHeading>
+              </CalendarHeadingPrimitive>
               {range ? (
-                <CalendarPrevious data-variant="ghost">
+                <CalendarPreviousPrimitive data-variant="ghost">
                   <ChevronLeftIcon />
-                </CalendarPrevious>
+                </CalendarPreviousPrimitive>
               ) : null}
-              <CalendarNext data-variant="ghost">
+              <CalendarNextPrimitive data-variant="ghost">
                 <ChevronRightIcon />
-              </CalendarNext>
+              </CalendarNextPrimitive>
             </div>
             {range || months > 1 ? (
               <div data-slot="row" data-date-range-months="">
@@ -264,6 +236,8 @@ export {
   CalendarWeekday,
   CalendarWeekdays,
   CalendarWeeks,
+} from "./calendar"
+export {
   DatePickerClear,
   DatePickerContent,
   DatePickerHint,

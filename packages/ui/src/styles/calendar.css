@@ -280,12 +280,10 @@
     pointer-events: none;
   }
 
+  /* Only the day under the disc goes transparent; in multiple mode the other
+     selected days keep the accent background from the [data-selected] rule. */
   [data-slot="calendar-viewport"][data-disc]
-    [data-slot="calendar-day"][data-selected]:not(
-      [data-range-start],
-      [data-range-middle],
-      [data-range-end]
-    ) {
+    [data-slot="calendar-day"][data-selected][data-disc-day] {
     background: transparent;
   }
 
