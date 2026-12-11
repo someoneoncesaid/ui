@@ -4,12 +4,14 @@ import { useLayoutEffect, useRef } from "react"
 
 function TokenMotion() {
   const ref = useRef<HTMLSpanElement>(null)
+  const ringRef = useRef<HTMLSpanElement>(null)
   useLayoutEffect(() => {
     const layer = ref.current
     const editor = layer?.parentElement?.querySelector(
       '[data-slot="token-input-editor"]'
     )
-    if (!layer || !editor) return
+    const ring = ringRef.current
+    if (!layer || !editor || !ring) return
 
     const preference = matchMedia("(prefers-reduced-motion: reduce)")
     const tokens = new Map<
@@ -53,7 +55,7 @@ function TokenMotion() {
       for (const token of current) {
         const rect = token.getBoundingClientRect()
         if (animate && !preference.matches && !tokens.has(token)) {
-          token.animate(
+          const entry = token.animate(
             [
               {
                 opacity: 0,
@@ -65,6 +67,7 @@ function TokenMotion() {
             ],
             { duration: 240, easing: "cubic-bezier(.16,1,.3,1)" }
           )
+          entry.onfinish = () => placeRing(false)
         }
         tokens.set(token, {
           label: token.textContent ?? "",
@@ -75,17 +78,49 @@ function TokenMotion() {
         })
       }
     }
-    const mutations = new MutationObserver(() => update(true))
+    const placeRing = (glide: boolean) => {
+      const selected = editor.querySelectorAll(
+        '[data-slot="token-input-token"][data-selected]'
+      )
+      const target = selected.length === 1 ? selected[0] : undefined
+      if (!target) {
+        ring.removeAttribute("data-shown")
+        return
+      }
+
+      const token = target.getBoundingClientRect()
+      const bounds = layer.getBoundingClientRect()
+      const scaleX = bounds.width / layer.offsetWidth || 1
+      const scaleY = bounds.height / layer.offsetHeight || 1
+      ring.toggleAttribute("data-glide", glide && ring.hasAttribute("data-shown"))
+      ring.style.translate = `${(token.left - bounds.left) / scaleX}px ${(token.top - bounds.top) / scaleY}px`
+      ring.style.width = `${token.width / scaleX}px`
+      ring.style.height = `${token.height / scaleY}px`
+      ring.setAttribute("data-shown", "")
+    }
+    const mutations = new MutationObserver((records) => {
+      if (records.some(({ type }) => type !== "attributes")) update(true)
+      placeRing(true)
+    })
     mutations.observe(editor, {
       childList: true,
       subtree: true,
-      characterData: true
+      characterData: true,
+      attributes: true,
+      attributeFilter: ["data-selected"]
     })
-    const resize = new ResizeObserver(() => update(false))
+    const resize = new ResizeObserver(() => {
+      update(false)
+      placeRing(false)
+    })
     resize.observe(editor)
-    const clear = () => layer.replaceChildren()
+    const clear = () => {
+      for (const ghost of layer.querySelectorAll('[data-slot="token-exit"]'))
+        ghost.remove()
+    }
     preference.addEventListener("change", clear)
     update(false)
+    placeRing(false)
     return () => {
       mutations.disconnect()
       resize.disconnect()
@@ -94,7 +129,11 @@ function TokenMotion() {
     }
   }, [])
 
-  return <span data-slot="token-motion" ref={ref} aria-hidden="true" />
+  return (
+    <span data-slot="token-motion" ref={ref} aria-hidden="true">
+      <span data-slot="token-selection-ring" ref={ringRef} />
+    </span>
+  )
 }
 
 export { TokenMotion }

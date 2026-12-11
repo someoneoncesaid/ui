@@ -18,6 +18,7 @@ export type RadioOption = {
 }
 
 export type RadioGroupProps = ComponentProps<typeof RadioGroupPrimitive> & {
+  "data-variant"?: string
   /** 选项列表 */
   options?: RadioOption[]
   /** 标签 */
@@ -31,11 +32,22 @@ export function RadioGroup({
   label,
   description,
   children,
+  "data-variant": variant,
   ...props
 }: RadioGroupProps) {
+  const content: RadioGroupProps["children"] =
+    variant === "cards" && children != null
+      ? (state) => (
+          <>
+            <SelectionHighlight kind="radio-card" />
+            {typeof children === "function" ? children(state) : children}
+          </>
+        )
+      : children
+
   const control = (
-    <RadioGroupPrimitive {...props}>
-      {children ?? (
+    <RadioGroupPrimitive {...props} data-variant={variant}>
+      {content ?? (
         <>
           <SelectionHighlight />
           {options?.map((option) => (

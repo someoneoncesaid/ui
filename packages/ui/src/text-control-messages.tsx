@@ -11,6 +11,47 @@ import {
 import { RollingNumber } from "./rolling-number"
 import { SuggestionHeight } from "./suggestion-height"
 
+function MessageCopy({ text }: { text: string }) {
+  if (/[\u0590-\u08ff\u200e\u200f\u202a-\u202e\u2066-\u2069]/.test(text))
+    return text
+
+  return (
+    <>
+      <span data-slot="visually-hidden">{text}</span>
+      <span data-slot="text-control-words" aria-hidden="true">
+        <AnimatePresence initial={false} mode="popLayout">
+          {text.split(/(\s+)/).map((word, index) => {
+            if (!word) return null
+            if (/^\s+$/.test(word))
+              return <span key={`space:${index}`}>{word}</span>
+            const value = Number(word.replace(/[,%]/g, ""))
+            const rolls =
+              /^\d[\d,.]*%?$/.test(word) && Number.isFinite(value)
+
+            return (
+              <motion.span
+                data-slot="text-control-word"
+                key={`${index}:${rolls ? "#" : word}`}
+                initial={{ opacity: 0, y: "0.35em", filter: "blur(4px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                exit={{
+                  opacity: 0,
+                  y: "-0.35em",
+                  filter: "blur(2px)",
+                  transition: { duration: 0.16 }
+                }}
+                transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+              >
+                {rolls ? <RollingNumber value={value} text={word} /> : word}
+              </motion.span>
+            )
+          })}
+        </AnimatePresence>
+      </span>
+    </>
+  )
+}
+
 function TextControlMessage({
   kind,
   children,
@@ -52,22 +93,12 @@ function TextControlMessages({
   error?: ReactNode
 }) {
   const reduced = useReducedMotion()
-  const descriptionKey =
-    typeof description === "string" ? description.replace(/[0-9]+/g, "#") : ""
-  const errorKey = typeof error === "string" ? error : ""
   const descriptionContent =
-    typeof description === "string" &&
-    !/[\u0590-\u08ff\u200e\u200f\u202a-\u202e\u2066-\u2069]/.test(description)
-      ? description
-          .split(/([0-9]+)/)
-          .map((part, index) =>
-            index % 2 && Number.isSafeInteger(Number(part)) ? (
-              <RollingNumber key={index} value={Number(part)} text={part} />
-            ) : (
-              part
-            )
-          )
-      : description
+    !reduced && typeof description === "string" ? (
+      <MessageCopy text={description} />
+    ) : description
+  const errorContent =
+    !reduced && typeof error === "string" ? <MessageCopy text={error} /> : error
 
   return (
     <SuggestionHeight slot="text-control-messages">
@@ -83,14 +114,14 @@ function TextControlMessages({
           {description ? (
             <TextControlMessage
               kind="description"
-              key={`description:${descriptionKey}`}
+              key="description"
             >
               {descriptionContent}
             </TextControlMessage>
           ) : null}
           {error ? (
-            <TextControlMessage kind="error" key={`error:${errorKey}`}>
-              {error}
+            <TextControlMessage kind="error" key="error">
+              {errorContent}
             </TextControlMessage>
           ) : null}
         </AnimatePresence>

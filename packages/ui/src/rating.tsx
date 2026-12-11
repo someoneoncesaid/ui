@@ -1,7 +1,15 @@
 "use client"
 
-import { useState, type ComponentProps, type ReactNode } from "react"
+import {
+  createContext,
+  useContext,
+  useState,
+  type ComponentProps,
+  type CSSProperties,
+  type ReactNode
+} from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
+import { renderElement } from "@ui-sdk/react/primitive"
 import { Rating as RatingPrimitive, RatingItem } from "@ui-sdk/react/rating"
 import { StarIcon } from "./icons"
 import { RatingWave } from "./rating-wave"
@@ -72,6 +80,58 @@ function RatingReadout({ value, max }: { value: number; max: number }) {
   )
 }
 
+const RatingValueContext = createContext({ value: 0, from: 0, shown: 0 })
+
+function RatingValues({
+  value,
+  shown,
+  children
+}: {
+  value: number
+  shown: number
+  children: ReactNode
+}) {
+  const [sweep, setSweep] = useState({ from: shown, to: shown })
+  const from = sweep.to === shown ? sweep.from : sweep.to
+  if (sweep.to !== shown) setSweep({ from, to: shown })
+
+  return (
+    <RatingValueContext.Provider value={{ value, from, shown }}>
+      {children}
+    </RatingValueContext.Provider>
+  )
+}
+
+function DefaultRatingItem() {
+  const { value, from, shown } = useContext(RatingValueContext)
+
+  return (
+    <RatingItem
+      render={(itemProps, { index }) => {
+        const order =
+          shown > from ? index - 1 - Math.floor(from) : Math.ceil(from) - index
+        return (
+          <span
+            {...itemProps}
+            style={{
+              ...itemProps.style,
+              "--rating-kept": Math.max(0, Math.min(1, value - index + 1)),
+              "--rating-fill-delay": `${Math.max(0, order) * 35}ms`
+            } as CSSProperties}
+          />
+        )
+      }}
+    >
+      {({ index }) => (
+        <>
+          <StarIcon />
+          {index === 1 ? <RatingWave /> : null}
+        </>
+      )}
+    </RatingItem>
+  )
+}
+
 export type RatingProps = ComponentProps<typeof RatingPrimitive> & {
   /** 标签 */
   label?: ReactNode
@@ -87,28 +147,35 @@ export function Rating({
   render,
   ...props
 }: RatingProps) {
-  const valueRender: typeof render = showValue
-    ? (renderProps, state) => (
+  const valueRender: typeof render = (renderProps, state) => {
+    const value = state.value ?? 0
+    const controlProps =
+      children == null
+        ? {
+            ...renderProps,
+            children: (
+              <RatingValues value={value} shown={state.highlighted ?? value}>
+                {renderProps.children}
+              </RatingValues>
+            )
+          }
+        : renderProps
+
+    if (showValue) {
+      return (
         <div data-slot="rating-row">
-          <div {...renderProps} />
-          <RatingReadout
-            value={state.highlighted ?? state.value ?? 0}
-            max={max}
-          />
+          <div {...controlProps} />
+          <RatingReadout value={state.highlighted ?? value} max={max} />
         </div>
       )
-    : render
+    }
+
+    return renderElement("div", controlProps, render, state)
+  }
 
   const control = (
     <RatingPrimitive {...props} max={max} render={valueRender}>
-      {children ?? (
-        <>
-          <RatingItem>
-            <StarIcon />
-          </RatingItem>
-          <RatingWave />
-        </>
-      )}
+      {children ?? <DefaultRatingItem />}
     </RatingPrimitive>
   )
 

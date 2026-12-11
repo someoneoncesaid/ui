@@ -188,6 +188,21 @@ try {
     borderRadius: "18px",
     boxShadow: "none",
   });
+  assert.deepEqual(await evaluate(`(() => {
+    const shell = document.querySelector('[data-slot="password-input"]');
+    const button = shell.querySelector('[data-slot="password-input-toggle"]').getBoundingClientRect();
+    const eye = shell.querySelector('[data-slot="password-toggle-glyph"]').getBoundingClientRect();
+    const box = shell.getBoundingClientRect();
+    return {
+      gaps: [button.top - box.top, box.bottom - button.bottom, box.right - button.right],
+      button: [button.width, button.height],
+      eye: [eye.width, eye.height, eye.left - button.left, eye.top - button.top],
+    };
+  })()`), {
+    gaps: [7, 7, 7],
+    button: [30, 30],
+    eye: [18, 18, 6, 6],
+  });
   await click('[data-slot="password-input-toggle"]');
   assert.equal(
     await evaluate(
@@ -225,6 +240,33 @@ try {
       'document.querySelector("[data-slot=number-input-control]").value',
     ),
     "1",
+  );
+  const increment = await evaluate(`(() => {
+    const box = document.querySelector('[data-slot="number-input-increment"]').getBoundingClientRect();
+    return { x: box.left + box.width / 2, y: box.top + box.height / 2 };
+  })()`);
+  const quantity = () => evaluate('Number(document.querySelector("[data-slot=number-input-control]").value)');
+  await send("Input.dispatchMouseEvent", { type: "mousePressed", button: "left", buttons: 1, clickCount: 1, ...increment });
+  assert.equal(await quantity(), 2);
+  await waitFor(async () => (await quantity()) >= 4, "Number input repeats while held");
+  await send("Input.dispatchMouseEvent", { type: "mouseReleased", button: "left", buttons: 0, clickCount: 1, ...increment });
+  const released = await quantity();
+  await pause(220);
+  assert.equal(await quantity(), released);
+  assert.equal(
+    await evaluate('document.querySelector("[data-slot=number-input-readout] [data-slot=rolling-text]").textContent'),
+    String(released),
+  );
+  await send("Input.insertText", { text: "3" });
+  assert.deepEqual(
+    await evaluate(`(() => {
+      const value = document.querySelector('[data-slot="number-input-value"]');
+      return [
+        value.hasAttribute("data-editing"),
+        getComputedStyle(value.querySelector('[data-slot="number-input-readout"]')).opacity,
+      ];
+    })()`),
+    [true, "0"],
   );
   await open("search", '[data-slot="input-group"][data-search]');
   await check('[data-slot="input-group"][data-search]', {
@@ -322,9 +364,96 @@ try {
     ),
     true,
   );
+  await open("field", '[data-slot="field"] input[type="email"]');
+  const emailField = '[data-slot="field"]:has(input[type="email"])';
+  await check(`${emailField} > [data-slot="field-label"]`, {
+    fontSize: "14px",
+    fontWeight: "500",
+    lineHeight: "19.6px",
+  });
+  await click(`${emailField} ~ [data-slot="row"] button[type="submit"]`);
+  await waitFor(() => evaluate(`(() => {
+    const field = document.querySelector('${emailField}');
+    const input = field.querySelector("input");
+    const error = field.querySelector('[data-slot="field-error"]');
+    return error?.textContent.includes("Enter your email address.") &&
+      [input.getAttribute("aria-describedby"), input.getAttribute("aria-errormessage")]
+        .some(ids => ids?.split(" ").includes(error.id));
+  })()`), "Field error appears and remains associated with the input");
+  await check(`${emailField} > [data-slot="field-error"]`, {
+    animationName: "field-error-in, field-error-open",
+  });
+  const openingHeights = await evaluate(`(() => {
+    const error = document.querySelector('${emailField} > [data-slot="field-error"]');
+    const opening = error.getAnimations().find(animation => animation.animationName === "field-error-open");
+    if (!opening) return null;
+    opening.pause();
+    opening.currentTime = 0;
+    const start = error.getBoundingClientRect().height;
+    opening.currentTime = 50;
+    const middle = error.getBoundingClientRect().height;
+    opening.finish();
+    const end = error.getBoundingClientRect().height;
+    return { start, middle, end };
+  })()`);
+  assert.ok(openingHeights && openingHeights.start < 1 &&
+    openingHeights.middle > openingHeights.start && openingHeights.middle < openingHeights.end,
+  JSON.stringify(openingHeights));
+  await evaluate(`document.querySelector('${emailField} input').focus()`);
+  await send("Input.insertText", { text: "invalid" });
+  await waitFor(() => evaluate(`(() => {
+    const error = document.querySelector('${emailField} > [data-slot="field-error"]');
+    return error?.textContent.includes("Enter an email address like") &&
+      parseFloat(error.style.getPropertyValue("--field-error-from")) > 0;
+  })()`), "Replacement error starts from the previous row height");
+  const errorId = await evaluate(`document.querySelector('${emailField} > [data-slot="field-error"]').id`);
+  await evaluate(`document.querySelector('${emailField} input').select()`);
+  await send("Input.insertText", { text: "hollis@example.com" });
+  await waitFor(() => evaluate(`(() => {
+    const field = document.querySelector('${emailField}');
+    const copy = field.querySelector('[data-slot="field-error-exit"]');
+    const input = field.querySelector("input");
+    return copy?.inert && copy.getAttribute("aria-hidden") === "true" &&
+      !field.querySelector('[data-slot="field-error"]') &&
+      ![input.getAttribute("aria-describedby"), input.getAttribute("aria-errormessage")]
+        .some(ids => ids?.split(" ").includes(${JSON.stringify(errorId)}));
+  })()`), "Field visual exit preserves current accessibility state");
+  await waitFor(
+    () => evaluate(`!document.querySelector('${emailField} > [data-slot="field-error-exit"]')`),
+    "Field exit finishes"
+  );
+  await evaluate(`(() => {
+    const input = document.querySelector('${emailField} input');
+    input.select();
+  })()`);
+  await send("Input.dispatchKeyEvent", { type: "keyDown", key: "Backspace", code: "Backspace", windowsVirtualKeyCode: 8 });
+  await send("Input.dispatchKeyEvent", { type: "keyUp", key: "Backspace", code: "Backspace", windowsVirtualKeyCode: 8 });
+  await send("Emulation.setEmulatedMedia", {
+    features: [{ name: "prefers-reduced-motion", value: "reduce" }],
+  });
+  await check(`${emailField} > [data-slot="field-error"]`, {
+    animationName: "none",
+  });
+  await open("field", '[data-slot="field-set"] [data-slot="grid"]');
+  const fieldRows = () => evaluate(`(() => {
+    const set = document.querySelector('[data-slot="field-set"]');
+    const fields = [...set.querySelectorAll('[data-slot="grid"] > [data-slot="field"]')];
+    return {
+      sideBySide: fields[0].offsetTop === fields[1].offsetTop,
+      withinBounds: fields.every(field => {
+        const box = field.querySelector("input").getBoundingClientRect();
+        const bounds = set.getBoundingClientRect();
+        return box.left >= bounds.left && box.right <= bounds.right;
+      }),
+      labelsLinked: fields.every(field => field.querySelector("label").control === field.querySelector("input")),
+    };
+  })()`);
+  assert.deepEqual(await fieldRows(), { sideBySide: true, withinBounds: true, labelsLinked: true });
+  await evaluate('document.querySelector("[data-slot=field-set]").style.width = "240px"');
+  assert.deepEqual(await fieldRows(), { sideBySide: false, withinBounds: true, labelsLinked: true });
   assert.deepEqual(browserErrors, []);
   console.log(
-    "Text fields: textarea reference metrics/focus/disabled, password visibility, number input metrics/increment/minimum, search clear/focus/Escape/error passed.",
+    "Text fields: textarea reference metrics/focus/disabled, password visibility, number input metrics/increment/minimum, search clear/focus/Escape/error, Field metrics and validation passed.",
   );
 } finally {
   const stopped = new Promise((resolve) => {

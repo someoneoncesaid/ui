@@ -42,11 +42,12 @@
   [data-slot="time-picker-control"][data-disabled] {
     background: var(--tint);
     box-shadow: inset 0 0 0 1px var(--line-faint);
-    color: var(--quiet);
+    color: var(--muted);
     cursor: not-allowed;
 
-    & :is([data-slot="time-input"], [data-slot="popover-trigger"]) {
-      background: transparent;
+    & > [data-slot="time-input"],
+    & > [data-slot="popover-trigger"] {
+      background-color: transparent;
       box-shadow: none;
       color: inherit;
       opacity: 1;

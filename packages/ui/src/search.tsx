@@ -48,9 +48,8 @@ export function Search({
       <InputPrimitive {...props} type="search" />
       {clearable ? (
         <span data-slot="search-clear-slot">
-          <InputClear aria-label="Clear search">
-            <CloseIcon />
-          </InputClear>
+          <InputClear aria-label="Clear search" />
+          <CloseIcon />
         </span>
       ) : null}
     </InputGroup>

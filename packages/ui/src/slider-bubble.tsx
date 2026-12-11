@@ -1,33 +1,57 @@
 "use client"
 
-import { useEffect, useRef, type CSSProperties } from "react"
-import { SliderValue } from "@ui-sdk/react/slider"
+import { useLayoutEffect, useRef, useState, type CSSProperties } from "react"
 import { RollingNumber } from "./rolling-number"
 
 function SliderBubble({
-  dragging,
-  percent
+  value,
+  percent,
+  text
 }: {
-  dragging: boolean
+  value: number
   percent: number
+  text: string
 }) {
   const bubble = useRef<HTMLSpanElement>(null)
-  const wasDragging = useRef(false)
-  useEffect(() => {
+  const [readout, setReadout] = useState<{ value: number; text: string } | null>(null)
+  useLayoutEffect(() => {
     const node = bubble.current!
-    const released = wasDragging.current && !dragging
-    wasDragging.current = dragging
-    if (!released) {
-      node.removeAttribute("data-linger")
-      return
+    const thumb = node.parentElement!
+    const input = thumb.querySelector<HTMLInputElement>('input[type="range"]')
+    let dragging = thumb.hasAttribute("data-dragging")
+    let timer: number | undefined
+    const measure = () => {
+      const text = input?.getAttribute("aria-valuetext")
+      if (input && text !== null && text !== undefined) {
+        const next = input.valueAsNumber
+        setReadout((previous) =>
+          previous?.value === next && previous.text === text
+            ? previous
+            : { value: next, text }
+        )
+      }
+      const active = thumb.hasAttribute("data-dragging")
+      if (active === dragging) return
+      dragging = active
+      window.clearTimeout(timer)
+      node.toggleAttribute("data-linger", !active)
+      if (!active) {
+        timer = window.setTimeout(() => node.removeAttribute("data-linger"), 700)
+      }
     }
-    node.setAttribute("data-linger", "")
-    const timer = window.setTimeout(
-      () => node.removeAttribute("data-linger"),
-      700
-    )
-    return () => window.clearTimeout(timer)
-  }, [dragging])
+    const observer = new MutationObserver(measure)
+    observer.observe(thumb, {
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["data-dragging", "aria-valuetext"]
+    })
+    measure()
+    return () => {
+      observer.disconnect()
+      window.clearTimeout(timer)
+    }
+  }, [])
+
   return (
     <span
       ref={bubble}
@@ -35,16 +59,12 @@ function SliderBubble({
       aria-hidden="true"
       style={{ "--slider-at": percent } as CSSProperties}
     >
-      <SliderValue>
-        {(state) => (
-          <RollingNumber
-            value={
-              typeof state.value === "number" ? state.value : state.value[0]
-            }
-            text={state.text}
-          />
-        )}
-      </SliderValue>
+      <span data-slot="slider-value">
+        <RollingNumber
+          value={readout?.value ?? value}
+          text={readout?.text ?? text}
+        />
+      </span>
     </span>
   )
 }

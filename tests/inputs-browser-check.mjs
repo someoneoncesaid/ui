@@ -271,12 +271,15 @@ try {
   await open("progress", '[data-slot="progress-track"]')
   await check('[data-slot="progress-label"]', metrics.progressLabel)
   await check('[data-slot="progress-track"]', metrics.progressTrack)
-  await evaluate(
-    'Array.from(document.querySelectorAll("[data-slot=controls] button")).find(button => button.textContent === "Increase").click()'
-  )
-  await evaluate(
-    'Array.from(document.querySelectorAll("[data-slot=controls] button")).find(button => button.textContent === "Increase").click()'
-  )
+  const progressControl = (label) =>
+    evaluate(`(() => {
+      const buttons = Array.from(document.querySelectorAll("[data-slot=controls] button"));
+      const button = buttons.find(button => (button.querySelector("[data-slot=button-label-content]") ?? button).textContent.trim() === ${JSON.stringify(label)});
+      if (!button) throw new Error("Progress buttons: " + JSON.stringify(buttons.map(button => [button.innerText, button.getAttribute("aria-label")])));
+      button.click();
+    })()`)
+  await progressControl("Increase")
+  await progressControl("Increase")
   await waitFor(
     () =>
       evaluate(
@@ -290,9 +293,7 @@ try {
     true
   )
   await capture("arc-progress.png")
-  await evaluate(
-    'Array.from(document.querySelectorAll("[data-slot=controls] button")).find(button => button.textContent === "Indeterminate").click()'
-  )
+  await progressControl("Indeterminate")
   assert.equal(
     await evaluate(
       'document.querySelector("[role=progressbar]").hasAttribute("aria-valuenow")'
@@ -305,7 +306,7 @@ try {
   await check('[data-slot="rating-item"] > svg', metrics.ratingGlyph)
   await check('[data-slot="rating-value"]', metrics.ratingValue)
   await click(
-    '[data-slot="rating-item"]:nth-child(4) [data-slot="rating-radio"]'
+    ':nth-child(4 of [data-slot="rating-item"]) [data-slot="rating-radio"]'
   )
   await waitFor(
     () =>
@@ -316,17 +317,60 @@ try {
   )
   await pause(500)
   await capture("arc-rating.png")
+  await send("Page.navigate", { url: new URL("preview?demo=rating-half-stars", url).href })
+  await waitFor(
+    () => evaluate('document.querySelectorAll("[data-slot=rating-radio]").length === 10'),
+    "Half-star demo"
+  )
+  const hover = await evaluate(`(() => {
+    const box = document.querySelectorAll("[data-slot=rating-radio]")[3].getBoundingClientRect();
+    return { x: box.left + box.width / 2, y: box.top + box.height / 2 };
+  })()`)
+  await send("Input.dispatchMouseEvent", { type: "mouseMoved", ...hover })
+  const starFills = () => evaluate(`Array.from(document.querySelectorAll("[data-slot=rating-item]"), item => {
+    const style = getComputedStyle(item);
+    return [Number(style.getPropertyValue("--rating-fill")), Number(style.getPropertyValue("--rating-kept"))];
+  })`)
+  await waitFor(
+    async () => JSON.stringify(await starFills()) === JSON.stringify([[1,1],[1,1],[0,1],[0,0.5],[0,0]]),
+    "Lower hover preview preserves the committed half star"
+  )
+  await send("Input.dispatchMouseEvent", { type: "mouseMoved", x: 1, y: 1 })
+  await waitFor(
+    async () => (await starFills())[3][0] === 0.5,
+    "Pointer leave restores the committed half star"
+  )
+  assert.deepEqual(
+    await evaluate(`(() => {
+      const group = document.querySelector('[data-slot="rating"]');
+      const item = group.querySelector('[data-slot="rating-item"]');
+      const fill = () => getComputedStyle(item).getPropertyValue("--rating-direction").trim();
+      document.documentElement.dir = "rtl";
+      const page = fill();
+      group.dir = "ltr";
+      const nestedLtr = fill();
+      document.documentElement.dir = "ltr";
+      group.dir = "rtl";
+      return { page, nestedLtr, nestedRtl: fill() };
+    })()`),
+    { page: "to left", nestedLtr: "to right", nestedRtl: "to left" }
+  )
   await send("Emulation.setEmulatedMedia", {
     features: [{ name: "prefers-reduced-motion", value: "reduce" }],
   })
   await open("accordion", '[data-slot="accordion-trigger"]')
   await click('[data-slot="accordion-trigger"]')
-  await pause(50)
   assert.equal(
-    await evaluate(
-      '!!document.querySelector("[data-slot=accordion-panel]")?.checkVisibility()'
-    ),
-    false
+    await evaluate('document.querySelector("[data-slot=accordion-trigger]").getAttribute("aria-expanded")'),
+    "false",
+  )
+  await waitFor(
+    () => evaluate(`(() => {
+      const trigger = document.querySelector("[data-slot=accordion-trigger]");
+      return !document.getElementById(trigger.getAttribute("aria-controls"))?.checkVisibility();
+    })()`),
+    "Accordion closes with reduced motion",
+    500,
   )
   assert.deepEqual(browserErrors, [])
   console.log(

@@ -316,6 +316,26 @@ try {
     width: "22px",
     height: "22px"
   })
+  await evaluate(`(() => {
+    const host = document.querySelector('[data-slot="token-input-host"]');
+    const range = document.createRange();
+    range.selectNode(host);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+  })()`)
+  await waitFor(
+    () => evaluate(`(() => {
+      const token = document.querySelector('[data-slot="token-input-token"][data-selected]');
+      const ring = document.querySelector('[data-slot="token-selection-ring"][data-shown]');
+      if (!token || !ring || getComputedStyle(ring).opacity !== "1") return false;
+      const a = token.getBoundingClientRect();
+      const b = ring.getBoundingClientRect();
+      return ["left", "top", "width", "height"].every(key => Math.abs(a[key] - b[key]) < 1);
+    })()`),
+    "Token selection ring aligns with the selected token",
+    2500
+  )
   const tokenScreenshot = await send("Page.captureScreenshot", {
     format: "png"
   })
@@ -329,14 +349,18 @@ try {
   await check('[data-slot="token-input-token-remove"]', {
     transitionDuration: "0s"
   })
+  await check('[data-slot="token-selection-ring"]', {
+    transitionDuration: "0s"
+  })
   await click('[data-slot="token-input-token-remove"]')
   await waitFor(
     () => evaluate('!document.querySelector("[data-slot=token-input-token]")'),
     "Token removed"
   )
+  await check('[data-slot="token-selection-ring"]', { opacity: "0" })
   assert.deepEqual(browserErrors, [])
   console.log(
-    "OTP/Token Input: reference metrics, OTP fill/backspace/digit filtering/mobile size, focus ring/reversal/error/reduced motion/forced colors, mention insertion and token geometry passed."
+    "OTP/Token Input: reference metrics, OTP fill/backspace/digit filtering/mobile size, focus ring/reversal/error/reduced motion/forced colors, mention insertion, selection ring and token geometry passed."
   )
 } finally {
   const stopped = new Promise((resolve) => {

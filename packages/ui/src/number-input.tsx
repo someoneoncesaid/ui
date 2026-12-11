@@ -28,11 +28,14 @@ function NumberReadout({ value }: { value: number | null }) {
   useLayoutEffect(() => {
     const input = mirror.current?.parentElement?.querySelector("input")
     if (!input) return
-    const frame = requestAnimationFrame(() =>
-      setReadout({ value, text: input.value })
-    )
+    const frame = requestAnimationFrame(() => {
+      const text = input.value
+      setReadout((previous) =>
+        previous.value === value && previous.text === text ? previous : { value, text }
+      )
+    })
     return () => cancelAnimationFrame(frame)
-  }, [value])
+  })
 
   return (
     <span ref={mirror} data-slot="number-input-readout" aria-hidden="true">
@@ -149,7 +152,7 @@ export function NumberInput({
       {children ?? (
         <>
           {label ? (
-            <NumberInputScrubArea pixelsPerStep={4}>
+            <NumberInputScrubArea pixelsPerStep={6}>
               <FieldLabel>{label}</FieldLabel>
               <NumberInputScrubAreaCursor />
             </NumberInputScrubArea>

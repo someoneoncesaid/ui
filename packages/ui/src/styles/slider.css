@@ -462,3 +462,27 @@
     }
   }
 }
+
+@scope ([data-example], [data-theme-components]) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-slot="slider"]:has([data-slider-default]):not([data-dragging]) {
+      & [data-slot="slider-thumb"][data-slider-default] {
+        transition:
+          inset-inline-start 260ms var(--ease-spring),
+          inset-inline-end 260ms var(--ease-spring),
+          bottom 260ms var(--ease-spring),
+          translate 260ms var(--ease-spring),
+          box-shadow var(--duration-fast) var(--ease-standard);
+      }
+
+      & [data-slot="slider-indicator"] {
+        transition:
+          inset-inline-start 260ms var(--ease-spring),
+          bottom 260ms var(--ease-spring),
+          width 260ms var(--ease-spring),
+          height 260ms var(--ease-spring),
+          background-color var(--duration-fast) var(--ease-standard);
+      }
+    }
+  }
+}

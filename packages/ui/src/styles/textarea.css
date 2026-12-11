@@ -72,6 +72,17 @@
       padding-block-start: var(--space-2);
     }
 
+    & [data-slot="text-control-words"] {
+      position: relative;
+      display: block;
+    }
+
+    & [data-slot="text-control-word"] {
+      display: inline-block;
+      max-inline-size: 100%;
+      overflow-wrap: anywhere;
+    }
+
     @media (prefers-reduced-motion: no-preference) {
       & [data-slot="text-control-message"]:not([inert]) {
         animation: text-control-message-in 240ms var(--ease-enter);

@@ -9,6 +9,7 @@ import {
   SliderTrack,
   SliderValue
 } from "@ui-sdk/react/slider"
+import { formatNumber } from "@ui-sdk/react/number"
 import { Field, FieldLabel } from "@ui-sdk/react/field"
 import { SliderBubble } from "./slider-bubble"
 import { RollingNumber } from "./rolling-number"
@@ -26,6 +27,8 @@ export function Slider({
   children,
   ...props
 }: SliderProps) {
+  const configuredValue = props.value ?? props.defaultValue
+  const thumbCount = Array.isArray(configuredValue) ? Math.max(1, configuredValue.length) : 1
   const control = (
     <SliderPrimitive {...props}>
       {children ?? (
@@ -35,16 +38,13 @@ export function Slider({
               {label ? <FieldLabel>{label}</FieldLabel> : null}
               {showValue ? (
                 <SliderValue>
-                  {(state) => (
-                    <RollingNumber
-                      value={
-                        typeof state.value === "number"
-                          ? state.value
-                          : state.value[0]
-                      }
-                      text={state.text}
-                    />
-                  )}
+                  {({ value, text }) =>
+                    typeof value === "number" ? (
+                      <RollingNumber value={value} text={text} />
+                    ) : (
+                      text
+                    )
+                  }
                 </SliderValue>
               ) : null}
             </div>
@@ -52,14 +52,26 @@ export function Slider({
           <SliderControl>
             <SliderTrack>
               <SliderIndicator />
-              <SliderThumb data-slider-default="">
-                {(state) => (
-                  <SliderBubble
-                    dragging={state.dragging}
-                    percent={state.percent}
-                  />
-                )}
-              </SliderThumb>
+              {Array.from({ length: thumbCount }, (_, index) => (
+                <SliderThumb
+                  key={index}
+                  index={index}
+                  aria-label={
+                    thumbCount === 2
+                      ? (index === 0 ? "Minimum" : "Maximum")
+                      : thumbCount > 2 ? `Value ${index + 1}` : undefined
+                  }
+                  data-slider-default=""
+                >
+                  {({ thumbValue, percent }) => (
+                    <SliderBubble
+                      value={thumbValue}
+                      percent={percent}
+                      text={formatNumber(thumbValue, props.locale, props.format)}
+                    />
+                  )}
+                </SliderThumb>
+              ))}
             </SliderTrack>
           </SliderControl>
         </>

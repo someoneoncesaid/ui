@@ -9,6 +9,11 @@
       margin-inline-end: 0;
       color: var(--muted);
       transition: color var(--duration-fast) var(--ease-standard);
+
+      & > svg {
+        width: 18px;
+        height: 18px;
+      }
     }
 
     /* 图标随搜索状态唤醒：聚焦或已有内容时由 muted 变为前景色。 */
@@ -30,8 +35,6 @@
       display: none;
     }
 
-    /* ui-sdk 的清除按钮只在有值时挂载，所以用常驻槽位占住 24px，
-       输入框宽度不随清除按钮出现而变化。 */
     & > [data-slot="search-clear-slot"] {
       display: grid;
       flex: 0 0 auto;
@@ -39,39 +42,54 @@
       width: 24px;
       height: 24px;
       margin-inline-start: 0;
+      color: var(--muted);
+      opacity: 0;
+      scale: 0.8;
+      filter: blur(2px);
+      transition:
+        opacity var(--duration-instant) var(--ease-standard),
+        scale var(--duration-instant) var(--ease-standard),
+        filter var(--duration-instant) var(--ease-standard);
+
+      &:has(> [data-slot="input-clear"]) {
+        opacity: 1;
+        scale: 1;
+        filter: blur(0);
+        transition:
+          opacity var(--duration-fast) var(--ease-standard),
+          scale 260ms var(--ease-spring),
+          filter var(--duration-fast) var(--ease-standard);
+      }
+
+      &:has(> [data-slot="input-clear"]:active) {
+        scale: 0.96;
+        transition: scale var(--duration-instant) var(--ease-standard);
+      }
+
+      & > * {
+        grid-area: 1 / 1;
+      }
+
+      & > svg {
+        width: 16px;
+        height: 16px;
+        pointer-events: none;
+      }
 
       & > [data-slot="input-clear"] {
         margin-inline-end: 0;
-        animation:
-          search-clear-fade var(--duration-fast) var(--ease-standard),
-          search-clear-pop 260ms var(--ease-spring);
-        transition:
-          scale 100ms var(--ease-standard),
-          background-color var(--duration-instant) var(--ease-standard),
-          color var(--duration-instant) var(--ease-standard);
-
-        &:active:not(:disabled, [data-disabled]) {
-          scale: 0.96;
-        }
 
         &:focus-visible {
           outline-offset: 0;
         }
+
+        @media (hover: hover) and (pointer: fine) {
+          &:hover + svg {
+            color: var(--ink);
+          }
+        }
       }
     }
-  }
-}
-
-@keyframes search-clear-fade {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes search-clear-pop {
-  from {
-    scale: 0.8;
-    filter: blur(2px);
   }
 }
 
@@ -82,14 +100,13 @@
         transition: none;
       }
 
-      & > [data-slot="search-clear-slot"] > [data-slot="input-clear"] {
-        animation: none;
-        transition:
-          background-color var(--duration-instant) linear,
-          color var(--duration-instant) linear;
-
-        &:active:not(:disabled, [data-disabled]) {
+      & > [data-slot="search-clear-slot"] {
+        &,
+        &:has(> [data-slot="input-clear"]),
+        &:has(> [data-slot="input-clear"]:active) {
+          transition: none;
           scale: none;
+          filter: none;
         }
       }
     }

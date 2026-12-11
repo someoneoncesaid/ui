@@ -28,7 +28,7 @@ export default function Demo() {
   return (
     <Field>
       <FieldLabel>Plan</FieldLabel>
-      <RadioGroup defaultValue="hobby">
+      <RadioGroup defaultValue="hobby" data-variant="cards">
         {plans.map((plan) => (
           <label data-slot="card" key={plan.value}>
             <span data-slot="stack">
@@ -36,7 +36,7 @@ export default function Demo() {
               <span data-slot="hint">{plan.description}</span>
             </span>
             <Radio value={plan.value}>
-              <RadioIndicator />
+              <RadioIndicator keepMounted />
             </Radio>
           </label>
         ))}

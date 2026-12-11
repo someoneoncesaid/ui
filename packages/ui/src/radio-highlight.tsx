@@ -2,7 +2,11 @@
 
 import { useLayoutEffect, useRef } from "react"
 
-function SelectionHighlight({ kind = "radio" }: { kind?: "radio" | "toggle" }) {
+function SelectionHighlight({
+  kind = "radio"
+}: {
+  kind?: "radio" | "radio-card" | "toggle"
+}) {
   const ref = useRef<HTMLSpanElement>(null)
 
   useLayoutEffect(() => {
@@ -10,13 +14,16 @@ function SelectionHighlight({ kind = "radio" }: { kind?: "radio" | "toggle" }) {
     const group = highlight?.parentElement
     if (!highlight || !group) return
 
-    const item =
-      kind === "radio" ? "[data-radio-option]" : '[data-slot="toggle"]'
-    const checked = kind === "radio" ? "data-checked" : "data-pressed"
+    const item = {
+      radio: "[data-radio-option]",
+      "radio-card": '[data-slot="card"]',
+      toggle: '[data-slot="toggle"]'
+    }[kind]
+    const checked = kind === "toggle" ? "data-pressed" : "data-checked"
     const chosen =
-      kind === "radio"
-        ? `${item}:has(> [data-slot="radio"][${checked}])`
-        : `${item}[${checked}]`
+      kind === "toggle"
+        ? `${item}[${checked}]`
+        : `${item}:has(> [data-slot="radio"][${checked}])`
     const ready = `data-${kind}-highlight-ready`
     let selected: HTMLElement | null = null
     const place = () => {
@@ -25,8 +32,9 @@ function SelectionHighlight({ kind = "radio" }: { kind?: "radio" | "toggle" }) {
         highlight.toggleAttribute("data-glide", !!selected && !!row)
       selected = row
       if (row) {
-        highlight.style.translate = `${kind === "toggle" ? row.offsetLeft : 0}px ${row.offsetTop}px`
-        if (kind === "toggle") highlight.style.width = `${row.offsetWidth}px`
+        const x = kind === "radio" ? 0 : row.offsetLeft
+        highlight.style.translate = `${x}px ${row.offsetTop}px`
+        if (kind !== "radio") highlight.style.width = `${row.offsetWidth}px`
         highlight.style.height = `${row.offsetHeight}px`
       }
       group.toggleAttribute(ready, !!row)

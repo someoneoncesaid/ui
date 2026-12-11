@@ -31,9 +31,9 @@ function OTPFocusRing() {
 
   useLayoutEffect(() => {
     const indicator = ring.current!
-    const group = indicator.parentElement!
+    const root = indicator.parentElement!
     const measure = (instant = false) => {
-      const selected = group.querySelector<HTMLElement>(
+      const selected = root.querySelector<HTMLElement>(
         '[data-slot="otp-input-slot"][data-active]'
       )
       if (!selected) {
@@ -41,7 +41,7 @@ function OTPFocusRing() {
         return
       }
       const box = selected.getBoundingClientRect()
-      const container = group.getBoundingClientRect()
+      const container = root.getBoundingClientRect()
       const style = getComputedStyle(selected)
       const width = parseFloat(style.width)
       const height = parseFloat(style.height)
@@ -53,42 +53,46 @@ function OTPFocusRing() {
         "--ring-glide-duration",
         glide ? "260ms" : "0ms"
       )
-      indicator.style.left = `${left - group.clientLeft + group.scrollLeft}px`
-      indicator.style.top = `${top - group.clientTop + group.scrollTop}px`
+      indicator.style.left = `${left - root.clientLeft + root.scrollLeft}px`
+      indicator.style.top = `${top - root.clientTop + root.scrollTop}px`
       indicator.style.width = `${width}px`
       indicator.style.height = `${height}px`
       indicator.setAttribute("data-shown", "")
     }
-    group.setAttribute("data-ring-ready", "")
+    root.setAttribute("data-ring-ready", "")
     measure(true)
     const resize = new ResizeObserver(() => measure(true))
-    resize.observe(group)
+    resize.observe(root)
     const focus = new MutationObserver((changes) => {
-      if (
-        changes.some(({ type, target }) => type === "attributes" || target === group)
-      ) {
+      if (changes.some(({ type, target }) =>
+        type === "attributes" ||
+        (target instanceof HTMLElement &&
+          !target.closest('[data-slot="otp-input-slot"]'))
+      )) {
         measure()
       }
     })
-    focus.observe(group, {
+    focus.observe(root, {
       subtree: true,
       childList: true,
       attributes: true,
       attributeFilter: ["data-active"]
     })
     const direction = new MutationObserver(() => measure(true))
-    direction.observe(group.ownerDocument.documentElement, {
+    direction.observe(root.ownerDocument.documentElement, {
       subtree: true,
       attributes: true,
       attributeFilter: ["dir"]
     })
-    const root = group.closest('[data-slot="otp-input"]')
-    const field = root?.closest('[data-slot="field"]')
+    const field = root.closest('[data-slot="field"]')
     const preference = matchMedia("(prefers-reduced-motion: reduce)")
     const error = () => {
-      if (!root?.querySelector('[aria-invalid="true"]')) return null
+      if (!root.querySelector('[aria-invalid="true"]')) return null
+      const message = field?.querySelector('[data-slot="field-error"]')
       return (
-        field?.querySelector('[data-slot="field-error"]')?.textContent ?? ""
+        message?.querySelector('[data-slot="visually-hidden"]')?.textContent ??
+        message?.textContent ??
+        ""
       )
     }
     let previous = error()
@@ -100,17 +104,16 @@ function OTPFocusRing() {
       previous = current
       cancelShake()
       if (current === null || preference.matches) return
-      shake = group.animate(
+      shake = root.animate(
         [0, -6, 5, -3, 2, 0].map((x) => ({ translate: `${x}px` })),
         { duration: 360, easing: "cubic-bezier(.2,0,.2,1)" }
       )
     })
-    if (root)
-      errors.observe(root, {
-        subtree: true,
-        attributes: true,
-        attributeFilter: ["aria-invalid"]
-      })
+    errors.observe(root, {
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["aria-invalid"]
+    })
     if (field) {
       errors.observe(field, {
         subtree: true,
@@ -126,7 +129,7 @@ function OTPFocusRing() {
       resize.disconnect()
       focus.disconnect()
       direction.disconnect()
-      group.removeAttribute("data-ring-ready")
+      root.removeAttribute("data-ring-ready")
     }
   }, [])
 
@@ -197,7 +200,6 @@ function OTPSlots({ value, length }: { value: string; length: number }) {
           )}
         </OTPInputSlot>
       ))}
-      <OTPFocusRing />
     </OTPInputGroup>
   )
 }
@@ -209,9 +211,17 @@ export function OTPInput({
   children,
   ...props
 }: OTPInputProps) {
+  const maxLength = props.maxLength ?? length
   const control = (
-    <OTPInputPrimitive {...props} maxLength={props.maxLength ?? length}>
-      {children ?? (({ value }) => <OTPSlots value={value} length={length} />)}
+    <OTPInputPrimitive {...props} maxLength={maxLength}>
+      {(state) => (
+        <>
+          {typeof children === "function"
+            ? children(state)
+            : children ?? <OTPSlots value={state.value} length={maxLength} />}
+          <OTPFocusRing />
+        </>
+      )}
     </OTPInputPrimitive>
   )
 
