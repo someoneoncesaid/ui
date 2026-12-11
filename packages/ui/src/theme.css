@@ -212,6 +212,50 @@
   --tile-overlay: rgb(16 22 43 / 32%);
 }
 
+/* Apple-inspired tone (iOS 26 Liquid Glass design language): pale air
+   background, monochrome ink controls, jade only as a data signal. Ember is
+   darkened one step from the reference #d9480f so danger text keeps the 4.5:1
+   contrast the custom tones are held to. Radii follow the concentric system:
+   surface 28 (hero card), popup 26 (content card), row 12 (inner tile),
+   control 20 (capsule-leaning controls). */
+[data-sink-theme][data-tone="apple"] {
+  --tile-bg: #f3f4f6;
+  --tile-surface: #ffffff;
+  --tile-surface-raised: #ffffff;
+  --tile-surface-2: #f4f4f6;
+  --tile-ink: #111114;
+  --tile-ink-2: #63636a;
+  --tile-ink-3: #9c9ca3;
+  --tile-border: #e3e3e8;
+  --tile-control-border: #8a8a92;
+  --tile-border-strong: #7e7e87;
+  --tile-button-border: #e3e3e8;
+  --tile-rule: rgb(17 17 20 / 0.07);
+  --tile-accent: #111114;
+  --tile-accent-hover: #26262b;
+  --tile-accent-tint: rgb(17 17 20 / 0.08);
+  --tile-accent-ink: #ffffff;
+  --tile-danger: #c9400b;
+  --tile-danger-tint: rgb(201 64 11 / 0.1);
+  --tile-success: #1a9e6f;
+  --tile-warning: #97600a;
+  --tile-overlay: rgb(17 17 20 / 0.32);
+  --tile-control-fill: #111114;
+  --tile-selection-fill: #111114;
+  --tile-selection-glyph: #ffffff;
+  --tile-control-track: rgb(17 17 20 / 0.12);
+  --tile-control-track-hover: rgb(17 17 20 / 0.18);
+  --tile-shadow: 0 0 0 1px var(--tile-rule), 0 8px 18px rgb(17 17 20 / 0.05);
+  --radius-row: 0.75rem;
+  --radius-control: 1.25rem;
+  --radius-surface: 1.75rem;
+  --radius-popup: 1.625rem;
+  --tile-font-sans:
+    -apple-system, BlinkMacSystemFont, system-ui, "SF Pro Text", "PingFang SC",
+    "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  color-scheme: light;
+}
+
 @media (prefers-color-scheme: dark) {
   [data-sink-theme][data-tone="white"]:not([data-appearance="light"]) {
     --tile-bg: #0b1120;
@@ -256,6 +300,37 @@
   --tile-danger-tint: #3b1722;
   --tile-overlay: rgb(2 6 23 / 72%);
   --tile-shadow: 0 0 0 1px var(--tile-rule), 0 18px 44px -28px rgb(0 0 0 / 72%);
+  color-scheme: dark;
+}
+
+[data-sink-theme][data-tone="apple"][data-appearance="dark"] {
+  --tile-bg: #0b0c0e;
+  --tile-surface: #1c1d20;
+  --tile-surface-raised: #232428;
+  --tile-surface-2: #26272b;
+  --tile-ink: #f5f5f7;
+  --tile-ink-2: #a1a1a6;
+  --tile-ink-3: #7c7c82;
+  --tile-border: #2e2f33;
+  --tile-control-border: #55565c;
+  --tile-border-strong: #6e6f76;
+  --tile-button-border: #2e2f33;
+  --tile-rule: rgb(255 255 255 / 0.08);
+  --tile-accent: #f5f5f7;
+  --tile-accent-hover: #ffffff;
+  --tile-accent-tint: rgb(245 245 247 / 0.12);
+  --tile-accent-ink: #111114;
+  --tile-danger: #f0703a;
+  --tile-danger-tint: rgb(240 112 58 / 0.14);
+  --tile-success: #2fbe86;
+  --tile-warning: #e3b341;
+  --tile-overlay: rgb(0 0 0 / 0.5);
+  --tile-control-fill: #f5f5f7;
+  --tile-selection-fill: #f5f5f7;
+  --tile-selection-glyph: #111114;
+  --tile-control-track: rgb(255 255 255 / 0.16);
+  --tile-control-track-hover: rgb(255 255 255 / 0.22);
+  --tile-shadow: 0 0 0 1px var(--tile-rule), 0 8px 18px rgb(0 0 0 / 0.35);
   color-scheme: dark;
 }
 

@@ -80,6 +80,12 @@ const tones: Array<{
     description: "纯白画布与克莱因蓝强调。",
     swatch: "#002fa7",
   },
+  {
+    value: "apple",
+    label: "Apple",
+    description: "受 iOS 26 Liquid Glass 启发：空气底色、墨色主操作与玻璃浮层。",
+    swatch: "#111114",
+  },
 ]
 
 const usageSnippet = `<ThemeRoot tone="white" appearance="dark">

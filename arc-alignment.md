@@ -538,3 +538,7 @@ Calendar 默认组合此前只是无图标、无 `[data-slot="row"]` 的裸页�
 ## Calendar 多选关闭选中圆盘
 
 多选时每次点选圆盘都要跨格滑动，视觉杂乱。`CalendarViewport` 新增可选 `disc` prop（默认开启）：关闭时不创建圆盘元素、选中日期直接显示 accent 背景，月份切换滑动不受影响。Calendar 默认组合在 `mode="multiple"` 时自动关闭，单选与范围保持圆盘动画；手动包 `CalendarViewport` 的组合可用 `disc={false}` 自行关闭。calendar 浏览器套件通过；多选演示实测无圆盘元素、已选日期均可见，单选演示圆盘仍在。
+
+## Apple 色调（Liquid Glass 灵感）
+
+新增第五个 tone `apple`（`ThemeTone` 增加成员，`ThemeRoot tone="apple"` 启用），设计语言参照 iOS 26 Liquid Glass 规范的色彩、字体、圆角与排版，不使用任何商标、Logo 或原业务素材。色板：底色空气 `#F3F4F6` 叠低对比网格（ice/silver/mint 径向光晕），内容面纯白，文字 ink `#111114` 与钛灰 `#63636A`/`#9C9CA3`，分隔发丝线 ink 7%，强调色为墨色（主按钮、选中态、滑块、进度、日历圆盘均为墨色，退役蓝），翡翠 `#1A9E6F` 只作正向数据/成功信号，危险色 ember。圆角同心体系：surface 34→28px、popup 26px、row 15→12px、control 18→20px。字体改系统栈（不绑 Inter）。玻璃层只给浮动控件：`theme-apple.css` 给 popover/menu/select/combobox/autocomplete/hover-card/dialog/alert-dialog/drawer/date-picker/navigation-menu/trigger-menu 内容与 toast 加半透明背景 + `backdrop-filter` 模糊饱和 + 顶部高光边，segmented 与 tabs 的选中指示器改为墨色胶囊、轨道玻璃化；阴影整体放软。深色外观有对应色板（`appearance="dark"`）。两处偏离规范原值：ember `#D9480F` 在白底对比仅 4.3:1，按自定义色调的 4.5:1 标准改 `#C9400B`；控件边框 `#8A8A92`/`#7E7E87` 满足 3:1 边界标准（发丝线原值不足）。`tests/theme.test.mjs` 的 tone 枚举与对比度校验已纳入 apple；设计规范色彩页与主题演示的色调列表已加 Apple 卡。验证：`@oncesaid/ui` 构建与 21 项 Node 测试通过，Rspress 色彩页实测根容器网格背景、28px 圆角、墨色主按钮、系统字体与深色外观变量。

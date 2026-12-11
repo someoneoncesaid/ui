@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react"
 import type { ThemeAppearance } from "@oncesaid/ui"
+import { useSiteTone } from "../docs-site/components/site-tone"
 import { ThemeCard } from "../docs-site/components/theme-card"
 import "./styles"
 
@@ -47,10 +48,12 @@ export function useDocsAppearance() {
  */
 export default function DemoShell({ children }: { children: ReactNode }) {
   const appearance = useDocsAppearance()
+  const tone = useSiteTone()
 
   return (
     <ThemeCard
       className="demo-frame sink-demo rp-not-doc"
+      tone={tone}
       appearance={appearance}
     >
       {children}

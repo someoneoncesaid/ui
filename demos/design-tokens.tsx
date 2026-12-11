@@ -26,6 +26,7 @@ import {
   RotateCcw,
   Sun,
 } from "lucide-react"
+import { useSiteTone } from "../docs-site/components/site-tone"
 import { ThemeCard } from "../docs-site/components/theme-card"
 import "./styles"
 import "./design-tokens.css"
@@ -154,6 +155,11 @@ const tones: Array<{
   { value: "paper", label: "Paper", description: "暖白画布与蓝色操作色。" },
   { value: "ink", label: "Ink", description: "深色表面与亮蓝强调。" },
   { value: "klein", label: "Klein", description: "纯白画布与克莱因蓝强调。" },
+  {
+    value: "apple",
+    label: "Apple",
+    description: "空气底色、墨色强调与玻璃浮层（Liquid Glass 灵感）。",
+  },
 ]
 
 const typeScale = [
@@ -604,7 +610,18 @@ export default function DesignTokens({
 
   useEffect(() => () => window.clearTimeout(copyTimer.current), [])
 
+  // Follow the site-wide tone from the header switch until the reader
+  // picks a tone locally on this page.
+  const siteTone = useSiteTone()
+  const toneTouched = useRef(false)
+  useEffect(() => {
+    if (toneTouched.current) return
+    setTone(siteTone)
+    setAppearance(toneAppearance(siteTone))
+  }, [siteTone])
+
   const chooseTone = (nextTone: ThemeTone) => {
+    toneTouched.current = true
     setTone(nextTone)
     setAppearance(toneAppearance(nextTone))
     setSaved(false)
