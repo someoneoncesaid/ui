@@ -272,6 +272,14 @@
   background: #002fa7;
 }
 
+.tone-choice[data-tone="apple"] .tone-choice__dot {
+  background: #111114;
+}
+
+.tone-choice[data-tone="field"] .tone-choice__dot {
+  background: #f05a24;
+}
+
 .appearance-toggle {
   height: 44px;
   padding: 0 12px 0 14px;
@@ -700,7 +708,7 @@
 
 .tone-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 16px;
 }
 

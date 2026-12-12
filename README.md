@@ -66,7 +66,7 @@ export function Example() {
 }
 ```
 
-`ThemeRoot` 是整页主题作用域，提供 `--tile-*` 与 ui-sdk 的 `--ui-*` token。支持 white、paper、ink、klein 四种色调，以及 light / dark 外观。
+`ThemeRoot` 是整页主题作用域，提供 `--tile-*` 与 ui-sdk 的 `--ui-*` token。支持 white、paper、ink、klein、apple、field 六种色调，以及 light / dark 外观。`field` 为浅灰机身配黑色小屏与信号橙的仪器风色调（深色为常亮屏幕模式），另提供 `--tile-screen`、`--tile-signal` 与 `--tile-encoder-*` 屏幕/信号 token。
 
 `ThemeButton` 支持 primary、secondary、ghost、danger 四种变体和 sm、md、lg 三档尺寸，其他属性透传给 ui-sdk Button。
 
@@ -74,7 +74,7 @@ export function Example() {
 
 新增组件时参照 [视觉规范](VISUAL_GUIDELINES.md)，其中整理了 token 选型、尺寸与圆角、状态与动效、同类组件参考及验收清单。
 
-- 色彩：默认 white 主题使用中性灰阶、状态色与明暗角色色，其余七种色调保留。
+- 色彩：默认 white 主题使用中性灰阶、状态色与明暗角色色，其余五种色调保留。
 - 形状：控件 18px、弹层 26px、内容容器 34px；具体组件使用自己的边缘圆角。
 - 边框：输入框使用 1px 描边，以颜色变化反馈悬停和焦点。
 - 状态：hover、active、focus-visible、selected、invalid、disabled 全套语义 token。

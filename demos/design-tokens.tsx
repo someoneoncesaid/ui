@@ -119,6 +119,18 @@ const colorGroups: TokenGroup[] = [
       { name: "--tile-overlay", role: "遮罩", kind: "overlay" },
     ],
   },
+  {
+    title: "屏幕与信号",
+    hint: "嵌入式小屏与只作小圆点/LED 的信号色",
+    tokens: [
+      { name: "--tile-screen", role: "屏幕底", kind: "fill" },
+      { name: "--tile-screen-ink", role: "屏幕字", kind: "fill" },
+      { name: "--tile-signal", role: "信号橙", kind: "fill" },
+      { name: "--tile-encoder-blue", role: "编码器蓝", kind: "fill" },
+      { name: "--tile-encoder-green", role: "编码器绿", kind: "fill" },
+      { name: "--tile-encoder-yellow", role: "屏内高亮黄", kind: "fill" },
+    ],
+  },
 ]
 
 /* The white tone's main palette, light (left) against dark (right). Values
@@ -160,6 +172,7 @@ const tones: Array<{
     label: "Apple",
     description: "空气底色、墨色强调与玻璃浮层（Liquid Glass 灵感）。",
   },
+  { value: "field", label: "Field", description: "白与浅灰机身、黑色小屏与信号橙；深色为常亮屏幕模式。" },
 ]
 
 const typeScale = [
@@ -269,6 +282,7 @@ const readTokens = [
   ...colorGroups.flatMap((group) => group.tokens.map((token) => token.name)),
   "--tile-font-sans",
   "--tile-font-mono",
+  ...radii.map((radius) => radius.token),
   ...durations.map((duration) => duration.token),
   ...easeCards.map((ease) => ease.token),
 ]
@@ -976,7 +990,7 @@ export default function DesignTokens({
             间距、圆角与尺寸
           </h3>
           <p className="dt-section__hint">
-            以 4px 为基准的间距，配合 15 / 18 / 26 / 34px 的四级圆角。
+            以 4px 为基准的间距，配合四级圆角（默认 15 / 18 / 26 / 34px，field 色调收紧为 8 / 10 / 12 / 12px）。
           </p>
         </div>
 
@@ -1082,7 +1096,7 @@ export default function DesignTokens({
                       { "--r": `var(${item.token})` } as React.CSSProperties
                     }
                   >
-                    {item.px}
+                    {values[item.token] || `${item.px}px`}
                   </span>
                   <span className="dt-radius__label">
                     <code>{item.token}</code>
