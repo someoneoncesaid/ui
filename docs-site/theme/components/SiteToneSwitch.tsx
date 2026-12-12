@@ -10,7 +10,7 @@ import {
 
 /**
  * Header tone dropdown for the docs site: a compact select-like trigger
- * (current tone's swatch + name) opening a list of the six tones. The
+ * (current tone's swatch + name) opening a list of all tones. The
  * choice is stored site-wide (see components/site-tone.ts) and recolors
  * library components only; the Rspress chrome keeps its own palette.
  */

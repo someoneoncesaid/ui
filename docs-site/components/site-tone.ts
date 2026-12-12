@@ -20,6 +20,7 @@ export const SITE_TONES: Array<{
   { value: "klein", label: "Klein", short: "克莱因", swatch: "#002fa7" },
   { value: "apple", label: "Apple", short: "Apple", swatch: "#111114" },
   { value: "field", label: "Field", short: "场", swatch: "#f05a24" },
+  { value: "canvas", label: "Canvas", short: "画布", swatch: "#e8765e" },
 ];
 
 const TONE_VALUES = new Set(SITE_TONES.map((tone) => tone.value));

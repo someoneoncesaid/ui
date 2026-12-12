@@ -280,6 +280,10 @@
   background: #f05a24;
 }
 
+.tone-choice[data-tone="canvas"] .tone-choice__dot {
+  background: #e8765e;
+}
+
 .appearance-toggle {
   height: 44px;
   padding: 0 12px 0 14px;

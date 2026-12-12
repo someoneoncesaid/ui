@@ -173,6 +173,11 @@ const tones: Array<{
     description: "空气底色、墨色强调与玻璃浮层（Liquid Glass 灵感）。",
   },
   { value: "field", label: "Field", description: "白与浅灰机身、黑色小屏与信号橙；深色为常亮屏幕模式。" },
+  {
+    value: "canvas",
+    label: "Canvas",
+    description: "灰绿纸面、墨色操作与橙色选中光标。",
+  },
 ]
 
 const typeScale = [

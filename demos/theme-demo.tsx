@@ -92,6 +92,12 @@ const tones: Array<{
     description: "白与浅灰机身、黑色小屏与信号橙。",
     swatch: "#f05a24",
   },
+  {
+    value: "canvas",
+    label: "Canvas",
+    description: "受编辑器画布设计语言启发：灰绿纸面、发丝线数据表与橙色选中光标。",
+    swatch: "#151515",
+  },
 ]
 
 const usageSnippet = `<ThemeRoot tone="white" appearance="dark">

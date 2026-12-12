@@ -9,6 +9,7 @@ export type ThemeTone =
   | "klein"
   | "apple"
   | "field"
+  | "canvas"
 
 export type ThemeAppearance = "light" | "dark"
 

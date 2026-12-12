@@ -156,6 +156,7 @@ test("ThemeButton defaults to the primary medium button", () => {
 test("custom tones retain their text and control contrast", () => {
   assert.deepEqual(Object.keys(palettes).sort(), [
     "apple",
+    "canvas",
     "field",
     "ink",
     "klein",
