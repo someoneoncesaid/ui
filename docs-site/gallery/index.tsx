@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import { Link } from "@rspress/core/theme"
 import { ArrowUpRight } from "lucide-react"
 import { Input, ThemeButton, type ThemeAppearance } from "@oncesaid/ui"
+import { useSiteTone } from "../components/site-tone"
 import { ThemeCard } from "../components/theme-card"
 import { GALLERY_GROUPS } from "./previews"
 import "../../demos/demo.css"
@@ -48,6 +49,7 @@ function useDocsAppearance() {
 
 export function ComponentGallery() {
   const appearance = useDocsAppearance()
+  const tone = useSiteTone()
   const [query, setQuery] = useState("")
   const [category, setCategory] = useState("")
   const search = query.trim().toLowerCase()
@@ -68,6 +70,7 @@ export function ComponentGallery() {
     <ThemeCard
       className="ui-gallery rp-not-doc"
       data-example="components/gallery"
+      tone={tone}
       appearance={appearance}
     >
       <div className="ui-gallery__filters">

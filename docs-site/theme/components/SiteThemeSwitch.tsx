@@ -6,6 +6,7 @@ import {
   ThemeSwitch,
   type ThemeSwitchValue,
 } from "@oncesaid/ui";
+import { useSiteTone } from "../../components/site-tone";
 
 /** Must match Rspress's own appearance storage key. */
 const APPEARANCE_KEY = "rspress-theme-appearance";
@@ -53,6 +54,7 @@ function writeAppearance(mode: ThemeSwitchValue) {
  */
 export function SiteThemeSwitch() {
   const { theme } = useContext(ThemeContext);
+  const tone = useSiteTone();
   const [mode, setMode] = useState<ThemeSwitchValue>("system");
 
   useEffect(() => {
@@ -143,7 +145,7 @@ export function SiteThemeSwitch() {
       {/* ThemeRoot normally fills the viewport (min-height: 100dvh);
           in the nav slot it must size to the control instead. */}
       <ThemeRoot
-        tone="white"
+        tone={tone}
         appearance={theme}
         style={{ minHeight: "auto", display: "flex", alignItems: "center" }}
       >
