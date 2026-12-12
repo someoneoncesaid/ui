@@ -1,0 +1,252 @@
+.os-home {
+  width: min(1240px, 90%);
+  margin: auto;
+  padding: 24px 0 64px;
+  color: var(--rp-c-text-1);
+}
+
+.os-hero {
+  display: grid;
+  grid-template-columns: 42% 54%;
+  align-items: center;
+  gap: 4%;
+}
+
+.os-home h1 {
+  font:
+    650 clamp(44px, 6.2vw, 82px)/1.14 system-ui,
+    sans-serif;
+  letter-spacing: -0.05em;
+}
+
+.os-home h2 {
+  font-size: clamp(20px, 2.1vw, 28px);
+  font-weight: 600;
+  margin: 22px 0 12px;
+}
+
+.os-home p {
+  max-width: 27em;
+  color: var(--rp-c-text-2);
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+
+.os-actions,
+.os-actions a,
+.os-links strong {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.os-actions {
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+
+.os-actions a {
+  background: var(--rp-c-bg-soft);
+  padding: 0 20px;
+  min-height: 46px;
+  border-radius: 99px;
+  font-size: 15px;
+  font-weight: 550;
+  color: inherit;
+}
+
+.os-actions a:first-child {
+  background: var(--rp-c-text-1);
+  color: var(--rp-c-bg);
+}
+
+.os-actions a:hover {
+  opacity: 0.8;
+}
+
+.os-wall {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2%;
+  height: min(38vw, 525px);
+  overflow: hidden;
+  mask-image: linear-gradient(transparent, black 14% 86%, transparent);
+  background: radial-gradient(ellipse, #578bff20, transparent 72%);
+}
+
+.os-wall:focus-within,
+[data-paused="true"] .os-wall {
+  mask-image: none;
+}
+.os-column {
+  container-type: inline-size;
+  overflow: hidden;
+  overflow-anchor: none;
+  scrollbar-width: none;
+}
+.os-showcase {
+  position: relative;
+  min-width: 0;
+}
+.os-column > div {
+  display: flow-root;
+}
+.os-column:focus-within,
+[data-paused="true"] .os-column {
+  overflow-y: auto;
+}
+.os-motion {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--rp-c-bg);
+  border: 1px solid var(--rp-c-divider);
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  .os-motion {
+    display: none;
+  }
+  .os-column {
+    overflow-y: auto;
+  }
+  .os-wall {
+    mask-image: none;
+  }
+}
+.os-tile {
+  position: relative;
+  margin: 0 1% 7%;
+  border-radius: 18px;
+  box-shadow: 0 6px 16px #1224460d;
+}
+
+.os-tile article[data-sink-theme] {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 22px;
+  padding: 30px;
+  border: 1px solid var(--rp-c-divider);
+  background: var(--tile-surface);
+  border-radius: 32px;
+  zoom: 0.5;
+}
+
+.os-tile [data-slot="field"]:has(> [data-slot="switch"]) {
+  align-items: center;
+  justify-content: space-between;
+}
+
+.os-tile strong {
+  font-size: 22px;
+}
+.os-tile [data-slot="calendar"] {
+  align-self: center;
+  box-shadow: none;
+  padding: 0;
+}
+.os-levels {
+  display: flex;
+  justify-content: space-evenly;
+}
+.os-tile a {
+  position: absolute;
+  top: -4px;
+  right: 0;
+  background: var(--rp-c-bg);
+  border: 1px solid var(--rp-c-divider);
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  opacity: 0;
+}
+.os-tile:hover a,
+.os-tile:focus-within a {
+  opacity: 1;
+}
+@media (hover: none) {
+  .os-tile a {
+    opacity: 1;
+  }
+}
+.os-tile a:hover,
+.os-tile a:focus-visible {
+  outline: 2px solid #5182f7;
+}
+
+@supports (zoom: calc(100px / 200px)) {
+  .os-tile article[data-sink-theme] {
+    zoom: calc(100cqw / 360px);
+  }
+}
+
+@media (max-width: 1000px) and (min-width: 801px), (max-width: 510px) {
+  .os-wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    height: min(95vw, 420px);
+  }
+  .os-column:last-child {
+    display: none;
+  }
+}
+
+.os-links {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 32px;
+  border-top: 1px solid var(--rp-c-divider);
+  padding-top: 32px;
+}
+
+.os-links a {
+  padding: 12px 8%;
+  color: inherit;
+  border-radius: 18px;
+}
+
+.os-links a:hover {
+  background: var(--rp-c-bg-soft);
+}
+.os-links strong {
+  margin: 22px 0 6px;
+  font-size: 19px;
+  justify-content: space-between;
+}
+.os-links p {
+  font-size: 15px;
+}
+
+@media (max-width: 800px) {
+  .os-home {
+    max-width: 540px;
+    padding-top: 48px;
+  }
+  .os-hero,
+  .os-links {
+    grid-template-columns: 100%;
+    gap: 36px;
+  }
+  .os-home h1 {
+    font-size: clamp(40px, 12vw, 66px);
+  }
+  .os-actions a {
+    padding: 0 14px;
+    gap: 6px;
+    font-size: 14px;
+  }
+  .os-links a {
+    padding: 0;
+  }
+  .os-links strong {
+    margin-top: 10px;
+  }
+}
