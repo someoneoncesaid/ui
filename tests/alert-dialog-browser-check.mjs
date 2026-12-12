@@ -171,7 +171,8 @@ try {
     gap: "24px",
     borderTopWidth: "1px",
     borderRadius: "34px",
-    overflowY: "auto"
+    overflowY: "auto",
+    transitionDuration: "0.16s, 0.58s, 0.58s"
   })
   await check('[data-slot="alert-dialog-title"]', {
     fontSize: "18px",
@@ -191,8 +192,12 @@ try {
   )
   assert.equal(aria.role, "alertdialog")
   assert.equal(aria.modal, "true")
-  assert.equal(aria.label, "Delete this project?")
-  assert(aria.description.includes("permanently deletes"))
+  assert.ok(aria.label?.includes("Delete this project?"))
+  assert.ok(aria.description?.includes("permanently deletes"))
+  const { nodes } = await send("Accessibility.getFullAXTree")
+  const warning = nodes.filter(node => !node.ignored && node.role?.value === "alertdialog")
+  assert.deepEqual(warning.map(node => node.name?.value), ["Delete this project?"])
+  assert.equal(warning[0].description?.value.split("permanently deletes").length, 2)
   assert.equal(
     await evaluate(`document.activeElement.textContent.trim()`),
     "Cancel"

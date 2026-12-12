@@ -20,7 +20,7 @@
     max-width: none;
   }
 
-  [data-slot="popover-content"] {
+  :scope [data-slot="popover-content"] {
     gap: var(--space-3);
     box-sizing: border-box;
     width: max-content;

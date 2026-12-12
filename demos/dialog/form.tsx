@@ -1,3 +1,4 @@
+import { useState } from "react"
 import {
   Dialog,
   Field,
@@ -8,12 +9,15 @@ import { useLog } from "../log"
 
 export default function Demo() {
   const log = useLog()
+  const [title, setTitle] = useState("Shipping updates for spring")
 
   return (
     <Dialog
       trigger="New article"
       title="New article"
-      description="Save it as a draft or publish it now."
+      description={title.trim()
+        ? "Save it as a draft or publish it now."
+        : "Enter a title before saving or publishing."}
       onOpenChange={(open, details) => {
         if (!open) {
           log(
@@ -27,7 +31,7 @@ export default function Demo() {
       <form data-slot="stack" method="dialog">
         <Field>
           <FieldLabel>Title</FieldLabel>
-          <Input required defaultValue="Shipping updates for spring" />
+          <Input required value={title} onValueChange={setTitle} />
         </Field>
         <div data-slot="row">
           <button type="submit" value="draft">

@@ -52,13 +52,21 @@ function trackOpenCard() {
 
 const WarmEntrance = createContext(false)
 
-export function HoverCardContent(
-  props: ComponentProps<typeof HoverCardContentPrimitive>
-) {
+export function HoverCardContent({
+  side = "bottom",
+  align = "start",
+  sideOffset = 8,
+  collisionPadding = 12,
+  ...props
+}: ComponentProps<typeof HoverCardContentPrimitive>) {
   const warm = useContext(WarmEntrance)
   return (
     <HoverCardContentPrimitive
       {...props}
+      side={side}
+      align={align}
+      sideOffset={sideOffset}
+      collisionPadding={collisionPadding}
       data-warm-entrance={warm ? "" : undefined}
     />
   )
@@ -123,7 +131,7 @@ export function HoverCard({
           <>
             <HoverCardTrigger href={href}>{trigger}</HoverCardTrigger>
             {content !== undefined ? (
-              <HoverCardContent side="bottom" align="start">
+              <HoverCardContent>
                 {content}
               </HoverCardContent>
             ) : null}

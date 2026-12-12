@@ -261,6 +261,78 @@ try {
   assert.notEqual(colors[0], colors[1])
   await capture("arc-tooltip-typography.png")
   await key("Escape", "Escape", 27)
+  await send("Page.navigate", {
+    url: new URL("preview?demo=tooltip-copy", url).href
+  })
+  const copyTrigger = '[data-slot="tooltip-trigger"][aria-label="Copy"]'
+  await waitFor(() => evaluate(`!!document.querySelector('${copyTrigger}')`), "Copy tooltip demo")
+  const copyPoint = await evaluate(`(() => {
+    const box = document.querySelector('${copyTrigger}').getBoundingClientRect();
+    return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  })()`)
+  await send("Input.dispatchMouseEvent", { type: "mouseMoved", ...copyPoint })
+  const textFrame = '[data-slot="tooltip-text-frame"]'
+  await waitFor(() => evaluate(`!!document.querySelector('${textFrame}')`), "Composed tooltip uses the text frame")
+  const textWidth = () => evaluate(`document.querySelector('${textFrame}').offsetWidth`)
+  const before = await textWidth()
+  await evaluate('Object.defineProperty(navigator, "clipboard", { value: { writeText: async () => {} } })')
+  await click(copyTrigger)
+  await waitFor(async () => (await textWidth()) > before, "Copy feedback widens the tooltip")
+  assert.deepEqual(await evaluate(`[...document.querySelectorAll('${textFrame} > [data-slot="visually-hidden"]')].map(node => node.textContent)`), ["Copied"])
+  await send("Emulation.setDeviceMetricsOverride", {
+    width: 260, height: 768, deviceScaleFactor: 1, mobile: false
+  })
+  await send("Emulation.setEmulatedMedia", {
+    features: [{ name: "prefers-reduced-motion", value: "reduce" }]
+  })
+  await send("Page.navigate", {
+    url: new URL("preview?demo=tooltip-disabled-button", url).href
+  })
+  await waitFor(() => evaluate('!!document.querySelector("[data-slot=tooltip-trigger]")'), "Narrow tooltip demo")
+  const narrowTarget = await evaluate(`(() => {
+    const box = document.querySelector('[data-slot="tooltip-trigger"]').getBoundingClientRect();
+    return { x: box.left + box.width / 2, y: box.top + box.height / 2 };
+  })()`)
+  await send("Input.dispatchMouseEvent", { type: "mouseMoved", ...narrowTarget })
+  await waitFor(() => evaluate(`(() => {
+    const tooltip = document.querySelector('[data-slot="tooltip-content"]');
+    if (!tooltip) return false;
+    const box = tooltip.getBoundingClientRect();
+    const frame = tooltip.querySelector('[data-slot="tooltip-text-frame"]');
+    return frame && getComputedStyle(tooltip).scale === "none" &&
+      box.width > 0 && box.left >= 0 && box.right <= innerWidth &&
+      frame.scrollWidth <= frame.clientWidth + 1;
+  })()`), "Narrow tooltip fits without a scale-in transition")
+  await send("Emulation.setEmulatedMedia", { features: [] })
+  await send("Emulation.setDeviceMetricsOverride", {
+    width: 1280, height: 1000, deviceScaleFactor: 1, mobile: false
+  })
+  await send("Page.navigate", { url: new URL("preview?demo=hover-card", url).href })
+  const hoverTrigger = '[data-slot="hover-card-trigger"]'
+  const hoverCard = '[data-slot="hover-card-content"]'
+  await waitFor(() => evaluate(`!!document.querySelector('${hoverTrigger}')`), "Hover Card trigger")
+  const moveToCenter = async selector => {
+    const point = await evaluate(`(() => {
+      const box = document.querySelector('${selector}').getBoundingClientRect();
+      return { x: box.left + box.width / 2, y: box.top + box.height / 2 };
+    })()`)
+    await send("Input.dispatchMouseEvent", { type: "mouseMoved", ...point })
+  }
+  await moveToCenter(hoverTrigger)
+  await pause(200)
+  assert.equal(await evaluate(`!!document.querySelector('${hoverCard}[data-open]')`), false)
+  await waitFor(() => evaluate(`!!document.querySelector('${hoverCard}[data-open]')`), "Hover Card opens after the delay")
+  await pause(650)
+  assert.equal(await evaluate(`(() => {
+    const trigger = document.querySelector('${hoverTrigger}').getBoundingClientRect();
+    const card = document.querySelector('${hoverCard}').getBoundingClientRect();
+    return Math.abs(card.top - trigger.bottom - 8) < 1;
+  })()`), true, "Bottom Hover Card has an 8px anchor gap")
+  await moveToCenter(hoverCard)
+  await pause(220)
+  assert.equal(await evaluate(`!!document.querySelector('${hoverCard}[data-open]')`), true)
+  await send("Input.dispatchMouseEvent", { type: "mouseMoved", x: 1, y: 1 })
+  await waitFor(() => evaluate(`!document.querySelector('${hoverCard}[data-open]')`), "Hover Card closes after leaving")
   await open("select", '[data-slot="select-trigger"]')
   await evaluate('document.documentElement.style.fontSize = "18px"')
   const scaled = await evaluate(`(() => {

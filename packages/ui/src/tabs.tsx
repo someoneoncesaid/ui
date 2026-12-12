@@ -57,12 +57,16 @@ function TabsViewport({ children }: { children: ReactNode }) {
       subtree: true,
       characterData: true
     })
+    const direction = new MutationObserver(update)
+    for (let node: HTMLElement | null = track; node; node = node.parentElement)
+      direction.observe(node, { attributes: true, attributeFilter: ["dir"] })
     track.addEventListener("scroll", update, { passive: true })
     observe()
     return () => {
       list.current = null
       resize.disconnect()
       mutation.disconnect()
+      direction.disconnect()
       track.removeEventListener("scroll", update)
     }
   }, [])
@@ -88,6 +92,7 @@ function TabsViewport({ children }: { children: ReactNode }) {
             data-slot="tabs-scroll-left"
             aria-label="Scroll tabs left"
             aria-disabled={!edges.left}
+            tabIndex={edges.left ? 0 : -1}
             onClick={() => {
               if (edges.left) scroll(-1)
             }}
@@ -99,6 +104,7 @@ function TabsViewport({ children }: { children: ReactNode }) {
             data-slot="tabs-scroll-right"
             aria-label="Scroll tabs right"
             aria-disabled={!edges.right}
+            tabIndex={edges.right ? 0 : -1}
             onClick={() => {
               if (edges.right) scroll(1)
             }}

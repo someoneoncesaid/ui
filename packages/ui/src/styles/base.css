@@ -1431,8 +1431,8 @@
   :is([data-slot="dialog-content"], [data-slot="alert-dialog-content"]) {
     transition:
       opacity 160ms var(--ease-enter),
-      translate 400ms var(--ease-spring),
-      scale 400ms var(--ease-spring);
+      translate var(--duration-spring) var(--ease-spring),
+      scale var(--duration-spring) var(--ease-spring);
     &[data-starting-style] {
       opacity: 0;
       translate: 0 8px;

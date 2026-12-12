@@ -6,12 +6,34 @@ import {
   DialogBackdrop,
   DialogClose,
   DialogContent,
-  DialogDescription,
-  DialogTitle,
+  DialogDescription as DialogDescriptionPrimitive,
+  DialogTitle as DialogTitlePrimitive,
   DialogTrigger,
 } from "@ui-sdk/react/dialog"
 import { CloseIcon } from "./icons"
 import { DialogText } from "./dialog-text"
+
+export function DialogTitle({
+  children,
+  ...props
+}: ComponentProps<typeof DialogTitlePrimitive>) {
+  return (
+    <DialogTitlePrimitive {...props}>
+      {typeof children === "string" ? <DialogText>{children}</DialogText> : children}
+    </DialogTitlePrimitive>
+  )
+}
+
+export function DialogDescription({
+  children,
+  ...props
+}: ComponentProps<typeof DialogDescriptionPrimitive>) {
+  return (
+    <DialogDescriptionPrimitive {...props}>
+      {typeof children === "string" ? <DialogText>{children}</DialogText> : children}
+    </DialogDescriptionPrimitive>
+  )
+}
 
 export type DialogProps = ComponentProps<typeof DialogPrimitive> & {
   /** 触发元素 */
@@ -54,14 +76,10 @@ export function Dialog({
         {title || description ? (
           <div data-slot="stack">
             {title ? (
-              <DialogTitle>
-                <DialogText>{title}</DialogText>
-              </DialogTitle>
+              <DialogTitle>{title}</DialogTitle>
             ) : null}
             {description ? (
-              <DialogDescription>
-                <DialogText>{description}</DialogText>
-              </DialogDescription>
+              <DialogDescription>{description}</DialogDescription>
             ) : null}
           </div>
         ) : null}
@@ -79,7 +97,5 @@ export {
   DialogBackdrop,
   DialogClose,
   DialogContent,
-  DialogDescription,
-  DialogTitle,
   DialogTrigger,
 }

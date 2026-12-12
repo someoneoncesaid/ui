@@ -151,6 +151,12 @@ try {
   }
   await open()
   await waitFor(visible, "Dialog open")
+  const opening = await evaluate(`(() => {
+    const panel = document.querySelector('[data-slot="dialog-content"]');
+    const style = getComputedStyle(panel);
+    return [style.transitionProperty, style.transitionDuration];
+  })()`)
+  assert.deepEqual(opening, ["opacity, translate, scale", "0.16s, 0.58s, 0.58s"])
   await pause(650)
   const shape = await evaluate(`(() => {
     const element = document.querySelector('[data-slot="dialog-content"]')
@@ -274,6 +280,18 @@ try {
       ),
     "Drawer focus restores"
   )
+  await send("Emulation.setEmulatedMedia", { features: [] })
+  await send("Page.navigate", { url: new URL("preview?demo=dialog-form", url).href })
+  await waitFor(() => evaluate('!!document.querySelector("[data-slot=dialog-trigger]")'), "Dialog form trigger")
+  await open()
+  await waitFor(visible, "Dialog form opens on mobile")
+  await evaluate('document.querySelector("[data-slot=dialog-content] input").select()')
+  for (const type of ["keyDown", "keyUp"])
+    await send("Input.dispatchKeyEvent", { type, key: "Backspace", code: "Backspace", windowsVirtualKeyCode: 8 })
+  await waitFor(() => evaluate(`document.querySelector('[data-slot="dialog-description"] [data-slot="visually-hidden"]')?.textContent === "Enter a title before saving or publishing."`), "Dialog description updates")
+  const { nodes } = await send("Accessibility.getFullAXTree")
+  const dialog = nodes.find(node => node.role?.value === "dialog" && node.name?.value === "New article")
+  assert.equal(dialog?.description?.value, "Enter a title before saving or publishing.")
   assert.deepEqual(browserErrors, [])
   console.log(
     "Dialog/Drawer: Arc dimensions, focus containment/restoration, mid-exit reopening, light/dark screenshots, reduced motion and phone width passed."

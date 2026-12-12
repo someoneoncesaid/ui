@@ -146,6 +146,18 @@ try {
       true
     )
   }
+  await waitFor(
+    () => evaluate('document.querySelectorAll("[data-slot=calendar]").length >= 5'),
+    "Calendar demos load"
+  )
+  assert.equal(await evaluate(`(() => {
+    const days = document.querySelectorAll('[data-slot="calendar"] [data-slot="calendar-day"]');
+    const weekdays = document.querySelectorAll('[data-slot="calendar"] [data-slot="calendar-weekday"]');
+    return [...days]
+      .every(day => /^\\p{Decimal_Number}+$/u.test(day.textContent.trim())) &&
+      [...weekdays]
+        .every(day => !/^(星期|周)/.test(day.textContent.trim()));
+  })()`), true, "Calendar demos use numeric dates and compact weekday labels")
   await click('[data-slot="calendar-day"][data-value="2026-12-15"]')
   await pause(500)
   const aligned = await evaluate(`(() => {

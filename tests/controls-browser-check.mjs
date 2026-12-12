@@ -199,13 +199,13 @@ try {
   )
   assert.equal(
     await evaluate(
-      'document.querySelectorAll("[data-slot=checkbox][aria-checked=mixed]").length'
+      'document.querySelector("[data-slot=checkbox]").closest("[data-slot=stack]").querySelectorAll("[data-slot=checkbox][aria-checked=mixed]").length'
     ),
     1
   )
   assert.equal(
     await evaluate(
-      'document.querySelectorAll("[data-slot=checkbox]:disabled").length'
+      'document.querySelector("[data-slot=checkbox]").closest("[data-slot=stack]").querySelectorAll("[data-slot=checkbox]:disabled").length'
     ),
     1
   )
@@ -249,6 +249,24 @@ try {
     )
   )
   await open("tabs", '[data-slot="tabs-indicator"]')
+  const frame = '[data-slot="tabs-panel-frame"]'
+  const panelHeight = () => evaluate(`document.querySelector('${frame}').getBoundingClientRect().height`)
+  const firstHeight = await panelHeight()
+  await click('[data-slot="tabs-tab"]:nth-of-type(2)')
+  await waitFor(
+    async () => await panelHeight() > firstHeight + 2 &&
+      await evaluate(`document.querySelector('${frame}').hasAttribute("data-height-moving")`),
+    "Tabs panel height starts moving",
+    1200
+  ).catch(async (error) => {
+    const state = await evaluate(`(() => {
+      const frame = document.querySelector('[data-slot="tabs-panel-frame"]');
+      return { height: frame.offsetHeight, text: frame.innerText, moving: frame.hasAttribute("data-height-moving") };
+    })()`);
+    throw new Error(`${error.message}: ${JSON.stringify({ firstHeight, ...state })}`);
+  })
+  await click('[data-slot="tabs-tab"]:nth-of-type(1)')
+  await waitFor(async () => Math.abs(await panelHeight() - firstHeight) < 1, "Reversing restores the first panel height")
   await click('[data-slot="tabs-tab"]:nth-of-type(2)')
   await pause(650)
   assert.equal(
@@ -259,6 +277,55 @@ try {
   })()`),
     true
   )
+  assert.ok(await panelHeight() > firstHeight, "Taller panel makes room for its content")
+  await send("Page.navigate", { url: new URL("preview?demo=tabs-icons", url).href })
+  await waitFor(() => evaluate('!!document.querySelector("[data-slot=tabs-viewport]")'), "Tabs with icons")
+  await evaluate(`(() => {
+    const viewport = document.querySelector('[data-slot="tabs-viewport"]');
+    const list = viewport.querySelector('[data-slot="tabs-list"]');
+    viewport.style.maxWidth = Math.ceil(list.scrollWidth * 0.65) + "px";
+  })()`)
+  const edge = side => `[data-slot="tabs-scroll-${side}"]`
+  const overflowEdges = () => evaluate(`["left", "right"].map(side => {
+    const button = document.querySelector('[data-slot="tabs-scroll-' + side + '"]');
+    return button ? [button.getAttribute("aria-disabled"), button.tabIndex] : null;
+  })`)
+  const expectEdges = (expected, label) =>
+    waitFor(async () => JSON.stringify(await overflowEdges()) === JSON.stringify(expected), label, 1500)
+  await expectEdges([["true", -1], ["false", 0]], "Tabs start at the left edge")
+  await click(edge("right"))
+  await expectEdges([["false", 0], ["true", -1]], "Scroll button reaches the right edge")
+  await evaluate(`(() => {
+    const list = document.querySelector('[data-slot="tabs-list"]');
+    list.querySelector('[role="tab"]').focus();
+  })()`)
+  await expectEdges([["true", -1], ["false", 0]], "Focusing the first tab restores the start edge")
+  for (const type of ["keyDown", "keyUp"])
+    await send("Input.dispatchKeyEvent", { type, key: "End", code: "End", windowsVirtualKeyCode: 35 })
+  await waitFor(() => evaluate('document.activeElement.textContent.trim() === "Archive"'), "End focuses the last tab")
+  await expectEdges([["false", 0], ["true", -1]], "Keyboard focus scrolls the last tab into view")
+  await evaluate('document.querySelector("[data-slot=tabs]").dir = "rtl"')
+  await expectEdges([["false", 0], ["true", -1]], "RTL starts at the physical right edge")
+  await click(edge("left"))
+  await expectEdges([["true", -1], ["false", 0]], "RTL left button reaches the physical left edge")
+  await send("Page.navigate", { url: new URL("preview?demo=tabs-vertical", url).href })
+  await waitFor(() => evaluate('!!document.querySelector("[data-slot=tabs-indicator]")'), "Vertical tabs")
+  await evaluate('document.querySelector("[role=tab]").focus()')
+  for (const type of ["keyDown", "keyUp"])
+    await send("Input.dispatchKeyEvent", { type, key: "ArrowDown", code: "ArrowDown", windowsVirtualKeyCode: 40 })
+  await waitFor(() => evaluate(`(() => {
+    const tab = document.activeElement;
+    return tab.textContent.trim() === "Security" && tab.getAttribute("aria-selected") === "true";
+  })()`), "ArrowDown focuses and selects the next vertical tab")
+  await waitFor(() => evaluate(`(() => {
+    const bounds = slot => document.querySelector('[data-slot="' + slot + '"]').getBoundingClientRect();
+    const marker = bounds("tabs-indicator");
+    const list = bounds("tabs-list");
+    const panel = bounds("tabs-panel-frame");
+    const tab = document.activeElement.getBoundingClientRect();
+    return Math.abs(marker.y - tab.y) < 1 && Math.abs(marker.height - tab.height) < 1 &&
+      panel.left >= list.right && panel.right <= bounds("tabs").right + 1;
+  })()`), "Vertical indicator lands on its tab and the panel fits beside it")
   await open("input", '[data-slot="input-group"]')
   await evaluate('document.querySelector("[data-slot=input]").focus()')
   assert.deepEqual(
@@ -271,6 +338,14 @@ try {
   await send("Emulation.setEmulatedMedia", {
     features: [{ name: "prefers-reduced-motion", value: "reduce" }],
   })
+  await open("tabs", frame)
+  await click('[data-slot="tabs-tab"]:nth-of-type(2)')
+  await waitFor(async () => await panelHeight() > firstHeight, "Reduced motion switches to the new height")
+  assert.deepEqual(await evaluate(`(() => {
+    const frame = document.querySelector('[data-slot="tabs-panel-frame"]');
+    const panel = frame.querySelector('[data-slot="tabs-panel"]:not([data-ending-style])');
+    return [frame.hasAttribute("data-height-moving"), getComputedStyle(panel).translate];
+  })()`), [false, "none"])
   await open("switch", '[data-slot="switch"]')
   assert.equal(
     await evaluate(
