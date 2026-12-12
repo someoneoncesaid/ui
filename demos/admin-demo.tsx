@@ -1,4 +1,5 @@
 import * as React from "react"
+import { useSiteTone } from "../docs-site/components/site-tone"
 import {
   ThemeRoot,
   ThemeButton,
@@ -386,6 +387,7 @@ function WorkspaceDemo({
   collapsed: boolean
   onToggle: () => void
 }) {
+  const tone = useSiteTone()
   const [page, setPage] = React.useState<Page>("projects")
   const [projects, setProjects] = React.useState(workspace.projects)
   const [loaded, setLoaded] = React.useState(false)
@@ -768,7 +770,7 @@ function WorkspaceDemo({
   ]
 
   return (
-    <ThemeRoot data-spec-overlay={specOverlay ? "" : undefined}>
+    <ThemeRoot tone={tone} data-spec-overlay={specOverlay ? "" : undefined}>
       <ScreenShell
         title={titles[page]}
         collapsed={collapsed}

@@ -155,6 +155,7 @@ test("ThemeButton defaults to the primary medium button", () => {
 
 test("custom tones retain their text and control contrast", () => {
   assert.deepEqual(Object.keys(palettes).sort(), [
+    "field",
     "ink",
     "klein",
     "paper",
@@ -188,6 +189,55 @@ test("custom tones retain their text and control contrast", () => {
       )
     }
   }
+})
+
+test("ThemeRoot renders the field tone", () => {
+  const markup = renderToStaticMarkup(
+    React.createElement(ThemeRoot, { tone: "field" }, "Instrument")
+  )
+
+  assert.match(markup, /data-tone="field"/)
+})
+
+test("the field tone carries the instrument screen and signal tokens", () => {
+  const fieldBlock = themeCss.match(
+    /\[data-sink-theme\]\[data-tone="field"\] \{([\s\S]*?)\n\}/
+  )[1]
+
+  for (const [token, value] of [
+    ["--tile-bg", "#ffffff"],
+    ["--tile-surface", "#f5f5f5"],
+    ["--tile-surface-2", "#e5e5e5"],
+    ["--tile-ink", "#0f0e12"],
+    ["--tile-rule", "#e5e5e5"],
+    ["--tile-screen", "#0f0e12"],
+    ["--tile-signal", "#f05a24"],
+    ["--tile-encoder-blue", "#0071bb"],
+    ["--tile-encoder-green", "#006837"],
+    ["--tile-encoder-yellow", "#fab413"],
+  ]) {
+    assert.match(fieldBlock, new RegExp(`${token}: ${value};`))
+  }
+  assert.match(fieldBlock, /--radius-control: 10px;/)
+  assert.match(fieldBlock, /--radius-surface: 12px;/)
+  assert.match(
+    themeCss,
+    /\[data-sink-theme\]\[data-tone="field"\]\[data-appearance="dark"\]/
+  )
+  const componentsCss = readFileSync(
+    new URL("../packages/ui/src/components.css", import.meta.url),
+    "utf8"
+  )
+  assert.match(componentsCss, /@import "\.\/styles\/theme-field\.css";/)
+  const fieldExtras = readFileSync(
+    new URL("../packages/ui/src/styles/theme-field.css", import.meta.url),
+    "utf8"
+  )
+  assert.match(
+    fieldExtras,
+    /@scope \(\[data-theme-components\]\[data-tone="field"\]\)/
+  )
+  assert.match(fieldExtras, /--shadow-1: 0 0 0 1px var\(--line-faint\);/)
 })
 
 test("the theme exposes ui-sdk tokens and the Arc shape scale", () => {

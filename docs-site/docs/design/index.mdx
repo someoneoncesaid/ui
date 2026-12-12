@@ -1,4 +1,6 @@
 import { Download } from "lucide-react";
+import { BrowserOnly } from "@rspress/core/runtime";
+import FieldDemo from "../../../demos/field-demo";
 
 # 设计规范
 
@@ -37,7 +39,15 @@ export function Example() {
 }
 ```
 
-`white` 是默认色调：未显式传入 `appearance` 时跟随系统明暗偏好，传入 `light` 或 `dark` 可以固定外观。`paper` 是暖白画布，`ink` 使用深色表面，`klein` 以纯白画布搭配克莱因蓝强调。自定义控件可以读取最近一层主题的 `--tile-bg`、`--tile-surface`、`--tile-ink`、`--tile-border`、`--tile-accent`、`--tile-accent-tint` 与 `--tile-accent-ink`。
+`white` 是默认色调：未显式传入 `appearance` 时跟随系统明暗偏好，传入 `light` 或 `dark` 可以固定外观。`paper` 是暖白画布，`ink` 使用深色表面，`klein` 以纯白画布搭配克莱因蓝强调。`field` 是仪器风色调：白画布与浅灰机身、发丝线、无投影、收紧的键位圆角，颜色只留在黑色小屏、信号圆点与方键上；深色外观是常亮屏幕模式（机身转深灰、小屏保持纯黑）。自定义控件可以读取最近一层主题的 `--tile-bg`、`--tile-surface`、`--tile-ink`、`--tile-border`、`--tile-accent`、`--tile-accent-tint` 与 `--tile-accent-ink`；仪器式界面还可读取 `--tile-screen`、`--tile-screen-ink`、`--tile-signal` 与 `--tile-encoder-*`。
+
+### field 色调示例
+
+下面的示例用 `field` 色调拼一台通用仪器屏：超大细字数字、黑色点阵小屏、四格编码器参数条、规格表读数与方形信号键。信号橙只出现在峰值柱、LED 与方键上，不刷大面积底色。
+
+<BrowserOnly fallback={<p>此示例在浏览器中渲染。</p>}>
+  {() => <FieldDemo />}
+</BrowserOnly>
 
 ## 与 ui-sdk 的映射
 

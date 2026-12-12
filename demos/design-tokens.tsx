@@ -26,6 +26,7 @@ import {
   RotateCcw,
   Sun,
 } from "lucide-react"
+import { useSiteTone } from "../docs-site/components/site-tone"
 import { ThemeCard } from "../docs-site/components/theme-card"
 import "./styles"
 import "./design-tokens.css"
@@ -118,6 +119,18 @@ const colorGroups: TokenGroup[] = [
       { name: "--tile-overlay", role: "遮罩", kind: "overlay" },
     ],
   },
+  {
+    title: "屏幕与信号",
+    hint: "嵌入式小屏与只作小圆点/LED 的信号色",
+    tokens: [
+      { name: "--tile-screen", role: "屏幕底", kind: "fill" },
+      { name: "--tile-screen-ink", role: "屏幕字", kind: "fill" },
+      { name: "--tile-signal", role: "信号橙", kind: "fill" },
+      { name: "--tile-encoder-blue", role: "编码器蓝", kind: "fill" },
+      { name: "--tile-encoder-green", role: "编码器绿", kind: "fill" },
+      { name: "--tile-encoder-yellow", role: "屏内高亮黄", kind: "fill" },
+    ],
+  },
 ]
 
 /* The white tone's main palette, light (left) against dark (right). Values
@@ -154,6 +167,7 @@ const tones: Array<{
   { value: "paper", label: "Paper", description: "暖白画布与蓝色操作色。" },
   { value: "ink", label: "Ink", description: "深色表面与亮蓝强调。" },
   { value: "klein", label: "Klein", description: "纯白画布与克莱因蓝强调。" },
+  { value: "field", label: "Field", description: "白与浅灰机身、黑色小屏与信号橙；深色为常亮屏幕模式。" },
 ]
 
 const typeScale = [
@@ -263,6 +277,7 @@ const readTokens = [
   ...colorGroups.flatMap((group) => group.tokens.map((token) => token.name)),
   "--tile-font-sans",
   "--tile-font-mono",
+  ...radii.map((radius) => radius.token),
   ...durations.map((duration) => duration.token),
   ...easeCards.map((ease) => ease.token),
 ]
@@ -604,7 +619,18 @@ export default function DesignTokens({
 
   useEffect(() => () => window.clearTimeout(copyTimer.current), [])
 
+  // Follow the site-wide tone from the header switch until the reader
+  // picks a tone locally on this page.
+  const siteTone = useSiteTone()
+  const toneTouched = useRef(false)
+  useEffect(() => {
+    if (toneTouched.current) return
+    setTone(siteTone)
+    setAppearance(toneAppearance(siteTone))
+  }, [siteTone])
+
   const chooseTone = (nextTone: ThemeTone) => {
+    toneTouched.current = true
     setTone(nextTone)
     setAppearance(toneAppearance(nextTone))
     setSaved(false)
@@ -959,7 +985,7 @@ export default function DesignTokens({
             间距、圆角与尺寸
           </h3>
           <p className="dt-section__hint">
-            以 4px 为基准的间距，配合 15 / 18 / 26 / 34px 的四级圆角。
+            以 4px 为基准的间距，配合四级圆角（默认 15 / 18 / 26 / 34px，field 色调收紧为 8 / 10 / 12 / 12px）。
           </p>
         </div>
 
@@ -1065,7 +1091,7 @@ export default function DesignTokens({
                       { "--r": `var(${item.token})` } as React.CSSProperties
                     }
                   >
-                    {item.px}
+                    {values[item.token] || `${item.px}px`}
                   </span>
                   <span className="dt-radius__label">
                     <code>{item.token}</code>

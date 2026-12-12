@@ -1,0 +1,91 @@
+/* Field tone extras (instrument-manual design language): the palette lives
+   in theme.css under [data-tone="field"]; this file carries what tokens
+   cannot express — key/tile radii, flat ring-only elevation, planar (never
+   glassy, never shadow-stacked) floating layers, and the signal-dot
+   selection indicator for segmented controls and tabs. Colour stays on
+   small marks: the dot is the only saturated element in a selection. */
+
+@scope ([data-theme-components][data-tone="field"]) {
+  :scope {
+    --radius-row: 8px;
+    --radius-control: 10px;
+    --radius-popup: 12px;
+    --radius-surface: 12px;
+    --shadow-drop: none;
+    --shadow-drop-pressed: none;
+    --shadow-1: 0 0 0 1px var(--line-faint);
+    --shadow-2: 0 0 0 1px var(--line-faint);
+    --shadow-float:
+      0 0 0 1px var(--tile-border), 0 18px 44px -28px rgb(15 14 18 / 32%);
+    --shadow-3: var(--shadow-float);
+    font-family: var(--tile-font-sans);
+  }
+
+  :scope[data-appearance="dark"] {
+    --shadow-float:
+      0 0 0 1px var(--tile-border), 0 18px 44px -28px rgb(0 0 0 / 56%);
+  }
+
+  /* Floating layers are flat panels on the body colour: raised surface,
+     one hairline ring, no blur shadow. */
+  :is(
+    [data-slot="popover-content"],
+    [data-slot="menu-content"],
+    [data-slot="select-content"],
+    [data-slot="combobox-content"],
+    [data-slot="autocomplete-content"],
+    [data-slot="hover-card-content"],
+    [data-slot="dialog-content"],
+    [data-slot="alert-dialog-content"],
+    [data-slot="drawer-content"],
+    [data-slot="date-picker-content"],
+    [data-slot="navigation-menu-content"],
+    [data-slot="trigger-menu-content"],
+    [data-slot="toast"]
+  ) {
+    background: var(--tile-surface-raised);
+    box-shadow: 0 0 0 1px var(--tile-border);
+  }
+
+  /* Selection reads as ink text plus a 5px signal dot under the label
+     (centred on the leading edge for vertical lists), never a filled pill. */
+  :is(
+    [data-slot="segmented-control-indicator"],
+    [data-slot="tabs-indicator"]
+  ) {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  :is(
+    [data-slot="segmented-control-indicator"],
+    [data-slot="tabs-indicator"]
+  )::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 4px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--tile-signal);
+    transform: translateX(-50%);
+  }
+
+  :is(
+    [data-slot="tabs-list"][data-orientation="vertical"]
+      [data-slot="tabs-indicator"],
+    [data-slot="segmented-control"][data-orientation="vertical"]
+      [data-slot="segmented-control-indicator"]
+  )::after {
+    top: 50%;
+    bottom: auto;
+    left: 5px;
+    transform: translateY(-50%);
+  }
+
+  [data-slot="tabs-tab"][data-selected] {
+    color: var(--tile-ink);
+  }
+}

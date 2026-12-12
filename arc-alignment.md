@@ -538,3 +538,7 @@ Calendar 默认组合此前只是无图标、无 `[data-slot="row"]` 的裸页�
 ## Calendar 多选关闭选中圆盘
 
 多选时每次点选圆盘都要跨格滑动，视觉杂乱。`CalendarViewport` 新增可选 `disc` prop（默认开启）：关闭时不创建圆盘元素、选中日期直接显示 accent 背景，月份切换滑动不受影响。Calendar 默认组合在 `mode="multiple"` 时自动关闭，单选与范围保持圆盘动画；手动包 `CalendarViewport` 的组合可用 `disc={false}` 自行关闭。calendar 浏览器套件通过；多选演示实测无圆盘元素、已选日期均可见，单选演示圆盘仍在。
+
+## Field 色调（仪器说明书灵感）
+
+新增第五个 tone `field`（`ThemeTone` 增加成员，`ThemeRoot tone="field"` 启用），参照铝壳仪器说明书式移动端规范的色彩、字体、圆角与排版，不使用任何商标、Logo 或原业务素材。色板：画布纯白、机身浅灰 `#F5F5F5`、发丝线 `#E5E5E5`、墨色 `#0F0E12`；信号橙 `#F05A24` 只作 ≤14px 圆点、LED 与黑屏图形，文本强调橙加深为 `#C2410C`（悬停 `#9A3412`）以满足 4.5:1；控件边框用次文字灰 `#767676`（满足 3:1，原规范键边 `#CCCCCC` 不足）；新增 `--tile-screen`/`--tile-screen-ink` 嵌入小屏与 `--tile-encoder-*` 四色编码器 token。圆角收紧为 row 8 / control 10 / popup 12 / surface 12px，字体栈以 Helvetica Neue 开头。表现层在独立的 `theme-field.css`（`@scope [data-tone="field"]`，结构同 apple 色调的 theme-apple.css）：静态表面无投影只留发丝环，浮层（popover/menu/select/combobox/autocomplete/hover-card/dialog/alert-dialog/drawer/date-picker/navigation-menu/trigger-menu 内容与 toast）为平面面板（抬升面 + 一道发丝环，无模糊阴影），segmented 与 tabs 的填充指示器退场、改为当前项标签下 5px 信号橙点（纵向列表改到行首居中），tabs 选中文字转墨色。深色外观为常亮屏幕模式：机身转深灰、小屏保持纯黑、信号橙恢复原色并配黑字。弱文字 `#B2B2B2` 对比约 2.1:1，只用于 `((n))` 编号等装饰性元信息。文档站新增全站色调下拉切换器（`SiteToneSwitch` + `site-tone` 存储），DemoShell、设计 Token 预览与 Admin 演示跟随所选色调，Rspress 界面颜色不变。验证：Node 测试 23 项通过；Rspress 文档构建通过；浏览器实测 field 根作用域计算值（圆角 8/10/12px、发丝环阴影、屏幕/信号 token 与深色变量）与仪器屏演示渲染。

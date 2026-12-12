@@ -46,7 +46,7 @@
 | 普通边框 | `oklch(93.5% 0 0)` | `oklch(29% 0 0)` |
 | 强调色 | `oklch(33% 0 0)` | `oklch(80% 0 0)` |
 
-公开 `ThemeTone` 当前为 `white | paper | ink | klein`。`white` 未指定 appearance 时跟随系统；其余色调按现有实现使用，不假定每种色调都有独立的完整明暗色板。
+公开 `ThemeTone` 当前为 `white | paper | ink | klein | field`。`white` 未指定 appearance 时跟随系统；`paper`/`klein` 按现有实现使用，`field` 另有完整深色（常亮屏幕模式：机身深灰、小屏纯黑）以及 `--tile-screen`、`--tile-signal`、`--tile-encoder-*` 屏幕/信号 token，圆角收紧为 8/10/12/12px、静态表面无投影。`field` 的弱文字 `#b2b2b2` 对比度约 2.1:1，只用于编号等装饰性元信息。
 
 ## 3. 字体与图标
 

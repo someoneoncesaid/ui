@@ -55,3 +55,96 @@
   ) {
   color: var(--rp-c-text-0) !important;
 }
+
+/* Tone dropdown in the nav (SiteToneSwitch): a compact select-like
+   trigger blended into the nav, with a tight popover list. The choice
+   recolors library components only; the Rspress chrome palette above
+   is intentionally left untouched. */
+.site-tone-switch [data-slot="popover-trigger"] {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--rp-c-text-1) 8%, transparent);
+  color: var(--rp-c-text-1);
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.site-tone-switch [data-slot="popover-trigger"]:hover {
+  background: color-mix(in srgb, var(--rp-c-text-1) 13%, transparent);
+}
+
+.site-tone-switch [data-slot="popover-trigger"]:focus-visible {
+  outline: 2px solid var(--rp-c-brand);
+  outline-offset: 1px;
+}
+
+.site-tone-trigger-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.site-tone-switch [data-slot="popover-content"] {
+  min-width: 176px;
+  padding: 6px;
+}
+
+.site-tone-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.site-tone-menu .site-tone-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--rp-c-text-1);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.site-tone-menu .site-tone-menu__item:hover {
+  background: color-mix(in srgb, var(--rp-c-text-1) 8%, transparent);
+}
+
+.site-tone-menu__item[data-checked] {
+  font-weight: 600;
+}
+
+.site-tone-menu__check {
+  margin-left: auto;
+  opacity: 0;
+}
+
+.site-tone-menu__item[data-checked] .site-tone-menu__check {
+  opacity: 1;
+}
+
+.site-tone-switch__dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.18);
+}
+
+@media (max-width: 640px) {
+  .site-tone-trigger-label {
+    display: none;
+  }
+}

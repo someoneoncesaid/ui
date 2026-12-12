@@ -1,0 +1,341 @@
+/* Field-tone instrument composition. All colour comes from --tile-* roles:
+   the display is --tile-screen, the only saturated marks are the encoder
+   dots, the peak column and the square signal key. */
+.field-demo[data-sink-theme] {
+  box-sizing: border-box;
+  width: min(430px, 100%);
+  margin: 0 auto;
+  padding: 20px;
+  border: 1px solid var(--tile-border);
+  border-radius: var(--radius-surface);
+  background: var(--tile-bg);
+  color: var(--tile-ink);
+  font-family: var(--tile-font-sans);
+  font-weight: 300;
+  box-shadow: none;
+}
+
+.field-demo *,
+.field-demo *::before,
+.field-demo *::after {
+  box-sizing: border-box;
+}
+
+.field-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.field-model {
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.field-head__meta {
+  color: var(--tile-ink-2);
+  font-size: 11px;
+  font-weight: 300;
+}
+
+.field-hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: 18px;
+  gap: 16px;
+}
+
+.field-hero__number {
+  font-size: 76px;
+  font-weight: 100;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.field-hero__unit {
+  margin-inline-start: 4px;
+  color: var(--tile-ink-2);
+  font-size: 30px;
+  font-weight: 200;
+}
+
+.field-hero__side {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+  padding-bottom: 8px;
+  font-size: 13px;
+  font-weight: 300;
+  text-align: end;
+}
+
+.field-hero__side-en {
+  color: var(--tile-ink-3);
+  font-size: 10px;
+}
+
+.field-note {
+  margin: 10px 0 0;
+  color: var(--tile-ink-2);
+  font-size: 12px;
+  font-weight: 300;
+}
+
+.field-index {
+  color: var(--tile-ink-3);
+  font-family: var(--tile-font-mono);
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.field-screen {
+  margin-top: 16px;
+  padding: 14px 16px 12px;
+  border-radius: 10px;
+  background: var(--tile-screen);
+  color: var(--tile-screen-ink);
+  font-family: var(--tile-font-mono);
+}
+
+.field-screen__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: color-mix(in srgb, var(--tile-screen-ink) 72%, transparent);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.field-screen__led {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-inline-end: 7px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tile-screen-ink) 30%, transparent);
+  vertical-align: 1px;
+}
+
+.field-screen__led[data-on] {
+  background: var(--tile-signal);
+}
+
+.field-dots {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 92px;
+  margin-top: 12px;
+}
+
+.field-dots__col {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 3px;
+}
+
+.field-dots__dot {
+  width: 5px;
+  height: 5px;
+  background: color-mix(in srgb, var(--tile-screen-ink) 7%, transparent);
+}
+
+.field-dots__dot[data-lit] {
+  background: color-mix(in srgb, var(--tile-screen-ink) 88%, transparent);
+}
+
+.field-dots__dot[data-peak] {
+  background: var(--tile-signal);
+}
+
+.field-encoders {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 14px;
+}
+
+.field-encoder {
+  display: grid;
+  justify-items: start;
+  gap: 3px;
+  min-width: 0;
+}
+
+.field-encoder__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.field-encoder__label {
+  color: color-mix(in srgb, var(--tile-screen-ink) 62%, transparent);
+  font-size: 10px;
+  line-height: 1.2;
+}
+
+.field-encoder__value {
+  font-size: 13px;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.field-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 22px;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.field-section-head .field-index {
+  margin-inline-end: 6px;
+}
+
+.field-section-head__meta {
+  color: var(--tile-ink-3);
+  font-size: 11px;
+  font-weight: 300;
+}
+
+.field-specs {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.field-spec {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 0.5px solid var(--tile-border);
+}
+
+.field-spec__main {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.field-spec__meta {
+  display: flex;
+  gap: 7px;
+  color: var(--tile-ink-2);
+  font-size: 11px;
+  font-weight: 300;
+}
+
+.field-spec__name {
+  font-size: 15px;
+  font-weight: 300;
+}
+
+.field-spec__read {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+}
+
+.field-spec__value {
+  min-width: 44px;
+  font-size: 15px;
+  font-weight: 200;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.field-knob {
+  flex: none;
+}
+
+.field-demo .field-keybar {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 8px;
+  border-radius: var(--radius-surface);
+  background: var(--tile-surface);
+}
+
+.field-demo .field-key {
+  display: grid;
+  flex: 1;
+  justify-content: start;
+  justify-items: start;
+  align-content: center;
+  gap: 1px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--tile-border);
+  border-bottom-width: 2.5px;
+  border-radius: 8px;
+  background: var(--tile-surface-raised);
+  color: var(--tile-ink);
+  font: inherit;
+  font-weight: 300;
+  text-align: start;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease;
+}
+
+.field-demo .field-key__label {
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.field-demo .field-key__sub {
+  color: var(--tile-ink-2);
+  font-size: 10px;
+  line-height: 1.3;
+}
+
+.field-demo .field-key--signal {
+  flex: none;
+  place-items: center;
+  width: 44px;
+  padding: 0;
+  border-color: var(--tile-signal);
+  background: var(--tile-signal);
+  color: var(--tile-screen);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .field-demo .field-key:hover {
+    background: var(--tile-surface-2);
+  }
+
+  .field-demo .field-key--signal:hover {
+    background: var(--tile-signal);
+    border-color: var(--tile-signal);
+    filter: brightness(1.06);
+  }
+}
+
+.field-demo .field-key:active {
+  transform: translateY(1px);
+}
+
+.field-demo .field-key:focus-visible {
+  outline: 2px solid var(--tile-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field-demo .field-key {
+    transition: none;
+  }
+
+  .field-demo .field-key:active {
+    transform: none;
+  }
+}

@@ -10,6 +10,7 @@ tones:
   - paper
   - ink
   - klein
+  - field
 source: "packages/ui/src/theme.css"
 ---
 
@@ -39,14 +40,15 @@ import "@oncesaid/ui/components.css"
 </ThemeRoot>
 ```
 
-- `tone` 取 `white | paper | ink | klein`，默认 `white`；`appearance` 取 `light | dark`，`white` 未指定时跟随系统偏好。
+- `tone` 取 `white | paper | ink | klein | field`，默认 `white`；`appearance` 取 `light | dark`，`white` 未指定时跟随系统偏好。
 - 作用域负责定义 `--tile-*` 角色色并映射为 ui-sdk 的 `--ui-*` 桥接变量（背景、前景、边框、主色、焦点环、遮罩、阴影、圆角 18px、间距基数 4px、字号 14px）。组件代码只读语义 token，不按明暗分支。
 - `components.css` 按顺序导入 theme、tokens、base 与各组件样式；后加载的规则可能覆盖基础样式，改样式时沿导入顺序确认最终生效值。
 
 ## Design Direction
 
 - 界面平静、现代，层级清晰：优先用留白、字体与表面层级建立秩序，而不是装饰。
-- 默认 `white` 主题以中性灰阶为主操作色（主按钮为墨色填充），强调色只在 `paper`/`ink`/`klein` 等色调中才有彩色形态；成功、警告、危险只表达语义状态。
+- 默认 `white` 主题以中性灰阶为主操作色（主按钮为墨色填充），强调色只在 `paper`/`ink`/`klein`/`field` 等色调中才有彩色形态；成功、警告、危险只表达语义状态。
+- `field` 是仪器风色调：白画布、浅灰机身（`--tile-surface: #f5f5f5`）、发丝线（`#e5e5e5`）、无投影（阴影只剩发丝环）、键位圆角收紧至 8/10/12px、字体栈以 Helvetica Neue 开头。颜色只允许出现在小面积信号上：文本强调橙加深为 `#c2410c` 以满足 4.5:1（悬停 `#9a3412`），纯信号橙 `#f05a24` 存于 `--tile-signal`，仅用于 ≤14px 圆点、LED 与黑屏图形。嵌入式小屏用 `--tile-screen`/`--tile-screen-ink`（等宽字只活在屏内），四色编码器用 `--tile-encoder-blue/green/yellow` 加 `--tile-signal`，位置固定、橙格必须指向屏上被强调的对象。`field` 深色是常亮屏幕模式：机身转深灰、小屏保持纯黑、信号橙恢复原色。细字重排版（大数字 Thin、标签小写、`((n))` 编号）是该色调下的组合约定，见文档站设计规范页的仪器屏示例；弱文字 `--tile-ink-3: #b2b2b2` 只用于编号等装饰性元信息，不承载关键文本。圆角收紧、平面浮层与选中橙点等 token 之外的表现层规则集中在 `packages/ui/src/styles/theme-field.css`（`@scope [data-tone="field"]`），与 apple 色调的 `theme-apple.css` 同构。
 - 圆润几何、细边框、轻阴影：控件圆角大、填充靠明度与边框区分重要性。
 - 优先组合库组件（及其简化 props），不要先造自定义原语或覆盖默认样式。
 - 交互必须可键盘操作、焦点可见；动效用于解释位置、选中与展开变化——起步快、收敛柔和、无过冲。
@@ -174,6 +176,7 @@ import "@oncesaid/ui/components.css"
 - 同心规则：`内圆角 = max(0px, 外圆角 − 内距 − 边框)`。例：菜单外框 26px、内距 5px、边框 1px → 选项 20px；Combobox 选项 21px；Select 内容圆角为 `calc(--radius-control + 2px)` = 20px、选项 14px。
 - 内层表面通常比外层小一档并与之相关；不要让有可见等距内嵌的两个表面使用同一圆角。
 - Drawer 等贴边容器使用边缘专用圆角（如桌面 22px、窄屏 18px；底部面板顶部 34px），不要机械套用四级值。
+- `field` 色调把四级值收紧为 Row 8 / Control 10 / Popup 12 / Surface 12px（theme.css 与 tokens.css 同步声明），其余几何与同心递减规则不变。
 - 四级值是选型基础，不能替代每个部件的几何规则；已有字号、阴影与禁用表现存在分层，改动时沿 CSS 导入顺序确认最终覆盖。
 
 ## Elevation and Depth

@@ -80,6 +80,12 @@ const tones: Array<{
     description: "纯白画布与克莱因蓝强调。",
     swatch: "#002fa7",
   },
+  {
+    value: "field",
+    label: "Field",
+    description: "白与浅灰机身、黑色小屏与信号橙。",
+    swatch: "#f05a24",
+  },
 ]
 
 const usageSnippet = `<ThemeRoot tone="white" appearance="dark">
@@ -153,7 +159,7 @@ export default function Demo() {
         <div className="header-fact">
           <span className="header-fact__dot" aria-hidden="true" />
           <div>
-            <strong>8 tones</strong>
+            <strong>5 tones</strong>
             <span>React 19 ready</span>
           </div>
         </div>
@@ -447,7 +453,7 @@ export default function Demo() {
         <div className="section-heading">
           <div>
             <p className="showcase-eyebrow">TONE LIBRARY</p>
-            <h2 id="tone-library-title">四种色调，一套规则</h2>
+            <h2 id="tone-library-title">五种色调，一套规则</h2>
           </div>
           <p>每种色调共享相同的尺寸、圆角、焦点与禁用状态。</p>
         </div>

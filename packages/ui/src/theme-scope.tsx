@@ -2,7 +2,7 @@
 
 import type { ComponentProps } from "react"
 
-export type ThemeTone = "white" | "paper" | "ink" | "klein"
+export type ThemeTone = "white" | "paper" | "ink" | "klein" | "field"
 
 export type ThemeAppearance = "light" | "dark"
 
