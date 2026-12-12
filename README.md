@@ -66,7 +66,7 @@ export function Example() {
 }
 ```
 
-`ThemeRoot` 是整页主题作用域，提供 `--tile-*` 与 ui-sdk 的 `--ui-*` token。支持 white、paper、ink、klein、apple、field 六种色调，以及 light / dark 外观。`field` 为浅灰机身配黑色小屏与信号橙的仪器风色调（深色为常亮屏幕模式），另提供 `--tile-screen`、`--tile-signal` 与 `--tile-encoder-*` 屏幕/信号 token。
+`ThemeRoot` 是整页主题作用域，提供 `--tile-*` 与 ui-sdk 的 `--ui-*` token。支持 white、paper、ink、klein、apple、field、canvas 七种色调，以及 light / dark 外观。`field` 为浅灰机身配黑色小屏与信号橙的仪器风色调（深色为常亮屏幕模式），另提供 `--tile-screen`、`--tile-signal` 与 `--tile-encoder-*` 屏幕/信号 token。`canvas` 为灰绿纸面、发丝线数据表配橙色选中光标的编辑器画布风色调。非默认色调的 token 与表现层拆为单独文件，用到哪个主题就额外引入哪个（写在 `components.css` 之后）：`import "@oncesaid/ui/theme-canvas.css"`，未引入的主题不会进入产物。
 
 `ThemeButton` 支持 primary、secondary、ghost、danger 四种变体和 sm、md、lg 三档尺寸，其他属性透传给 ui-sdk Button。
 

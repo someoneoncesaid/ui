@@ -39,7 +39,7 @@ export function Example() {
 }
 ```
 
-`white` 是默认色调：未显式传入 `appearance` 时跟随系统明暗偏好，传入 `light` 或 `dark` 可以固定外观。`paper` 是暖白画布，`ink` 使用深色表面，`klein` 以纯白画布搭配克莱因蓝强调，`apple` 以空气底色与墨色强调、玻璃浮层呈现。`field` 是仪器风色调：白画布与浅灰机身、发丝线、无投影、收紧的键位圆角，颜色只留在黑色小屏、信号圆点与方键上；深色外观是常亮屏幕模式（机身转深灰、小屏保持纯黑）。自定义控件可以读取最近一层主题的 `--tile-bg`、`--tile-surface`、`--tile-ink`、`--tile-border`、`--tile-accent`、`--tile-accent-tint` 与 `--tile-accent-ink`；仪器式界面还可读取 `--tile-screen`、`--tile-screen-ink`、`--tile-signal` 与 `--tile-encoder-*`。
+`white` 是默认色调：未显式传入 `appearance` 时跟随系统明暗偏好，传入 `light` 或 `dark` 可以固定外观。`paper` 是暖白画布，`ink` 使用深色表面，`klein` 以纯白画布搭配克莱因蓝强调，`apple` 以空气底色与墨色强调、玻璃浮层呈现。`field` 是仪器风色调：白画布与浅灰机身、发丝线、无投影、收紧的键位圆角，颜色只留在黑色小屏、信号圆点与方键上；深色外观是常亮屏幕模式（机身转深灰、小屏保持纯黑）。`canvas` 是编辑器画布风色调：灰绿纸面、发丝线面板、墨色主操作，橙色只标记当前选中项。非默认色调的样式各自拆为 `theme-<tone>.css` 按需引入（在 `components.css` 之后），文档站因切换器需要全部色调而统一加载。自定义控件可以读取最近一层主题的 `--tile-bg`、`--tile-surface`、`--tile-ink`、`--tile-border`、`--tile-accent`、`--tile-accent-tint` 与 `--tile-accent-ink`；仪器式界面还可读取 `--tile-screen`、`--tile-screen-ink`、`--tile-signal` 与 `--tile-encoder-*`。
 
 ### field 色调示例
 

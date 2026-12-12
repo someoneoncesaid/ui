@@ -84,12 +84,24 @@ function contrast(first, second) {
 
 const baseBlock = themeCss.match(/^\[data-sink-theme\] \{([\s\S]*?)\n\}/)[1]
 const baseTokens = readTokens(baseBlock)
+// Each non-default tone ships as its own on-demand stylesheet
+// (styles/theme-<tone>.css); theme.css itself only carries the base and
+// white tokens plus the shared button styles.
+const toneStyleSources = [
+  themeCss,
+  ...["paper", "ink", "klein", "apple", "field", "canvas"].map((tone) =>
+    readFileSync(
+      new URL(`../packages/ui/src/styles/theme-${tone}.css`, import.meta.url),
+      "utf8"
+    )
+  ),
+]
 const toneBlocks = Object.fromEntries(
-  [
-    ...themeCss.matchAll(
+  toneStyleSources.flatMap((source) =>
+    [...source.matchAll(
       /\[data-sink-theme\]\[data-tone="([^"]+)"\] \{([\s\S]*?)\n\}/g
-    ),
-  ].map((match) => [match[1], readTokens(match[2])])
+    )].map((match) => [match[1], readTokens(match[2])])
+  )
 )
 const palettes = {
   white: baseTokens,
@@ -202,7 +214,11 @@ test("ThemeRoot renders the field tone", () => {
 })
 
 test("the field tone carries the instrument screen and signal tokens", () => {
-  const fieldBlock = themeCss.match(
+  const fieldCss = readFileSync(
+    new URL("../packages/ui/src/styles/theme-field.css", import.meta.url),
+    "utf8"
+  )
+  const fieldBlock = fieldCss.match(
     /\[data-sink-theme\]\[data-tone="field"\] \{([\s\S]*?)\n\}/
   )[1]
 
@@ -223,18 +239,24 @@ test("the field tone carries the instrument screen and signal tokens", () => {
   assert.match(fieldBlock, /--radius-control: 10px;/)
   assert.match(fieldBlock, /--radius-surface: 12px;/)
   assert.match(
-    themeCss,
+    fieldCss,
     /\[data-sink-theme\]\[data-tone="field"\]\[data-appearance="dark"\]/
   )
+  // Tone styles ship as separate on-demand entries, not inside the
+  // default bundle: components.css carries no single-tone stylesheet.
   const componentsCss = readFileSync(
     new URL("../packages/ui/src/components.css", import.meta.url),
     "utf8"
   )
-  assert.match(componentsCss, /@import "\.\/styles\/theme-field\.css";/)
-  const fieldExtras = readFileSync(
-    new URL("../packages/ui/src/styles/theme-field.css", import.meta.url),
-    "utf8"
+  assert.doesNotMatch(componentsCss, /theme-(paper|ink|klein|apple|field|canvas)\.css/)
+  const packageJson = JSON.parse(
+    readFileSync(new URL("../packages/ui/package.json", import.meta.url), "utf8")
   )
+  assert.equal(
+    packageJson.exports["./theme-field.css"],
+    "./dist/styles/theme-field.css"
+  )
+  const fieldExtras = fieldCss
   assert.match(
     fieldExtras,
     /@scope \(\[data-theme-components\]\[data-tone="field"\]\)/

@@ -1,9 +1,108 @@
-/* Field tone extras (instrument-manual design language): the palette lives
-   in theme.css under [data-tone="field"]; this file carries what tokens
-   cannot express — key/tile radii, flat ring-only elevation, planar (never
+/* Field: an aluminium instrument manual come to life — white canvas, pale
+   grey body, hairline rules, a near-black embedded screen, and colour kept
+   to small signal dots. Text accent is the signal orange deepened enough to
+   hold 4.5:1 with white; the pure signal hue lives in --tile-signal, where
+   it only ever marks dots, LEDs and screen graphics. Static surfaces carry
+   no shadow (a hairline ring only); radii shrink to the key/tile scale. */
+[data-sink-theme][data-tone="field"] {
+  --tile-bg: #ffffff;
+  --tile-surface: #f5f5f5;
+  --tile-surface-raised: #ffffff;
+  --tile-surface-2: #e5e5e5;
+  --tile-ink: #0f0e12;
+  --tile-ink-2: #767676;
+  --tile-ink-3: #b2b2b2;
+  --tile-border: #e5e5e5;
+  --tile-control-border: #767676;
+  --tile-border-strong: #595959;
+  --tile-rule: #e5e5e5;
+  --tile-accent: #c2410c;
+  --tile-accent-hover: #9a3412;
+  --tile-accent-tint: #f9ece7;
+  --tile-accent-ink: #ffffff;
+  --tile-danger: #b81d13;
+  --tile-danger-tint: #f8e8e7;
+  --tile-success: #006837;
+  --tile-warning: #8a5a00;
+  --tile-overlay: rgb(15 14 18 / 32%);
+  --tile-button-border: #cccccc;
+  --tile-control-fill: #0f0e12;
+  --tile-selection-fill: #0f0e12;
+  --tile-selection-glyph: #ffffff;
+  --tile-control-track: #e5e5e5;
+  --tile-control-track-hover: #cccccc;
+  --tile-shadow: 0 0 0 1px var(--tile-rule);
+  --tile-shadow-resting: 0 0 0 1px var(--tile-rule);
+  --tile-shadow-raised: 0 0 0 1px var(--tile-rule);
+  --tile-shadow-floating:
+    0 0 0 1px var(--tile-border), 0 18px 44px -28px rgb(15 14 18 / 32%);
+  --tile-screen: #0f0e12;
+  --tile-screen-ink: #ffffff;
+  --tile-signal: #f05a24;
+  --tile-encoder-blue: #0071bb;
+  --tile-encoder-green: #006837;
+  --tile-encoder-yellow: #fab413;
+  --tile-font-sans:
+    "Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB",
+    "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --radius-row: 8px;
+  --radius-control: 10px;
+  --radius-popup: 12px;
+  --radius-surface: 12px;
+  --ui-radius: 10px;
+  color-scheme: light;
+}
+/* Field dark is the screen left on: the black display stays black while the
+   body greys darken around it and the signal orange returns at full hue. */
+[data-sink-theme][data-tone="field"][data-appearance="dark"] {
+  --tile-bg: #161517;
+  --tile-surface: #1e1d1f;
+  --tile-surface-raised: #262527;
+  --tile-surface-2: #2e2d2f;
+  --tile-ink: #f5f5f5;
+  --tile-ink-2: #b2b2b2;
+  --tile-ink-3: #8c8c8c;
+  --tile-border: #3a393c;
+  --tile-control-border: #8c8c8c;
+  --tile-border-strong: #b2b2b2;
+  --tile-rule: #2a292c;
+  --tile-accent: #f05a24;
+  --tile-accent-hover: #ff7a3d;
+  --tile-accent-tint: #351f19;
+  --tile-accent-ink: #0f0e12;
+  --tile-danger: #ff8a75;
+  --tile-danger-tint: #331c19;
+  --tile-success: #4cc38a;
+  --tile-warning: #f5c344;
+  --tile-overlay: rgb(0 0 0 / 56%);
+  --tile-button-border: #3a393c;
+  --tile-control-fill: #f5f5f5;
+  --tile-selection-fill: #f5f5f5;
+  --tile-selection-glyph: #0f0e12;
+  --tile-control-track: #2e2d2f;
+  --tile-control-track-hover: #3a393c;
+  --tile-shadow: 0 0 0 1px var(--tile-rule);
+  --tile-shadow-resting: 0 0 0 1px var(--tile-rule);
+  --tile-shadow-raised: 0 0 0 1px var(--tile-rule);
+  --tile-shadow-floating:
+    0 0 0 1px var(--tile-border), 0 18px 44px -28px rgb(0 0 0 / 64%);
+  --tile-screen: #0f0e12;
+  --tile-screen-ink: #ffffff;
+  --tile-signal: #f05a24;
+  --tile-encoder-blue: #4dabe0;
+  --tile-encoder-green: #4cc38a;
+  --tile-encoder-yellow: #fab413;
+  color-scheme: dark;
+}
+
+/* Field tone extras (instrument-manual design language): tokens above
+   under [data-tone="field"]; the rules below carry what tokens cannot
+   express — key/tile radii, flat ring-only elevation, planar (never
    glassy, never shadow-stacked) floating layers, and the signal-dot
    selection indicator for segmented controls and tabs. Colour stays on
-   small marks: the dot is the only saturated element in a selection. */
+   small marks: the dot is the only saturated element in a selection.
+   Import this file on demand after components.css; apps only ship the
+   tones they use. */
 
 @scope ([data-theme-components][data-tone="field"]) {
   :scope {
@@ -87,5 +186,18 @@
 
   [data-slot="tabs-tab"][data-selected] {
     color: var(--tile-ink);
+  }
+}
+
+/* Field keeps the flat key face even on solid hover: no glow shadow. */
+@media (hover: hover) and (pointer: fine) {
+  [data-sink-theme][data-tone="field"]
+    [data-sink-button][data-variant="solid"]:hover:not(
+      :disabled,
+      [data-disabled],
+      [aria-disabled="true"],
+      [data-pending]
+    ) {
+    box-shadow: none;
   }
 }

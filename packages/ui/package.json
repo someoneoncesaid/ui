@@ -20,6 +20,12 @@
       "import": "./dist/index.js"
     },
     "./theme.css": "./dist/theme.css",
+    "./theme-paper.css": "./dist/styles/theme-paper.css",
+    "./theme-ink.css": "./dist/styles/theme-ink.css",
+    "./theme-klein.css": "./dist/styles/theme-klein.css",
+    "./theme-apple.css": "./dist/styles/theme-apple.css",
+    "./theme-field.css": "./dist/styles/theme-field.css",
+    "./theme-canvas.css": "./dist/styles/theme-canvas.css",
     "./package.json": "./package.json",
     "./components.css": "./dist/components.css"
   },

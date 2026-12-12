@@ -1,0 +1,20 @@
+/* Paper tone (import on demand after components.css). */
+
+[data-sink-theme][data-tone="paper"] {
+  --tile-bg: #f4f1eb;
+  --tile-surface: #fffdf9;
+  --tile-surface-2: #ebe6dc;
+  --tile-ink: #211d18;
+  --tile-ink-2: #625c52;
+  --tile-ink-3: #746c60;
+  --tile-border: #d8d0c2;
+  --tile-control-border: #8b7d68;
+  --tile-border-strong: #746654;
+  --tile-rule: #e5ded2;
+  --tile-accent: #1d4ed8;
+  --tile-accent-hover: #1e40af;
+  --tile-accent-tint: #e8eefc;
+  --tile-danger: #a83232;
+  --tile-danger-tint: #fbe9e7;
+  --tile-overlay: rgb(33 29 24 / 32%);
+}

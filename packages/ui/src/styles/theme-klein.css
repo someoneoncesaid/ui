@@ -1,0 +1,22 @@
+/* Klein tone: white canvas, Klein-blue accent (import on demand
+   after components.css). */
+
+[data-sink-theme][data-tone="klein"] {
+  --tile-bg: #ffffff;
+  --tile-surface: #ffffff;
+  --tile-surface-2: #eef1f9;
+  --tile-ink: #10162b;
+  --tile-ink-2: #4c556e;
+  --tile-ink-3: #6a7290;
+  --tile-border: #d8ddea;
+  --tile-control-border: #818aa1;
+  --tile-border-strong: #626c85;
+  --tile-rule: #e7eaf2;
+  --tile-accent: #002fa7;
+  --tile-accent-hover: #00227c;
+  --tile-accent-tint: #e7ecfb;
+  --tile-accent-ink: #ffffff;
+  --tile-danger: #b42318;
+  --tile-danger-tint: #fee4e2;
+  --tile-overlay: rgb(16 22 43 / 32%);
+}

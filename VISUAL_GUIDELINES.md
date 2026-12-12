@@ -46,7 +46,7 @@
 | 普通边框 | `oklch(93.5% 0 0)` | `oklch(29% 0 0)` |
 | 强调色 | `oklch(33% 0 0)` | `oklch(80% 0 0)` |
 
-公开 `ThemeTone` 当前为 `white | paper | ink | klein | apple | field`。`white` 未指定 appearance 时跟随系统；`paper`/`klein` 按现有实现使用，`apple` 与 `field` 另有完整深色色板（`field` 深色为常亮屏幕模式：机身深灰、小屏纯黑）。`field` 另提供 `--tile-screen`、`--tile-signal`、`--tile-encoder-*` 屏幕/信号 token，圆角收紧为 8/10/12/12px、静态表面无投影；`apple` 的圆角为 row 12 / control 20 / popup 26 / surface 28px，浮层呈玻璃质感（见 `theme-apple.css`）。`field` 的弱文字 `#b2b2b2` 对比度约 2.1:1，只用于编号等装饰性元信息。
+公开 `ThemeTone` 当前为 `white | paper | ink | klein | apple | field | canvas`。`white` 未指定 appearance 时跟随系统；`paper`/`klein` 按现有实现使用，`apple`、`field` 与 `canvas` 另有完整深色色板（`field` 深色为常亮屏幕模式：机身深灰、小屏纯黑；`canvas` 深色为深橄榄炭底）。非默认色调拆为单独引入的 CSS 文件（`@oncesaid/ui/theme-<tone>.css`，写在 `components.css` 之后），默认包仅含 `white`；`canvas` 的圆角为 4/6/10/10px、无投影发丝环，表现层见 `theme-canvas.css`。`field` 另提供 `--tile-screen`、`--tile-signal`、`--tile-encoder-*` 屏幕/信号 token，圆角收紧为 8/10/12/12px、静态表面无投影；`apple` 的圆角为 row 12 / control 20 / popup 26 / surface 28px，浮层呈玻璃质感（见 `theme-apple.css`）。`field` 的弱文字 `#b2b2b2` 对比度约 2.1:1，只用于编号等装饰性元信息。
 
 ## 3. 字体与图标
 

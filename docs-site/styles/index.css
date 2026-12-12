@@ -2,5 +2,13 @@
 @import "./brand.css";
 
 /* Load every component style once for the whole docs site, instead of
-   relying on each demo chunk to pull its own stylesheet. */
+   relying on each demo chunk to pull its own stylesheet. Tone styles are
+   separate on-demand files (apps import only the tones they use); the
+   docs site switcher offers every tone, so it loads them all here. */
 @import "../../packages/ui/src/components.css";
+@import "../../packages/ui/src/styles/theme-paper.css";
+@import "../../packages/ui/src/styles/theme-ink.css";
+@import "../../packages/ui/src/styles/theme-klein.css";
+@import "../../packages/ui/src/styles/theme-apple.css";
+@import "../../packages/ui/src/styles/theme-field.css";
+@import "../../packages/ui/src/styles/theme-canvas.css";

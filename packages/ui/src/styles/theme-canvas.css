@@ -1,9 +1,101 @@
-/* Canvas-inspired tone extras (data-editor canvas design language): the
-   palette itself lives in theme.css under [data-tone="canvas"]; this file
-   carries what tokens cannot express — the editor dot grid fading out at
-   the top of the paper, hairline-only elevation, underline tabs, and the
-   rule that ember orange only marks the current selection. No glass, no
-   blurred shadows, no decorative gradients. */
+/* Canvas-inspired tone (data-editor canvas design language): grey-green
+   instrument paper (#E9EBDF), near-white panel surfaces, hairline-only
+   separation and ink as the working accent. Ember orange is reserved for
+   the selection cursor (see theme-canvas.css), so the selection fill is
+   darkened one step from the reference #E8765E and ink-2 / danger are
+   darkened likewise to keep the 4.5:1 text contrast the custom tones are
+   held to. Radii are instrument-like rather than pill-like: surface and
+   popup 10px, controls 6px, rows 4px. */
+[data-sink-theme][data-tone="canvas"] {
+  --tile-bg: #e9ebdf;
+  --tile-surface: #f7f8f4;
+  --tile-surface-raised: #f7f8f4;
+  --tile-surface-2: #dfe0d3;
+  --tile-ink: #151515;
+  --tile-ink-2: #5f605a;
+  --tile-ink-3: #83847b;
+  --tile-border: #c9cac0;
+  --tile-control-border: #8b867f;
+  --tile-border-strong: #76736c;
+  --tile-button-border: #c9cac0;
+  --tile-rule: #d0d1c6;
+  --tile-accent: #151515;
+  --tile-accent-hover: #000000;
+  --tile-accent-tint: rgb(21 21 21 / 0.08);
+  --tile-accent-ink: #f7f8f4;
+  --tile-danger: #a83226;
+  --tile-danger-tint: rgb(168 50 38 / 0.1);
+  --tile-success: #2e6b5c;
+  --tile-warning: #7c6200;
+  --tile-overlay: rgb(21 21 21 / 0.32);
+  --tile-control-fill: #151515;
+  --tile-selection-fill: #b44e33;
+  --tile-selection-glyph: #f7f8f4;
+  --tile-control-track: #cbccc4;
+  --tile-control-track-hover: #bcbdb2;
+  --tile-control-thumb: #f7f8f4;
+  --tile-control-thumb-on: #f7f8f4;
+  --tile-shadow: 0 0 0 1px var(--tile-rule);
+  --tile-shadow-resting: 0 0 0 1px var(--tile-rule);
+  --tile-shadow-raised: 0 0 0 1px var(--tile-rule);
+  --tile-shadow-floating: 0 0 0 1px var(--tile-border);
+  --radius-row: 0.25rem;
+  --radius-control: 0.375rem;
+  --radius-surface: 0.625rem;
+  --radius-popup: 0.625rem;
+  --tile-font-sans:
+    Inter, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC",
+    "Microsoft YaHei", system-ui, sans-serif;
+  --tile-font-mono:
+    "JetBrains Mono", "SF Mono", "Roboto Mono", Menlo, monospace;
+  color-scheme: light;
+}
+/* Dark canvas: the grey-green paper inverts to a deep olive charcoal and
+   the paper tone becomes the ink; ember returns to the reference value
+   because it only marks selection on the dark ground. */
+[data-sink-theme][data-tone="canvas"][data-appearance="dark"] {
+  --tile-bg: #21231d;
+  --tile-surface: #2a2c23;
+  --tile-surface-raised: #31332a;
+  --tile-surface-2: #3c3e33;
+  --tile-ink: #e9ebdf;
+  --tile-ink-2: #b9bba9;
+  --tile-ink-3: #8e9082;
+  --tile-border: #45473b;
+  --tile-control-border: #8b8f7e;
+  --tile-border-strong: #a3a694;
+  --tile-button-border: #45473b;
+  --tile-rule: rgb(233 235 223 / 0.12);
+  --tile-accent: #e9ebdf;
+  --tile-accent-hover: #ffffff;
+  --tile-accent-tint: rgb(233 235 223 / 0.12);
+  --tile-accent-ink: #151515;
+  --tile-danger: #f08a70;
+  --tile-danger-tint: rgb(240 138 112 / 0.14);
+  --tile-success: #8fc1b2;
+  --tile-warning: #d8be5a;
+  --tile-overlay: rgb(10 11 8 / 0.55);
+  --tile-control-fill: #e9ebdf;
+  --tile-selection-fill: #e8765e;
+  --tile-selection-glyph: #151515;
+  --tile-control-track: rgb(233 235 223 / 0.16);
+  --tile-control-track-hover: rgb(233 235 223 / 0.24);
+  --tile-control-thumb: #f7f8f4;
+  --tile-control-thumb-on: #21231d;
+  --tile-shadow: 0 0 0 1px var(--tile-rule);
+  --tile-shadow-resting: 0 0 0 1px var(--tile-rule);
+  --tile-shadow-raised: 0 0 0 1px var(--tile-rule);
+  --tile-shadow-floating: 0 0 0 1px var(--tile-border);
+  color-scheme: dark;
+}
+
+/* Canvas-inspired tone extras (data-editor canvas design language):
+   tokens above under [data-tone="canvas"]; the rules below carry what
+   tokens cannot express — the editor dot grid fading out at the top of
+   the paper, hairline-only elevation, underline tabs, and the rule that
+   ember orange only marks the current selection. No glass, no blurred
+   shadows, no decorative gradients. Import this file on demand after
+   components.css; apps only ship the tones they use. */
 
 @scope ([data-theme-components][data-tone="canvas"]) {
   :scope {
