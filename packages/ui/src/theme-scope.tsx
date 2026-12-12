@@ -10,6 +10,12 @@ export type ThemeTone =
   | "apple"
   | "field"
   | "canvas"
+  | "rednote"
+  | "jike"
+  | "xiaoyuzhou"
+  | "cherry"
+  | "board"
+  | "native"
 
 export type ThemeAppearance = "light" | "dark"
 

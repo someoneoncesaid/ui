@@ -1,0 +1,210 @@
+/* Cherry-note tone (warm paper, text-is-the-interface design language):
+   a warm paper ground (#FCFBF8) one step off pure white, graphite ink
+   (#444444, never pure black) doing nearly all of the talking, hairline
+   #E7E4DF rules instead of cards or shadows, and one cherry red
+   (#DD4C4F) reserved for the few clickable/selected glyphs and the
+   caret — never a second colour, never big red fills. The reference
+   cherry carries white text at only ~4.0:1, so the text-bearing accent
+   deepens it one step to #C93A3E (white 5.0:1) while the pure cherry
+   survives in --tile-selection-fill / --tile-cherry for small glyphs
+   (checked boxes, radio dots, tab ticks) where 4.0:1 graphical
+   contrast is enough. Pencil #888888 is deepened to a warm #6E6A62
+   (5.2:1 on the paper) for secondary text; the exact pencil stays in
+   --tile-ink-3 / --tile-pencil for tertiary meta only. Radii follow
+   the note geometry: rows 6px (table outer), controls 8px (code
+   block), surface and popup 10px (panels, no shadow). Import on
+   demand after components.css. */
+
+[data-sink-theme][data-tone="cherry"] {
+  --tile-bg: #fcfbf8;
+  --tile-surface: #ffffff;
+  --tile-surface-raised: #ffffff;
+  --tile-surface-2: #f4f2ee;
+  --tile-ink: #444444;
+  --tile-ink-2: #6e6a62;
+  --tile-ink-3: #888888;
+  --tile-border: #e7e4df;
+  --tile-control-border: #8b867f;
+  --tile-border-strong: #76736c;
+  --tile-button-border: #e7e4df;
+  --tile-rule: #e7e4df;
+  --tile-accent: #c93a3e;
+  --tile-accent-hover: #b03336;
+  --tile-accent-tint: #f8e9e7;
+  --tile-accent-ink: #ffffff;
+  --tile-danger: #b42318;
+  --tile-danger-tint: #f9e8e4;
+  --tile-success: #2e6b5c;
+  --tile-warning: #7c6200;
+  --tile-overlay: rgb(68 68 68 / 32%);
+  --tile-control-fill: #444444;
+  --tile-selection-fill: #dd4c4f;
+  --tile-selection-glyph: #ffffff;
+  --tile-control-track: #ddd8cc;
+  --tile-control-track-hover: #cfc8b8;
+  --tile-control-thumb: #ffffff;
+  --tile-control-thumb-on: #ffffff;
+  /* Note-palette aliases: apps can paint shelves, hairlines and the
+     graphite sidebar directly from the reference values. */
+  --tile-paper: #fcfbf8;
+  --tile-shelf: #f4f2ee;
+  --tile-hair: #e7e4df;
+  --tile-graphite: #444444;
+  --tile-pencil: #888888;
+  --tile-faint: #bdbab4;
+  --tile-cherry: #dd4c4f;
+  --tile-cherry-wash: rgb(221 76 79 / 12%);
+  --tile-sidebar: #2b2d31;
+  --tile-sidebar-ink: #e6e6e6;
+  --tile-sidebar-dim: #8d9097;
+  --tile-sidebar-sel: #3a3d43;
+  --tile-shadow: 0 0 0 1px var(--tile-rule);
+  --tile-shadow-resting: 0 0 0 1px var(--tile-rule);
+  --tile-shadow-raised: 0 0 0 1px var(--tile-rule);
+  --tile-shadow-floating: 0 0 0 1px var(--tile-border);
+  --radius-row: 6px;
+  --radius-control: 8px;
+  --radius-popup: 10px;
+  --radius-surface: 10px;
+  --ui-radius: 8px;
+  --tile-font-sans:
+    "Clarity City", "Avenir Next", Avenir, "PingFang SC", "Hiragino Sans GB",
+    "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --tile-font-mono: "Roboto Mono", "SF Mono", Menlo, monospace;
+  color-scheme: light;
+}
+
+/* Dark cherry: the paper inverts to a warm charcoal, the reference
+   graphite sidebar (#2B2D31) becomes the raised surface, and paper
+   white becomes the ink. Cherry is unchanged — the deepened accent
+   still carries white primary text, and the pure cherry still marks
+   the same small glyphs. */
+[data-sink-theme][data-tone="cherry"][data-appearance="dark"] {
+  --tile-bg: #222326;
+  --tile-surface: #2b2d31;
+  --tile-surface-raised: #34373d;
+  --tile-surface-2: #3a3d43;
+  --tile-ink: #ece9e2;
+  --tile-ink-2: #b5b1a8;
+  --tile-ink-3: #8d9097;
+  --tile-border: #3a3d43;
+  --tile-control-border: #8a8e96;
+  --tile-border-strong: #9a9ea6;
+  --tile-button-border: #3a3d43;
+  --tile-rule: #33353b;
+  --tile-accent: #c93a3e;
+  --tile-accent-hover: #b03336;
+  --tile-accent-tint: rgb(221 76 79 / 18%);
+  --tile-accent-ink: #ffffff;
+  --tile-danger: #f08a70;
+  --tile-danger-tint: rgb(240 138 112 / 14%);
+  --tile-success: #8fc1b2;
+  --tile-warning: #d8be5a;
+  --tile-overlay: rgb(0 0 0 / 56%);
+  --tile-control-fill: #ece9e2;
+  --tile-selection-fill: #dd4c4f;
+  --tile-selection-glyph: #ffffff;
+  --tile-control-track: #3a3d43;
+  --tile-control-track-hover: #4a4d55;
+  --tile-control-thumb: #ece9e2;
+  --tile-control-thumb-on: #222326;
+  --tile-paper: #222326;
+  --tile-shelf: #3a3d43;
+  --tile-hair: #3f4249;
+  --tile-graphite: #ece9e2;
+  --tile-pencil: #b5b1a8;
+  --tile-faint: #8d9097;
+  --tile-cherry: #dd4c4f;
+  --tile-cherry-wash: rgb(221 76 79 / 18%);
+  --tile-sidebar: #2b2d31;
+  --tile-sidebar-ink: #e6e6e6;
+  --tile-sidebar-dim: #8d9097;
+  --tile-sidebar-sel: #3a3d43;
+  --tile-shadow: 0 0 0 1px var(--tile-rule);
+  --tile-shadow-resting: 0 0 0 1px var(--tile-rule);
+  --tile-shadow-raised: 0 0 0 1px var(--tile-rule);
+  --tile-shadow-floating: 0 0 0 1px var(--tile-border);
+  color-scheme: dark;
+}
+
+/* Cherry-note extras: hairline-only elevation (no shadows, no
+   gradients, no card borders — separation is weight and whitespace),
+   the signature cherry caret in text fields, text-only tabs with a
+   2px cherry tick, a graphite switch (a state, not the selection
+   glyph), and the cherry edge on a selected table row. */
+
+@scope ([data-theme-components][data-tone="cherry"]) {
+  :scope {
+    font-family: var(--tile-font-sans);
+    font-variant-numeric: tabular-nums;
+    --shadow-1: 0 0 0 1px var(--line-faint);
+    --shadow-2: 0 0 0 1px var(--line-faint);
+    --shadow-drop: 0 0 transparent;
+    --shadow-drop-pressed: 0 0 transparent;
+    --shadow-float: 0 0 0 1px var(--line);
+    --shadow-3: var(--shadow-float);
+    --radius-row: 6px;
+    --radius-control: 8px;
+    --radius-popup: 10px;
+    --radius-surface: 10px;
+  }
+
+  /* The red caret is one of the two places cherry is allowed to be
+     loud; segmented date/number fields keep their transparent caret. */
+  :is([data-slot="input"], [data-slot="textarea"]) {
+    caret-color: var(--tile-cherry);
+  }
+
+  /* Text tabs, not pills: one hairline under the row and a 2px cherry
+     tick under the selected tab. Vertical tab lists keep the shared
+     pill geometry. */
+  [data-slot="tabs-list"]:not([data-orientation="vertical"]) {
+    padding: 0;
+    gap: var(--space-4);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: inset 0 -1px 0 var(--tile-rule);
+  }
+
+  [data-slot="tabs-list"]:not([data-orientation="vertical"])
+    [data-slot="tabs-indicator"] {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  [data-slot="tabs-list"]:not([data-orientation="vertical"])
+    > [data-slot="tabs-tab"] {
+    min-width: 0;
+    padding-inline: 0;
+    border-radius: 0;
+  }
+
+  [data-slot="tabs-list"]:not([data-orientation="vertical"])
+    > [data-slot="tabs-tab"][data-selected]::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    height: 2px;
+    background: var(--tile-cherry);
+  }
+
+  /* A switch is a state, not a selection glyph: it stays graphite
+     while checkbox, radio and selected rows carry the cherry. */
+  [data-slot="switch"]::after {
+    background: var(--tile-ink);
+  }
+
+  /* Selected table row: the shared cherry-wash tint plus the 3px
+     cherry edge on the first cell. */
+  [data-slot="data-table"][data-selectable]
+    tbody
+    tr[data-selected]
+    td:first-child {
+    box-shadow: inset 3px 0 0 var(--tile-cherry);
+
+    &:is([dir="rtl"], [dir="rtl"] *) {
+      box-shadow: inset -3px 0 0 var(--tile-cherry);
+    }
+  }
+}

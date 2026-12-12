@@ -66,8 +66,8 @@
   padding: 6px 10px;
   border: 1px solid transparent;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--rp-c-text-1) 8%, transparent);
-  color: var(--rp-c-text-1);
+  background: var(--tile-surface-2);
+  color: var(--tile-ink);
   font: inherit;
   font-size: 12.5px;
   line-height: 1;
@@ -76,7 +76,7 @@
 }
 
 .site-tone-switch [data-slot="popover-trigger"]:hover {
-  background: color-mix(in srgb, var(--rp-c-text-1) 13%, transparent);
+  background: color-mix(in srgb, var(--tile-ink) 8%, var(--tile-surface-2));
 }
 
 .site-tone-switch [data-slot="popover-trigger"]:focus-visible {
@@ -111,7 +111,7 @@
   border-radius: 10px;
   background: transparent;
   box-shadow: none;
-  color: var(--rp-c-text-1);
+  color: var(--tile-ink);
   font: inherit;
   font-size: 13px;
   text-align: left;
@@ -119,7 +119,7 @@
 }
 
 .site-tone-menu .site-tone-menu__item:hover {
-  background: color-mix(in srgb, var(--rp-c-text-1) 8%, transparent);
+  background: color-mix(in srgb, var(--tile-ink) 8%, transparent);
 }
 
 .site-tone-menu__item[data-checked] {

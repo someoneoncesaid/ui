@@ -1,0 +1,226 @@
+/* Board tone (collaborative-canvas design language): a white canvas
+   carrying dotted grey boards, black type and a black capsule as the one
+   primary action — colour lives only on small marks (the blue selection,
+   multi-presence name tags, product tiles, the red measuring line), never
+   as a large wash, gradient or coloured shadow. The reference selection
+   blue #0D99FF carries white type at only ~3:1, so the text-bearing
+   selection fill deepens one step to #0B76CC (white 4.7:1) while the pure
+   blue survives in --tile-select for selection graphics; the red measuring
+   line and the five presence hues likewise stay graphics-only tokens.
+   Radii: fields and segmented tracks are tight (row 6 / control 8px),
+   cards and floating panels 16px; buttons override to capsules below.
+   Import on demand after components.css. */
+
+[data-sink-theme][data-tone="board"] {
+  --tile-bg: #ffffff;
+  --tile-surface: #ffffff;
+  --tile-surface-raised: #ffffff;
+  --tile-surface-2: #f5f5f5;
+  --tile-ink: #000000;
+  --tile-ink-2: #5e5e5e;
+  --tile-ink-3: #9a9a9a;
+  --tile-border: #e6e6e6;
+  --tile-control-border: #767676;
+  --tile-border-strong: #595959;
+  --tile-button-border: #e6e6e6;
+  --tile-rule: #e6e6e6;
+  --tile-accent: #000000;
+  --tile-accent-hover: #000000;
+  --tile-accent-tint: #e5f4ff;
+  --tile-accent-ink: #ffffff;
+  --tile-danger: #b42318;
+  --tile-danger-tint: #fdecea;
+  --tile-success: #117a3d;
+  --tile-warning: #8a5a00;
+  --tile-overlay: rgb(0 0 0 / 32%);
+  --tile-control-fill: #000000;
+  --tile-selection-fill: #0b76cc;
+  --tile-selection-glyph: #ffffff;
+  --tile-select: #0d99ff;
+  --tile-select-tint: #e5f4ff;
+  --tile-dot: #d4d4d4;
+  --tile-measure: #ff3737;
+  --tile-control-track: #e6e6e6;
+  --tile-control-track-hover: #d4d4d4;
+  --tile-control-thumb: #ffffff;
+  --tile-control-thumb-on: #ffffff;
+  --control-focus-ring: 0 0 0 3px rgb(11 118 204 / 0.35);
+  --tile-shadow:
+    0 0 0 0.5px rgb(0 0 0 / 0.2), 0 2px 8px rgb(0 0 0 / 0.08);
+  --tile-shadow-resting:
+    0 0 0 0.5px rgb(0 0 0 / 0.2), 0 2px 8px rgb(0 0 0 / 0.08);
+  --tile-shadow-raised:
+    0 0 0 0.5px rgb(0 0 0 / 0.2), 0 6px 18px rgb(0 0 0 / 0.08);
+  --tile-shadow-floating:
+    0 0 0 0.5px rgb(0 0 0 / 0.2), 0 16px 40px -8px rgb(0 0 0 / 0.16);
+  --radius-row: 6px;
+  --radius-control: 8px;
+  --radius-popup: 16px;
+  --radius-surface: 16px;
+  --ui-radius: 8px;
+  --tile-font-sans:
+    Inter, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC",
+    "Microsoft YaHei", system-ui, sans-serif;
+  --tile-font-mono:
+    "SF Mono", "JetBrains Mono", "Roboto Mono", Menlo, monospace;
+  color-scheme: light;
+}
+
+/* Dark board: the canvas inverts to a charcoal editor ground, raised
+   frames lift one step above it, the primary capsule turns paper-white
+   with black type, and the pure selection blue returns as the selection
+   fill carrying black glyphs (black on the pure blue holds ~7:1). */
+[data-sink-theme][data-tone="board"][data-appearance="dark"] {
+  --tile-bg: #1f1f1f;
+  --tile-surface: #282828;
+  --tile-surface-raised: #303030;
+  --tile-surface-2: #242424;
+  --tile-ink: #f5f5f5;
+  --tile-ink-2: #a8a8a8;
+  --tile-ink-3: #8a8a8a;
+  --tile-border: #3d3d3d;
+  --tile-control-border: #8a8a8a;
+  --tile-border-strong: #a8a8a8;
+  --tile-button-border: #3d3d3d;
+  --tile-rule: #333333;
+  --tile-accent: #ffffff;
+  --tile-accent-hover: #ffffff;
+  --tile-accent-tint: rgb(13 153 255 / 0.18);
+  --tile-accent-ink: #000000;
+  --tile-danger: #ff8a75;
+  --tile-danger-tint: rgb(255 138 117 / 0.14);
+  --tile-success: #4cc38a;
+  --tile-warning: #f5c344;
+  --tile-overlay: rgb(0 0 0 / 56%);
+  --tile-control-fill: #ffffff;
+  --tile-selection-fill: #0d99ff;
+  --tile-selection-glyph: #000000;
+  --tile-select: #0d99ff;
+  --tile-select-tint: rgb(13 153 255 / 0.18);
+  --tile-dot: #4a4a4a;
+  --tile-measure: #ff3737;
+  --tile-control-track: #3d3d3d;
+  --tile-control-track-hover: #4d4d4d;
+  --tile-control-thumb: #ffffff;
+  --tile-control-thumb-on: #1f1f1f;
+  --control-focus-ring: 0 0 0 3px rgb(13 153 255 / 0.45);
+  --tile-shadow:
+    0 0 0 0.5px rgb(0 0 0 / 0.6), 0 2px 8px rgb(0 0 0 / 0.35);
+  --tile-shadow-resting:
+    0 0 0 0.5px rgb(0 0 0 / 0.6), 0 2px 8px rgb(0 0 0 / 0.35);
+  --tile-shadow-raised:
+    0 0 0 0.5px rgb(0 0 0 / 0.6), 0 6px 18px rgb(0 0 0 / 0.4);
+  --tile-shadow-floating:
+    0 0 0 0.5px rgb(0 0 0 / 0.6), 0 16px 40px -8px rgb(0 0 0 / 0.55);
+  color-scheme: dark;
+}
+
+/* Board extras: tokens above under [data-tone="board"]; the rules below
+   carry what tokens cannot express — the 16px dot grid across the canvas,
+   capsule primary/secondary buttons, the segmented track/indicator pair
+   (borderless board-grey track, white selected block), blue selection
+   focus, and the presence plus product-tile hues apps compose into
+   cursors, name tags and sticky tiles. Colour stays on small marks:
+   --board-red through --board-green are the five presence hues in rank
+   order (white type on red and purple, black type on orange, blue and
+   green); the tile pairs are a pale ground with its saturated glyph. */
+@scope ([data-theme-components][data-tone="board"]) {
+  :scope {
+    font-family: var(--tile-font-sans);
+
+    --board-red: #ff3737;
+    --board-orange: #ff7237;
+    --board-purple: #874fff;
+    --board-blue: #00b6ff;
+    --board-green: #24cb71;
+    --board-tile-blue-bg: #e5f4ff;
+    --board-tile-blue-fg: #0d99ff;
+    --board-tile-purple-bg: #f1e5ff;
+    --board-tile-purple-fg: #9747ff;
+    --board-tile-pink-bg: #ffe0fc;
+    --board-tile-pink-fg: #ff24bd;
+    --board-tile-green-bg: #cff7d3;
+    --board-tile-green-fg: #14ae5c;
+    --board-tile-orange-bg: #ffdfcc;
+    --board-tile-orange-fg: #ff5c16;
+    --board-tile-indigo-bg: #ebebff;
+    --board-tile-indigo-fg: #4d49fc;
+    --board-tile-slate-bg: #e3ecf2;
+    --board-tile-slate-fg: #252d41;
+
+    /* Canvas board: 1.2px dots on a 16px grid over the page ground.
+       White frames placed on it separate by the shallow floating shadow
+       below, not by a border or a wash. */
+    background-image: radial-gradient(
+      circle,
+      var(--tile-dot) 1.2px,
+      transparent 1.3px
+    );
+    background-size: 16px 16px;
+    background-color: var(--tile-bg);
+
+    --shadow-1:
+      0 0 0 0.5px rgb(0 0 0 / 0.2), 0 2px 8px rgb(0 0 0 / 0.08);
+    --shadow-2:
+      0 0 0 0.5px rgb(0 0 0 / 0.2), 0 6px 18px rgb(0 0 0 / 0.08);
+    --shadow-drop: var(--shadow-1);
+    --shadow-drop-pressed: var(--shadow-1);
+    --shadow-float:
+      0 0 0 0.5px rgb(0 0 0 / 0.2), 0 16px 40px -8px rgb(0 0 0 / 0.16);
+    --shadow-3: var(--shadow-float);
+
+    --radius-row: 6px;
+    --radius-control: 8px;
+    --radius-popup: 16px;
+    --radius-surface: 16px;
+  }
+
+  :scope[data-appearance="dark"] {
+    --shadow-1:
+      0 0 0 0.5px rgb(0 0 0 / 0.6), 0 2px 8px rgb(0 0 0 / 0.35);
+    --shadow-2:
+      0 0 0 0.5px rgb(0 0 0 / 0.6), 0 6px 18px rgb(0 0 0 / 0.4);
+    --shadow-float:
+      0 0 0 0.5px rgb(0 0 0 / 0.6), 0 16px 40px -8px rgb(0 0 0 / 0.55);
+  }
+
+  /* The primary action is a black capsule; secondary actions share the
+     pill shape and stay outline-only, so a screen carries one solid
+     capsule. */
+  :is(
+    [data-slot="button"],
+    [data-sink-button]
+  ):is([data-variant="solid"], [data-variant="secondary"]) {
+    border-radius: 999px;
+  }
+
+  /* Focus is the selection colour, not the ink accent halo. */
+  [data-sink-button]:focus-visible {
+    outline-color: var(--tile-selection-fill);
+  }
+
+  /* Segmented control: a borderless board-grey track (radius 8) holding
+     an unbordered white selected block (radius 6) on a shallow shadow. */
+  [data-slot="segmented-control"] {
+    border-color: transparent;
+  }
+
+  [data-slot="segmented-control-indicator"] {
+    border-radius: 6px;
+    border-color: transparent;
+    box-shadow: var(--shadow-drop);
+  }
+}
+
+/* Board keeps the flat capsule face even on solid hover: no glow shadow. */
+@media (hover: hover) and (pointer: fine) {
+  [data-sink-theme][data-tone="board"]
+    [data-sink-button][data-variant="solid"]:hover:not(
+      :disabled,
+      [data-disabled],
+      [aria-disabled="true"],
+      [data-pending]
+    ) {
+    box-shadow: none;
+  }
+}

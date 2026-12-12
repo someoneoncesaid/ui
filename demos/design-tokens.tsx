@@ -1,33 +1,18 @@
 import React, { useCallback, useEffect, useRef, useState } from "react"
 import {
-  Checkbox,
-  CheckboxIndicator,
-  Field,
-  FieldLabel,
-  Input,
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectItemIndicator,
-  SelectTrigger,
-  SelectValue,
-  Switch,
-  SwitchThumb,
-  ThemeButton,
   type ThemeAppearance,
   type ThemeTone,
 } from "@oncesaid/ui"
 import {
   Check,
-  ChevronDown,
   Copy,
   Moon,
   Play,
-  RotateCcw,
   Sun,
 } from "lucide-react"
 import { useSiteTone } from "../docs-site/components/site-tone"
 import { ThemeCard } from "../docs-site/components/theme-card"
+import { ProjectSettingsPreview } from "./project-settings-preview"
 import "./styles"
 import "./design-tokens.css"
 
@@ -133,9 +118,10 @@ const colorGroups: TokenGroup[] = [
   },
 ]
 
-/* The white tone's main palette, light (left) against dark (right). Values
-   mirror packages/ui/src/theme.css; the live role swatches below show the
-   computed values for whichever tone is selected. */
+/* The main palette rows, light (left) against dark (right). The literal
+   values are the white tone's (initial paint); on the client they are
+   replaced by computed values for the selected tone, read from hidden
+   light/dark probe scopes in the component below. */
 const mainPalette: Array<{
   role: string
   token: string
@@ -177,6 +163,36 @@ const tones: Array<{
     value: "canvas",
     label: "Canvas",
     description: "灰绿纸面、墨色操作与橙色选中光标。",
+  },
+  {
+    value: "rednote",
+    label: "RedNote",
+    description: "雪白墙面与生活红点缀、小圆角无阴影（RedNote 灵感）。",
+  },
+  {
+    value: "jike",
+    label: "Jike",
+    description: "白底灰带与品牌黄底色、墨字（即刻灵感）。",
+  },
+  {
+    value: "xiaoyuzhou",
+    label: "Xiaoyuzhou",
+    description: "浅蓝纸底与纯白纸面、播放蓝胶囊与双色声波（小宇宙灵感）。",
+  },
+  {
+    value: "cherry",
+    label: "Cherry",
+    description: "暖纸底、石墨字与发丝线，樱桃红只作选中字形和光标（暖纸笔记灵感）。",
+  },
+  {
+    value: "board",
+    label: "Board",
+    description: "白画布点阵、蓝选框与黑胶囊，五色只点光标名牌（协作画布灵感）。",
+  },
+  {
+    value: "native",
+    label: "Native",
+    description: "暖白画布、天光雾与磨砂玻璃面板，琥珀只作当前标记（系统原生灵感）。",
   },
 ]
 
@@ -290,12 +306,6 @@ const readTokens = [
   ...radii.map((radius) => radius.token),
   ...durations.map((duration) => duration.token),
   ...easeCards.map((ease) => ease.token),
-]
-
-const environmentOptions = [
-  { value: "production", label: "生产环境" },
-  { value: "preview", label: "预览环境" },
-  { value: "development", label: "开发环境" },
 ]
 
 function toneAppearance(tone: ThemeTone): ThemeAppearance {
@@ -610,10 +620,17 @@ export default function DesignTokens({
   const [values, setValues] = useState<Record<string, string>>({})
   const [copied, setCopied] = useState("")
   const [motionKey, setMotionKey] = useState(0)
-  const [projectName, setProjectName] = useState("Atlas Workspace")
-  const [environment, setEnvironment] = useState("production")
-  const [saved, setSaved] = useState(false)
   const readerRef = useRef<HTMLDivElement>(null)
+  const paletteLightRef = useRef<HTMLSpanElement>(null)
+  const paletteDarkRef = useRef<HTMLSpanElement>(null)
+  const [paletteValues, setPaletteValues] = useState(() => ({
+    light: Object.fromEntries(
+      mainPalette.map((entry) => [entry.token, entry.light]),
+    ),
+    dark: Object.fromEntries(
+      mainPalette.map((entry) => [entry.token, entry.dark]),
+    ),
+  }))
   const copyTimer = useRef<number | undefined>(undefined)
 
   useEffect(() => {
@@ -629,6 +646,26 @@ export default function DesignTokens({
 
   useEffect(() => () => window.clearTimeout(copyTimer.current), [])
 
+  // Keep the main palette linked to the selected tone: read every palette
+  // token from hidden light/dark probe scopes rendered below.
+  useEffect(() => {
+    const readPalette = (ref: React.RefObject<HTMLSpanElement | null>) => {
+      const element = ref.current
+      if (!element) return {}
+      const styles = getComputedStyle(element)
+      return Object.fromEntries(
+        mainPalette.map((entry) => [
+          entry.token,
+          styles.getPropertyValue(entry.token).trim(),
+        ]),
+      )
+    }
+    setPaletteValues({
+      light: readPalette(paletteLightRef),
+      dark: readPalette(paletteDarkRef),
+    })
+  }, [tone])
+
   // Follow the site-wide tone from the header switch until the reader
   // picks a tone locally on this page.
   const siteTone = useSiteTone()
@@ -643,7 +680,6 @@ export default function DesignTokens({
     toneTouched.current = true
     setTone(nextTone)
     setAppearance(toneAppearance(nextTone))
-    setSaved(false)
   }
 
   const copyToken = useCallback((name: string) => {
@@ -655,15 +691,37 @@ export default function DesignTokens({
     })
   }, [])
 
-  const resetPreview = () => {
-    setProjectName("Atlas Workspace")
-    setEnvironment("production")
-    setSaved(false)
-  }
-
   return (
     <ThemeCard className="dt-root" tone={tone} appearance={appearance}>
       <div ref={readerRef} className="dt-reader" aria-hidden="true" />
+      <div className="dt-reader" aria-hidden="true">
+        <ThemeCard
+          tone={tone}
+          appearance="light"
+          style={{
+            padding: 0,
+            border: 0,
+            boxShadow: "none",
+            background: "transparent",
+          }}
+        >
+          <span ref={paletteLightRef} />
+        </ThemeCard>
+      </div>
+      <div className="dt-reader" aria-hidden="true">
+        <ThemeCard
+          tone={tone}
+          appearance="dark"
+          style={{
+            padding: 0,
+            border: 0,
+            boxShadow: "none",
+            background: "transparent",
+          }}
+        >
+          <span ref={paletteDarkRef} />
+        </ThemeCard>
+      </div>
 
       <header className="dt-toolbar">
         <div className="dt-toolbar__title">
@@ -708,7 +766,7 @@ export default function DesignTokens({
             主要配色
           </h3>
           <p className="dt-section__hint">
-            默认 white 色调的浅色与深色对照；其余色调见下方色调库。
+            当前 {tone} 色调的浅色与深色对照；点击下方色调库切换。
           </p>
         </div>
 
@@ -718,20 +776,23 @@ export default function DesignTokens({
               <div className="dt-palette__mode">
                 {mode === "light" ? "浅色 Light" : "深色 Dark"}
               </div>
-              {mainPalette.map((entry) => (
-                <div className="dt-palette__row" key={entry.token}>
-                  <span
-                    className="dt-palette__swatch"
-                    style={{ background: entry[mode] }}
-                    aria-hidden="true"
-                  />
-                  <span className="dt-palette__meta">
-                    <span className="dt-palette__role">{entry.role}</span>
-                    <code>{entry.token}</code>
-                  </span>
-                  <span className="dt-palette__value">{entry[mode]}</span>
-                </div>
-              ))}
+              {mainPalette.map((entry) => {
+                const value = paletteValues[mode][entry.token] || entry[mode]
+                return (
+                  <div className="dt-palette__row" key={entry.token}>
+                    <span
+                      className="dt-palette__swatch"
+                      style={{ background: value }}
+                      aria-hidden="true"
+                    />
+                    <span className="dt-palette__meta">
+                      <span className="dt-palette__role">{entry.role}</span>
+                      <code>{entry.token}</code>
+                    </span>
+                    <span className="dt-palette__value">{value}</span>
+                  </div>
+                )
+              })}
             </div>
           ))}
         </div>
@@ -740,100 +801,7 @@ export default function DesignTokens({
       </>)}
 
       {showColor && (<>
-      <section className="dt-preview" aria-label="实时预览">
-        <div className="dt-preview__intro">          <p className="dt-eyebrow">LIVE PREVIEW</p>
-          <h3>项目设置</h3>
-          <p>
-            当前 token 在真实控件中的呈现。切换色调与外观，下方的色板与状态会同步更新。
-          </p>
-          <div className="dt-preview__chips" aria-hidden="true">
-            <span className="dt-chip-token">--radius-control</span>
-            <span className="dt-chip-token">--control-height</span>
-            <span className="dt-chip-token">--tile-accent</span>
-          </div>
-        </div>
-
-        <div className="dt-preview__form">
-          <Field>
-            <FieldLabel>项目名称</FieldLabel>
-            <Input
-              value={projectName}
-              onValueChange={(value) => {
-                setProjectName(value)
-                setSaved(false)
-              }}
-            />
-          </Field>
-
-          <Select
-            label="部署环境"
-            items={environmentOptions}
-            value={environment}
-            onValueChange={(value) => {
-              if (value) {
-                setEnvironment(value)
-                setSaved(false)
-              }
-            }}
-          >
-            <SelectTrigger>
-              <SelectValue />
-              <ChevronDown aria-hidden="true" />
-            </SelectTrigger>
-            <SelectContent>
-              {environmentOptions.map((item) => (
-                <SelectItem key={item.value} value={item.value}>
-                  {item.label}
-                  <SelectItemIndicator>
-                    <Check aria-hidden="true" />
-                  </SelectItemIndicator>
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-
-          <div className="dt-preview__row">
-            <label className="dt-preview__check">
-              <Checkbox defaultChecked>
-                <CheckboxIndicator>
-                  <Check aria-hidden="true" />
-                </CheckboxIndicator>
-              </Checkbox>
-              启用自动部署
-            </label>
-            <span className="dt-preview__badge">推荐</span>
-          </div>
-
-          <div className="dt-preview__row">
-            <span className="dt-preview__switch">
-              <strong>每周摘要</strong>
-              <span>每周一汇总工作区活动</span>
-            </span>
-            <Switch defaultChecked aria-label="每周摘要">
-              <SwitchThumb />
-            </Switch>
-          </div>
-        </div>
-
-        <div className="dt-preview__actions">
-          <ThemeButton
-            variant="primary"
-            size="sm"
-            onClick={() => setSaved(true)}
-            disabled={saved || !projectName.trim()}
-          >
-            <Check size={14} aria-hidden="true" />
-            {saved ? "已保存" : "保存更改"}
-          </ThemeButton>
-          <ThemeButton variant="secondary" size="sm" onClick={resetPreview}>
-            <RotateCcw size={14} aria-hidden="true" />
-            重置
-          </ThemeButton>
-          <span className="dt-preview__note" aria-live="polite">
-            {saved ? "更改已应用到当前预览" : "所有更改仅在本地演示"}
-          </span>
-        </div>
-      </section>
+      <ProjectSettingsPreview tone={tone} />
 
       </>)}
 

@@ -1080,9 +1080,9 @@
     }
 
     &[data-variant="solid"] {
-      background: var(--ink);
+      background: var(--accent);
       box-shadow: none;
-      color: var(--paper);
+      color: var(--accent-ink);
     }
 
     &[data-variant="secondary"] {
@@ -1121,8 +1121,7 @@
         translate: 0 0;
 
         &[data-variant="solid"] {
-          background: var(--ink);
-          opacity: 0.91;
+          background: var(--accent-hover);
         }
 
         &[data-variant="secondary"] {

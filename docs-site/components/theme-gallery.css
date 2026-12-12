@@ -1,0 +1,122 @@
+.theme-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(238px, 34%);
+  gap: 24px;
+  align-items: start;
+}
+.theme-gallery__heading {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin-block-end: 12px;
+}
+.theme-gallery__appearances {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--rp-c-bg-mute);
+}
+.theme-gallery__appearances button {
+  display: grid;
+  min-width: 36px;
+  min-height: 36px;
+  padding-inline: 8px;
+  place-items: center;
+  border-radius: 7px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.theme-gallery__appearances
+  button:is([aria-pressed="true"], [aria-selected="true"]) {
+  background: var(--rp-c-bg);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 12%);
+}
+.theme-gallery .theme-gallery__preview-scope {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.theme-gallery__preview,
+.theme-gallery__details {
+  min-width: 0;
+}
+.theme-gallery__tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-block-end: 12px;
+}
+.theme-gallery .theme-gallery__values {
+  display: grid;
+  gap: 4px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--rp-c-text-1);
+}
+.theme-gallery__values button {
+  display: grid;
+  grid-template-columns: 24px auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px;
+  border-radius: 7px;
+  background: var(--rp-c-bg-soft);
+  color: inherit;
+  text-align: start;
+  font-size: 12px;
+  cursor: pointer;
+}
+.theme-gallery__values button:hover {
+  background: var(--rp-c-bg-mute);
+}
+.theme-gallery__values code {
+  text-align: end;
+  overflow-wrap: anywhere;
+  font-size: 11px;
+}
+.theme-gallery__chip {
+  height: 24px;
+  border: 1px solid var(--rp-c-divider);
+  border-radius: 5px;
+}
+.theme-gallery__status {
+  min-height: 22px;
+  font-size: 12px;
+  color: var(--rp-c-text-2);
+}
+.theme-gallery__document {
+  font-size: 13px;
+}
+.theme-gallery__source {
+  text-align: end;
+  padding-block-end: 8px;
+}
+.theme-gallery__source a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.theme-gallery__details pre {
+  max-height: 230px;
+  margin: 0;
+  padding: 10px;
+  overflow: auto;
+  border-radius: 6px;
+  background: var(--rp-c-bg-soft);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 11px;
+}
+
+@media (max-width: 680px) {
+  .theme-gallery {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}

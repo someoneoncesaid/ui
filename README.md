@@ -66,7 +66,7 @@ export function Example() {
 }
 ```
 
-`ThemeRoot` 是整页主题作用域，提供 `--tile-*` 与 ui-sdk 的 `--ui-*` token。支持 white、paper、ink、klein、apple、field、canvas 七种色调，以及 light / dark 外观。`field` 为浅灰机身配黑色小屏与信号橙的仪器风色调（深色为常亮屏幕模式），另提供 `--tile-screen`、`--tile-signal` 与 `--tile-encoder-*` 屏幕/信号 token。`canvas` 为灰绿纸面、发丝线数据表配橙色选中光标的编辑器画布风色调。非默认色调的 token 与表现层拆为单独文件，用到哪个主题就额外引入哪个（写在 `components.css` 之后）：`import "@oncesaid/ui/theme-canvas.css"`，未引入的主题不会进入产物。
+`ThemeRoot` 是整页主题作用域，提供 `--tile-*` 与 ui-sdk 的 `--ui-*` token。支持 white、paper、ink、klein、apple、field、canvas、rednote、jike、xiaoyuzhou、cherry、board、native 十三种色调，以及 light / dark 外观。`field` 为浅灰机身配黑色小屏与信号橙的仪器风色调（深色为常亮屏幕模式），另提供 `--tile-screen`、`--tile-signal` 与 `--tile-encoder-*` 屏幕/信号 token。`canvas` 为灰绿纸面、发丝线数据表配橙色选中光标的编辑器画布风色调。`xiaoyuzhou` 为浅蓝纸底配纯白纸面与播放蓝胶囊的音频卡片风色调（页顶天光雾、柔阴影、双色声波语义），纯播放蓝在 `--tile-signal` 只作声波图形。`cherry` 为暖纸底 `#fcfbf8` 配石墨字与发丝线的暖纸笔记风色调（樱桃红只作选中字形与光标、带字强调加深为 `#c93a3e`，另提供 `--tile-shelf`、`--tile-cherry` 与 `--tile-sidebar*` 笔记色板 token）。`board` 为白画布点阵配蓝选框与黑胶囊主按钮的协作画布风色调（纯选框蓝在 `--tile-select` 只作图形、带字选中填充加深为 `#0b76cc`，五色只落在光标与名牌上）。`native` 为系统原生风色调：暖白画布配页顶天光雾与磨砂玻璃面板，软琥珀只作当前标记，发光色 `#f2c97a` 只作氛围光与主按钮胶囊填充（墨字），表现层见 `theme-native.css`。非默认色调的 token 与表现层拆为单独文件，用到哪个主题就额外引入哪个（写在 `components.css` 之后）：`import "@oncesaid/ui/theme-canvas.css"`，未引入的主题不会进入产物。
 
 `ThemeButton` 支持 primary、secondary、ghost、danger 四种变体和 sm、md、lg 三档尺寸，其他属性透传给 ui-sdk Button。
 

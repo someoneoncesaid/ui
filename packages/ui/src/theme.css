@@ -256,9 +256,9 @@
 
 [data-sink-theme] [data-sink-button][data-variant="solid"] {
   border-color: transparent;
-  background: var(--tile-ink);
+  background: var(--tile-accent);
   box-shadow: none;
-  color: var(--tile-bg);
+  color: var(--tile-accent-ink);
 }
 
 [data-sink-theme] [data-sink-button][data-variant="secondary"] {

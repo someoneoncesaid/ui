@@ -1,0 +1,156 @@
+/* Xiaoyuzhou-inspired tone (warm audio-card design language): a blue-tinted
+   paper ground (#F4F7FA) under white episode sheets, blue-black ink
+   (#16222D), and one sky blue that only means "playable / playing /
+   selectable". The reference sky #25AEE5 carries no readable text (white on
+   it is ~2.5:1), so the text-bearing accent deepens the reference skyInk
+   #0A7FB8 one step to #0773A8 (white 5.2:1, on the skyWash tint 4.7:1),
+   while the pure sky survives in --tile-signal for graphics only —
+   waveform peaks, progress fills and signal dots. The secondary grey
+   #6F7E8B is likewise deepened to #5B7184 so shownotes hold 4.5:1 on the
+   paper ground, not just on white. The unplayed waveform grey #CFDAE3
+   becomes the control track. Radii are warm and large: surface and popup
+   24px, controls 20px, rows 16px, and buttons are capsules (see the extras
+   below). Import on demand after components.css. */
+
+[data-sink-theme][data-tone="xiaoyuzhou"] {
+  --tile-bg: #f4f7fa;
+  --tile-surface: #ffffff;
+  --tile-surface-raised: #ffffff;
+  --tile-surface-2: #eaf2f8;
+  --tile-ink: #16222d;
+  --tile-ink-2: #5b7184;
+  --tile-ink-3: #7e93a6;
+  --tile-border: #dee8f0;
+  --tile-control-border: #7e96ab;
+  --tile-border-strong: #6b8296;
+  --tile-button-border: #dee8f0;
+  --tile-rule: #e6eff5;
+  --tile-accent: #0773a8;
+  --tile-accent-hover: #065f8d;
+  --tile-accent-tint: #e6f5fc;
+  --tile-accent-ink: #ffffff;
+  --tile-danger: #b42318;
+  --tile-danger-tint: #fbe9e7;
+  --tile-success: #0e7a5f;
+  --tile-warning: #8a5a00;
+  --tile-overlay: rgb(22 34 45 / 34%);
+  --tile-control-fill: #0773a8;
+  --tile-selection-fill: #0773a8;
+  --tile-selection-glyph: #ffffff;
+  --tile-control-track: #cfdae3;
+  --tile-control-track-hover: #b9cbd9;
+  --tile-control-thumb: #ffffff;
+  --tile-control-thumb-on: #ffffff;
+  --tile-signal: #25aee5;
+  --tile-shadow: 0 4px 16px rgb(22 34 45 / 7%);
+  --tile-shadow-resting: 0 4px 16px rgb(22 34 45 / 6%);
+  --tile-shadow-raised: 0 8px 24px rgb(22 34 45 / 9%);
+  --tile-shadow-floating: 0 16px 40px -8px rgb(22 34 45 / 16%);
+  --radius-row: 16px;
+  --radius-control: 20px;
+  --radius-popup: 24px;
+  --radius-surface: 24px;
+  --ui-radius: 20px;
+  --tile-font-sans:
+    "PingFang SC", -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui,
+    sans-serif;
+  --tile-font-mono:
+    "SF Pro Rounded", "Nunito", "M PLUS Rounded 1c", ui-rounded,
+    "PingFang SC", system-ui, sans-serif;
+  color-scheme: light;
+}
+
+/* Dark xiaoyuzhou is a night-listening room, not a black theme: the ground
+   deepens to ink-blue, the reference ink #16222D becomes the surface, and
+   the pure sky returns as the accent carrying dark ink type (the light
+   appearance's deepened accent would go muddy against the dark ground). */
+[data-sink-theme][data-tone="xiaoyuzhou"][data-appearance="dark"] {
+  --tile-bg: #0f1a24;
+  --tile-surface: #16222d;
+  --tile-surface-raised: #1d2d3d;
+  --tile-surface-2: #1f3040;
+  --tile-ink: #f2f7fb;
+  --tile-ink-2: #a9bccb;
+  --tile-ink-3: #7e94a6;
+  --tile-border: #2a3e52;
+  --tile-control-border: #8098ac;
+  --tile-border-strong: #9db4c6;
+  --tile-button-border: #2a3e52;
+  --tile-rule: #263b50;
+  --tile-accent: #25aee5;
+  --tile-accent-hover: #63c7ef;
+  --tile-accent-tint: rgb(37 174 229 / 16%);
+  --tile-accent-ink: #0f1a24;
+  --tile-danger: #ff8a75;
+  --tile-danger-tint: rgb(255 138 117 / 0.14);
+  --tile-success: #4cc38a;
+  --tile-warning: #f5c344;
+  --tile-overlay: rgb(4 10 16 / 60%);
+  --tile-control-fill: #25aee5;
+  --tile-selection-fill: #25aee5;
+  --tile-selection-glyph: #0f1a24;
+  --tile-control-track: #2a3e52;
+  --tile-control-track-hover: #38516a;
+  --tile-control-thumb: #ffffff;
+  --tile-control-thumb-on: #0f1a24;
+  --tile-signal: #25aee5;
+  --tile-shadow: 0 4px 16px rgb(0 0 0 / 35%);
+  --tile-shadow-resting: 0 4px 16px rgb(0 0 0 / 35%);
+  --tile-shadow-raised: 0 8px 24px rgb(0 0 0 / 45%);
+  --tile-shadow-floating: 0 20px 48px -12px rgb(0 0 0 / 60%);
+  color-scheme: dark;
+}
+
+/* Xiaoyuzhou-inspired tone extras: tokens above under
+   [data-tone="xiaoyuzhou"]; the rules below carry what tokens cannot
+   express — the sky-mist wash across the top 260px of the paper, soft
+   ring-free elevation (y4 blur16 ink at ~6%, no hairline boxes), capsule
+   buttons for the one solid play action, and rounded numerals for the
+   mono slots so durations and counters read in the rounded face. */
+
+@scope ([data-theme-components][data-tone="xiaoyuzhou"]) {
+  :scope {
+    background-image: linear-gradient(
+      to bottom,
+      #ddf1fb 0%,
+      var(--tile-bg) 260px
+    );
+    background-color: var(--tile-bg);
+    font-family: var(--tile-font-sans);
+    --mono:
+      "SF Pro Rounded", "Nunito", "M PLUS Rounded 1c", ui-rounded,
+      "PingFang SC", system-ui, sans-serif;
+    --shadow-1: 0 4px 16px rgb(22 34 45 / 6%);
+    --shadow-2: 0 8px 24px rgb(22 34 45 / 9%);
+    --shadow-drop: 0 4px 16px rgb(22 34 45 / 6%);
+    --shadow-drop-pressed: 0 0 transparent;
+    --shadow-float: 0 16px 40px -8px rgb(22 34 45 / 16%);
+    --shadow-3: var(--shadow-float);
+    --radius-row: 16px;
+    --radius-control: 20px;
+    --radius-popup: 24px;
+    --radius-surface: 24px;
+  }
+
+  :scope[data-appearance="dark"] {
+    background-image: linear-gradient(
+      to bottom,
+      rgb(37 174 229 / 14%) 0%,
+      var(--tile-bg) 260px
+    );
+    --shadow-1: 0 4px 16px rgb(0 0 0 / 35%);
+    --shadow-2: 0 8px 24px rgb(0 0 0 / 45%);
+    --shadow-drop: 0 4px 16px rgb(0 0 0 / 35%);
+    --shadow-float: 0 20px 48px -12px rgb(0 0 0 / 60%);
+  }
+
+  /* The play action is a capsule; secondary actions share the pill shape
+     and stay outline-only, so a screen carries one solid sky capsule. */
+  :is(
+    [data-slot="button"],
+    [data-sink-button]
+  ):is([data-variant="solid"], [data-variant="secondary"]) {
+    border-radius: 999px;
+  }
+}

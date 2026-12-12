@@ -119,7 +119,7 @@
     /* Hairlines separate; nothing floats on a blurred shadow. */
     --shadow-1: 0 0 0 1px var(--line-faint);
     --shadow-2: 0 0 0 1px var(--line-faint);
-    --shadow-drop: none;
+    --shadow-drop: 0 0 transparent;
     --shadow-float: 0 0 0 1px var(--line);
     --shadow-3: var(--shadow-float);
 

@@ -284,6 +284,22 @@
   background: #e8765e;
 }
 
+.tone-choice[data-tone="xiaoyuzhou"] .tone-choice__dot {
+  background: #25aee5;
+}
+
+.tone-choice[data-tone="cherry"] .tone-choice__dot {
+  background: #dd4c4f;
+}
+
+.tone-choice[data-tone="board"] .tone-choice__dot {
+  background: #0d99ff;
+}
+
+.tone-choice[data-tone="native"] .tone-choice__dot {
+  background: #f2c97a;
+}
+
 .appearance-toggle {
   height: 44px;
   padding: 0 12px 0 14px;

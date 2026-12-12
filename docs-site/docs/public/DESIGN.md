@@ -13,10 +13,18 @@ tones:
   - apple
   - field
   - canvas
+  - rednote
+  - jike
+  - xiaoyuzhou
+  - cherry
+  - board
+  - native
 source: "packages/ui/src/theme.css"
 ---
 
 # Oncesaid UI Theme
+
+> 各色调的完整设计说明（要点与色板）已按色调拆分到 [`design/`](./design/) 目录：white、paper、ink、klein、apple、field、canvas、rednote、jike、xiaoyuzhou、cherry、board、native 各一份；本文仅保留跨色调契约与各色调摘要。
 
 本文件是使用 @oncesaid/ui 构建产品时的视觉实现契约，面向设计师与编码智能体。它描述默认主题的语义角色、尺寸与状态规则；主题 CSS（`theme.css` 与 `styles/tokens.css`）仍是最终事实来源。本文与已安装包不一致时，以包内 CSS 为准。文档站「设计规范」栏目（`/design/`）是本文的人读可视化版本，两者由同一套 token 驱动；仓库内以本文与源码为准，文档站仅作呈现。
 
@@ -42,7 +50,7 @@ import "@oncesaid/ui/components.css"
 </ThemeRoot>
 ```
 
-- `tone` 取 `white | paper | ink | klein | apple | field | canvas`，默认 `white`；`appearance` 取 `light | dark`，`white` 未指定时跟随系统偏好。非默认色调的 token 与表现层各自拆为单独引入的 CSS 文件（`@oncesaid/ui/theme-<tone>.css`，在 `components.css` 之后引入），默认包仅含 `white`。
+- `tone` 取 `white | paper | ink | klein | apple | field | canvas | rednote | jike | xiaoyuzhou | cherry | board | native`，默认 `white`；`appearance` 取 `light | dark`，`white` 未指定时跟随系统偏好。非默认色调的 token 与表现层各自拆为单独引入的 CSS 文件（`@oncesaid/ui/theme-<tone>.css`，在 `components.css` 之后引入），默认包仅含 `white`。
 - 作用域负责定义 `--tile-*` 角色色并映射为 ui-sdk 的 `--ui-*` 桥接变量（背景、前景、边框、主色、焦点环、遮罩、阴影、圆角 18px、间距基数 4px、字号 14px）。组件代码只读语义 token，不按明暗分支。
 - `components.css` 按顺序导入 theme、tokens、base 与各组件样式；后加载的规则可能覆盖基础样式，改样式时沿导入顺序确认最终生效值。
 
@@ -50,8 +58,12 @@ import "@oncesaid/ui/components.css"
 
 - 界面平静、现代，层级清晰：优先用留白、字体与表面层级建立秩序，而不是装饰。
 - 默认 `white` 主题以中性灰阶为主操作色（主按钮为墨色填充），强调色只在 `paper`/`ink`/`klein`/`field` 等色调中才有彩色形态；成功、警告、危险只表达语义状态。
-- `field` 是仪器风色调：白画布、浅灰机身（`--tile-surface: #f5f5f5`）、发丝线（`#e5e5e5`）、无投影（阴影只剩发丝环）、键位圆角收紧至 8/10/12px、字体栈以 Helvetica Neue 开头。颜色只允许出现在小面积信号上：文本强调橙加深为 `#c2410c` 以满足 4.5:1（悬停 `#9a3412`），纯信号橙 `#f05a24` 存于 `--tile-signal`，仅用于 ≤14px 圆点、LED 与黑屏图形。嵌入式小屏用 `--tile-screen`/`--tile-screen-ink`（等宽字只活在屏内），四色编码器用 `--tile-encoder-blue/green/yellow` 加 `--tile-signal`，位置固定、橙格必须指向屏上被强调的对象。`field` 深色是常亮屏幕模式：机身转深灰、小屏保持纯黑、信号橙恢复原色。细字重排版（大数字 Thin、标签小写、`((n))` 编号）是该色调下的组合约定，见文档站设计规范页的仪器屏示例；弱文字 `--tile-ink-3: #b2b2b2` 只用于编号等装饰性元信息，不承载关键文本。圆角收紧、平面浮层与选中橙点等 token 之外的表现层规则集中在 `packages/ui/src/styles/theme-field.css`（`@scope [data-tone="field"]`），与 apple 色调的 `theme-apple.css` 同构。
-- `canvas` 是编辑器画布风色调：灰绿纸面、面板 `#f7f8f4`、发丝线分隔、无投影，墨色主操作，橙 `#e8765e` 只作选中光标（选中行左缘、页签下划线；选中填充加深为 `#b44e33` 以满足对比度），圆角 4/6/10/10px，表现层集中在 `packages/ui/src/styles/theme-canvas.css`。
+- `field` 是仪器风色调：白画布、浅灰机身、发丝线、无投影，颜色只落在黑色小屏与信号点上；深色为常亮屏幕模式。详见 [design/field.md](./design/field.md)。
+- `canvas` 是编辑器画布风色调：灰绿纸面、发丝线面板、墨色主操作，橙色只作选中光标。详见 [design/canvas.md](./design/canvas.md)。
+- `xiaoyuzhou` 是音频卡片风色调：浅蓝纸底、纯白纸面、播放蓝胶囊（纯 sky 只作图形，带字强调加深一档）、页顶天光雾。详见 [design/xiaoyuzhou.md](./design/xiaoyuzhou.md)。
+- `cherry` 是暖纸笔记风色调：暖纸底、石墨字、发丝线分隔、无阴影，樱桃红只给可点/选中字形与光标。详见 [design/cherry.md](./design/cherry.md)。
+- `board` 是协作画布风色调：白画布点阵、浅浮影画框、蓝选框、墨色胶囊主按钮，五色只落在光标与名牌上。详见 [design/board.md](./design/board.md)。
+- `native` 是系统原生风色调：暖白画布配天光雾、磨砂玻璃面板，琥珀只作当前标记。完整规范见 [design/native.md](./design/native.md)。
 - 圆润几何、细边框、轻阴影：控件圆角大、填充靠明度与边框区分重要性。
 - 优先组合库组件（及其简化 props），不要先造自定义原语或覆盖默认样式。
 - 交互必须可键盘操作、焦点可见；动效用于解释位置、选中与展开变化——起步快、收敛柔和、无过冲。
@@ -180,6 +192,10 @@ import "@oncesaid/ui/components.css"
 - 内层表面通常比外层小一档并与之相关；不要让有可见等距内嵌的两个表面使用同一圆角。
 - Drawer 等贴边容器使用边缘专用圆角（如桌面 22px、窄屏 18px；底部面板顶部 34px），不要机械套用四级值。
 - `field` 色调把四级值收紧为 Row 8 / Control 10 / Popup 12 / Surface 12px（在 `theme-field.css` 中声明并覆盖 tokens.css 的默认值），其余几何与同心递减规则不变。
+- `xiaoyuzhou` 色调把四级值设为 Row 16 / Control 20 / Popup 24 / Surface 24px（大卡与行内纸面同为 24px），主/次按钮另呈胶囊（999px）；封面类方形素材的圆角按边长 × 0.22 并加 0.5px 淡描边，是应用组合约定，不进 token。
+- `cherry` 色调把四级值设为 Row 6 / Control 8 / Popup 10 / Surface 10px（分别对应表格外框、代码块与面板的笔记几何）；标签胶囊与搜索胶囊保持 999px，是应用组合约定。
+- `board` 色调把四级值设为 Row 6 / Control 8 / Popup 16 / Surface 16px（字段与分段收紧、画框与浮层 16px），主/次按钮另呈胶囊（999px）；分段轨道 8px、选中白块 6px 由表现层收口，便利贴圆角 4px、图标块边长 × 0.25 是应用组合约定，不进 token。
+- `native` 色调把四级值设为 Row 24 / Control 20 / Popup 26 / Surface 28px（大面板贴近 Hero 28、列表面板 26、瓷砖 24；8–24px 之间不设卡片圆角），主/次按钮另呈胶囊（999px）。
 - 四级值是选型基础，不能替代每个部件的几何规则；已有字号、阴影与禁用表现存在分层，改动时沿 CSS 导入顺序确认最终覆盖。
 
 ## Elevation and Depth
@@ -251,7 +267,7 @@ import "@oncesaid/ui/components.css"
 ## Source of Truth
 
 - 设计规范文档（人读可视化版，按专题拆分）：`docs-site/docs/design/`（色彩、字体、圆角、阴影、间距、布局、光标、悬停与焦点、动效、图标、无障碍）；总览页提供本文件的下载副本（构建时由 `docs-site/scripts/copy-design-md.mjs` 从仓库根同步到文档静态资源，勿直接改副本）。
-- 主题角色色、控件高度、按钮基础：`packages/ui/src/theme.css`（仅含基础与默认 `white`）；非默认色调的角色色与表现层：`packages/ui/src/styles/theme-paper.css`、`theme-ink.css`、`theme-klein.css`、`theme-apple.css`、`theme-field.css`、`theme-canvas.css`（按需在 `components.css` 之后引入，package exports 见 `packages/ui/package.json`）
+- 主题角色色、控件高度、按钮基础：`packages/ui/src/theme.css`（仅含基础与默认 `white`）；非默认色调的角色色与表现层：`packages/ui/src/styles/theme-paper.css`、`theme-ink.css`、`theme-klein.css`、`theme-apple.css`、`theme-field.css`、`theme-canvas.css`、`theme-rednote.css`、`theme-jike.css`、`theme-xiaoyuzhou.css`、`theme-cherry.css`、`theme-board.css`、`theme-native.css`（按需在 `components.css` 之后引入，package exports 见 `packages/ui/package.json`）
 - 组件别名、间距/圆角/字号/阴影/动效 token：`packages/ui/src/styles/tokens.css`
 - 各组件具体规则：`packages/ui/src/styles/*.css`（`components.css` 为导入顺序总览）
 - 视觉规范与验收清单：`VISUAL_GUIDELINES.md`

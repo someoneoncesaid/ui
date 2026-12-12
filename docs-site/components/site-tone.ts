@@ -21,6 +21,12 @@ export const SITE_TONES: Array<{
   { value: "apple", label: "Apple", short: "Apple", swatch: "#111114" },
   { value: "field", label: "Field", short: "场", swatch: "#f05a24" },
   { value: "canvas", label: "Canvas", short: "画布", swatch: "#e8765e" },
+  { value: "rednote", label: "RedNote", short: "红", swatch: "#e6193c" },
+  { value: "jike", label: "Jike", short: "即", swatch: "#ffe411" },
+  { value: "xiaoyuzhou", label: "Xiaoyuzhou", short: "宇宙", swatch: "#25aee5" },
+  { value: "cherry", label: "Cherry", short: "樱", swatch: "#dd4c4f" },
+  { value: "board", label: "Board", short: "板", swatch: "#0d99ff" },
+  { value: "native", label: "Native", short: "原生", swatch: "#f2c97a" },
 ];
 
 const TONE_VALUES = new Set(SITE_TONES.map((tone) => tone.value));

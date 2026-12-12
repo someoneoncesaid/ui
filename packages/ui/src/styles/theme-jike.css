@@ -1,0 +1,114 @@
+/* Jike-inspired tone (community feed design language): snow-white ground
+   with pale grey bands (#f4f4f4) instead of floating cards, neutral ink
+   text, and one brand yellow that only ever serves as fill or highlighter
+   — never as text colour, and always carrying black type. The pure
+   reference yellow #ffe411 is kept as the accent; because it cannot form a
+   visible focus ring on white, the ring tokens below deepen it to an olive
+   yellow while fills keep the bright original. Secondary grey is deepened
+   from the reference #a6a6a6 to hold 4.5:1 body contrast. Radii: poster
+   and popup 14px, rows 10px, controls 12px. Import on demand after
+   components.css. */
+
+[data-sink-theme][data-tone="jike"] {
+  --tile-bg: #ffffff;
+  --tile-surface: #ffffff;
+  --tile-surface-raised: #ffffff;
+  --tile-surface-2: #f4f4f4;
+  --tile-ink: #2b2b2b;
+  --tile-ink-2: #767676;
+  --tile-ink-3: #a6a6a6;
+  --tile-border: #f4f4f4;
+  --tile-control-border: #8a8a8a;
+  --tile-border-strong: #767676;
+  --tile-rule: #f4f4f4;
+  --tile-accent: #ffe411;
+  --tile-accent-hover: #f5d900;
+  --tile-accent-tint: #fff3ad;
+  --tile-accent-ink: #2b2b2b;
+  --tile-danger: #b42318;
+  --tile-danger-tint: #fdecea;
+  --tile-success: #0e7a4f;
+  --tile-warning: #8a7100;
+  --tile-overlay: rgb(43 43 43 / 32%);
+  --tile-control-track: #e5e5e5;
+  --tile-control-track-hover: #d4d4d4;
+  --control-focus-ring: 0 0 0 3px rgb(138 113 0 / 0.35);
+  --tile-shadow: 0 0 0 1px var(--tile-rule);
+  --tile-shadow-resting: 0 0 0 1px var(--tile-rule);
+  --tile-shadow-raised: 0 0 0 1px var(--tile-rule);
+  --tile-shadow-floating:
+    0 0 0 1px var(--tile-rule), 0 4px 12px rgb(43 43 43 / 0.08);
+  --radius-row: 10px;
+  --radius-control: 12px;
+  --radius-popup: 14px;
+  --radius-surface: 14px;
+  --ui-radius: 12px;
+  --tile-font-sans:
+    "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei",
+    -apple-system, system-ui, sans-serif;
+  color-scheme: light;
+}
+
+[data-sink-theme][data-tone="jike"][data-appearance="dark"] {
+  --tile-bg: #17171a;
+  --tile-surface: #222226;
+  --tile-surface-raised: #2a2a2e;
+  --tile-surface-2: #26262b;
+  --tile-ink: #f2f2f2;
+  --tile-ink-2: #a8a8ad;
+  --tile-ink-3: #8a8a8a;
+  --tile-border: #333338;
+  --tile-control-border: #6e6e73;
+  --tile-border-strong: #8a8a8a;
+  --tile-rule: #2a2a2e;
+  --tile-accent: #ffe411;
+  --tile-accent-hover: #f5d900;
+  --tile-accent-tint: rgb(255 228 17 / 0.16);
+  --tile-accent-ink: #2b2b2b;
+  --tile-danger: #ff8a75;
+  --tile-danger-tint: rgb(255 138 117 / 0.14);
+  --tile-success: #4cc38a;
+  --tile-warning: #e3c565;
+  --tile-overlay: rgb(0 0 0 / 56%);
+  --tile-control-track: #3a3a3e;
+  --tile-control-track-hover: #4a4a4e;
+  --control-focus-ring: 0 0 0 3px rgb(255 228 17 / 0.45);
+  --tile-shadow: 0 0 0 1px var(--tile-rule);
+  --tile-shadow-resting: 0 0 0 1px var(--tile-rule);
+  --tile-shadow-raised: 0 0 0 1px var(--tile-rule);
+  --tile-shadow-floating:
+    0 0 0 1px var(--tile-border), 0 4px 12px rgb(0 0 0 / 45%);
+  color-scheme: dark;
+}
+
+/* Jike extras: flat ring-only elevation (the one permitted shadow is the
+   soft praise-bubble drop on floating layers), system font stack, and a
+   deepened focus ring because bright yellow cannot be seen on white. */
+
+@scope ([data-theme-components][data-tone="jike"]) {
+  :scope {
+    font-family: var(--tile-font-sans);
+    --halo: #8a7100;
+    --shadow-1: 0 0 0 1px var(--line-faint);
+    --shadow-2: 0 0 0 1px var(--line-faint);
+    --shadow-drop: 0 0 transparent;
+    --shadow-drop-pressed: 0 0 transparent;
+    --shadow-float:
+      0 0 0 1px var(--tile-rule), 0 4px 12px rgb(43 43 43 / 0.08);
+    --shadow-3: var(--shadow-float);
+  }
+
+  :scope[data-appearance="dark"] {
+    --halo: #ffe411;
+    --shadow-float:
+      0 0 0 1px var(--tile-border), 0 4px 12px rgb(0 0 0 / 45%);
+  }
+
+  [data-sink-button]:focus-visible {
+    outline-color: #8a7100;
+  }
+
+  :scope[data-appearance="dark"] [data-sink-button]:focus-visible {
+    outline-color: #ffe411;
+  }
+}

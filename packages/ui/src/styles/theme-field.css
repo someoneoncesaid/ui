@@ -110,8 +110,8 @@
     --radius-control: 10px;
     --radius-popup: 12px;
     --radius-surface: 12px;
-    --shadow-drop: none;
-    --shadow-drop-pressed: none;
+    --shadow-drop: 0 0 transparent;
+    --shadow-drop-pressed: 0 0 transparent;
     --shadow-1: 0 0 0 1px var(--line-faint);
     --shadow-2: 0 0 0 1px var(--line-faint);
     --shadow-float:

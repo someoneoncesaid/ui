@@ -98,6 +98,42 @@ const tones: Array<{
     description: "受编辑器画布设计语言启发：灰绿纸面、发丝线数据表与橙色选中光标。",
     swatch: "#151515",
   },
+  {
+    value: "rednote",
+    label: "RedNote",
+    description: "受小红书 RedNote 设计语言启发：雪白墙面、生活红只点在主操作、小圆角无阴影。",
+    swatch: "#e6193c",
+  },
+  {
+    value: "jike",
+    label: "Jike",
+    description: "受即刻设计语言启发：白底灰带、品牌黄只作底色与荧光笔、黄上写黑字。",
+    swatch: "#ffe411",
+  },
+  {
+    value: "xiaoyuzhou",
+    label: "Xiaoyuzhou",
+    description: "受小宇宙设计语言启发：浅蓝纸底、纯白单集纸面、唯一实心播放蓝与双色声波。",
+    swatch: "#0773a8",
+  },
+  {
+    value: "cherry",
+    label: "Cherry",
+    description: "受暖纸笔记设计语言启发：暖纸底、石墨字、樱桃红只给选中字形与光标、发丝线无阴影。",
+    swatch: "#dd4c4f",
+  },
+  {
+    value: "board",
+    label: "Board",
+    description: "受协作画布设计语言启发：白画布点阵灰底、蓝选框标记选择、黑胶囊主按钮、五色只落在光标与名牌上。",
+    swatch: "#0d99ff",
+  },
+  {
+    value: "native",
+    label: "Native",
+    description: "受系统原生设计语言启发：暖白画布配天光雾、磨砂玻璃面板、琥珀只作当前标记、发光胶囊主按钮。",
+    swatch: "#f2c97a",
+  },
 ]
 
 const usageSnippet = `<ThemeRoot tone="white" appearance="dark">
@@ -171,7 +207,7 @@ export default function Demo() {
         <div className="header-fact">
           <span className="header-fact__dot" aria-hidden="true" />
           <div>
-            <strong>6 tones</strong>
+            <strong>{tones.length} tones</strong>
             <span>React 19 ready</span>
           </div>
         </div>
@@ -465,7 +501,7 @@ export default function Demo() {
         <div className="section-heading">
           <div>
             <p className="showcase-eyebrow">TONE LIBRARY</p>
-            <h2 id="tone-library-title">六种色调，一套规则</h2>
+            <h2 id="tone-library-title">{tones.length} 种色调，一套规则</h2>
           </div>
           <p>每种色调共享相同的尺寸、圆角、焦点与禁用状态。</p>
         </div>

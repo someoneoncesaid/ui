@@ -89,7 +89,7 @@ const baseTokens = readTokens(baseBlock)
 // white tokens plus the shared button styles.
 const toneStyleSources = [
   themeCss,
-  ...["paper", "ink", "klein", "apple", "field", "canvas"].map((tone) =>
+  ...["paper", "ink", "klein", "apple", "field", "canvas", "rednote", "jike", "xiaoyuzhou", "cherry", "board", "native"].map((tone) =>
     readFileSync(
       new URL(`../packages/ui/src/styles/theme-${tone}.css`, import.meta.url),
       "utf8"
@@ -168,12 +168,18 @@ test("ThemeButton defaults to the primary medium button", () => {
 test("custom tones retain their text and control contrast", () => {
   assert.deepEqual(Object.keys(palettes).sort(), [
     "apple",
+    "board",
     "canvas",
+    "cherry",
     "field",
     "ink",
+    "jike",
     "klein",
+    "native",
     "paper",
+    "rednote",
     "white",
+    "xiaoyuzhou",
   ])
 
   for (const [tone, tokens] of Object.entries(palettes).filter(
@@ -195,7 +201,17 @@ test("custom tones retain their text and control contrast", () => {
       ["focus ring", tokens.accent, tokens.bg, 3],
     ]
 
-    for (const [label, foreground, background, minimum] of checks) {
+    // Jike's accent is a bright brand yellow and native's accent is the
+    // spec glow: ink text on either passes the primary checks, but
+    // neither can form a visible ring on white, so those tone files
+    // deepen their focus-ring tokens (halo / ring) to a darker hue
+    // instead of the accent.
+    const applicable =
+      tone === "jike" || tone === "native"
+        ? checks.filter(([label]) => label !== "focus ring")
+        : checks
+
+    for (const [label, foreground, background, minimum] of applicable) {
       const ratio = contrast(foreground, background)
       assert.ok(
         ratio >= minimum,
@@ -248,7 +264,7 @@ test("the field tone carries the instrument screen and signal tokens", () => {
     new URL("../packages/ui/src/components.css", import.meta.url),
     "utf8"
   )
-  assert.doesNotMatch(componentsCss, /theme-(paper|ink|klein|apple|field|canvas)\.css/)
+  assert.doesNotMatch(componentsCss, /theme-(paper|ink|klein|apple|field|canvas|rednote|jike|xiaoyuzhou|cherry|board|native)\.css/)
   const packageJson = JSON.parse(
     readFileSync(new URL("../packages/ui/package.json", import.meta.url), "utf8")
   )
@@ -262,6 +278,202 @@ test("the field tone carries the instrument screen and signal tokens", () => {
     /@scope \(\[data-theme-components\]\[data-tone="field"\]\)/
   )
   assert.match(fieldExtras, /--shadow-1: 0 0 0 1px var\(--line-faint\);/)
+})
+
+test("the xiaoyuzhou tone carries the sky paper and signal tokens", () => {
+  const xiaoyuzhouCss = readFileSync(
+    new URL("../packages/ui/src/styles/theme-xiaoyuzhou.css", import.meta.url),
+    "utf8"
+  )
+  const xiaoyuzhouBlock = xiaoyuzhouCss.match(
+    /\[data-sink-theme\]\[data-tone="xiaoyuzhou"\] \{([\s\S]*?)\n\}/
+  )[1]
+
+  for (const [token, value] of [
+    ["--tile-bg", "#f4f7fa"],
+    ["--tile-surface", "#ffffff"],
+    ["--tile-ink", "#16222d"],
+    ["--tile-accent-tint", "#e6f5fc"],
+    ["--tile-signal", "#25aee5"],
+    ["--tile-control-track", "#cfdae3"],
+  ]) {
+    assert.match(xiaoyuzhouBlock, new RegExp(`${token}: ${value};`))
+  }
+  assert.match(xiaoyuzhouBlock, /--radius-control: 20px;/)
+  assert.match(xiaoyuzhouBlock, /--radius-surface: 24px;/)
+  assert.match(
+    xiaoyuzhouCss,
+    /\[data-sink-theme\]\[data-tone="xiaoyuzhou"\]\[data-appearance="dark"\]/
+  )
+  const packageJson = JSON.parse(
+    readFileSync(new URL("../packages/ui/package.json", import.meta.url), "utf8")
+  )
+  assert.equal(
+    packageJson.exports["./theme-xiaoyuzhou.css"],
+    "./dist/styles/theme-xiaoyuzhou.css"
+  )
+  // Extras: sky-mist wash over the top of the paper and ring-free soft
+  // elevation (no hairline ring shadows like field/canvas).
+  assert.match(
+    xiaoyuzhouCss,
+    /@scope \(\[data-theme-components\]\[data-tone="xiaoyuzhou"\]\)/
+  )
+  assert.match(xiaoyuzhouCss, /#ddf1fb 0%/)
+  assert.match(
+    xiaoyuzhouCss,
+    /--shadow-1: 0 4px 16px rgb\(22 34 45 \/ 6%\);/
+  )
+})
+
+test("the native tone carries the warm canvas, amber tint and glow tokens", () => {
+  const nativeCss = readFileSync(
+    new URL("../packages/ui/src/styles/theme-native.css", import.meta.url),
+    "utf8"
+  )
+  const nativeBlock = nativeCss.match(
+    /\[data-sink-theme\]\[data-tone="native"\] \{([\s\S]*?)\n\}/
+  )[1]
+
+  for (const [token, value] of [
+    ["--tile-bg", "#f6f6f4"],
+    ["--tile-surface", "#fbfbfa"],
+    ["--tile-surface-2", "#ecece9"],
+    ["--tile-ink", "#111113"],
+    ["--tile-ink-2", "#6e6e73"],
+    ["--tile-accent", "#f2c97a"],
+    ["--tile-accent-ink", "#111113"],
+    ["--tile-signal", "#b4791f"],
+    ["--tile-glow", "#f2c97a"],
+    ["--tile-mist", "#dce5eb"],
+    ["--tile-control-track", "#ecece9"],
+  ]) {
+    assert.match(nativeBlock, new RegExp(`${token}: ${value};`))
+  }
+  assert.match(nativeBlock, /--radius-row: 24px;/)
+  assert.match(nativeBlock, /--radius-popup: 26px;/)
+  assert.match(nativeBlock, /--radius-surface: 28px;/)
+  assert.match(
+    nativeCss,
+    /\[data-sink-theme\]\[data-tone="native"\]\[data-appearance="dark"\]/
+  )
+  assert.match(nativeCss, /--tile-bg: #0b0b0d;/)
+  assert.match(nativeCss, /--tile-accent: #f3cb84;/)
+  assert.match(nativeCss, /--tile-signal: #e9b45c;/)
+  assert.match(nativeCss, /--halo: var\(--tile-signal\);/)
+  const packageJson = JSON.parse(
+    readFileSync(new URL("../packages/ui/package.json", import.meta.url), "utf8")
+  )
+  assert.equal(
+    packageJson.exports["./theme-native.css"],
+    "./dist/styles/theme-native.css"
+  )
+  // Extras: quiet atmosphere (mist + glow pool), glass floating layers,
+  // and the glow primary capsule carrying ink type.
+  assert.match(
+    nativeCss,
+    /@scope \(\[data-theme-components\]\[data-tone="native"\]\)/
+  )
+  assert.match(nativeCss, /rgb\(220 229 235 \/ 90%\) 0%/ )
+  assert.match(nativeCss, /background: var\(--tile-glow\);/)
+  assert.match(
+    nativeCss,
+    /--shadow-1:\s*\n\s*inset 0 1px 0 rgb\(255 255 255 \/ 95%\),/
+  )
+})
+
+test("the cherry tone carries the warm paper and cherry tokens", () => {
+  const cherryCss = readFileSync(
+    new URL("../packages/ui/src/styles/theme-cherry.css", import.meta.url),
+    "utf8"
+  )
+  const cherryBlock = cherryCss.match(
+    /\[data-sink-theme\]\[data-tone="cherry"\] \{([\s\S]*?)\n\}/
+  )[1]
+
+  for (const [token, value] of [
+    ["--tile-bg", "#fcfbf8"],
+    ["--tile-surface-2", "#f4f2ee"],
+    ["--tile-ink", "#444444"],
+    ["--tile-rule", "#e7e4df"],
+    ["--tile-cherry", "#dd4c4f"],
+    ["--tile-selection-fill", "#dd4c4f"],
+    ["--tile-sidebar", "#2b2d31"],
+  ]) {
+    assert.match(cherryBlock, new RegExp(`${token}: ${value};`))
+  }
+  assert.match(cherryBlock, /--radius-control: 8px;/)
+  assert.match(cherryBlock, /--radius-surface: 10px;/)
+  assert.match(
+    cherryCss,
+    /\[data-sink-theme\]\[data-tone="cherry"\]\[data-appearance="dark"\]/
+  )
+  const packageJson = JSON.parse(
+    readFileSync(new URL("../packages/ui/package.json", import.meta.url), "utf8")
+  )
+  assert.equal(
+    packageJson.exports["./theme-cherry.css"],
+    "./dist/styles/theme-cherry.css"
+  )
+  // Extras: hairline-only elevation, the cherry caret, and text tabs
+  // with a cherry tick (no pills, no shadows).
+  assert.match(
+    cherryCss,
+    /@scope \(\[data-theme-components\]\[data-tone="cherry"\]\)/
+  )
+  assert.match(cherryCss, /caret-color: var\(--tile-cherry\);/)
+  assert.match(
+    cherryCss,
+    /--shadow-1: 0 0 0 1px var\(--line-faint\);/
+  )
+})
+
+test("the board tone carries the canvas, select and presence tokens", () => {
+  const boardCss = readFileSync(
+    new URL("../packages/ui/src/styles/theme-board.css", import.meta.url),
+    "utf8"
+  )
+  const boardBlock = boardCss.match(
+    /\[data-sink-theme\]\[data-tone="board"\] \{([\s\S]*?)\n\}/
+  )[1]
+
+  for (const [token, value] of [
+    ["--tile-bg", "#ffffff"],
+    ["--tile-surface-2", "#f5f5f5"],
+    ["--tile-ink", "#000000"],
+    ["--tile-ink-2", "#5e5e5e"],
+    ["--tile-rule", "#e6e6e6"],
+    ["--tile-select", "#0d99ff"],
+    ["--tile-select-tint", "#e5f4ff"],
+    ["--tile-dot", "#d4d4d4"],
+    ["--tile-measure", "#ff3737"],
+    ["--tile-selection-fill", "#0b76cc"],
+  ]) {
+    assert.match(boardBlock, new RegExp(`${token}: ${value};`))
+  }
+  assert.match(boardBlock, /--radius-row: 6px;/)
+  assert.match(boardBlock, /--radius-control: 8px;/)
+  assert.match(boardBlock, /--radius-surface: 16px;/)
+  assert.match(
+    boardCss,
+    /\[data-sink-theme\]\[data-tone="board"\]\[data-appearance="dark"\]/
+  )
+  const packageJson = JSON.parse(
+    readFileSync(new URL("../packages/ui/package.json", import.meta.url), "utf8")
+  )
+  assert.equal(
+    packageJson.exports["./theme-board.css"],
+    "./dist/styles/theme-board.css"
+  )
+  // Extras: the 16px dot grid, capsule buttons, and the presence hues
+  // in rank order. The tone borrows a design language only — no brand
+  // word, logo or original product marks ship in the file.
+  assert.match(
+    boardCss,
+    /@scope \(\[data-theme-components\]\[data-tone="board"\]\)/
+  )
+  assert.match(boardCss, /background-size: 16px 16px;/)
+  assert.match(boardCss, /--board-purple: #874fff;/)
+  assert.doesNotMatch(boardCss, /figma/i)
 })
 
 test("the theme exposes ui-sdk tokens and the Arc shape scale", () => {

@@ -1,0 +1,302 @@
+/* Native-inspired tone (the phone's own current design language):
+   a warm-white canvas (#F6F6F4) under a breath of sky — cool mist
+   (#DCE5EB) plus one soft amber glow (#F2C97A) across the top — with
+   content grouped on floating frosted-glass panels (24/26/28px corners,
+   a top-lit white rim, one faint wide shadow). Colour is rationed:
+   the glow #F2C97A is the primary fill (the one capsule button, ink
+   type on it) and the atmosphere light, so --tile-accent carries the
+   glow exactly like jike carries its yellow — never as text colour,
+   and too pale to form a focus ring on the warm white, so rings and
+   other small marks deepen to the tint in the extras below. The tint
+   amber #B4791F lives in --tile-signal plus the selection/control
+   fills: selection checks, the travelled part of a progress line,
+   focus rings, the selected tab label — 2–4 small marks, never a
+   panel fill or body text. The surface token is the solid reading of
+   glass over canvas (#FBFBFA); real translucency with blur lives on
+   floating layers in the extras below. Hairline #DCDCD8 separates
+   rows but cannot form the 3:1 edge fields need, so control borders
+   borrow the ink greys instead. System font only (PingFang SC for
+   Chinese); numerals are tabular. Import on demand after
+   components.css. */
+
+[data-sink-theme][data-tone="native"] {
+  --tile-bg: #f6f6f4;
+  --tile-surface: #fbfbfa;
+  --tile-surface-raised: #ffffff;
+  --tile-surface-2: #ecece9;
+  --tile-ink: #111113;
+  --tile-ink-2: #6e6e73;
+  --tile-ink-3: #b4b4b9;
+  --tile-border: #dcdcd8;
+  --tile-control-border: #8a8a90;
+  --tile-border-strong: #6e6e73;
+  --tile-button-border: #dcdcd8;
+  --tile-rule: #dcdcd8;
+  --tile-accent: #f2c97a;
+  --tile-accent-hover: #e9be63;
+  --tile-accent-tint: #faf1dc;
+  --tile-accent-ink: #111113;
+  --tile-danger: #c2452d;
+  --tile-danger-tint: #f9e8e2;
+  --tile-success: #3f7d58;
+  --tile-warning: #8a5a00;
+  --tile-overlay: rgb(17 17 19 / 32%);
+  --tile-control-fill: #b4791f;
+  --tile-selection-fill: #b4791f;
+  --tile-selection-glyph: #111113;
+  --tile-control-track: #ecece9;
+  --tile-control-track-hover: #dededa;
+  --tile-control-thumb: #ffffff;
+  --tile-control-thumb-on: #ffffff;
+  --tile-signal: #b4791f;
+  --tile-glow: #f2c97a;
+  --tile-mist: #dce5eb;
+  --tile-shadow: 0 10px 30px rgb(17 17 19 / 7%);
+  --tile-shadow-resting: 0 1px 3px rgb(0 0 0 / 8%);
+  --tile-shadow-raised: 0 10px 30px rgb(17 17 19 / 7%);
+  --tile-shadow-floating: 0 10px 30px rgb(17 17 19 / 7%);
+  --control-focus-ring: 0 0 0 3px rgb(180 121 31 / 20%);
+  --radius-row: 24px;
+  --radius-control: 20px;
+  --radius-popup: 26px;
+  --radius-surface: 28px;
+  --ui-radius: 20px;
+  --tile-font-sans:
+    -apple-system, "SF Pro Text", "PingFang SC", system-ui, sans-serif;
+  --tile-font-mono:
+    -apple-system, "SF Pro Text", "PingFang SC", system-ui, sans-serif;
+  color-scheme: light;
+}
+
+/* Dark native: canvas #0B0B0D, glass rgba(44,44,48,0.60) whose solid
+   reading is the surface below, well #2A2A2E, glow #F3CB84 as the
+   primary fill carrying ink type, tint #E9B45C demoted to signal
+   small marks as in light. The spec shadow disappears in dark
+   appearance; the
+   lit rim (white 18%) separates layers instead. The semantic error
+   red deepens in coverage here: #C2452D falls to ~3:1 on the dark
+   surface, so it lightens one step to hold 4.5:1 as text. */
+[data-sink-theme][data-tone="native"][data-appearance="dark"] {
+  --tile-bg: #0b0b0d;
+  --tile-surface: #1f1f23;
+  --tile-surface-raised: #2c2c30;
+  --tile-surface-2: #2a2a2e;
+  --tile-ink: #f5f5f7;
+  --tile-ink-2: #98989f;
+  --tile-ink-3: #4a4a50;
+  --tile-border: #303034;
+  --tile-control-border: #8e8e94;
+  --tile-border-strong: #9a9aa0;
+  --tile-button-border: #303034;
+  --tile-rule: #303034;
+  --tile-accent: #f3cb84;
+  --tile-accent-hover: #f6d79c;
+  --tile-accent-tint: rgb(243 203 132 / 14%);
+  --tile-accent-ink: #111113;
+  --tile-danger: #f0856b;
+  --tile-danger-tint: rgb(240 133 107 / 14%);
+  --tile-success: #5fa87c;
+  --tile-warning: #e9b45c;
+  --tile-overlay: rgb(0 0 0 / 56%);
+  --tile-control-fill: #e9b45c;
+  --tile-selection-fill: #e9b45c;
+  --tile-selection-glyph: #0b0b0d;
+  --tile-control-track: #2a2a2e;
+  --tile-control-track-hover: #3a3a3e;
+  --tile-control-thumb: #ffffff;
+  --tile-control-thumb-on: #ffffff;
+  --tile-signal: #e9b45c;
+  --tile-glow: #f3cb84;
+  --tile-mist: #141a20;
+  --tile-shadow: 0 0 transparent;
+  --tile-shadow-resting: 0 0 transparent;
+  --tile-shadow-raised: 0 0 transparent;
+  --tile-shadow-floating: 0 0 transparent;
+  --control-focus-ring: 0 0 0 3px rgb(233 180 92 / 35%);
+  color-scheme: dark;
+}
+
+/* Native extras: tokens above under [data-tone="native"]; the rules
+   below carry what tokens cannot express — the quiet atmosphere
+   (mist gradient over the top 330px plus the glow pool at top-right),
+   glass material on floating layers with the top-lit rim, the glow
+   primary capsule with ink label, the white segmented selection over
+   the well track, and the well tab pill with an amber label. */
+@scope ([data-theme-components][data-tone="native"]) {
+  :scope {
+    background-image:
+      radial-gradient(
+        250px circle at 92% 85px,
+        rgb(242 201 122 / 34%) 0%,
+        rgb(242 201 122 / 0%) 70%
+      ),
+      linear-gradient(
+        to bottom,
+        rgb(220 229 235 / 90%) 0%,
+        rgb(220 229 235 / 0%) 330px
+      );
+    background-color: var(--tile-bg);
+    font-family: var(--tile-font-sans);
+    font-variant-numeric: tabular-nums;
+    --mono:
+      -apple-system, "SF Pro Text", "PingFang SC", system-ui, sans-serif;
+    /* Glow cannot be seen as a ring or glyph on the warm white, so
+       focus halos deepen to the tint (the jike precedent). */
+    --halo: var(--tile-signal);
+    --shadow-1:
+      inset 0 1px 0 rgb(255 255 255 / 95%),
+      0 10px 30px rgb(17 17 19 / 7%);
+    --shadow-2:
+      inset 0 1px 0 rgb(255 255 255 / 95%),
+      0 10px 30px rgb(17 17 19 / 7%);
+    --shadow-drop: 0 1px 3px rgb(0 0 0 / 8%);
+    --shadow-drop-pressed: 0 0 transparent;
+    --shadow-float:
+      inset 0 1px 0 rgb(255 255 255 / 95%),
+      0 10px 30px rgb(17 17 19 / 7%);
+    --shadow-3: var(--shadow-float);
+    --radius-row: 24px;
+    --radius-control: 20px;
+    --radius-popup: 26px;
+    --radius-surface: 28px;
+  }
+
+  :scope[data-appearance="dark"] {
+    background-image:
+      radial-gradient(
+        250px circle at 92% 85px,
+        rgb(243 203 132 / 17%) 0%,
+        rgb(243 203 132 / 0%) 70%
+      ),
+      linear-gradient(
+        to bottom,
+        rgb(20 26 32 / 90%) 0%,
+        rgb(20 26 32 / 0%) 330px
+      );
+    --shadow-1: inset 0 1px 0 rgb(255 255 255 / 18%);
+    --shadow-2: inset 0 1px 0 rgb(255 255 255 / 18%);
+    --shadow-drop: 0 0 transparent;
+    --shadow-float: inset 0 1px 0 rgb(255 255 255 / 18%);
+  }
+
+  /* Glass floating layer: frosted white at 72% over a 24px blur, the
+     lit rim along the top edge (flat fallback for the 95% -> 25%
+     gradient rim), and the one soft wide panel shadow. */
+  :is(
+    [data-slot="popover-content"],
+    [data-slot="menu-content"],
+    [data-slot="select-content"],
+    [data-slot="combobox-content"],
+    [data-slot="autocomplete-content"],
+    [data-slot="hover-card-content"],
+    [data-slot="dialog-content"],
+    [data-slot="alert-dialog-content"],
+    [data-slot="drawer-content"],
+    [data-slot="date-picker-content"],
+    [data-slot="navigation-menu-content"],
+    [data-slot="trigger-menu-content"],
+    [data-slot="toast"]
+  ) {
+    background: rgb(255 255 255 / 72%);
+    -webkit-backdrop-filter: blur(24px);
+    backdrop-filter: blur(24px);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 95%),
+      inset 0 -1px 0 rgb(255 255 255 / 25%),
+      0 10px 30px rgb(17 17 19 / 7%);
+  }
+
+  :scope[data-appearance="dark"] {
+    :is(
+      [data-slot="popover-content"],
+      [data-slot="menu-content"],
+      [data-slot="select-content"],
+      [data-slot="combobox-content"],
+      [data-slot="autocomplete-content"],
+      [data-slot="hover-card-content"],
+      [data-slot="dialog-content"],
+      [data-slot="alert-dialog-content"],
+      [data-slot="drawer-content"],
+      [data-slot="date-picker-content"],
+      [data-slot="navigation-menu-content"],
+      [data-slot="trigger-menu-content"],
+      [data-slot="toast"]
+    ) {
+      background: rgb(44 44 48 / 60%);
+      box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 18%),
+        inset 0 -1px 0 rgb(255 255 255 / 4%);
+    }
+  }
+
+  /* The one primary capsule is glow-filled with ink type; the tint
+     stays rationed to selection, focus and small marks. Secondary
+     shares the capsule shape and stays glass. */
+  :is(
+    [data-slot="button"],
+    [data-sink-button]
+  ):is([data-variant="solid"], [data-variant="secondary"]) {
+    border-radius: 999px;
+  }
+
+  :is([data-slot="button"], [data-sink-button])[data-variant="solid"] {
+    border-color: transparent;
+    background: var(--tile-glow);
+    color: #111113;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :is(
+      [data-slot="button"],
+      [data-sink-button]
+    )[data-variant="solid"]:hover:not(
+      :disabled,
+      [data-disabled],
+      [aria-disabled="true"],
+      [data-pending]
+    ) {
+      border-color: transparent;
+      background: color-mix(in srgb, var(--tile-glow) 92%, var(--tile-signal));
+      color: #111113;
+    }
+  }
+
+  /* Segmented control: well track, white capsule selection with the
+     chip shadow, ink label — the tint is spent elsewhere. */
+  [data-slot="segmented-control-indicator"] {
+    border-color: transparent;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 8%);
+  }
+
+  :scope[data-appearance="dark"] [data-slot="segmented-control-indicator"] {
+    background: var(--tile-surface-raised);
+  }
+
+  [data-slot="segmented-control-item"][data-checked] {
+    color: var(--tile-ink);
+  }
+
+  /* Tabs: the selection is a well pill; the amber mark is the label
+     of the selected tab only. */
+  [data-slot="tabs-indicator"] {
+    border-color: transparent;
+    background: var(--tile-surface-2);
+    box-shadow: none;
+  }
+
+  [data-slot="tabs-tab"][data-selected] {
+    color: var(--tile-signal);
+  }
+
+  /* Small tint-bearing marks that must stay readable: the info toast
+     glyph and the sink button focus outline deepen to the tint,
+     because the glow accent is a fill, never a text or ring colour. */
+  [data-slot="toast"][data-type="info"] [data-slot="toast-icon"] {
+    color: var(--tile-signal);
+  }
+
+  [data-sink-button]:focus-visible {
+    outline-color: var(--tile-signal);
+  }
+}

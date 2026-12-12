@@ -26,6 +26,12 @@
     "./theme-apple.css": "./dist/styles/theme-apple.css",
     "./theme-field.css": "./dist/styles/theme-field.css",
     "./theme-canvas.css": "./dist/styles/theme-canvas.css",
+    "./theme-rednote.css": "./dist/styles/theme-rednote.css",
+    "./theme-jike.css": "./dist/styles/theme-jike.css",
+    "./theme-xiaoyuzhou.css": "./dist/styles/theme-xiaoyuzhou.css",
+    "./theme-cherry.css": "./dist/styles/theme-cherry.css",
+    "./theme-board.css": "./dist/styles/theme-board.css",
+    "./theme-native.css": "./dist/styles/theme-native.css",
     "./package.json": "./package.json",
     "./components.css": "./dist/components.css"
   },

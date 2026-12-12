@@ -1,0 +1,107 @@
+/* RedNote-inspired tone (mobile content-feed design language): a snow-white
+   waterfall wall (#f5f5f5) carrying white note cards with small crisp
+   corners and no shadows — separation comes from the ground difference and
+   hairlines, never elevation. A single vivid red is kept for the places
+   that ask for action: primary buttons, selection, dots. The reference red
+   #ff2442 is deepened one step to #e6193c so white primary text holds the
+   4.5:1 contrast the custom tones are held to, and the secondary grey is
+   deepened likewise. Primary and secondary buttons are capsules; other
+   controls keep small radii. Import on demand after components.css. */
+
+[data-sink-theme][data-tone="rednote"] {
+  --tile-bg: #f5f5f5;
+  --tile-surface: #ffffff;
+  --tile-surface-raised: #ffffff;
+  --tile-surface-2: #f0f0f0;
+  --tile-ink: #333333;
+  --tile-ink-2: #6e6e6e;
+  --tile-ink-3: #8a8a8a;
+  --tile-border: #f0f0f0;
+  --tile-control-border: #8a8a8a;
+  --tile-border-strong: #767676;
+  --tile-rule: #f0f0f0;
+  --tile-accent: #e6193c;
+  --tile-accent-hover: #c8102e;
+  --tile-accent-tint: #ffe9ec;
+  --tile-accent-ink: #ffffff;
+  --tile-danger: #b42318;
+  --tile-danger-tint: #fdecea;
+  --tile-success: #0e7a4f;
+  --tile-warning: #8a5a00;
+  --tile-overlay: rgb(34 34 34 / 32%);
+  --tile-control-track: #e0e0e0;
+  --tile-control-track-hover: #cccccc;
+  --tile-shadow: 0 0 0 1px var(--tile-rule);
+  --tile-shadow-resting: 0 0 0 1px var(--tile-rule);
+  --tile-shadow-raised: 0 0 0 1px var(--tile-rule);
+  --tile-shadow-floating:
+    0 0 0 1px var(--tile-border), 0 16px 40px -16px rgb(34 34 34 / 14%);
+  --radius-row: 4px;
+  --radius-control: 12px;
+  --radius-popup: 8px;
+  --radius-surface: 6px;
+  --ui-radius: 12px;
+  --tile-font-sans:
+    -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC",
+    "Microsoft YaHei", system-ui, sans-serif;
+  color-scheme: light;
+}
+
+[data-sink-theme][data-tone="rednote"][data-appearance="dark"] {
+  --tile-bg: #17171a;
+  --tile-surface: #232327;
+  --tile-surface-raised: #2c2c30;
+  --tile-surface-2: #2a2a2e;
+  --tile-ink: #f2f2f2;
+  --tile-ink-2: #a8a8ad;
+  --tile-ink-3: #8a8a8a;
+  --tile-border: #333338;
+  --tile-control-border: #6e6e73;
+  --tile-border-strong: #8a8a8a;
+  --tile-rule: #2a2a2e;
+  --tile-accent: #e6193c;
+  --tile-accent-hover: #c8102e;
+  --tile-accent-tint: rgb(230 25 60 / 0.16);
+  --tile-accent-ink: #ffffff;
+  --tile-danger: #ff8a75;
+  --tile-danger-tint: rgb(255 138 117 / 0.14);
+  --tile-success: #4cc38a;
+  --tile-warning: #f5c344;
+  --tile-overlay: rgb(0 0 0 / 56%);
+  --tile-control-track: #3a3a3e;
+  --tile-control-track-hover: #4a4a4e;
+  --tile-shadow: 0 0 0 1px var(--tile-rule);
+  --tile-shadow-resting: 0 0 0 1px var(--tile-rule);
+  --tile-shadow-raised: 0 0 0 1px var(--tile-rule);
+  --tile-shadow-floating:
+    0 0 0 1px var(--tile-border), 0 16px 40px -16px rgb(0 0 0 / 55%);
+  color-scheme: dark;
+}
+
+/* RedNote extras: flat ring-only elevation (the wall separates by ground
+   colour, not shadow), and capsule primary/secondary buttons — the one
+   saturated shape in the system. */
+
+@scope ([data-theme-components][data-tone="rednote"]) {
+  :scope {
+    font-family: var(--tile-font-sans);
+    --shadow-1: 0 0 0 1px var(--line-faint);
+    --shadow-2: 0 0 0 1px var(--line-faint);
+    --shadow-drop: 0 0 transparent;
+    --shadow-float:
+      0 0 0 1px var(--tile-border), 0 16px 40px -16px rgb(34 34 34 / 14%);
+    --shadow-3: var(--shadow-float);
+  }
+
+  :scope[data-appearance="dark"] {
+    --shadow-float:
+      0 0 0 1px var(--tile-border), 0 16px 40px -16px rgb(0 0 0 / 55%);
+  }
+
+  :is(
+    [data-slot="button"],
+    [data-sink-button]
+  ):is([data-variant="solid"], [data-variant="secondary"]) {
+    border-radius: 999px;
+  }
+}

@@ -7,4 +7,24 @@
 - [间距](/design/spacing)（含大中小三档尺寸）、[布局](/design/layout)
 - [光标](/design/cursor)、[悬停与焦点](/design/hover-focus)、[动效](/design/motion)、[图标](/design/icons)、[无障碍](/design/accessibility)
 
-`@oncesaid/ui` 的全部组件共享一套以 `--tile-*` 为源的语义 token：`ThemeRoot` 通过 `tone` 与 `appearance` 建立作用域，`white` 为默认色调并跟随系统明暗。`apple` 为受 iOS 26 Liquid Glass 设计语言启发的色调：空气底色、墨色主操作、翡翠绿只作正向数据信号，浮层（菜单、弹窗、选择器等）呈玻璃质感，通过 `tone="apple"` 启用（深色外观同样支持）。`field` 是受铝壳仪器说明书设计语言启发的色调：白画布、浅灰机身、发丝线与无投影表面、黑色小屏与信号橙，颜色只出现在信号圆点、LED 与方键上，通过 `tone="field"` 启用（深色外观为常亮屏幕模式）。`canvas` 为受编辑器画布设计语言启发的色调：灰绿纸面、发丝线分隔的面板与精密数据表、墨色主操作，橙色只标记当前选中项（选中行左缘、页签下划线等），通过 `tone="canvas"` 启用（深色外观同样支持）。文档站顶部的下拉切换器可全站切换全部色调，仅演示区与组件颜色随之变化，文档站界面颜色保持不变。非默认色调的样式各自拆为单独文件，选用时在 `components.css` 之后额外引入对应文件（如 `import "@oncesaid/ui/theme-canvas.css"`），未引入的色调不会进入产物。完整界面示例见[项目管理工作台](/admin)。
+`@oncesaid/ui` 的全部组件共享一套以 `--tile-*` 为源的语义 token：`ThemeRoot` 通过 `tone` 与 `appearance` 建立作用域，`white` 为默认色调并跟随系统明暗。各色调的设计语言与启用方式如下（完整说明见仓库 `design/<tone>.md`）：
+
+| 色调 | 设计语言 | 启用 |
+| --- | --- | --- |
+| `white` | 默认基准：中性灰阶、墨色主操作 | `tone="white"`（默认；含于 `theme.css`） |
+| `paper` | 暖白画布与蓝色操作色 | `tone="paper"` · `theme-paper.css` |
+| `ink` | 深色石墨表面为默认画布，亮蓝强调 | `tone="ink"` · `theme-ink.css` |
+| `klein` | 纯白画布与克莱因蓝强调 | `tone="klein"` · `theme-klein.css` |
+| `apple` | 受 iOS 26 Liquid Glass 启发：空气底色、墨色主操作、翡翠绿只作正向数据信号，浮层呈玻璃质感 | `tone="apple"` · `theme-apple.css`（深色同样支持） |
+| `field` | 受铝壳仪器说明书启发：白画布、浅灰机身、发丝线与无投影、黑色小屏与信号橙（深色为常亮屏幕模式） | `tone="field"` · `theme-field.css` |
+| `canvas` | 受编辑器画布启发：灰绿纸面、发丝线面板与精密数据表、墨色主操作，橙色只标记当前选中项 | `tone="canvas"` · `theme-canvas.css`（深色同样支持） |
+| `rednote` | 受小红书 RedNote 启发：雪白墙面、生活红只点在主操作、小圆角且几乎无阴影 | `tone="rednote"` · `theme-rednote.css` |
+| `jike` | 受即刻启发：白底灰带、墨字、品牌黄只作底色（黄上写黑字） | `tone="jike"` · `theme-jike.css` |
+| `xiaoyuzhou` | 受小宇宙启发：浅蓝纸底、纯白单集纸面、播放蓝胶囊与双色声波、页顶天光雾 | `tone="xiaoyuzhou"` · `theme-xiaoyuzhou.css` |
+| `cherry` | 受暖纸笔记启发：暖纸底、石墨字、发丝线分隔且无阴影无渐变，樱桃红只作选中字形与光标 | `tone="cherry"` · `theme-cherry.css` |
+| `board` | 受协作画布启发：白画布点阵、白色画框浅浮影、蓝选框标记当前选择、黑胶囊主按钮，五色只落在光标与名牌上 | `tone="board"` · `theme-board.css`（深色同样支持） |
+| `native` | 受系统原生设计语言启发：暖白画布、页顶天光雾与磨砂玻璃面板、软琥珀只作当前标记、发光胶囊主按钮 | `tone="native"` · `theme-native.css`（深色同样支持） |
+
+文档站顶部的下拉切换器可全站切换全部色调，仅演示区与组件颜色随之变化，文档站界面颜色保持不变。
+
+非默认色调的样式各自拆为单独文件，选用时在 `components.css` 之后额外引入对应文件（如 `import "@oncesaid/ui/theme-canvas.css"`），未引入的色调不会进入产物。完整界面示例见[项目管理工作台](/admin)。
