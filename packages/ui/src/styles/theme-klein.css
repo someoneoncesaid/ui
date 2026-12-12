@@ -1,5 +1,9 @@
-/* Klein tone: white canvas, Klein-blue accent (import on demand
-   after components.css). */
+/* Klein tone: white paper, Klein-blue accent (import on demand
+   after components.css). Dark appearance turns the white paper into
+   a deep navy sheet (the light ink becomes the dark surface) and
+   lightens the Klein blue along its own hue — the pure #002fa7
+   sits at only 1.8:1 on the dark ground, so the lightened blue
+   carries dark ink type and hover lightens instead of deepening. */
 
 [data-sink-theme][data-tone="klein"] {
   --tile-bg: #ffffff;
@@ -19,4 +23,36 @@
   --tile-danger: #b42318;
   --tile-danger-tint: #fee4e2;
   --tile-overlay: rgb(16 22 43 / 32%);
+  color-scheme: light;
+}
+
+/* Dark Klein: the paper inverts to deep navy, the light ink becomes
+   the surface, and the Klein blue returns lightened at the same
+   chroma — carrying the navy paper colour as its ink, with hover
+   one step lighter. Track and the checked thumb are pinned because
+   their light derivations (rule track, white thumb) would go muddy
+   against the brightened accent. */
+[data-sink-theme][data-tone="klein"][data-appearance="dark"] {
+  --tile-bg: #0a0e1a;
+  --tile-surface: #11172b;
+  --tile-surface-raised: #182139;
+  --tile-surface-2: #202b45;
+  --tile-ink: #e9edf9;
+  --tile-ink-2: #a6afc6;
+  --tile-ink-3: #7f89a3;
+  --tile-border: #26304c;
+  --tile-control-border: #6f7a99;
+  --tile-border-strong: #8d99b5;
+  --tile-rule: #1c253e;
+  --tile-accent: #5b7fff;
+  --tile-accent-hover: #7d95ff;
+  --tile-accent-tint: rgb(91 127 255 / 16%);
+  --tile-accent-ink: #0a0e1a;
+  --tile-danger: #ff8a75;
+  --tile-danger-tint: rgb(255 138 117 / 14%);
+  --tile-overlay: rgb(2 6 23 / 60%);
+  --tile-control-track: #26304c;
+  --tile-control-track-hover: #33405f;
+  --tile-control-thumb-on: #0a0e1a;
+  color-scheme: dark;
 }

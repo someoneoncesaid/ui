@@ -476,6 +476,170 @@ test("the board tone carries the canvas, select and presence tokens", () => {
   assert.doesNotMatch(boardCss, /figma/i)
 })
 
+test("the paper tone carries the warm paper and blue tokens", () => {
+  const paperCss = readFileSync(
+    new URL("../packages/ui/src/styles/theme-paper.css", import.meta.url),
+    "utf8"
+  )
+  const paperBlock = paperCss.match(
+    /\[data-sink-theme\]\[data-tone="paper"\] \{([\s\S]*?)\n\}/
+  )[1]
+
+  for (const [token, value] of [
+    ["--tile-bg", "#f4f1eb"],
+    ["--tile-surface", "#fffdf9"],
+    ["--tile-surface-2", "#ebe6dc"],
+    ["--tile-ink", "#211d18"],
+    ["--tile-rule", "#e5ded2"],
+    ["--tile-accent", "#1d4ed8"],
+    ["--tile-accent-hover", "#1e40af"],
+    ["--tile-accent-tint", "#e8eefc"],
+    ["--tile-accent-ink", "#ffffff"],
+  ]) {
+    assert.match(paperBlock, new RegExp(`${token}: ${value};`))
+  }
+  assert.match(
+    paperCss,
+    /\[data-sink-theme\]\[data-tone="paper"\]\[data-appearance="dark"\]/
+  )
+  const paperDarkBlock = paperCss.match(
+    /\[data-sink-theme\]\[data-tone="paper"\]\[data-appearance="dark"\] \{([\s\S]*?)\n\}/
+  )[1]
+  for (const [token, value] of [
+    ["--tile-bg", "#1a1713"],
+    ["--tile-surface", "#211d18"],
+    ["--tile-surface-raised", "#29241e"],
+    ["--tile-surface-2", "#322b23"],
+    ["--tile-ink", "#f4f1eb"],
+    ["--tile-accent", "#60a5fa"],
+    ["--tile-accent-hover", "#93c5fd"],
+    ["--tile-accent-ink", "#1a1713"],
+    ["--tile-danger", "#ff8a75"],
+    ["--tile-control-track", "#3a342b"],
+  ]) {
+    assert.match(paperDarkBlock, new RegExp(`${token}: ${value};`))
+  }
+  assert.match(paperDarkBlock, /color-scheme: dark;/)
+  const packageJson = JSON.parse(
+    readFileSync(new URL("../packages/ui/package.json", import.meta.url), "utf8")
+  )
+  assert.equal(
+    packageJson.exports["./theme-paper.css"],
+    "./dist/styles/theme-paper.css"
+  )
+  // The dark palette is held to the same contrast bar as the light
+  // palettes above (the light blue #1d4ed8 would fail the ring checks).
+  const darkTokens = { ...readTokens(paperBlock), ...readTokens(paperDarkBlock) }
+  for (const [label, foreground, background, minimum] of [
+    ["primary text", darkTokens["accent-ink"], darkTokens.accent, 4.5],
+    [
+      "primary text on hover",
+      darkTokens["accent-ink"],
+      darkTokens["accent-hover"],
+      4.5,
+    ],
+    ["body text", darkTokens.ink, darkTokens.bg, 4.5],
+    ["secondary text", darkTokens["ink-2"], darkTokens.bg, 4.5],
+    ["danger text", darkTokens.danger, darkTokens.surface, 4.5],
+    ["control edge", darkTokens["control-border"], darkTokens.surface, 3],
+    [
+      "control hover edge",
+      darkTokens["border-strong"],
+      darkTokens.surface,
+      3,
+    ],
+    ["focus ring", darkTokens.accent, darkTokens.bg, 3],
+  ]) {
+    const ratio = contrast(foreground, background)
+    assert.ok(
+      ratio >= minimum,
+      `paper dark: ${label} contrast ${ratio.toFixed(2)} is below ${minimum}:1`
+    )
+  }
+})
+
+test("the klein tone carries the white paper and Klein blue tokens", () => {
+  const kleinCss = readFileSync(
+    new URL("../packages/ui/src/styles/theme-klein.css", import.meta.url),
+    "utf8"
+  )
+  const kleinBlock = kleinCss.match(
+    /\[data-sink-theme\]\[data-tone="klein"\] \{([\s\S]*?)\n\}/
+  )[1]
+
+  for (const [token, value] of [
+    ["--tile-bg", "#ffffff"],
+    ["--tile-surface", "#ffffff"],
+    ["--tile-surface-2", "#eef1f9"],
+    ["--tile-ink", "#10162b"],
+    ["--tile-rule", "#e7eaf2"],
+    ["--tile-accent", "#002fa7"],
+    ["--tile-accent-hover", "#00227c"],
+    ["--tile-accent-tint", "#e7ecfb"],
+    ["--tile-accent-ink", "#ffffff"],
+  ]) {
+    assert.match(kleinBlock, new RegExp(`${token}: ${value};`))
+  }
+  assert.match(
+    kleinCss,
+    /\[data-sink-theme\]\[data-tone="klein"\]\[data-appearance="dark"\]/
+  )
+  const kleinDarkBlock = kleinCss.match(
+    /\[data-sink-theme\]\[data-tone="klein"\]\[data-appearance="dark"\] \{([\s\S]*?)\n\}/
+  )[1]
+  for (const [token, value] of [
+    ["--tile-bg", "#0a0e1a"],
+    ["--tile-surface", "#11172b"],
+    ["--tile-surface-raised", "#182139"],
+    ["--tile-surface-2", "#202b45"],
+    ["--tile-ink", "#e9edf9"],
+    ["--tile-accent", "#5b7fff"],
+    ["--tile-accent-hover", "#7d95ff"],
+    ["--tile-accent-ink", "#0a0e1a"],
+    ["--tile-danger", "#ff8a75"],
+    ["--tile-control-track", "#26304c"],
+  ]) {
+    assert.match(kleinDarkBlock, new RegExp(`${token}: ${value};`))
+  }
+  assert.match(kleinDarkBlock, /color-scheme: dark;/)
+  const packageJson = JSON.parse(
+    readFileSync(new URL("../packages/ui/package.json", import.meta.url), "utf8")
+  )
+  assert.equal(
+    packageJson.exports["./theme-klein.css"],
+    "./dist/styles/theme-klein.css"
+  )
+  // The dark palette is held to the same contrast bar as the light
+  // palettes above (pure Klein #002fa7 would fail the ring checks).
+  const darkTokens = { ...readTokens(kleinBlock), ...readTokens(kleinDarkBlock) }
+  for (const [label, foreground, background, minimum] of [
+    ["primary text", darkTokens["accent-ink"], darkTokens.accent, 4.5],
+    [
+      "primary text on hover",
+      darkTokens["accent-ink"],
+      darkTokens["accent-hover"],
+      4.5,
+    ],
+    ["body text", darkTokens.ink, darkTokens.bg, 4.5],
+    ["secondary text", darkTokens["ink-2"], darkTokens.bg, 4.5],
+    ["danger text", darkTokens.danger, darkTokens.surface, 4.5],
+    ["control edge", darkTokens["control-border"], darkTokens.surface, 3],
+    [
+      "control hover edge",
+      darkTokens["border-strong"],
+      darkTokens.surface,
+      3,
+    ],
+    ["focus ring", darkTokens.accent, darkTokens.bg, 3],
+  ]) {
+    const ratio = contrast(foreground, background)
+    assert.ok(
+      ratio >= minimum,
+      `klein dark: ${label} contrast ${ratio.toFixed(2)} is below ${minimum}:1`
+    )
+  }
+})
+
 test("the theme exposes ui-sdk tokens and the Arc shape scale", () => {
   for (const token of [
     "--ui-background",

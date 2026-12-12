@@ -1,4 +1,13 @@
-/* Paper tone (import on demand after components.css). */
+/* Paper tone: warm-white canvas, blue accent (import on demand
+   after components.css). Dark appearance turns the warm paper into
+   a deep warm charcoal sheet (the light ink becomes the dark
+   surface and the light canvas becomes the dark ink) and lightens
+   the blue along its own hue — the pure #1d4ed8 sits at only
+   ~2.7:1 on the dark ground, so the lightened blue carries the
+   dark paper colour as its ink, with hover one step lighter.
+   Track and the checked thumb are pinned because their light
+   derivations (rule track, white thumb) would go muddy against
+   the brightened accent. */
 
 [data-sink-theme][data-tone="paper"] {
   --tile-bg: #f4f1eb;
@@ -14,7 +23,39 @@
   --tile-accent: #1d4ed8;
   --tile-accent-hover: #1e40af;
   --tile-accent-tint: #e8eefc;
+  --tile-accent-ink: #ffffff;
   --tile-danger: #a83232;
   --tile-danger-tint: #fbe9e7;
   --tile-overlay: rgb(33 29 24 / 32%);
+  color-scheme: light;
+}
+
+/* Dark paper: the warm canvas inverts to deep warm charcoal, the
+   light ink becomes the surface, and the blue returns lightened at
+   the same hue — carrying the dark paper colour as its ink, with
+   hover one step lighter. The warm mid-tone control border keeps
+   its light value, which already holds 3:1 on both surfaces. */
+[data-sink-theme][data-tone="paper"][data-appearance="dark"] {
+  --tile-bg: #1a1713;
+  --tile-surface: #211d18;
+  --tile-surface-raised: #29241e;
+  --tile-surface-2: #322b23;
+  --tile-ink: #f4f1eb;
+  --tile-ink-2: #b0a696;
+  --tile-ink-3: #968a79;
+  --tile-border: #3a342b;
+  --tile-control-border: #8b7d68;
+  --tile-border-strong: #a5937a;
+  --tile-rule: #2c2720;
+  --tile-accent: #60a5fa;
+  --tile-accent-hover: #93c5fd;
+  --tile-accent-tint: rgb(96 165 250 / 16%);
+  --tile-accent-ink: #1a1713;
+  --tile-danger: #ff8a75;
+  --tile-danger-tint: rgb(255 138 117 / 14%);
+  --tile-overlay: rgb(12 10 8 / 56%);
+  --tile-control-track: #3a342b;
+  --tile-control-track-hover: #4a4236;
+  --tile-control-thumb-on: #1a1713;
+  color-scheme: dark;
 }
