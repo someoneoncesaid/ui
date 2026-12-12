@@ -291,6 +291,46 @@
 }
 
 @scope ([data-theme-components]) {
+  /* Borderless options are a plain radio-and-label list, with no box around each row. */
+  [data-slot="radio-group"][data-variant="borderless"] {
+    & > [data-slot="label"]:has(> [data-slot="radio"]) {
+      padding-block: var(--space-1);
+      padding-inline: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+
+      &:has([data-checked]) {
+        border-color: transparent;
+        background: transparent;
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        &:hover:not(:has([data-disabled])) {
+          background: transparent;
+        }
+      }
+    }
+
+    & > [data-radio-option]:active:has(
+      > [data-slot="radio"]:not([data-disabled], [data-readonly])
+    ) {
+      background: transparent;
+    }
+
+    & [data-slot="radio-copy"] strong {
+      color: var(--ink);
+    }
+
+    & > [data-slot="label"]:has(> [data-slot="radio"][data-disabled])
+      [data-slot="radio-copy"]
+      strong {
+      color: var(--line-disabled);
+    }
+  }
+}
+
+@scope ([data-theme-components]) {
   [data-slot="radio-group"]:has(> [data-slot="radio-highlight"]) {
     position: relative;
     isolation: isolate;

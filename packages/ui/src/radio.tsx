@@ -49,7 +49,7 @@ export function RadioGroup({
     <RadioGroupPrimitive {...props} data-variant={variant}>
       {content ?? (
         <>
-          <SelectionHighlight />
+          {variant === "borderless" ? null : <SelectionHighlight />}
           {options?.map((option) => (
             <label data-slot="label" data-radio-option="" key={option.value}>
               <Radio value={option.value} disabled={option.disabled}>
