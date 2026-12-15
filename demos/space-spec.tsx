@@ -1,4 +1,5 @@
 import { useState, type CSSProperties } from "react"
+import { SpacingPreview } from "./spacing-preview"
 import { SpecRoot, SpecSubhead } from "./spec-kit"
 
 /* Visual spacing spec: the 4px scale, direction tiers with dimension
@@ -279,6 +280,7 @@ export default function SpaceSpec() {
 
   return (
     <SpecRoot name="space">
+      <SpacingPreview />
       <SpecSubhead
         label="基准标尺"
         hint="4px 计算单元 · 八级 token · 点选查看典型用途"

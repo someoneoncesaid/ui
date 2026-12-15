@@ -1205,8 +1205,6 @@
   padding: 12px;
   border: 1px solid var(--tile-border);
   border-radius: 12px;
-  background: var(--tile-surface);
-  box-shadow: var(--shadow);
 }
 
 .dt-root .dt-elevation__line {

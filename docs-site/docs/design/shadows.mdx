@@ -3,7 +3,7 @@ import DesignTokens from "../../../demos/design-tokens";
 
 # 阴影 Shadows
 
-阴影由主题计算，暗色外观使用更深的扩散，避免浮层与背景粘连。部分阴影 token 内含细描边，组合实边框前先检查是否重复。
+深色模式下，浮层用抬升底色和细边框勾出轮廓，黑色阴影补足层次。以 `white` 主题为例，画布、基础表面和浮层的 OKLCH 明度分别为 19%、21.5% 和 24%。部分回退阴影含有描边，搭配实边框时要检查边线是否叠加。
 
 <BrowserOnly fallback={<p>此示例在浏览器中渲染。</p>}>
   {() => <DesignTokens only="shadow" />}
@@ -13,8 +13,8 @@ import DesignTokens from "../../../demos/design-tokens";
 
 | 层级 | 变量 | 适用场景 |
 | --- | --- | --- |
-| 静态控件 | `--shadow-drop` / `--shadow-1` | 按钮、小卡片、字段 |
-| 抬升表面 | `--shadow-2` | 可操作卡片、悬停浮起的表面 |
+| 静置表面 | `--tile-shadow-resting`（回退 `--shadow-drop`） | 按钮、静置卡片 |
+| 抬升表面 | `--tile-shadow-raised`（回退 `--shadow-2`） | 悬停卡片、Tooltip |
 | 浮层 | `--tile-shadow-floating`（回退 `--shadow-float` / `--shadow-3`） | 菜单、Popover、Dialog |
 
 新增浮层沿用现有写法 `var(--tile-shadow-floating, var(--shadow-float))` 保留明暗适配，不要另抄一组阴影数值。输入框以 1px 实边框表达边界（见[悬停与焦点](/design/hover-focus)），不要用加深阴影代替边框状态，也不要通过增加边框粗细表达焦点，以免布局抖动。

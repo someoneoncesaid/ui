@@ -279,9 +279,27 @@ const controlSizes = [
 ]
 
 const elevations = [
-  { token: "--shadow-1", label: "静置", hint: "卡片、字段与列表" },
-  { token: "--shadow-2", label: "抬升", hint: "悬停与次级浮层" },
-  { token: "--shadow-3", label: "浮层", hint: "菜单、弹层与拖拽" },
+  {
+    token: "--tile-shadow-resting",
+    fallback: "--shadow-drop",
+    surface: "--tile-surface",
+    label: "静置",
+    hint: "按钮与静置卡片",
+  },
+  {
+    token: "--tile-shadow-raised",
+    fallback: "--shadow-2",
+    surface: "--tile-surface",
+    label: "抬升",
+    hint: "悬停卡片与 Tooltip",
+  },
+  {
+    token: "--tile-shadow-floating",
+    fallback: "--shadow-float",
+    surface: "--tile-surface-raised",
+    label: "浮层",
+    hint: "菜单、Popover 与 Dialog",
+  },
 ]
 
 const durations = [
@@ -1114,7 +1132,7 @@ export default function DesignTokens({
             阴影
           </h3>
           <p className="dt-section__hint">
-            阴影由主题计算；暗色外观使用更深的扩散，避免浮层与背景粘连。
+            暗色浮层用更亮的表面和细边框勾出轮廓，阴影补足层次。
           </p>
         </div>
 
@@ -1123,9 +1141,10 @@ export default function DesignTokens({
             <div className="dt-elevation" key={item.token}>
               <span
                 className="dt-elevation__card"
-                style={
-                  { "--shadow": `var(${item.token})` } as React.CSSProperties
-                }
+                style={{
+                  backgroundColor: `var(${item.surface})`,
+                  boxShadow: `var(${item.token}, var(${item.fallback}))`,
+                }}
               >
                 <span className="dt-elevation__line dt-elevation__line--title" />
                 <span className="dt-elevation__line" />
