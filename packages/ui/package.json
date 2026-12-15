@@ -1,6 +1,6 @@
 {
   "name": "@oncesaid/ui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Oncesaid UI：基于 ui-sdk React 的 React 19 组件包。",
   "license": "Apache-2.0",
   "repository": {
