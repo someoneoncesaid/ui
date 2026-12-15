@@ -435,3 +435,455 @@
     }
   }
 }
+
+@scope ([data-theme-components]) {
+  /* Time precision: the date row grows to hold the selected clock time. */
+  [data-slot="date-picker"]:is(
+      [data-granularity="minute"],
+      [data-granularity="second"]
+    ) {
+    & > [data-slot="row"]:has(> [data-slot="date-picker-input"]) {
+      justify-content: flex-start;
+      width: 252px;
+
+      & > [data-slot="date-picker-input"] {
+        flex: 0 1 auto;
+        width: 11ch;
+        min-width: 0;
+        field-sizing: content;
+
+        @supports (field-sizing: content) {
+          width: auto;
+          min-width: 10ch;
+        }
+      }
+
+      & > [data-slot="date-picker-clear"],
+      & > [data-slot="date-picker-trigger"] {
+        margin-inline-start: auto;
+      }
+
+      &
+        > [data-slot="date-picker-clear"]
+        + [data-slot="date-picker-trigger"] {
+        margin-inline-start: 0;
+      }
+    }
+
+    &
+      > [data-slot="row"]:has(
+        > [data-slot="date-picker-input"] ~ [data-slot="date-picker-input"]
+      ) {
+      & > [data-slot="hint"] {
+        padding-inline: 4px;
+      }
+
+      & > [data-slot="date-picker-input"] ~ [data-slot="date-picker-input"] {
+        padding-inline-start: 0;
+      }
+    }
+
+    &
+      > [data-slot="row"]:has(
+        > [data-slot="date-picker-input"] ~ [data-slot="date-picker-input"]
+      ) {
+      width: 392px;
+    }
+
+    &[data-granularity="minute"]
+      > [data-slot="row"]:has(
+        > [data-slot="date-picker-input"] ~ [data-slot="date-picker-input"]
+      ) {
+      width: 360px;
+    }
+  }
+
+  [data-slot="field"]
+    > [data-slot="date-picker"]:is(
+      [data-granularity="minute"],
+      [data-granularity="second"]
+    )
+    > [data-slot="row"]:has(> [data-slot="date-picker-input"]) {
+    width: 100%;
+  }
+
+  [data-slot="date-picker-time-value"] {
+    flex: none;
+    padding-inline-end: 0;
+    color: var(--ink);
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+}
+
+@scope ([data-theme-components]) {
+  /* Time mode: the calendar sits on the left and the time panel on the right. */
+  [data-slot="date-picker-content"][data-date-picker-time] {
+    --date-picker-time-panel-width: 208px;
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-template-rows: auto auto;
+    column-gap: var(--space-4);
+    row-gap: var(--space-3);
+    align-items: start;
+    align-content: start;
+
+    & > [data-slot="row"]:first-child {
+      grid-column: 1;
+      grid-row: 1;
+      flex-wrap: nowrap;
+      justify-content: space-between;
+      width: auto;
+      min-width: 0;
+      padding-bottom: var(--space-1);
+    }
+
+    & > [data-slot="calendar-viewport"],
+    & > [data-slot="row"][data-date-range-months] {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    & > [data-slot="date-picker-time-panel"] {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      box-sizing: border-box;
+      width: var(--date-picker-time-panel-width);
+      min-width: 0;
+      min-height: 0;
+      padding-inline-start: var(--space-4);
+      border-inline-start: 1px solid var(--line-faint);
+    }
+  }
+
+  [data-slot="date-picker-content"][data-date-picker-time][data-granularity="second"] {
+    --date-picker-time-panel-width: 236px;
+  }
+
+  [data-slot="date-picker-content"][data-date-picker-time][data-date-range] {
+    --date-picker-time-panel-width: 300px;
+
+    & > [data-slot="date-picker-time-panel"] {
+      padding-inline-start: var(--space-3);
+    }
+
+    & [data-slot="date-picker-time-lists"] {
+      flex-direction: row;
+    }
+
+    & [data-slot="date-picker-time-group"] {
+      flex: 1 1 0;
+    }
+  }
+
+  [data-slot="date-picker-content"][data-date-picker-time][data-date-range][data-granularity="second"] {
+    --date-picker-time-panel-width: 348px;
+  }
+
+  [data-slot="date-picker-time-presets"] {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    gap: 6px;
+
+    & > [data-slot="date-picker-preset"] {
+      flex: none;
+      justify-content: center;
+      box-sizing: border-box;
+      min-width: 54px;
+      height: var(--size-sm);
+      padding-inline: 10px;
+      border-radius: var(--radius-row);
+      font-size: var(--text-sm);
+
+      &[data-selected] {
+        background: var(--accent-tint);
+        color: var(--ink);
+      }
+    }
+  }
+
+  [data-slot="date-picker-time-lists"] {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-height: 0;
+  }
+
+  [data-slot="date-picker-time-group"] {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 0;
+  }
+
+  [data-slot="date-picker-time-group-label"] {
+    flex: none;
+    color: var(--muted);
+    font-size: var(--text-xs);
+    line-height: 1.4;
+  }
+
+  [data-slot="date-picker-time-columns"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr);
+    flex: 1 1 0;
+    min-height: 0;
+    box-sizing: border-box;
+    border: 1px solid var(--line-faint);
+    border-radius: var(--radius-control);
+    background: var(--surface-1);
+    overflow: hidden;
+
+    &[data-seconds] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  [data-slot="date-picker-time-column"] {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+
+    & + & {
+      border-inline-start: 1px solid var(--line-faint);
+    }
+  }
+
+  [data-slot="date-picker-time-column-label"] {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    border-bottom: 1px solid var(--line-faint);
+    color: var(--muted);
+    font-size: var(--text-xs);
+    line-height: 1;
+  }
+
+  [data-slot="date-picker-time-list"] {
+    position: relative;
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 1px;
+    min-height: 0;
+    padding: 4px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  [data-slot="date-picker-time-option"] {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 32px;
+    padding: 0 6px;
+    border: 0;
+    border-radius: calc(var(--radius-row) - 4px);
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+    cursor: default;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color var(--duration-fast) var(--ease-standard),
+      color var(--duration-fast) var(--ease-standard);
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover:not(:disabled, [aria-selected="true"]) {
+        background: var(--tint);
+      }
+    }
+
+    &[aria-selected="true"] {
+      background: var(--accent-tint);
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--halo);
+      outline-offset: -2px;
+    }
+
+    &:disabled {
+      color: var(--line-disabled);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  [data-slot="date-picker-time-error"] {
+    flex: none;
+    margin: 0;
+    color: var(--danger);
+    font-size: var(--text-xs);
+    line-height: 1.4;
+  }
+
+  [data-slot="date-picker-time-footer"] {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  [data-slot="date-picker-time-summary"] {
+    color: var(--ink);
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  [data-slot="date-picker-time-actions"] {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-inline-start: auto;
+  }
+
+  :is(
+      [data-slot="date-picker-cancel"],
+      [data-slot="date-picker-now"],
+      [data-slot="date-picker-confirm"]
+    ) {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    height: var(--size-sm);
+    padding-inline: 8px;
+    border: 0;
+    border-radius: var(--radius-row);
+    font: inherit;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    line-height: 1.4;
+    white-space: nowrap;
+    cursor: default;
+    transition:
+      background-color var(--duration-fast) var(--ease-standard),
+      opacity var(--duration-fast) var(--ease-standard);
+
+    &:focus-visible {
+      outline: 2px solid var(--halo);
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.45;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  [data-slot="date-picker-cancel"] {
+    background: transparent;
+    color: var(--muted);
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover:not(:disabled) {
+        background: var(--tint);
+        color: var(--ink);
+      }
+    }
+  }
+
+  [data-slot="date-picker-now"] {
+    background: transparent;
+    color: var(--accent);
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover:not(:disabled) {
+        background: var(--accent-tint);
+      }
+    }
+  }
+
+  [data-slot="date-picker-confirm"] {
+    background: var(--accent);
+    color: var(--accent-ink);
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover:not(:disabled) {
+        background: var(--accent-hover);
+      }
+    }
+  }
+
+  @media (max-width: 640px) {
+    [data-slot="date-picker-content"][data-date-picker-time] {
+      --date-picker-time-panel-width: 100%;
+      inset-block-start: 16px !important;
+      inset-block-end: auto !important;
+      inset-inline: 0 !important;
+      width: fit-content;
+      max-width: calc(100vw - 32px) !important;
+      height: calc(100vh - 32px);
+      height: calc(100dvh - 32px);
+      max-height: calc(100vh - 32px) !important;
+      max-height: calc(100dvh - 32px) !important;
+      margin-inline: auto !important;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto auto minmax(0, 1fr);
+
+      & > [data-slot="row"]:first-child {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      & > [data-slot="calendar-viewport"],
+      & > [data-slot="row"][data-date-range-months] {
+        grid-column: 1;
+        grid-row: 2;
+      }
+
+      & > [data-slot="date-picker-time-panel"] {
+        grid-column: 1;
+        grid-row: 3;
+        width: 100%;
+        min-height: 0;
+        padding-top: var(--space-4);
+        padding-inline-start: 0;
+        border-top: 1px solid var(--line-faint);
+        border-inline-start: 0;
+      }
+
+      & [data-slot="date-picker-time-footer"] {
+        padding-top: var(--space-3);
+        border-top: 1px solid var(--line-faint);
+      }
+    }
+  }
+}

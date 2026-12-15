@@ -1034,3 +1034,66 @@ test("SortableDataTable selection keeps footer count and clear action", () => {
   assert.match(html, />Clear selection<\/button>/)
   assert.match(html, /1<!-- --> <!-- -->selected|>1 selected</)
 })
+
+test("DatePicker time mode normalizes plain dates and renders the time readout and form value", () => {
+  const html = renderToStaticMarkup(
+    React.createElement(moduleExports.DatePicker, {
+      label: "Appointment",
+      granularity: "second",
+      name: "appointmentAt",
+      defaultValue: "2026-12-15",
+      defaultMonth: "2026-12",
+    })
+  )
+  assert.match(html, /data-granularity="second"/)
+  assert.match(html, /data-slot="date-picker-time-value">00:00:00</)
+  assert.match(
+    html,
+    /data-slot="date-picker-hidden-input"[^>]*name="appointmentAt"[^>]*value="2026-12-15T00:00:00"/
+  )
+})
+
+test("DateRangePicker time mode keeps named end values and minute precision", () => {
+  const html = renderToStaticMarkup(
+    React.createElement(moduleExports.DateRangePicker, {
+      granularity: "minute",
+      startName: "fromAt",
+      endName: "toAt",
+      defaultValue: ["2026-12-15T09:00:30", "2026-12-15T17:30:59"],
+    })
+  )
+  assert.match(html, /data-granularity="minute"/)
+  assert.match(html, /data-slot="date-picker-time-value">09:00</)
+  assert.match(html, /data-slot="date-picker-time-value">17:30</)
+  assert.match(
+    html,
+    /data-slot="date-picker-hidden-input"[^>]*name="fromAt"[^>]*value="2026-12-15T09:00"/
+  )
+  assert.match(
+    html,
+    /data-slot="date-picker-hidden-input"[^>]*name="toAt"[^>]*value="2026-12-15T17:30"/
+  )
+})
+
+test("DatePicker day mode keeps the date-only rendering", () => {
+  const html = renderToStaticMarkup(
+    React.createElement(moduleExports.DatePicker, {
+      defaultValue: "2026-12-15",
+      defaultMonth: "2026-12",
+    })
+  )
+  assert.doesNotMatch(html, /data-granularity/)
+  assert.doesNotMatch(html, /data-slot="date-picker-time-value"/)
+})
+
+test("DateRangePicker forwards granularity to DatePicker", () => {
+  const html = renderToStaticMarkup(
+    React.createElement(moduleExports.DateRangePicker, {
+      granularity: "second",
+      defaultValue: ["2026-12-15T09:00:00", "2026-12-15T17:30:00"],
+    })
+  )
+  assert.match(html, /data-granularity="second"/)
+  assert.match(html, /data-slot="date-picker-time-value">09:00:00</)
+  assert.match(html, /data-slot="date-picker-time-value">17:30:00</)
+})
