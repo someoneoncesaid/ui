@@ -10,6 +10,7 @@
   },
   "button",
   "button-group",
+  "floating-button-group",
   "label",
   "avatar",
   "separator",

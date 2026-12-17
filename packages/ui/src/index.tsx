@@ -10,6 +10,17 @@ export type {
 } from "./theme-scope"
 export { ButtonGroup } from "./button-group"
 export type { ButtonGroupProps } from "./button-group"
+export { FloatingButtonGroup } from "./floating-button-group"
+export type {
+  FloatingButtonGroupAction,
+  FloatingButtonGroupContent,
+  FloatingButtonGroupItem,
+  FloatingButtonGroupOrientation,
+  FloatingButtonGroupProps,
+  FloatingButtonGroupSeparator,
+  FloatingButtonGroupSize,
+  FloatingButtonGroupVariant,
+} from "./floating-button-group"
 export { Button, ThemeButton } from "./button"
 export type {
   ButtonProps,
@@ -471,7 +482,10 @@ export type { MenuProps, MenuData } from "./menu"
 export type { MenubarProps, MenubarMenu } from "./menubar"
 export type { TreeProps, TreeItemData } from "./tree"
 export type { TriggerMenuProps } from "./trigger-menu"
-export type { TokenInputProps } from "./token-input"
+export type {
+  TokenInputProps,
+  TokenInputTokenizeOptions,
+} from "./token-input"
 export type { CalendarProps } from "./calendar"
 export type { DatePickerProps } from "./date-picker"
 export type { DateRangePickerProps } from "./date-range-picker"

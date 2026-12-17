@@ -1,0 +1,254 @@
+@scope ([data-theme-components]) {
+  /* Floating Button Group：安静托盘里的分离式软按钮；共享高亮在按钮间形变，允许横向滚动而不裁切托盘。 */
+  [data-slot="floating-button-group"] {
+    --fbg-h: 36px;
+    --fbg-pad: 4px;
+    --fbg-gap: 4px;
+    --fbg-pad-x: 12px;
+    --fbg-outer: var(--radius-control);
+    --fbg-radius: calc(var(--fbg-outer) - var(--fbg-pad) - 1px);
+    --fbg-highlight: color-mix(in oklab, var(--ink) 7%, transparent);
+    --fbg-highlight-press: color-mix(in oklab, var(--ink) 12%, transparent);
+    --fbg-on: color-mix(in oklab, var(--ink) 11%, transparent);
+    --fbg-rule: color-mix(in oklab, var(--ink) 12%, transparent);
+    /* muted 托盘是半透明底色，落在 muted 表面上仍然读得出来。 */
+    --fbg-tray: color-mix(in oklab, var(--ink) 4.5%, transparent);
+    --fbg-tray-edge: color-mix(in oklab, var(--ink) 3%, transparent);
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    flex: none;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(--fbg-gap);
+    box-sizing: border-box;
+    max-width: 100%;
+    min-width: 0;
+    padding: var(--fbg-pad);
+    border: 1px solid var(--fbg-tray-edge);
+    border-radius: var(--fbg-outer);
+    background: var(--fbg-tray);
+    color: var(--muted);
+    font-family: inherit;
+    letter-spacing: inherit;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* 窄屏 / 移动端：托盘保持自身高度，超出宽度时在托盘内横向滚动，不裁切按钮也不产生竖向滚动。 */
+  [data-slot="floating-button-group"][data-orientation="horizontal"] {
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  [data-slot="floating-button-group"][data-orientation="horizontal"]::-webkit-scrollbar {
+    display: none;
+  }
+
+  [data-slot="floating-button-group"][data-size="sm"] {
+    --fbg-h: 30px;
+    --fbg-pad: 3px;
+    --fbg-gap: 3px;
+    --fbg-pad-x: 10px;
+    --fbg-outer: calc(var(--radius-control) - 3px);
+  }
+
+  /* 覆盖在内容上的选择工具条使用 raised 表面、浮层阴影和细边。 */
+  [data-slot="floating-button-group"][data-variant="floating"] {
+    border-color: var(--line);
+    background: var(--tile-surface-raised, var(--surface-1));
+    box-shadow: var(--tile-shadow-floating, var(--shadow-float));
+  }
+
+  [data-slot="floating-button-group"][data-orientation="vertical"] {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  [data-slot="floating-button-group-highlight"] {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    border-radius: var(--fbg-radius);
+    background: var(--fbg-highlight);
+    pointer-events: none;
+    transition:
+      background-color var(--duration-fast, 160ms) var(--ease-standard, ease);
+  }
+
+  [data-slot="floating-button-group-highlight"][data-pressing] {
+    background: var(--fbg-highlight-press);
+    transition-duration: var(--duration-instant, 120ms);
+  }
+
+  /* 按钮本身不定位，让高亮以托盘为坐标测量，并盖在按钮背景之上、内容之下。 */
+  [data-slot="floating-button-group-item"] {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: var(--fbg-h);
+    height: var(--fbg-h);
+    margin: 0;
+    padding: 0 var(--fbg-pad-x);
+    border: 0;
+    border-radius: var(--fbg-radius);
+    background: transparent;
+    box-shadow: none;
+    color: inherit;
+    font: inherit;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition:
+      color var(--duration-fast, 160ms) var(--ease-standard, ease),
+      background-color var(--duration-fast, 160ms) var(--ease-standard, ease),
+      opacity var(--duration-fast, 160ms) var(--ease-standard, ease);
+  }
+
+  [data-slot="floating-button-group"][data-size="sm"]
+    [data-slot="floating-button-group-item"] {
+    font-size: var(--text-xs);
+  }
+
+  [data-slot="floating-button-group-item"][data-icon]:not(
+      [data-icon-only]
+    ) {
+    padding-inline-start: calc(var(--fbg-pad-x) - 2px);
+  }
+
+  [data-slot="floating-button-group-item"][data-icon-only] {
+    width: var(--fbg-h);
+    padding: 0;
+  }
+
+  [data-slot="floating-button-group-item"]:focus-visible {
+    outline: 2px solid var(--halo, var(--accent));
+    outline-offset: -3px;
+  }
+
+  [data-slot="floating-button-group-item"][data-active],
+  [data-slot="floating-button-group-item"][aria-pressed="true"] {
+    color: var(--ink);
+  }
+
+  [data-slot="floating-button-group-item"][aria-pressed="true"] {
+    background: var(--fbg-on);
+  }
+
+  [data-slot="floating-button-group-item"]:is(:disabled, [aria-disabled="true"]) {
+    color: var(--muted);
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  [data-slot="floating-button-group"][data-orientation="vertical"]
+    [data-slot="floating-button-group-item"]:not([data-icon-only]) {
+    justify-content: flex-start;
+  }
+
+  [data-slot="floating-button-group"][data-orientation="vertical"]
+    [data-slot="floating-button-group-item"][data-icon-only] {
+    align-self: center;
+  }
+
+  [data-slot="floating-button-group-slot"] {
+    position: relative;
+    z-index: 2;
+    display: inline-grid;
+    align-items: center;
+    justify-items: center;
+  }
+
+  [data-slot="floating-button-group-slot"] > * {
+    grid-area: 1 / 1;
+  }
+
+  [data-slot="floating-button-group"][data-orientation="vertical"]
+    [data-slot="floating-button-group-slot"] {
+    justify-items: start;
+  }
+
+  [data-slot="floating-button-group-ghost"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  [data-slot="floating-button-group-icon-space"] {
+    display: block;
+    width: 16px;
+    height: 16px;
+    flex: none;
+  }
+
+  [data-slot="floating-button-group-phase"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  [data-slot="floating-button-group-icon"] {
+    display: inline-flex;
+    flex: none;
+  }
+
+  [data-slot="floating-button-group-icon"] svg {
+    display: block;
+    width: 16px;
+    height: 16px;
+    flex: none;
+  }
+
+  [data-slot="floating-button-group-text"] {
+    display: block;
+  }
+
+  [data-slot="floating-button-group-separator"] {
+    flex: none;
+    align-self: center;
+    width: 1px;
+    height: calc(var(--fbg-h) * 0.5);
+    margin-inline: 2px;
+    border-radius: 1px;
+    background: var(--fbg-rule);
+  }
+
+  [data-slot="floating-button-group"][data-orientation="vertical"]
+    [data-slot="floating-button-group-separator"] {
+    width: calc(var(--fbg-h) * 0.5);
+    height: 1px;
+    margin: 2px 0;
+  }
+
+  [data-slot="floating-button-group-tip"] {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--space-3);
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="floating-button-group-item"],
+    [data-slot="floating-button-group-highlight"] {
+      transition:
+        color var(--duration-instant, 120ms) linear,
+        background-color var(--duration-instant, 120ms) linear,
+        opacity var(--duration-instant, 120ms) linear;
+    }
+  }
+}

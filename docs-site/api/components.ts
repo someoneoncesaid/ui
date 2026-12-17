@@ -15,6 +15,7 @@ export const apiComponents = [
   "dialog",
   "drawer",
   "file-input",
+  "floating-button-group",
   "hover-card",
   "input",
   "listbox",
