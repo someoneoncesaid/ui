@@ -299,3 +299,64 @@ function FolderIcon(props: ComponentProps<"svg">) {
 }
 
 export { FileIcon, FolderIcon }
+
+export function InfoCircleIcon() {
+  return (
+    <svg viewBox="0 0 18 18" fill="none" aria-hidden="true" focusable="false">
+      <circle
+        cx="9"
+        cy="9"
+        r="6.75"
+        stroke="currentColor"
+        strokeWidth={1.6}
+      />
+      <path
+        d="M9 8.25 V12.5"
+        stroke="currentColor"
+        strokeWidth={1.6}
+        strokeLinecap="round"
+      />
+      <circle cx="9" cy="5.6" r="0.9" fill="currentColor" />
+    </svg>
+  )
+}
+
+export function WarningTriangleIcon() {
+  return (
+    <svg viewBox="0 0 18 18" fill="none" aria-hidden="true" focusable="false">
+      <path
+        d="M9 2.6 L16.3 15.1 H1.7 Z"
+        stroke="currentColor"
+        strokeWidth={1.6}
+        strokeLinejoin="round"
+      />
+      <path
+        d="M9 7.1 V10.6"
+        stroke="currentColor"
+        strokeWidth={1.6}
+        strokeLinecap="round"
+      />
+      <circle cx="9" cy="13" r="0.9" fill="currentColor" />
+    </svg>
+  )
+}
+
+export function CircleXIcon() {
+  return (
+    <svg viewBox="0 0 18 18" fill="none" aria-hidden="true" focusable="false">
+      <circle
+        cx="9"
+        cy="9"
+        r="6.75"
+        stroke="currentColor"
+        strokeWidth={1.6}
+      />
+      <path
+        d="M6.75 6.75 L11.25 11.25 M11.25 6.75 L6.75 11.25"
+        stroke="currentColor"
+        strokeWidth={1.6}
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}

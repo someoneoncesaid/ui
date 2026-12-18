@@ -202,6 +202,8 @@ export {
   CommandSeparator,
   CommandStatus,
 } from "@ui-sdk/react/command"
+export { Alert } from "./alert"
+export type { AlertProps, AlertTone } from "./alert"
 export {
   AlertDialog,
   AlertDialogBackdrop,

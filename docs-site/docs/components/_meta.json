@@ -68,6 +68,7 @@
     "type": "section-header",
     "label": "弹层与反馈"
   },
+  "alert",
   "dialog",
   "alert-dialog",
   "drawer",

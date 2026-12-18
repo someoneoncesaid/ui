@@ -2,6 +2,7 @@
 @import "./styles/tokens.css";
 @import "./styles/base.css";
 @import "./styles/alert-dialog.css";
+@import "./styles/alert.css";
 @import "./styles/button.css";
 @import "./styles/checkbox.css";
 @import "./styles/dialog.css";

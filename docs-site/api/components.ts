@@ -1,5 +1,6 @@
 export const apiComponents = [
   "accordion",
+  "alert",
   "alert-dialog",
   "autocomplete",
   "avatar",

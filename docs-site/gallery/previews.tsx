@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import type { ComponentType } from "react"
 import {
   Accordion,
+  Alert,
   AlertDialog,
   AlertDialogClose,
   Autocomplete,
@@ -691,6 +692,24 @@ function PaginationPreview() {
 
 /* ─── 弹层与反馈 ─── */
 
+function AlertPreview() {
+  return (
+    <div data-slot="stack" style={{ width: "min(420px, 100%)" }}>
+      <Alert
+        tone="warning"
+        title="Another window updated this document"
+        actions={
+          <ThemeButton size="sm" variant="secondary">
+            Load latest
+          </ThemeButton>
+        }
+      >
+        Your draft is still here. Copy it before loading the latest version.
+      </Alert>
+    </div>
+  )
+}
+
 function DialogPreview() {
   return (
     <Dialog
@@ -1369,6 +1388,13 @@ export const GALLERY_GROUPS: GalleryGroup[] = [
   {
     label: "弹层与反馈",
     items: [
+      {
+        slug: "alert",
+        name: "Alert",
+        description: "常驻提示与恢复引导",
+        Preview: AlertPreview,
+        wide: true,
+      },
       {
         slug: "dialog",
         name: "Dialog",

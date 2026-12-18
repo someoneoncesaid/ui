@@ -54,7 +54,7 @@ function loadModule(filePath) {
 
 const moduleExports = loadModule(sourcePath)
 
-const { ThemeRoot, ThemeButton, ButtonGroup } = moduleExports
+const { ThemeRoot, ThemeButton, ButtonGroup, Alert } = moduleExports
 
 function readTokens(block) {
   return Object.fromEntries(
@@ -1096,4 +1096,36 @@ test("DateRangePicker forwards granularity to DatePicker", () => {
   assert.match(html, /data-granularity="second"/)
   assert.match(html, /data-slot="date-picker-time-value">09:00:00</)
   assert.match(html, /data-slot="date-picker-time-value">17:30:00</)
+})
+
+test("Alert renders tone, role, description, actions and dismiss semantics", () => {
+  const danger = renderToStaticMarkup(
+    React.createElement(
+      Alert,
+      {
+        tone: "danger",
+        title: "Could not load",
+        onDismiss: () => {},
+        dismissLabel: "Dismiss alert",
+        actions: React.createElement("button", null, "Retry"),
+      },
+      "Check your connection and try again."
+    )
+  )
+  assert.match(danger, /data-slot="alert"/)
+  assert.match(danger, /data-tone="danger"/)
+  assert.match(danger, /role="alert"/)
+  assert.match(danger, /data-slot="alert-title"/)
+  assert.match(danger, /data-slot="alert-description"/)
+  assert.match(danger, /data-slot="alert-actions"/)
+  assert.match(danger, /aria-label="Dismiss alert"/)
+  assert.match(danger, />Retry</)
+
+  const info = renderToStaticMarkup(
+    React.createElement(Alert, { tone: "info", title: "Saved" })
+  )
+  assert.match(info, /data-tone="info"/)
+  assert.match(info, /role="status"/)
+  assert.doesNotMatch(info, /data-slot="alert-actions"/)
+  assert.doesNotMatch(info, /data-slot="alert-dismiss"/)
 })
